@@ -1,0 +1,100 @@
+<html>
+<body style='font:20px verdana,arial,sans-serif;'>
+
+<div id=dv1 style="position:absolute;top:0%;left:0%;background-color:red;width:50%;height:50%">
+</div>
+<div id=dv2 style="position:absolute;top:0%;left:50%;background-color:green;width:50%;height:50%">
+</div>
+<div id=dv3 style="position:absolute;top:50%;left:0%;background-color:blue;width:50%;height:50%">
+</div>
+<div id=dv4 style="position:absolute;top:50%;left:50%;background-color:yellow;width:50%;height:50%">
+</div>
+
+<script>
+
+@
+
+var hdata1 = [shft,15,'ON BOARD SUPERVISOR',75,shftDate,10];
+var hdata2 = [shft,15,'TALLY CLERK',75,shftDate,10];
+var hdata3 = [shft,15,'MAISTRY',75,shftDate,10];
+var hdata4 = [shft,15,'WINCHMAN',75,shftDate,10];
+var hdata5 = [shft,15,'SIGNAL MAN',75,shftDate,10];
+var hdata6 = [shft,15,'MAZDOOR',75,shftDate,10];
+
+/*
+var args1 = [hdata1,data1,'#FFAAFF',hdata2,data2,'#B4EC86',hdata5,data5,'#8DDFF8',hdata3,data3,'#FFB5B5',hdata6,data6,'#FCA728',hdata4,data4,'#F4F49F'];
+var args2 = [hdata2,data2,'#B4EC86',hdata5,data5,'#8DDFF8',hdata3,data3,'#FFB5B5',hdata6,data6,'#FCA728',hdata4,data4,'#F4F49F',hdata1,data1,'#FFAAFF'];
+var args3 = [hdata5,data5,'#8DDFF8',hdata3,data3,'#FFB5B5',hdata6,data6,'#FCA728',hdata4,data4,'#F4F49F',hdata1,data1,'#FFAAFF',hdata2,data2,'#B4EC86'];
+var args4 = [hdata3,data3,'#FFB5B5',hdata6,data6,'#FCA728',hdata4,data4,'#F4F49F',hdata1,data1,'#FFAAFF',hdata2,data2,'#B4EC86',hdata5,data5,'#8DDFF8'];
+*/
+var args1 = [hdata1,data1,'#FFAAFF',hdata2,data2,'#B4EC86',hdata3,data3,'#8DDFF8',hdata4,data4,'#FFB5B5',hdata5,data5,'#FCA728',hdata6,data6,'#F4F49F'];
+var args2 = [hdata2,data2,'#B4EC86',hdata3,data3,'#8DDFF8',hdata4,data4,'#FFB5B5',hdata5,data5,'#FCA728',hdata6,data6,'#F4F49F',hdata1,data1,'#FFAAFF'];
+var args3 = [hdata3,data3,'#8DDFF8',hdata4,data4,'#FFB5B5',hdata5,data5,'#FCA728',hdata6,data6,'#F4F49F',hdata1,data1,'#FFAAFF',hdata2,data2,'#B4EC86'];
+var args4 = [hdata4,data4,'#FFB5B5',hdata5,data5,'#FCA728',hdata6,data6,'#F4F49F',hdata1,data1,'#FFAAFF',hdata2,data2,'#B4EC86',hdata3,data3,'#8DDFF8'];
+
+
+divflash(document.getElementById('dv1'), 0, createDashboardHtml(args1));
+divflash(document.getElementById('dv2'), 0, createDashboardHtml(args2));
+divflash(document.getElementById('dv3'), 0, createDashboardHtml(args3));
+divflash(document.getElementById('dv4'), 0, createDashboardHtml(args4));
+
+function createDashboardHtml(args){
+ var htmlAry = new Array();
+ for (var i = 0; i < args.length; i+=3) {
+    setHtml(args[i],args[i+1],args[i+2], htmlAry);
+  }
+  return htmlAry;
+}
+
+function createDashboard(){
+ var htmlAry = new Array();
+ for (var i = 0; i < arguments.length; i+=3) {
+    setHtml(arguments[i],arguments[i+1],arguments[i+2], htmlAry);
+  }
+  return htmlAry;
+}
+
+function setHtml(hdata, data, color, htmlAry){
+
+  for(var i=0;i<data.length;i+=4){
+
+	var html = "<div style='background-color:"+color+";'><table  border=1 width=100% height=100% >";
+	html +=  "<tr align=center style='background-color:black;color:white;height:20%;font-size:40px;font-weight:bold'>";
+	for(var n=0;n<hdata.length;n+=2){
+		html += "<th width="+hdata[n+1]+"%>"+hdata[n]+"</th>";
+	}
+	html += "</tr>";
+
+	var j=i;
+	for(;j<i+4 && j<data.length;j++){
+		html +=  "<tr align=center style='height:20%;font-size:40px;font-weight:bold'>";
+		for(var k=0;k<data[j].length;k++){
+			html += '<td>'+data[j][k]+'</td>';
+		}
+		html +=  "</tr>";
+	}
+	for(;j<i+4;j++){
+		html +=  "<tr align=center style='height:20%;font-size:40px;font-weight:bold'>";
+		for(var k=0;k<data[0].length;k++){
+			html += '<td>&nbsp;</td>';
+		}
+		html +=  "</tr>";
+	}
+
+	html += "</table>";
+     	htmlAry[htmlAry.length] = html;
+  }
+
+}
+
+
+function divflash(dv, cnt, dataAry){
+	dv.innerHTML = dataAry[cnt];
+	if(++cnt==dataAry.length)cnt=0;
+	setTimeout(function(){divflash(dv,cnt,dataAry)},7000);
+}
+
+</script>
+
+</body>
+</html>

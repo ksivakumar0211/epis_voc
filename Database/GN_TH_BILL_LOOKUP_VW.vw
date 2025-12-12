@@ -1,0 +1,12 @@
+CREATE OR REPLACE FORCE VIEW EPISVOC.GN_TH_BILL_LOOKUP_VW
+(BILL_TYPE, TYPE_CD)
+AS 
+select BILL_TYPE||' -- ['||TYPE_CD||']' BILL_TYPE,TYPE_CD 
+from GN_TH_BILL_LOOKUP where TYPE_CD not in ('PDE','PLE','BHE','ANE','LGE','POE','TGE','WTE','CHD') 
+union 
+select 'Vessel Charges -- [VSL]' BILL_TYPE,'VSL' TYPE_CD 
+from GN_TH_BILL_LOOKUP
+/
+
+
+

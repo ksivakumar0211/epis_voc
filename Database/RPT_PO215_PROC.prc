@@ -1,0 +1,84 @@
+CREATE OR REPLACE PROCEDURE "RPT_PO215_PROC" (
+P_RECORDSET          OUT     SYS_REFCURSOR,
+p_date varchar2)
+is
+ STR_SQLSTRING VARCHAR2(4000);
+begin
+--    OPEN P_RECORDSET FOR
+--        select *
+--from RPT_PO215_TEMP where to_char(to_date(p_date,'DD/MM/RRRR'),'MM/RRRR') = to_char(to_date(FROM_DT,'DD/MM/RRRR'),'MM/RRRR')
+--and to_char(to_date(p_date,'DD/MM/RRRR'),'MM/RRRR') = to_char(to_date(TO_DT,'DD/MM/RRRR'),'MM/RRRR');
+
+ /* OPEN P_RECORDSET FOR
+  SELECT
+  DEMAND_NOTE_ID RDN_NO,       
+  y.PARTY_CODE AGENT_CD,     
+  (SELECT C.AGENT_NM FROM PO_MH_AGENT C WHERE C.party_CD=x.PARTY_CODE) AGENT_NAME,   
+  (SELECT (NVL(C.STREET_NO,' '))||' '||(NVL(C.PLACE,' '))||' '||NVL(C.CITY,' ')||' '||NVL(C.DISTRICT,' ') FROM 
+  PO_MH_AGENT C WHERE C.party_CD=x.PARTY_CODE) ADDRESS,      
+  (SELECT C.COUNTRY_NAME FROM VS_M_COUNTRY C WHERE C.man_COUNTRY_CD=
+ (SELECT D.COUNTRY_CD FROM PO_MH_AGENT D WHERE D.party_CD=x.PARTY_CODE)) COUNTRY,      
+  (SELECT C.POSTAL_CODE FROM PO_MH_AGENT C WHERE C.party_CD=x.PARTY_CODE) PIN_CODE,     
+  (select MIN(INTERVAL_START_DATE) from PO_RENT_SCHEDULE_DATA where PROCESS_ID=x.PROCESS_ID and PARTY_CODE=x.PARTY_CODE and ALLOTMENT_ORDER_NO=x.ALLOTMENT_ORDER_NO) FROM_DT   ,  
+ (select MAX(INTERVAL_END_DATE) from PO_RENT_SCHEDULE_DATA where PROCESS_ID=x.PROCESS_ID and PARTY_CODE=x.PARTY_CODE and ALLOTMENT_ORDER_NO=x.ALLOTMENT_ORDER_NO) TO_DT     ,  
+  x.ALLOTMENT_ORDER_NO ALLOT_NO  ,  
+  y.ALLOTMENT_ORDER_DATE ALLOT_DT  ,  
+  (SELECT vessel_no
+                FROM vs_vsinfo_vw
+               WHERE calinv_vcn = y.vcn) vessel_no,
+  (SELECT vessel_name 
+                FROM vs_vsinfo_vw
+               WHERE calinv_vcn = y.vcn) vessel_name,     
+  (select MAX(RENTED_AREA) from PO_RENT_SCHEDULE_DATA where PROCESS_ID=x.PROCESS_ID and PARTY_CODE=x.PARTY_CODE and ALLOTMENT_ORDER_NO=x.ALLOTMENT_ORDER_NO) AREA      ,  
+  (select MIN(RENT_RATE) from PO_RENT_SCHEDULE_DATA where PROCESS_ID=x.PROCESS_ID and PARTY_CODE=x.PARTY_CODE and ALLOTMENT_ORDER_NO=x.ALLOTMENT_ORDER_NO) RATE      ,          
+  'SQM' UOM,        
+  RENT_BASIS WEEK ,        
+  x.RENT_AMOUNT RENT  ,       
+  x.RENT_AMOUNT AMOUNT   ,    
+  to_char(x.CREATED_ON+9,'DD/MM/RRRR') DUE_DT ,      
+  po_process_pkg.PO_GET_ST_VALUE(x.RENT_AMOUNT) SERV_TAX 
+  from PO_DEMAND_NOTE_DATA x,PO_T_RENT_REQ_TR y,vs_vsinfo_vw v
+  where x.STATUS_FLAG='S'
+  and x.ALLOTMENT_ORDER_NO=y.ALLOTMENT_ORDER_NO
+  and v.CALINV_VCN =y.VCN
+  and to_date(ASSESS_DATE,'DD/MM/RRRR')=to_date(p_date,'DD/MM/RRRR')
+  and y.ALLOTMENT_ORDER_NO is not null;
+*/
+OPEN P_RECORDSET FOR
+  SELECT
+DEMAND_NOTE_ID RDN_NO,       
+  y.PARTY_CODE AGENT_CD,     
+  (SELECT C.AGENT_NM FROM PO_MH_AGENT C WHERE C.party_CD=x.PARTY_CODE) AGENT_NAME,   
+  (SELECT (NVL(C.STREET_NO,' '))||' '||(NVL(C.PLACE,' '))||' '||NVL(C.CITY,' ')||' '||NVL(C.DISTRICT,' ') FROM 
+  PO_MH_AGENT C WHERE C.party_CD=x.PARTY_CODE) ADDRESS,      
+  (SELECT C.COUNTRY_NAME FROM VS_M_COUNTRY C WHERE C.man_COUNTRY_CD=
+ (SELECT D.COUNTRY_CD FROM PO_MH_AGENT D WHERE D.party_CD=x.PARTY_CODE)) COUNTRY,      
+  (SELECT C.POSTAL_CODE FROM PO_MH_AGENT C WHERE C.party_CD=x.PARTY_CODE) PIN_CODE,
+(select MIN(INTERVAL_START_DATE) from PO_RENT_SCHEDULE_DATA where PROCESS_ID=x.PROCESS_ID and PARTY_CODE=x.PARTY_CODE and ALLOTMENT_ORDER_NO=x.ALLOTMENT_ORDER_NO) FROM_DT   ,  
+ (select MAX(INTERVAL_END_DATE) from PO_RENT_SCHEDULE_DATA where PROCESS_ID=x.PROCESS_ID and PARTY_CODE=x.PARTY_CODE and ALLOTMENT_ORDER_NO=x.ALLOTMENT_ORDER_NO) TO_DT     ,  
+  x.ALLOTMENT_ORDER_NO ALLOT_NO  ,  
+  y.ALLOTMENT_ORDER_DATE ALLOT_DT  ,
+(SELECT vessel_no
+                FROM vs_vsinfo_vw
+               WHERE calinv_vcn = y.vcn) vessel_no,
+  (SELECT vessel_name 
+                FROM vs_vsinfo_vw
+               WHERE calinv_vcn = y.vcn) vessel_name,     
+  (select MAX(RENTED_AREA) from PO_RENT_SCHEDULE_DATA where PROCESS_ID=x.PROCESS_ID and PARTY_CODE=x.PARTY_CODE and ALLOTMENT_ORDER_NO=x.ALLOTMENT_ORDER_NO) AREA      ,  
+  (select MIN(RENT_RATE) from PO_RENT_SCHEDULE_DATA where PROCESS_ID=x.PROCESS_ID and PARTY_CODE=x.PARTY_CODE and ALLOTMENT_ORDER_NO=x.ALLOTMENT_ORDER_NO) RATE      ,          
+  'SQM' UOM,    
+  0 WEEK,
+  x.RENT_AMOUNT RENT  ,       
+  x.RENT_AMOUNT AMOUNT   ,    
+  to_char(x.CREATED_ON+9,'DD/MM/RRRR') DUE_DT ,      
+  po_process_pkg.PO_GET_ST_VALUE(x.RENT_AMOUNT) SERV_TAX 
+from PO_DEMAND_NOTE_DATA x,PO_T_RENT_REQ_TR y,vs_vsinfo_vw v
+  where x.STATUS_FLAG='S'
+  and x.ALLOTMENT_ORDER_NO=y.ALLOTMENT_ORDER_NO
+  and v.CALINV_VCN =y.VCN
+  and to_date(ASSESS_DATE,'DD/MM/RRRR')=to_date(p_date,'DD/MM/RRRR')
+  and y.ALLOTMENT_ORDER_NO is not null;
+
+ end; 
+/
+

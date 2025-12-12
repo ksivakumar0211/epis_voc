@@ -1,0 +1,13 @@
+CREATE OR REPLACE PROCEDURE           "RPT_CH019_PROC" (
+P_RECORDSET          OUT     SYS_REFCURSOR
+)
+is
+begin
+
+ OPEN P_RECORDSET FOR
+  select * from RPT_CH019_TEMP
+  ORDER BY COMMODITIES;
+  
+end ; 
+/
+

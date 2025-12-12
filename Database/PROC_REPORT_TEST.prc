@@ -1,0 +1,13 @@
+CREATE OR REPLACE PROCEDURE           "PROC_REPORT_TEST" (
+P_RECORDSET          OUT     SYS_REFCURSOR)
+is
+ STR_SQLSTRING VARCHAR2(4000);
+begin
+ STR_SQLSTRING:='select CARGO_CD,CARGO_CD_DESC from EPISVOC.vs_m_cargomst';
+ 
+ 
+ 
+ OPEN P_RECORDSET FOR STR_SQLSTRING;-- select CARGO_CD,CARGO_CD_DESC from vs_m_cargomst ;
+ end; 
+/
+

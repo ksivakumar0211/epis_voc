@@ -1,0 +1,16 @@
+CREATE OR REPLACE FORCE VIEW EPISVOC.PO_MD_STORE_POSITION_VW
+(POSITION_ID, WAREHOUSE_ID, WAREHOUSE_DESC, BAY_ID, BAY_DESC, 
+ ROW_ID, ROW_DESC)
+AS 
+SELECT   a.position_id,
+            a.WAREHOUSE_ID,
+            a.WAREHOUSE_DESC,
+            a.BAY_ID,
+            a.BAY_DESC,
+            a.ROW_ID,
+            a.ROW_DESC
+     FROM   PO_MD_STORE_POSITION_TR a order by WAREHOUSE_DESC,BAY_DESC,ROW_DESC
+/
+
+
+

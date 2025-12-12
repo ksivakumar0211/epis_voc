@@ -1,0 +1,274 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE struts PUBLIC
+        "-//Apache Software Foundation//DTD Struts Configuration 2.0//EN"
+        "http://struts.apache.org/dtds/struts-2.0.dtd">
+
+
+<!-- 
+**************************************************************************************************** 
+OWNER: Subhajit
+MODULE: 
+Example: follow sample.xml 
+*****************************************************************************************************
+ -->
+
+
+<struts>
+ <package name="struts_config_4" namespace="/" extends="CommonAction"> 
+ 
+ <!-- Vessel Module Start -->
+	<!-- Master Sub Module Start -->
+		<!-- Pilot Start --> 	
+		 	  <action name="PilotAction" class="controller.vessel.master.pilot.PilotAction">
+		       <result name="add">/jsp/vessel/master/pilot/add.jsp</result>
+		       <result name="show">/jsp/vessel/master/pilot/show.jsp</result>
+		       <result name="edit">/jsp/vessel/master/pilot/edit.jsp</result>		     
+		      </action>  
+		<!-- Pilot End -->
+		<!-- Service Start --> 	
+		 	  <action name="ServiceAction" class="controller.vessel.master.service.ServiceAction">
+		       <result name="add">/jsp/vessel/master/service/add.jsp</result>
+		       <result name="show">/jsp/vessel/master/service/show.jsp</result>
+		       <result name="edit">/jsp/vessel/master/service/edit.jsp</result>		     
+		      </action>  
+		<!-- Service End -->
+		<!-- ServiceType Start --> 	
+		 	  <action name="ServiceTypeAction" class="controller.vessel.master.serviceType.ServiceTypeAction">
+		       <result name="add">/jsp/vessel/master/serviceType/add.jsp</result>
+		       <result name="show">/jsp/vessel/master/serviceType/show.jsp</result>
+		       <result name="edit">/jsp/vessel/master/serviceType/edit.jsp</result>		     
+		      </action>  
+		<!-- ServiceType End -->
+		<!-- UOM Start --> 	
+		 	  <action name="UOMAction" class="controller.vessel.master.uom.UOMAction">
+		       <result name="add">/jsp/vessel/master/uom/add.jsp</result>
+		       <result name="show">/jsp/vessel/master/uom/show.jsp</result>
+		       <result name="edit">/jsp/vessel/master/uom/edit.jsp</result>		     
+		      </action>  
+		<!-- UOM End -->
+		<!-- UOMClass Start --> 	
+		 	  <action name="UOMClassAction" class="controller.vessel.master.uomclass.UOMClassAction">
+		       <result name="add">/jsp/vessel/master/uomclass/add.jsp</result>
+		       <result name="show">/jsp/vessel/master/uomclass/show.jsp</result>
+		       <result name="edit">/jsp/vessel/master/uomclass/edit.jsp</result>		     
+		      </action>  
+		<!-- UOMClass End -->
+		<!-- Rate Start --> 	
+		 	  <action name="RateAction" class="controller.vessel.master.rate.RateAction">
+		       <result name="add">/jsp/vessel/master/rate/add.jsp</result>
+		       <result name="validadd">/jsp/vessel/master/rate/validadd.jsp</result>
+		       <result name="show">/jsp/vessel/master/rate/show.jsp</result>
+		       <result name="edit">/jsp/vessel/master/rate/edit.jsp</result>		     
+		      </action>  
+		      
+		    <action name="RecursiveDetentionAction" class="controller.vessel.master.rate.RecursiveDetentionAction">
+                <result name="edit">/jsp/vessel/master/rate/detentionDOD.jsp</result>
+                <result name="parent">/jsp/common/redirect.jsp?URL=RateAction.action</result>
+                <result name="show">/jsp/vessel/master/rate/show.jsp</result> 
+                </action> 
+		<!-- Rate End -->
+<!-- Master Sub Module Ends -->
+<!-- Transaction Sub Module Start -->		
+		<!-- Vessel Sail out Start --> 	
+		 	  <action name="VesselSailOutAction" class="controller.vessel.transaction.vesselSailOut.VesselSailOutAction">
+		       <result name="vesselSailOut">/jsp/vessel/transaction/vesselSailOut/vesselSailOut.jsp</result>
+		       <result name="show">/jsp/vessel/transaction/vesselSailOut/show.jsp</result>
+		      </action>  
+		<!-- Vessel Sail out End -->
+		<!-- Currency Exchange Rate Start --> 	
+		 	  <action name="CurrencyExchangeRateAction" class="controller.vessel.transaction.currencyExchangeRate.CurrencyExchangeRateAction">
+		       <result name="currencyExchangeRate">/jsp/vessel/transaction/currencyExchangeRate/currencyExchangeRate.jsp</result>
+		       <result name="show">/jsp/vessel/transaction/currencyExchangeRate/show.jsp</result>
+		      </action>  
+		<!-- Currency Exchange Rate End -->
+		
+		<!-- Vessel Assessment Start --> 	
+		 	  <action name="VesselAssessmentAction" class="controller.vessel.transaction.vesselAssessment.VesselAssessmentAction">
+		       <result name="add">/jsp/vessel/transaction/vesselAssessment/add.jsp</result>
+		       <result name="show">/jsp/vessel/transaction/vesselAssessment/show.jsp</result>
+		      <result name="edit">/jsp/vessel/transaction/vesselAssessment/edit.jsp</result>	
+		      <result name="readd">/jsp/vessel/transaction/vesselAssessment/readd.jsp</result>     
+		      <result name="bill">/jsp/vessel/transaction/vesselAssessment/bill.jsp</result><!-- new Jsp added for Report Bill generation on 28.01.2013 -->
+		      </action>  
+		      
+		    <action name="VesselAssessmentDetailLevyAction" class="controller.vessel.transaction.vesselAssessment.VesselAssessmentDetailLevyAction">
+                <result name="edit">/jsp/vessel/transaction/vesselAssessment/detailDOD.jsp</result>
+                <result name="parent">/jsp/common/redirect.jsp?URL=VesselAssessmentAction.action</result>
+                <result name="show">/jsp/vessel/transaction/vesselAssessment/show.jsp</result> 
+                </action> 
+		<!-- Vessel Assessment End -->
+		
+		<!-- Vessel Endorsement Start --> 	
+		 	  <action name="VesselEndorsementAction" class="controller.vessel.transaction.vesselEndorsement.VesselEndorsementAction">
+		       <result name="add">/jsp/vessel/transaction/vesselEndorsement/add.jsp</result>
+		       <result name="show">/jsp/vessel/transaction/vesselEndorsement/show.jsp</result>
+		       <result name="edit">/jsp/vessel/transaction/vesselEndorsement/edit.jsp</result>	
+		      </action>  
+		       <action name="VesselEndorsementDetailLevyAction" class="controller.vessel.transaction.vesselEndorsement.VesselEndorsementDetailLevyAction">
+                <result name="edit">/jsp/vessel/transaction/vesselEndorsement/detailDOD.jsp</result>
+                <result name="parent">/jsp/common/redirect.jsp?URL=VesselEndorsementAction.action</result>
+                <result name="show">/jsp/vessel/transaction/vesselEndorsement/show.jsp</result> 
+                </action> 
+		      
+		<!-- Vessel Endorsement End -->
+			<!-- Miscellaneous Charges Start --> 	
+		 	  <action name="MiscellaneousChargesAction" class="controller.vessel.transaction.miscellaneousCharges.MiscellaneousChargesAction">
+		       <result name="add">/jsp/vessel/transaction/miscellaneousCharges/add.jsp</result>
+		       <result name="show">/jsp/vessel/transaction/miscellaneousCharges/show.jsp</result>
+		       <result name="edit">/jsp/vessel/transaction/miscellaneousCharges/edit.jsp</result>
+		       <result name="validateAdd">/jsp/vessel/transaction/miscellaneousCharges/validateAdd.jsp</result>
+		       <result name="validateEdit">/jsp/vessel/transaction/miscellaneousCharges/validateEdit.jsp</result>		     		     
+		      </action>  
+		<!-- Miscellaneous Charges End -->
+		<!--Pilotage Incentives Start --> 
+		        <action name="PilotageIncentivesAction" class="controller.vessel.transaction.pilotageIncentives.PilotageIncentivesAction">
+                <result name="add">/jsp/vessel/transaction/pilotageIncentives/add.jsp</result>
+                <result name="show">/jsp/vessel/transaction/pilotageIncentives/show.jsp</result> 
+                </action> 
+         <!-- Pilotage Incentives End -->    
+         
+       <!--Credit Note Start --> 
+		        <action name="CreditNoteAction" class="controller.vessel.transaction.creditNote.CreditNoteAction">
+                <result name="add">/jsp/vessel/transaction/creditNote/add.jsp</result>
+                <result name="edit">/jsp/vessel/transaction/creditNote/edit.jsp</result>
+                <result name="show">/jsp/vessel/transaction/creditNote/show.jsp</result> 
+                <result name="report">/jsp/vessel/transaction/creditNote/report.jsp</result> 
+                </action> 
+       <!-- Credit Note End -->  
+        <!--Berth Pilotage Movement Mod Start --> 
+		        <action name="BerthPilotageMovementModAction" class="controller.vessel.transaction.berthPilotageMovementMod.BerthPilotageMovementModAction">
+                   <result name="view">/jsp/vessel/transaction/berthPilotageMovementMod/view.jsp</result>
+                </action> 
+       <!-- Berth Pilotage Movement Mod End --> 
+       <!--Back Loading Mod Start --> 
+		        <action name="BackLoadingAction" class="controller.vessel.transaction.backLoading.BackLoadingAction">
+                   <result name="add">/jsp/vessel/transaction/backLoading/add.jsp</result>
+                   <result name="edit">/jsp/vessel/transaction/backLoading/edit.jsp</result>
+                   <result name="show">/jsp/vessel/transaction/backLoading/show.jsp</result> 
+                </action> 
+       <!-- Back Loading Mod End --> 
+	
+<!-- Transaction Sub Module Ends -->	
+<!-- Reports Sub Module Start -->
+		<!--  Berth Wise Commodity Statement Report -->
+			
+			<action name="BerthWiseCommodityStatementAction" class="controller.vessel.report.berthWiseCommodityStatement.BerthWiseCommodityStatementAction">
+			  <result name="report">/jsp/vessel/report/berthWiseCommodityStatement/report.jsp</result>
+			</action>
+			<action name="VesselEndorsementBillAction" class="controller.vessel.report.vesselEndorsementBill.VesselEndorsementBillAction">
+			  <result name="report">/jsp/vessel/report/vesselEndorsementBill/report.jsp</result>
+			</action>	
+			<action name="IncomeCodeWiseTransactionDetailAction" class="controller.vessel.report.incomeCodeWiseTransactionDetail.IncomeCodeWiseTransactionDetailAction">
+			  <result name="report">/jsp/vessel/report/IncomeCodeWiseTransactionDetail/report.jsp</result>
+			</action>
+			
+		<!-- Berth Wise Commodity Statement Report -->
+
+<!-- Reports Sub Module Ends -->
+
+<!-- Vessel Movement Module Starts -->	
+<!-- Reports Sub Module Start -->
+		<!--  Movements In Berthing Program Report -->
+			
+		 <action name="MovementInBerthingProgramAction" class="controller.vessel.report.VS107_MovementInBerthingProgram.MovementInBerthingProgramAction">
+			  <result name="report">/jsp/vessel/report/VS107_MovementInBerthingProgram/report.jsp</result>
+			</action>
+	<!-- Movements In Berthing Program Report -->
+	<!-- Cargo Wise Vessel Grt Handled Report -->		
+			<action name="CargoVesselGrtHandledAction" class="controller.vessel.report.VS109_CargoWiseVesselGrtHandled.CargoVesselGrtHandledAction">
+			  <result name="report">/jsp/vessel/report/VS109_CargoWiseVesselGrtHandled/report.jsp</result>
+			</action>
+	<!-- Cargo Wise Vessel Grt Handled Report -->				
+
+<!-- Reports Sub Module Ends -->
+<!-- Vessel Movement Module Ends -->
+
+<!-- Vessel Bill and Payments Module Starts -->
+<!-- Reports Sub Module Start -->
+		<!--  Agent wise Marine Pending Charges Report -->
+			
+		    <action name="AgentWiseMarinePendingChargesReportAction" class="controller.vessel.report.VS112_AgentWiseMarinePendingCharges.AgentWiseMarinePendingChargesReportAction">
+			  <result name="report">/jsp/vessel/report/VS112_AgentWiseMarinePendingCharges/report.jsp</result>
+			</action>
+			<action name="BerthWiseVesselRelatedChargesReportAction" class="controller.vessel.report.VS113_BerthWiseVesselRelatedCharges.BerthWiseVesselRelatedChargesReportAction">
+			  <result name="report">/jsp/vessel/report/VS113_BerthWiseVesselRelatedCharges/report.jsp</result>
+			</action>
+			<action name="AnchorageHandlingExecutiveReportAction" class="controller.vessel.report.VS115_AnchorageHandlingExecutive.AnchorageHandlingExecutiveReportAction">
+			  <result name="report">/jsp/vessel/report/VS115_AnchorageHandlingExecutive/report.jsp</result>
+			</action>
+			
+	    <!--  Agent wise Marine Pending Charges Report -->
+
+<!-- Reports Sub Module Ends -->
+<!-- Vessel Bill and Payments Module Ends -->
+
+<!-- Reports General Port Operation Module Start -->
+		
+			
+			<action name="CargoDamagesShortLandedShortShippedExcesslandedcargoAction" class="controller.portOperation.reports.po057.CargoDamagesShortLandedShortShippedExcesslandedcargoAction">
+			  <result name="report">/jsp/portOperation/reports/po057/report.jsp</result>
+			</action>
+			<action name="SummaryOccupationVacationDetailsAction" class="controller.portOperation.reports.po060.SummaryOccupationVacationDetailsAction">
+			  <result name="report">/jsp/portOperation/reports/po060/report.jsp</result>
+			</action>
+			<action name="StatusOfOccupationPlotCoalStorageYardAction" class="controller.portOperation.reports.po061.StatusOfOccupationPlotCoalStorageYardAction">
+			  <result name="report">/jsp/portOperation/reports/po061/report.jsp</result>
+			</action>	
+			
+	
+<!-- Reports General Port Operation Start -->
+
+<!-- Master Module End -->
+
+      <!-- Port Module Start -->
+       <!-- Transaction Start  -->
+          <!-- GIS Services Start  -->
+			<action name="GisApplicationAction" class="controller.portOperation.transaction.GISApplication.GisApplicationAction">
+			 	 <result name="link">/jsp/portOperation/transaction/GISApplication/link.jsp</result>
+			</action>	
+	      <!-- GIS Services end  -->
+	      <!-- Weighment Assessment Start --> 	
+		 	  <action name="WeighmentAssessmentAction" class="controller.portOperation.transaction.weighmentAssessment.WeighmentAssessmentAction">
+			       <result name="add">/jsp/portOperation/transaction/weighmentAssessment/add.jsp</result>
+			       <result name="show">/jsp/portOperation/transaction/weighmentAssessment/show.jsp</result>
+			       <result name="edit">/jsp/portOperation/transaction/weighmentAssessment/edit.jsp</result>		
+				   <!-- Added by Rittwika --> 
+		       	   <result name="bill">/jsp/portOperation/transaction/weighmentAssessment/bill.jsp</result>
+		           <!-- End by Rittwika -->					   
+		      </action> 
+		  <!-- Weighment Assessment End -->    
+	   <!-- Transaction Start  -->		
+     <!-- Port Module End -->
+  <!-- Entry For EdiGeneration  -->
+ 
+    <action name="EdiGenAction" class="controller.finance.transaction.EdiGenAction">
+			       <result name="show">/jsp/finance/transaction/edigen/show.jsp</result>
+			       <result name="edit">/jsp/finance/transaction/edigen/edit.jsp</result>	
+			       
+	           <!-- Added by Sumoy for Ticket no 8000001293 : Starts  -->	
+	           	       
+			        <result name="manualEDIgen">/jsp/finance/transaction/edigen/manualEDIgen.jsp</result>	
+			        
+			   <!-- Added by Sumoy for Ticket no 8000001293 : Ends  -->		   
+    </action> 
+ 
+ <!-- End -->
+  <!-- Entry For BillGeneration  -->
+ 
+    <action name="BillGenAction" class="controller.finance.transaction.billGeneration.BillGenAction">
+			       <result name="show">/jsp/finance/transaction/billgen/show.jsp</result>
+			       <result name="edit">/jsp/finance/transaction/billgen/edit.jsp</result>
+			       <result name="editNew">/jsp/finance/transaction/billgen/editNew.jsp</result>		
+    </action> 
+ 
+ <!-- End -->
+  <!-- Entry For VesselBillGeneration  -->
+ 
+    <action name="VesselBillGenerationAction" class="controller.finance.transaction.vesselBeanGeneration.VesselBillGenerationAction">
+			       <result name="edit">/jsp/finance/transaction/vesselBillGeneration/edit.jsp</result>		
+    </action> 
+ 
+ <!-- End -->
+ 
+ </package>
+</struts>

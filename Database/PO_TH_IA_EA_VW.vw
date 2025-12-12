@@ -1,0 +1,88 @@
+CREATE OR REPLACE FORCE VIEW EPISVOC.PO_TH_IA_EA_VW
+(ZONE_ID, IA_EA_NO, APPLICATION_TYPE, AGENT_NAME, PARTY_CD, 
+ VCN, ITEM_NO, CARGO_CD, CARGO_CD_DESC, QUANTITY_UOM, 
+ UOM_DESC, QUANTITY_WEIGHT, POL_FLAG, NO_OF_PACKAGES, VESSEL_NO, 
+ QTY_TONS, FILED_QUANTITY, BALANCE_QUANTITY, ENTERED_QUANTITY, VESSEL_NAME, 
+ HANDLED_QUANTITY, BALANCE_LOG_QUANTITY, MESSAGE_FIELD, APPLICATION_DATE)
+AS 
+select 
+ZONE_ID, null IA_EA_NO, decode(SHIP_OPERATION_TYPE,'Export','Export','Import') APPLICATION_TYPE, 
+null AGENT_NAME, null PARTY_CD, 
+CALINV_VCN VCN, 1 ITEM_NO, 'CRG/00001' CARGO_CD, CARGO_DESC CARGO_CD_DESC, 'U/1' QUANTITY_UOM, 
+ 'MT' UOM_DESC, CARGO_TONNAGE QUANTITY_WEIGHT, 'N' POL_FLAG, null NO_OF_PACKAGES, VESSEL_NO, 
+ CARGO_TONNAGE QTY_TONS, CARGO_TONNAGE FILED_QUANTITY, CARGO_TONNAGE BALANCE_QUANTITY, CARGO_TONNAGE ENTERED_QUANTITY,VESSEL_NAME VESSEL_NAME, 
+ CARGO_TONNAGE HANDLED_QUANTITY,CARGO_TONNAGE BALANCE_LOG_QUANTITY, null MESSAGE_FIELD,REG_DT APPLICATION_DATE
+ from
+vs_vsinfo_vw
+where upper(CARGO_DESC) like '%CASHEW%'
+union
+SELECT  a.zone_id, a.IA_EA_NO,  
+DECODE (a.PURPOSE,  
+'I',  
+'Import',  
+'E',  
+'Export',  
+'T',  
+'Transhipment')  
+Application_type,  
+(SELECT   AGENT_NM  
+FROM   PO_MH_AGENT  
+WHERE   PARTY_CD = a.PARTY_CD)  
+AGENT_NAME,  
+a.PARTY_CD,  
+vcn,  
+i.ITEM_NO,  
+CARGO_CD,  
+(SELECT   CARGO_CD_DESC  
+FROM   VS_M_CARGOMST  
+WHERE   CARGO_CD = i.CARGO_CD)  
+CARGO_CD_DESC,  
+i.QUANTITY_UOM,  
+(SELECT   UOM_DESC  
+FROM   vs_m_uom  
+WHERE   UOM_CD = i.QUANTITY_UOM)  
+UOM_DESC,  
+po_process_pkg.ROUNDPOINT5((case when nvl(i.QTY_TONS,0) = 0 then i.QUANTITY_WEIGHT else i.QTY_TONS end)) QUANTITY_WEIGHT,  
+(SELECT   CASE  
+WHEN UPPER (TRIM (CARGO_TYPE_DESC)) LIKE 'POL%'  
+THEN  
+'Y'  
+ELSE  
+'N'  
+END  
+FROM   VS_M_CARGOTYPE  
+WHERE   CARGO_TYPE_CD = (SELECT   CARGO_TYPE_CD  
+FROM   VS_M_CARGOMST  
+WHERE   CARGO_CD = i.CARGO_CD))  
+POL_FLAG,  
+NO_OF_PACKAGES,VESSEL_NO,  
+QTY_TONS,  
+QTY_TONS filed_quantity,  
+--QTY_TONS-nvl((select sum(QTY)  
+--from PO_T_GATE_MOVEMENT_CR b  
+--where b.IA_EA_NO=a.IA_EA_NO),0)
+1000000 balance_quantity,  
+nvl((select sum(QTY)  
+from PO_T_GATE_MOVEMENT_CR b  
+where b.IA_EA_NO=a.IA_EA_NO),0) entered_quantity ,  
+(select VESSEL_NAME from VS_VSINFO_ENDR_VW  where VESSEL_NO=a.VESSEL_NO) VESSEL_NAME,  
+--nvl((select sum(QTY)  
+--from PO_TD_LOGSHEET_CAR_TR b  
+--where b.IA_EA_NO=a.IA_EA_NO),0) handled_quantity , 
+0 handled_quantity ,  
+--QTY_TONS-nvl((select sum(QTY)  
+--from PO_TD_LOGSHEET_CAR_TR b  
+--where b.IA_EA_NO=a.IA_EA_NO),0)
+100 balance_log_quantity,
+--case when (select count(*) from gn_th_invoice where nvl(PAYMENT_REALISED_FLAG,'Y')='Y' and TYPE_OF_TRANSACTION='A' and ref_cfs_no=(select MAX(REF_CFS_NO) from PO_T_WHARFAGE_CHARGE_CR where APPL_NO=a.IA_EA_NO)) > 0 then null else 'Payment not Realized' end  message_field
+ NULL message_field
+,APPLICATION_DATE
+FROM   PO_TH_IA_EA A, PO_TD_IA_EA_CONV_CARGO i  
+WHERE   a.IA_EA_NO = i.IA_EA_NO  
+and status_flag in('A','S') 
+--and a.zone_id =nvl((select ZONE_ID from GN_ACTIVE_SESSION),a.zone_id)
+order by APPLICATION_DATE desc,ITEM_NO
+/
+
+
+

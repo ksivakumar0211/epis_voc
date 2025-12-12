@@ -1,0 +1,31 @@
+CREATE OR REPLACE PROCEDURE "RPT_FINAL_BILL_SERVTYPE_PROC" (
+P_RECORDSET             OUT         SYS_REFCURSOR,
+p_vessel_no             IN          varchar2    default  null,
+p_agent             IN          varchar2    default  null
+)
+is
+begin
+
+ OPEN P_RECORDSET FOR
+ select SERV_TYPE,SOR,SUM(HRS) HRS ,SUM(AMT) AMT ,
+ SUM(CR_AMT) CR_AMT,SUM(D_LEVY) D_LEVY,SUM(T_CHRGS) T_CHRGS,SUM(PRIORITY) PRIORITY,SUM(S_TAX) S_TAX,SUM(G_AMT) G_AMT
+ from (
+  select SERV_TYPE,SOR,decode(SERVICE_TYPE_CD,'ST/5',HRS,0) HRS,AMT,
+decode(SERVICE_TYPE_CD,'ST/5',CR_AMT,0) CR_AMT,D_LEVY,
+decode(SERVICE_TYPE_CD,'ST/5',T_CHRGS,0) T_CHRGS,PRIORITY,S_TAX,G_AMT
+from(
+select (select SERVICE_TYPE_DESC from vs_m_servicetype where SERVICE_TYPE_CD=(select SERVICE_TYPE_CD from VS_M_SERVICES s where s.SERVICE_CD=b.SERVICE_CD)) SERV_TYPE,
+(select SERVICE_TYPE_CD from VS_M_SERVICES s where s.SERVICE_CD=b.SERVICE_CD) SERVICE_TYPE_CD,
+to_char(to_number(decode(replace(replace(RATE,'USD'),'INR'),' ','0',replace(replace(RATE,'USD'),'INR'))),'9999990.90000') SOR,
+BERTH_HIRE_HOUR HRS,BASIC_AMT AMT,EXMP_AMT CR_AMT,DREDGING_LEVY D_LEVY,LEVY_AMT T_CHRGS,OUSTING_PRIO_CHRG PRIORITY,
+(TDS+EDU_CESS+H_EDU_CESS) S_TAX,
+GROSS_AMT G_AMT,a.VESSEL_NO VESSEL_NO,a.PARTY_CD PARTY_CODE
+from VS_TH_BILL_ENDR a,VS_TD_BILL_ENDR b
+where a.BILL_ENDR_NO=b.BILL_ENDR_NO
+  and a.VESSEL_NO=p_vessel_no
+  and a.PARTY_CD=p_agent))
+  group by SERV_TYPE,SOR;
+  
+end; 
+/
+

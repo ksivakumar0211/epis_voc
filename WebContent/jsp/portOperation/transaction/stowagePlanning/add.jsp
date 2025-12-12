@@ -1,0 +1,189 @@
+<%@ page language="java" contentType="text/html; charset=ISO-8859-1"
+    pageEncoding="ISO-8859-1"%>
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN" "http://www.w3.org/TR/html4/loose.dtd">
+
+<%@taglib uri="/struts-tags" prefix="s"%>
+<%@taglib uri="/WEB-INF/tlds/gentaglib.tld" prefix="g"%>
+
+<html>
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1">
+</head>
+<body>
+<jsp:include page="/jsp/common/header.jsp" />
+<s:form action="StowagePlanningAction" method="POST">
+	<s:hidden name="task" value="addSave" />
+	<s:hidden name="pk" value="" />
+	<s:hidden name="lpk" value="" />
+	
+	<div align="center" >
+	  <div align="left" style="width:99%" id="tabberidx" class="tabber">
+		
+		<!-- *** Stowage Planning Header Tab Starts Here***  -->
+		<div class="tabbertab" style="height:150px;overflow:auto">
+		<H2>Header</H2>
+	
+		<table>
+		<tr>
+			<td width="150" height="10"><g:Fieldlabel text="VCN" isRequired="true" /></td>
+			<td width="350" height="10">
+			<s:fielderror fieldName="bean.vcn" /> 
+			<s:textfield name="bean.vcn" size="20" maxlength="20" readonly="true" cssClass="readOnlyTextBox" />
+							
+              <g:Lookup
+				lookupID="lookup_vcn" 
+				fieldNames="calinv_vcn,call_sign,imo_number,voyage_number,vessel_name"
+				columnNames="CalInv_VCN,Call Sign,IMO Number,Voyage Number,Vessel Name" 
+				textFieldNames="bean.vcn,bean.call_sign_vessel_code,bean.imo_no,bean.voyage_number"
+				actionName="StowagePlanAction.action"
+				task="lookUpVcn" 
+				lookupTitle="VCN" 
+				height="200"
+				width="420" /> 
+			</td>
+		
+			<td><g:Fieldlabel text="IMO Number" isRequired="true" /></td>
+			<td><s:fielderror fieldName="bean.imo_no" /> 
+			<s:textfield name="bean.imo_no" size="20" maxlength="10" readonly="true" cssClass="readOnlyTextBox" /></td>
+		</tr>
+			
+		<tr>
+			<td><g:Fieldlabel text="Call Sign" isRequired="true" /></td>
+			<td><s:fielderror fieldName="bean.call_sign_vessel_code" /> 
+			<s:textfield name="bean.call_sign_vessel_code" size="20" maxlength="10" readonly="true" cssClass="readOnlyTextBox" /></td>
+							
+			<td><g:Fieldlabel text="Voyage Number" isRequired="true" /></td>
+			<td><s:fielderror fieldName="bean.voyage_number" /> 
+			<s:textfield name="bean.voyage_number" size="20" maxlength="10" readonly="true" cssClass="readOnlyTextBox" /></td>
+		</tr>
+		<tr>
+			<td><g:Fieldlabel text="Status Flag" isRequired="false" /></td>
+			<td>
+			    <s:select name="bean.status_flag" label="Active"
+					list="statusFlagDesc" listKey="key" listValue="value" headerKey="D"
+				/>
+			</td>
+		</tr>
+		
+		</table>	
+	</div>
+	<!-- *** Stowage Planning Header Tab Ends Here *** -->
+	
+	<!-- *** Stowage Planning Detail Tab Starts Here *** -->
+	<div class="tabbertab" style="height:300px;overflow: auto;" >
+	<H2>Stowage Planning</H2>
+	<table>
+		
+		<tr>	
+			<td><g:Fieldlabel text="Equipment Status" isRequired="true" /></td>
+			<td>
+				<s:fielderror fieldName="detailBean.equipment_status" />
+				<s:textfield name="detailBean.equipment_status" size="25" maxlength="35" />
+			</td>
+			<td width="100"><g:Fieldlabel text="Container Number" isRequired="true" /></td>
+			<td>
+				<s:fielderror fieldName="detailBean.container_number" />
+				<s:textfield name="detailBean.container_number" size="20" maxlength="11" />
+			</td>
+		</tr>
+		
+		<tr>
+			<td><g:Fieldlabel text="Bill Of Lading Number/Shipping Bill Number" isRequired="true" /></td>
+			<td>
+				<s:fielderror fieldName="detailBean.bl_sb_no" />
+				<s:textfield name="detailBean.bl_sb_no" size="20" maxlength="7" />
+			</td>
+			<td><g:Fieldlabel text="Vessel Bay" isRequired="true" /></td>
+			<td>
+				<s:fielderror fieldName="detailBean.vessel_bay" />
+				<s:textfield name="detailBean.vessel_bay" size="15" maxlength="3" />
+			</td>
+		</tr>
+		
+		<tr>
+			<td><g:Fieldlabel text="Vessel Row" isRequired="true" /></td>
+			<td>
+				<s:fielderror fieldName="detailBean.vessel_row" />
+				<s:textfield name="detailBean.vessel_row" size="15" maxlength="2" />
+			</td>
+			<td><g:Fieldlabel text="Vessel Tier" isRequired="true" /></td>
+			<td>
+				<s:fielderror fieldName="detailBean.vessel_tier" />
+				<s:textfield name="detailBean.vessel_tier" size="15" maxlength="2" />
+			</td>			
+		</tr>
+		
+		<tr>
+			<td><g:Fieldlabel text="Vessel Sub Tier" isRequired="true" /></td>
+			<td>
+				<s:fielderror fieldName="detailBean.vessel_sub_tier" />
+				<s:textfield name="detailBean.vessel_sub_tier" size="15" maxlength="2" />
+			</td>
+			
+			<td><g:Fieldlabel text="Deck Hold Indicator" isRequired="true" /></td>
+			<td>
+				<s:fielderror fieldName="detailBean.deck_hold_indicator" />
+				<s:textfield name="detailBean.deck_hold_indicator" size="10" maxlength="1" />
+			</td>
+		</tr>
+		
+		<tr>
+			<td><g:Fieldlabel text="Discharge hook Number" isRequired="true" /></td>
+			<td>
+				<s:fielderror fieldName="detailBean.discharge_hook_no" />
+				<s:textfield name="detailBean.discharge_hook_no" size="10" maxlength="2" />
+			</td>
+			
+			<td><g:Fieldlabel text="Load Hook Number" isRequired="true" /></td>
+			<td>
+				<s:fielderror fieldName="detailBean.load_hook_no" />
+				<s:textfield name="detailBean.load_hook_no" size="10" maxlength="2" />
+			</td>
+			
+		</tr>	
+		</table>
+		
+		<table width="100%">
+		<tr>
+		 	<td align="right">	 		
+				<g:MultiEntryButton task="onOkClickForStowagePlanDetailOnAddPage" buttonId="portOperation.application.stowagePlan.ok" buttonLabel="OK" gridID="stowagePlanDtl_grid_id"/>
+		
+			</td>
+	 	</tr>	 
+		</table>
+		
+		<g:Grid tableLabel="Stowage Plan Detail List"
+	    fieldNames="equipment_status,container_number,bl_sb_no,vessel_bay,vessel_row,vessel_tier,vessel_sub_tier,deck_hold_indicator,discharge_hook_no,load_hook_no"
+		columnNames="Equipment Status,Container Number,Bill of Lading Number / Shipping BillNumber,Vessel Bay,Vessel Row,Vessel Tier,Vessel Sub Tier,Deck Hold Indicator,Discharge hook Number,Load Hook Number"
+		columnLengths="9,9,9,9,9,9,9,9,9,9"
+		hyperLinkdField="equipment_status" primaryKeys="stopln_document_number,stopln_amendment_number,dtl_sl_number"
+		actionName="StowagePlanningAction.action" task="onGridClickForStowagePlanOnAddPage" 
+		gridID="stowagePlanDtl_grid_id"            
+        tableHeightInPx="160"        
+        
+		deleteLink="StowagePlanningAction.action"
+		deleteLinkTask="onGridDeleteClickForStowagePlan"
+		deleteLinkToolTip="Click to Delete this Stowage Planning Details"
+		deleteLinkConfirmationMsg="Sure To Delete Parmanently ?"
+		/>	
+	
+		</div>
+		<!-- *** Stowage Plan Detail Tab Ends Here *** -->
+		</div></div>
+		<table width=100% >
+		<tr>
+			<td align=right><g:SubmitButton buttonId="portOperation.transaction.stowagePlanning.add.save" buttonLabel="Save"/></td>
+		</tr>		
+		<tr>
+			<td align="right">			     
+				<g:QuickLink text="Back to Stowage Plan Show" task="show" />	          
+			</td>
+		</tr>
+	</table>
+   	<g:PopupMessage height="100" width="40" top="70" left="140"/> 
+
+</s:form>
+<jsp:include page="/jsp/common/footer.jsp"  />
+
+</body>
+</html>

@@ -1,0 +1,46 @@
+CREATE OR REPLACE FUNCTION           "CHECK_CONTAINER_NO" (container_no IN VARCHAR) RETURN BOOLEAN IS
+c VARCHAR(15);
+p NUMBER:=1;
+q NUMBER:=0;
+i NUMBER;
+d CHAR(1);
+ds NUMBER:=0;
+cq NUMBER;
+BEGIN
+c:=UPPER(RPAD(container_no,11,'0'));
+IF SUBSTR(c,1,4)='HLCU' THEN
+RETURN Check_Hlcucontainer_No( c );
+END IF;
+IF SUBSTR(c,1,4) IN ('FRLU','SJDU') THEN
+RETURN Check_FRLucontainer_No( c );
+END IF;
+
+FOR i IN 1..10
+LOOP
+d:=SUBSTR(c,i,1);
+IF i<5 THEN
+/*BEGIN
+ SELECT weight INTO q FROM check_digit_table WHERE check_char=UPPER(d);
+EXCEPTION
+WHEN NO_DATA_FOUND THEN
+  RETURN FALSE;
+ END;*/null;
+ELSE
+q:=TO_NUMBER(d);
+END IF;
+ds:=ds+q*p;
+p:=p*2;
+END LOOP;
+cq:=MOD(ds,11);
+IF cq=10 THEN
+cq:=0;
+END IF;
+IF cq!=TO_NUMBER(SUBSTR(c,11)) THEN
+RETURN FALSE;
+ELSE
+RETURN TRUE;
+END IF;
+
+END; 
+/
+

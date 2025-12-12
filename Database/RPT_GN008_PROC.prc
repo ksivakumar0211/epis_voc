@@ -1,0 +1,33 @@
+CREATE OR REPLACE PROCEDURE EPISVOC.RPT_GN008_PROC (
+P_RECORDSET      OUT     SYS_REFCURSOR,
+P_FROM_DATE          varchar2,
+P_TO_DATE          varchar2
+)
+is
+--Income head wise collection/refund Report 
+begin
+
+OPEN P_RECORDSET FOR 
+select GL_CODE,GL_DESCRIPTION,sum(COLLECTED_AMT) COLLECTED_AMT,sum(Refund_amt) Refund_amt
+from(
+select X.GL_CODE,(select GL_DESCRIPTION from GN_M_GL a where GL_CODE=x.GL_CODE) GL_DESCRIPTION,
+sum(AMOUNT) COLLECTED_AMT,0 Refund_amt
+from
+GN_PAYMENT_STATUS_VW X
+where TYPE_OF_PAYMENT='Assessment'
+and TO_DATE(REF_CFS_DATE,'DD-MM-RRRR') BETWEEN TO_DATE(P_FROM_DATE,'DD-MM-RRRR') AND TO_DATE(P_TO_DATE,'DD-MM-RRRR')
+group by x.GL_CODE
+union
+select X.GL_CODE,(select GL_DESCRIPTION from GN_M_GL a where GL_CODE=x.GL_CODE) GL_DESCRIPTION,
+0 COLLECTED_AMT,sum(AMOUNT) Refund_amt
+from
+GN_PAYMENT_STATUS_VW X
+where TYPE_OF_PAYMENT='Refund'
+and TO_DATE(REF_CFS_DATE,'DD-MM-RRRR') BETWEEN TO_DATE(P_FROM_DATE,'DD-MM-RRRR') AND TO_DATE(P_TO_DATE,'DD-MM-RRRR')
+group by x.GL_CODE
+)
+group by GL_CODE,GL_DESCRIPTION;
+
+end ; 
+/
+

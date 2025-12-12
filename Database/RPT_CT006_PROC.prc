@@ -1,0 +1,13 @@
+CREATE OR REPLACE PROCEDURE           "RPT_CT006_PROC" (
+P_RECORDSET          OUT     SYS_REFCURSOR,
+p_start_year         number, 
+p_end_year           number)
+is
+begin
+ OPEN P_RECORDSET FOR 
+  select * from RPT_CT006_TEMP
+  where year_range between  p_start_year and p_end_year
+  ORDER BY SRL_NO;
+end ; 
+/
+

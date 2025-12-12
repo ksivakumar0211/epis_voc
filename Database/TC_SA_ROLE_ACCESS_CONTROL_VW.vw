@@ -1,0 +1,11 @@
+CREATE OR REPLACE FORCE VIEW EPISVOC.TC_SA_ROLE_ACCESS_CONTROL_VW
+(USERID, ACCESS_KEY)
+AS 
+select a.USERID,b.ACCESS_KEY
+from TC_SA_MH_USER_ROLE a,TC_SA_MH_ROLE_ACCESS b
+where a.role_id = b.role_id
+and b.active_flag ='Y'
+/
+
+
+

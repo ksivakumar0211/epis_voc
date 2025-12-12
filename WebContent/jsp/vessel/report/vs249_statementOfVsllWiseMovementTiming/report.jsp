@@ -1,0 +1,98 @@
+<%@ page language="java" contentType="text/html; charset=ISO-8859-1"
+    pageEncoding="ISO-8859-1"%>
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN" "http://www.w3.org/TR/html4/loose.dtd">
+
+<%@taglib uri="/struts-tags" prefix="s"%>
+<%@taglib uri="/WEB-INF/tlds/gentaglib.tld" prefix="g"%>
+
+<%@page import="controller.util.ControllerUtil"%>
+<%@page import="model.util.SessionInfo"%>
+
+<%
+SessionInfo sesInfo = ControllerUtil.getSessionInfo(request);
+String zoneFiltr=sesInfo.getUserInfo().getSelectedZoneID();
+%>
+
+<html>
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=ISO-8859-1">
+<title>Insert title here</title>
+</head>
+<body>
+<jsp:include page="/jsp/common/header.jsp" />
+
+	<g:PopupMessage height="100" width="40" top="70" left="140"/>
+  	
+ <form action="<%=request.getContextPath()%>/jsp/common/reportIndex.jsp" method="POST">
+ 	
+
+		<s:hidden name="__report" value="reports\vessel\vs249_statementOfVsllWiseMovementTiming\VS249_statementOfVsllWiseMovementTiming.rptdesign" />
+
+				<table cellpadding="2" cellspacing="2">
+				<tr>
+					<td><g:Fieldlabel text="From Date" isRequired="true" /></td>
+					<td width="50%">
+						<ul class="errorMessage" id="fromDateMessage" style="display:none;">
+                        	<li><span>From Date is required.</span></li>
+        				</ul>
+						<s:textfield name="p_from_date" size="15" readonly="true" cssClass="readOnlyTextBox"/>
+						<input type=button class=calB onclick="g_Calendar.show(event,'p_from_date',false,'dd-mm-yyyy')">
+					</td>
+					
+					<td><g:Fieldlabel text="To Date" isRequired="true" /></td>
+					<td>
+						<ul class="errorMessage" id="toDateMessage" style="display:none;">
+                        	<li><span>To Date is required.</span></li>
+        				</ul>
+						<s:textfield name="p_to_date" size="15" readonly="true" cssClass="readOnlyTextBox"/>
+						<input type=button class=calB onclick="g_Calendar.show(event,'p_to_date',false,'dd-mm-yyyy')">
+						
+						<input type="hidden" name="p_zone_id" value="<%=zoneFiltr%>"  />	
+						
+					</td>
+				</tr>
+				<tr>
+					<td align=right colspan="4">
+						<input type = "submit"  value="Report" onclick="return validate();">
+				</td>
+				</tr>
+				</table>
+
+  	</form>
+  	<jsp:include page="/jsp/common/footer.jsp"  />
+	<script type="text/javascript">
+	function validate()
+	{
+		var fromDate=document.getElementById('p_from_date').value;
+		var toDate=document.getElementById('p_to_date').value;
+		var found=false;
+		if(fromDate=='')
+		{
+			document.getElementById('fromDateMessage').style.display="block";
+			found=true;
+		}
+		else
+		{
+			document.getElementById('fromDateMessage').style.display='none';
+			//found=false;
+		}
+		if(toDate=='')
+		{
+			document.getElementById('toDateMessage').style.display="block";
+			found=true;
+		}
+		else
+		{
+			document.getElementById('toDateMessage').style.display='none';
+			//found=false;
+		}
+		if(found){
+			return false;
+		}
+		
+		return true;
+		
+	}
+	</script>
+</body>
+</html>

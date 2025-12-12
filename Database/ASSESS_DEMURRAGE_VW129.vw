@@ -1,0 +1,44 @@
+CREATE OR REPLACE FORCE VIEW EPISVOC.ASSESS_DEMURRAGE_VW129
+(IA_EA_NO, INVOICE_NO, INVOICE_DT, REFERENCE_NO, REFERENCE_DT, 
+ WAREHOUSE_TYPE, WAREHOUSE_TYPE_DESC, WEIGHT_DEMURRAGE, UOM_DEMURRAGE, TYPE_OF_INVOICE)
+AS 
+SELECT   IA_EA_NO,
+            h.ASSESS_DOCUMENT_NUMBER INVOICE_NO,
+            ASSESS_DATE INVOICE_DT,
+            h.REQCOC_DOCUMENT_NUMBER REFERENCE_NO,
+            ASSESS_DATE REFERENCE_DT,
+            h.WAREHOUSE_TYPE,
+            (SELECT   descript
+               FROM   po_m_tabdet_pcs
+              WHERE   SHORT_NAME = h.WAREHOUSE_TYPE AND TABTYPE = 'WT')
+               WAREHOUSE_TYPE_DESC,
+            WEIGHT_DEMURRAGE,
+            (SELECT   UOM_DESC
+               FROM   VS_M_UOM
+              WHERE   UOM_CD = UOM_DEMURRAGE)
+               UOM_DEMURRAGE,
+            'A' TYPE_OF_INVOICE
+     FROM   PO_TH_CHARGE_ASSESS_TR h, PO_TD_CHARGE_ASSESS_TR d
+    --,  GN_TH_INVOICE i
+    WHERE   h.ASSESS_DOCUMENT_NUMBER = d.ASSESS_DOCUMENT_NUMBER
+    --order by INVOICE_DT desc, IA_EA_NO 
+   --and i.REFERENCE_NO=h.ASSESS_DOCUMENT_NUMBER
+   --and TYPE_OF_INVOICE='A'
+   --and PAYMENT_REALISED_FLAG='Y'
+   UNION
+   SELECT   TO_CHAR (field_code) IA_EA_NO,
+            TO_CHAR (field_code) INVOICE_NO,
+            SYSDATE INVOICE_DT,
+            NULL REFERENCE_NO,
+            SYSDATE REFERENCE_DT,
+            TO_CHAR (short_name) WAREHOUSE_TYPE,
+            descript WAREHOUSE_TYPE_DESC,
+            0 WEIGHT_DEMURRAGE,
+            NULL UOM_DEMURRAGE,
+            'A' TYPE_OF_INVOICE
+     FROM   po_m_tabdet_pcs
+    WHERE   TABTYPE = 'WT' order by INVOICE_DT desc, IA_EA_NO
+/
+
+
+

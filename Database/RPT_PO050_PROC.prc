@@ -1,0 +1,106 @@
+CREATE OR REPLACE PROCEDURE EPISVOC.RPT_PO050_PROC (
+P_RECORDSET          OUT     SYS_REFCURSOR,
+p_DEMAND_NOTE_ID     varchar2)
+is
+begin
+
+ /*OPEN P_RECORDSET FOR
+  select * from RPT_PO050_TEMP
+  where UPPER(VESSEL_NO) = UPPER(P_VESSEL_NO)
+  and VESSEL_NAME = P_VESSEL_NAME
+  and IA_EA_NO = P_IA_EA_NO
+  and UPPER(CARGO) = UPPER(P_CARGO);*/
+  
+  OPEN P_RECORDSET FOR
+  select 
+DEMAND_NO,VESSEL_NO,AGENT_CODE,TRANSIT_AREA,CFS_DATE,VESSEL_NAME,AGENT_NAME,AMT_DUE_RS,SERVICE_TAX,0 LESS_TDS,IA_EA_NO,CARGO,
+MAX((select decode(PURPOSE,'E',EXP_COMP_DATE,IMP_COMP_DATE)
+from PO_T_VESSEL_COMPLITION_CR_VW a,
+po_th_ia_ea b
+where a.VESSEL_NO=b.VESSEL_NO
+and IA_EA_NO=x.IA_EA_NO)) ADMIT_DT,
+Min(START_DT) START_DT,
+Max(TILL_DT) TILL_DT,
+max(SLAB_1_QTY) SLAB_1_QTY,    
+case when LOCATION_CODE = 'OW' then round((sum(SLAB_1_AMT)*.75),2) else sum(SLAB_1_AMT) end SLAB_1_AMT,    
+max(SLAB_2_QTY)    SLAB_2_QTY,    
+case when LOCATION_CODE = 'OW' then round((sum(SLAB_2_AMT)*.75),2)  else sum(SLAB_2_AMT) end  SLAB_2_AMT,    
+max(SLAB_3_QTY)    SLAB_3_QTY,    
+case when LOCATION_CODE = 'OW' then round((sum(SLAB_3_AMT)*.75),2) else sum(SLAB_3_AMT) end  SLAB_3_AMT,    
+max(RENT_RATE)     RENT_RATE,    
+--sum(RENT_AMOUNT)   RENT_AMOUNT,   
+case when LOCATION_CODE = 'OW' then CEIL((sum(SLAB_1_AMT)+ sum(SLAB_2_AMT)+  sum(SLAB_3_AMT)) * .75) else CEIL(sum(SLAB_1_AMT)+ sum(SLAB_2_AMT)+  sum(SLAB_3_AMT)) end RENT_AMOUNT, 
+SOR_SLAB_ID,    
+--sum(ST)            ST,    
+ROUND(po_process_pkg.PO_GET_ST_VALUE(case when LOCATION_CODE = 'OW' then CEIL((sum(SLAB_1_AMT)+ sum(SLAB_2_AMT)+  sum(SLAB_3_AMT)) * .75) else CEIL(sum(SLAB_1_AMT)+ sum(SLAB_2_AMT)+  sum(SLAB_3_AMT)) end)) ST,
+0 LESS_TDS,    
+--sum(GRAND_TOTAL_AMT) GRAND_TOTAL_AMT
+case when LOCATION_CODE = 'OW' then CEIL((sum(SLAB_1_AMT)+ sum(SLAB_2_AMT)+  sum(SLAB_3_AMT)) * .75) else CEIL(sum(SLAB_1_AMT)+ sum(SLAB_2_AMT)+  sum(SLAB_3_AMT)) end +
+ROUND(po_process_pkg.PO_GET_ST_VALUE(case when LOCATION_CODE = 'OW' then CEIL((sum(SLAB_1_AMT)+ sum(SLAB_2_AMT)+  sum(SLAB_3_AMT)) * .75) else CEIL(sum(SLAB_1_AMT)+ sum(SLAB_2_AMT)+  sum(SLAB_3_AMT)) end)) GRAND_TOTAL_AMT,
+SLAB_RATE
+from
+(
+  select 
+  case when (select MAX(TO_LOCATION)
+from PO_T_TRANSIT_MOVEMENT_CR a
+where IA_EA_NO=a.ALLOTMENT_ORDER_NO) in ('LOC/21','LOC/22','LOC/23') then 'OW' else 'TW' end LOCATION_CODE,
+  DEMAND_NOTE_ID DEMAND_NO,     
+  (select VESSEL_NO from vs_vsinfo_vw v where v.CALINV_VCN=i.VCN) VESSEL_NO,
+  a.PARTY_CODE AGENT_CODE,    
+  'TRANSIT AREA' TRANSIT_AREA,  
+  a.ASSESS_DATE CFS_DATE,
+  (select VESSEL_NAME from vs_vsinfo_vw v where v.CALINV_VCN=i.VCN) VESSEL_NAME,
+  (select AGENT_NM from po_mh_agent where PARTY_CD=A.PARTY_CODE) AGENT_NAME,
+  0 AMT_DUE_RS,
+  0 SERVICE_TAX,
+  0 LESS_TDS,
+  a.ALLOTMENT_ORDER_NO IA_EA_NO,      
+  (select (select CARGO_CD_DESC from vs_m_cargomst where CARGO_CD=z.CARGO_CD) from PO_TD_IA_EA_CONV_CARGO z where IA_EA_NO=i.IA_EA_NO) CARGO,
+  a.ASSESS_DATE ADMIT_DT,      
+  INTERVAL_START_DATE START_DT  ,    
+  INTERVAL_END_DATE TILL_DT, 
+  decode(sor_slab_id,1,OCCUPIED_QTY ) SLAB_1_QTY    ,
+  --(select OCCUPIED_QTY from PO_RENT_SCHEDULE_DAILY_DATA where PROCESS_ID=b.PROCESS_ID and RENT_RATE=1) SLAB_1_QTY,
+  decode(sor_slab_id,1,b.RENT_AMOUNT,0) SLAB_1_AMT    ,
+  decode(sor_slab_id,2,OCCUPIED_QTY ) SLAB_2_QTY    ,
+  --(select OCCUPIED_QTY from PO_RENT_SCHEDULE_DAILY_DATA where PROCESS_ID=b.PROCESS_ID and RENT_RATE=2) SLAB_2_QTY,
+  decode(sor_slab_id,2,b.RENT_AMOUNT,0) SLAB_2_AMT    ,
+  decode(sor_slab_id,3,OCCUPIED_QTY ) SLAB_3_QTY    ,
+  --(select OCCUPIED_QTY from PO_RENT_SCHEDULE_DAILY_DATA where PROCESS_ID=b.PROCESS_ID and RENT_RATE=3) SLAB_3_QTY,
+  decode(sor_slab_id,3,b.RENT_AMOUNT,0) SLAB_3_AMT    ,
+  b.RENT_RATE ,
+  m.RENT_RATE SLAB_RATE,
+  ceil(a.RENT_AMOUNT) RENT_AMOUNT,
+  sor_slab_id,
+  SERVICE_TAX+EDU_CESS+HIGHER_EDU_CESS ST,
+  LESS_TDS,
+  GRAND_TOTAL_AMT
+  from 
+  PO_DEMAND_NOTE_DATA a,
+  PO_RENT_SCHEDULE_DATA b,
+--  po_t_rent_req_tr c,
+  PO_M_DEMURRAGE_SOR d,
+  PO_RENT_SCHEDULE_DAILY_DATA m,
+  po_th_ia_ea i
+  where a.PROCESS_ID=b.PROCESS_ID
+  and m.PROCESS_ID=b.PROCESS_ID
+  and m.TRANS_DATE between INTERVAL_START_DATE and INTERVAL_END_DATE
+  and b.RENT_RATE=m.RENT_RATE
+  and a.PARTY_CODE=b.PARTY_CODE
+  and a.ALLOTMENT_ORDER_NO=b.ALLOTMENT_ORDER_NO
+  --and a.ALLOTMENT_ORDER_NO=c.ALLOTMENT_ORDER_NO
+   and a.ALLOTMENT_ORDER_NO=i.IA_EA_NO
+   and d.rate=b.RENT_RATE
+   --and d.LOCATION_CODE='OW'
+   and i.ZONE_ID=d.ZONE_ID
+  and i.PURPOSE=d.APPLICATION_TYPE
+   and sor_slab_id in (1,2,3) 
+  and a.DEMAND_NOTE_ID=p_DEMAND_NOTE_ID
+) x
+group by DEMAND_NO,VESSEL_NO,AGENT_CODE,TRANSIT_AREA,CFS_DATE,VESSEL_NAME,AGENT_NAME,AMT_DUE_RS,SERVICE_TAX,IA_EA_NO,CARGO,SOR_SLAB_ID,SLAB_RATE,LOCATION_CODE;
+--CT_T_ASSESS_DEMAND_NOTE
+
+
+end ; 
+/
+

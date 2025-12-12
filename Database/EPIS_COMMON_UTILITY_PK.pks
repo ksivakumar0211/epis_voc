@@ -1,0 +1,25 @@
+CREATE OR REPLACE PACKAGE "EPIS_COMMON_UTILITY_PK" IS
+	FUNCTION GENERATE_NO_FUNC
+	(
+		a_Type	VARCHAR2,
+		a_Date	DATE
+	) RETURN NUMBER;
+
+	PROCEDURE POPULATE_VOUCHER_CONTROL_PR
+	(
+	a_financial_year NUMBER,
+	a_voucher_type VARCHAR2,
+	a_voucher_desc varchar2
+	);
+
+	FUNCTION FormatVoucherNo_FUNC
+	(
+		a_Voucher_Type		VARCHAR2,
+		a_Voucher_No		NUMBER,
+		a_Voucher_Serial_No	NUMBER DEFAULT NULL,
+		a_Voucher_Seq_No	NUMBER DEFAULT NULL
+	) RETURN VARCHAR2;
+
+	END EPISVOC.EPIS_COMMON_UTILITY_PK;
+/
+

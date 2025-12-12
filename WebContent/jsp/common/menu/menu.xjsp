@@ -1,0 +1,26 @@
+<%view.util.MenuHandler mh = new view.util.MenuHandler();%>
+<link href="<%=request.getContextPath()%>/css/common.css" rel="stylesheet"  type="text/css">
+<body class=mbody>
+	<script language="JavaScript" src="tree.js"></script>
+	<script language="JavaScript" src="tree_items.js"></script>
+	<script language="JavaScript" src="tree_tpl.js"></script>
+  <link href="tree.css" rel="stylesheet"  type="text/css">
+  
+  <table border=0 width="100%">
+  <tr>
+  <td align=right>
+  <input type=button class=button value=Logout onclick="parent.document.getElementById('bodyFrm').src='common/logout.jsp'" onclickx="window.parent.location='../logout.jsp';">
+  </td>
+  </tr>
+  </table>
+  
+  <%
+    java.util.Map map = (java.util.Map)session.getAttribute("UserDetails");
+  %>
+  
+	<script language="JavaScript">
+      TREE_ITEMS = <%=mh.getMenu(map.get("USER_ID").toString())%>
+      CONTEXT_PATH = '<%out.print(request.getContextPath());%>';
+			new tree (TREE_ITEMS, TREE_TPL);
+	</script>
+</body>

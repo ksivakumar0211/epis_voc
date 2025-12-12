@@ -1,0 +1,48 @@
+CREATE OR REPLACE FORCE VIEW EPISVOC.LICENSE_RENEWAL_VW_88
+(APPLICATION_NUMBER, APPLICATION_DATE, APPLICANT_NAME, LICENSE_CATEGORY, LICENSE_TYPE, 
+ OPERATION, LICENSE_AREA_ID, VALID_FROM, VALID_TILL, STATUS_FLAG, 
+ LICENSE_DOCUMENT_NUMBER, LICENSE_AMENDMENT_NUMBER, PARTY, LICENSE_CARD_NUMBER)
+AS 
+SELECT   APPLICATION_NUMBER,
+            APPLICATION_DATE,
+            APPLICANT_NAME,
+            (SELECT   DESCRIPT
+               FROM   PO_M_TABDET_PCS
+              WHERE   TABTYPE = 'LC' AND FIELD_CODE = a.LICENSE_CATEGORY)
+               LICENSE_CATEGORY,
+            (SELECT   PERMIT_TYPE_DESC
+               FROM   PO_M_PERMIT_TYPE
+              WHERE   PERMIT_TYPE_ID = a.LICENSE_TYPE_ID)
+               LICENSE_TYPE,
+            (SELECT   MODE_OF_OPERATION
+               FROM   CHLP_M_MODE_OF_OPERATION
+              WHERE   MODE_OF_OPERATION_ID = a.OPERATION_CODE)
+               OPERATION,
+            (SELECT   PERMIT_AREA
+               FROM   PO_M_PERMIT_AREA
+              WHERE   PERMIT_AREA_ID = a.LICENSE_AREA_ID)
+               LICENSE_AREA_ID,
+            VALID_FROM,
+            VALID_TILL,
+            DECODE (STATUS_FLAG,
+                    'D',
+                    'Draft',
+                    'S',
+                    'Submit')
+               STATUS_FLAG,
+            LICENSE_DOCUMENT_NUMBER,
+            LICENSE_AMENDMENT_NUMBER,
+            (SELECT   AGENT_NM
+               FROM   po_mh_agent
+              WHERE   PARTY_CD = a.PARTY_CODE)
+               PARTY,
+            LICENSE_CARD_NUMBER
+     FROM   PO_TH_LICENSE_TR a
+    WHERE       APPROVAL_REJECTION_FLAG = 'A'
+            AND LICENSE_CARD_NUMBER IS NOT NULL     --and VALID_TILL < sysdate
+            AND SURRENDER_FLAG = 'N'
+            AND TERMINATION_FLAG = 'N' order by APPLICATION_NUMBER desc
+/
+
+
+

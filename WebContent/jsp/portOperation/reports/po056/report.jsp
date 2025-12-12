@@ -1,0 +1,60 @@
+<%@page contentType="text/html" pageEncoding="UTF-8"%>
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN"
+   "http://www.w3.org/TR/html4/loose.dtd">
+
+<%@taglib uri="/struts-tags" prefix="s"%>
+<%@taglib uri="/WEB-INF/tlds/gentaglib.tld" prefix="g"%>
+
+<html>
+	<head>
+		<meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+	</head>
+	<body>
+		<jsp:include page="/jsp/common/header.jsp" />	  	
+	  	<form action="/birtweb/epis_voc/index.jsp" method="POST">	
+			<s:hidden name="__report" value="reports/portOperation/po056/RPT_PO056.rptdesign" />
+				<table cellpadding="2" cellspacing="2">
+					<tr>
+						<td><g:Fieldlabel text="From Year" isRequired="true" /></td>
+						<td width="300">
+							<s:fielderror fieldName="p_from_year" /> 
+							<s:textfield name="p_from_year" size="10" maxlength="10" cssClass="rightToLeft"/> 
+						</td>
+								
+						<td><g:Fieldlabel text="To Year" isRequired="true" /></td>
+						<td>
+							<s:fielderror fieldName="p_to_year" /> 
+							<s:textfield name="p_to_year" size="10" maxlength="10" cssClass="rightToLeft"/> 
+						</td>
+					</tr>
+					
+					<tr>					
+						<td align=right colspan="5">
+							<input type="submit" value="Report" onclick="return formValidate();">
+						</td>
+					</tr>
+			</table>	
+	  	</form>
+		<jsp:include page="/jsp/common/footer.jsp"  />
+	</body>
+	<script>
+		function formValidate()
+		{
+			var formYr = document.forms[0].elements['p_from_year'].value;
+			var toYr = document.forms[0].elements['p_to_year'].value;
+			
+			
+			if(formYr == '')
+			{
+				alert("Form Year is required.");
+				return false;
+			}
+			if(toYr == '')
+			{
+				alert("To Year is required.");
+				return false;
+			}
+			return;
+		}
+	</script>
+</html>

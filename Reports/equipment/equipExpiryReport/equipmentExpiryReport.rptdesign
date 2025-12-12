@@ -1,0 +1,855 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<report xmlns="http://www.eclipse.org/birt/2005/design" version="3.2.22" id="1">
+    <property name="createdBy">Eclipse BIRT Designer Version 3.7.0.v20110602 Build &lt;3.7.0.v20110607-1526></property>
+    <property name="units">in</property>
+    <property name="iconFile">/templates/simple_listing.gif</property>
+    <property name="cheatSheet">org.eclipse.birt.report.designer.ui.cheatsheet.simplelisting</property>
+    <property name="layoutPreference">fixed layout</property>
+    <property name="bidiLayoutOrientation">ltr</property>
+    <property name="imageDPI">96</property>
+    <parameters>
+        <scalar-parameter name="From Date" id="29">
+            <property name="valueType">static</property>
+            <property name="dataType">string</property>
+            <property name="distinct">true</property>
+            <list-property name="selectionList"/>
+            <property name="paramType">simple</property>
+            <property name="controlType">text-box</property>
+            <structure name="format">
+                <property name="category">Unformatted</property>
+            </structure>
+        </scalar-parameter>
+        <scalar-parameter name="To Date" id="30">
+            <property name="valueType">static</property>
+            <property name="dataType">string</property>
+            <property name="distinct">true</property>
+            <list-property name="selectionList"/>
+            <property name="paramType">simple</property>
+            <property name="controlType">text-box</property>
+            <structure name="format">
+                <property name="category">Unformatted</property>
+            </structure>
+        </scalar-parameter>
+    </parameters>
+    <data-sources>
+        <oda-data-source extensionID="org.eclipse.birt.report.data.oda.jdbc" name="OracleDSVOC" id="27">
+            <list-property name="privateDriverProperties">
+                <ex-property>
+                    <name>disabledMetadataBidiFormatStr</name>
+                </ex-property>
+                <ex-property>
+                    <name>disabledContentBidiFormatStr</name>
+                </ex-property>
+                <ex-property>
+                    <name>contentBidiFormatStr</name>
+                    <value>ILYNN</value>
+                </ex-property>
+                <ex-property>
+                    <name>metadataBidiFormatStr</name>
+                    <value>ILYNN</value>
+                </ex-property>
+            </list-property>
+            <property name="odaDriverClass">oracle.jdbc.OracleDriver</property>
+            <property name="odaURL">jdbc:oracle:thin:@10.12.1.195:1521:orcl</property>
+            <property name="odaUser">episvoc</property>
+            <encrypted-property name="odaPassword" encryptionID="base64">ZXBpc3ZvYw==</encrypted-property>
+            <property name="odaJndiName">java:/OracleDSVOC</property>
+        </oda-data-source>
+    </data-sources>
+    <data-sets>
+        <oda-data-set extensionID="org.eclipse.birt.report.data.oda.jdbc.JdbcSelectDataSet" name="equipmentExpiryReport Data Set" id="31">
+            <list-property name="parameters">
+                <structure>
+                    <property name="name">P_FROM_DATE</property>
+                    <property name="paramName">From Date</property>
+                    <property name="dataType">string</property>
+                    <property name="position">1</property>
+                    <property name="isInput">true</property>
+                    <property name="isOutput">false</property>
+                </structure>
+                <structure>
+                    <property name="name">P_TO_DATE</property>
+                    <property name="paramName">To Date</property>
+                    <property name="dataType">string</property>
+                    <property name="position">2</property>
+                    <property name="isInput">true</property>
+                    <property name="isOutput">false</property>
+                </structure>
+            </list-property>
+            <structure name="cachedMetaData">
+                <list-property name="resultSet">
+                    <structure>
+                        <property name="position">1</property>
+                        <property name="name">EQUIP_TYPE_DESC</property>
+                        <property name="dataType">string</property>
+                    </structure>
+                    <structure>
+                        <property name="position">2</property>
+                        <property name="name">EQUIP_DETAILS</property>
+                        <property name="dataType">string</property>
+                    </structure>
+                    <structure>
+                        <property name="position">3</property>
+                        <property name="name">YEAR_OF_MANUFACTURE</property>
+                        <property name="dataType">decimal</property>
+                    </structure>
+                    <structure>
+                        <property name="position">4</property>
+                        <property name="name">AGENT_NM</property>
+                        <property name="dataType">string</property>
+                    </structure>
+                    <structure>
+                        <property name="position">5</property>
+                        <property name="name">EQUIP_ID_NO</property>
+                        <property name="dataType">string</property>
+                    </structure>
+                    <structure>
+                        <property name="position">6</property>
+                        <property name="name">LICENSE_VALID_FROM</property>
+                        <property name="dataType">date-time</property>
+                    </structure>
+                    <structure>
+                        <property name="position">7</property>
+                        <property name="name">LICENSE_VALID_TO</property>
+                        <property name="dataType">date-time</property>
+                    </structure>
+                    <structure>
+                        <property name="position">8</property>
+                        <property name="name">PORT_INSP_DATE</property>
+                        <property name="dataType">date-time</property>
+                    </structure>
+                    <structure>
+                        <property name="position">9</property>
+                        <property name="name">LICENSE_ID</property>
+                        <property name="dataType">string</property>
+                    </structure>
+                    <structure>
+                        <property name="position">10</property>
+                        <property name="name">FORM_II_VALIDITY</property>
+                        <property name="dataType">string</property>
+                    </structure>
+                    <structure>
+                        <property name="position">11</property>
+                        <property name="name">FORM_IV_VALIDITY</property>
+                        <property name="dataType">date-time</property>
+                    </structure>
+                    <structure>
+                        <property name="position">12</property>
+                        <property name="name">FORM_V_VALIDITY</property>
+                        <property name="dataType">date-time</property>
+                    </structure>
+                    <structure>
+                        <property name="position">13</property>
+                        <property name="name">FORM_VI_VALIDITY</property>
+                        <property name="dataType">date-time</property>
+                    </structure>
+                    <structure>
+                        <property name="position">14</property>
+                        <property name="name">SAFETY_OFFICER_VALIDITY</property>
+                        <property name="dataType">date-time</property>
+                    </structure>
+                </list-property>
+            </structure>
+            <property name="dataSource">OracleDSVOC</property>
+            <list-property name="resultSet">
+                <structure>
+                    <property name="position">1</property>
+                    <property name="name">EQUIP_TYPE_DESC</property>
+                    <property name="nativeName">EQUIP_TYPE_DESC</property>
+                    <property name="dataType">string</property>
+                </structure>
+                <structure>
+                    <property name="position">2</property>
+                    <property name="name">EQUIP_DETAILS</property>
+                    <property name="nativeName">EQUIP_DETAILS</property>
+                    <property name="dataType">string</property>
+                </structure>
+                <structure>
+                    <property name="position">3</property>
+                    <property name="name">YEAR_OF_MANUFACTURE</property>
+                    <property name="nativeName">YEAR_OF_MANUFACTURE</property>
+                    <property name="dataType">decimal</property>
+                </structure>
+                <structure>
+                    <property name="position">4</property>
+                    <property name="name">AGENT_NM</property>
+                    <property name="nativeName">AGENT_NM</property>
+                    <property name="dataType">string</property>
+                </structure>
+                <structure>
+                    <property name="position">5</property>
+                    <property name="name">EQUIP_ID_NO</property>
+                    <property name="nativeName">EQUIP_ID_NO</property>
+                    <property name="dataType">string</property>
+                </structure>
+                <structure>
+                    <property name="position">6</property>
+                    <property name="name">LICENSE_VALID_FROM</property>
+                    <property name="nativeName">LICENSE_VALID_FROM</property>
+                    <property name="dataType">date-time</property>
+                </structure>
+                <structure>
+                    <property name="position">7</property>
+                    <property name="name">LICENSE_VALID_TO</property>
+                    <property name="nativeName">LICENSE_VALID_TO</property>
+                    <property name="dataType">date-time</property>
+                </structure>
+                <structure>
+                    <property name="position">8</property>
+                    <property name="name">PORT_INSP_DATE</property>
+                    <property name="nativeName">PORT_INSP_DATE</property>
+                    <property name="dataType">date-time</property>
+                </structure>
+                <structure>
+                    <property name="position">9</property>
+                    <property name="name">LICENSE_ID</property>
+                    <property name="nativeName">LICENSE_ID</property>
+                    <property name="dataType">string</property>
+                </structure>
+                <structure>
+                    <property name="position">10</property>
+                    <property name="name">FORM_II_VALIDITY</property>
+                    <property name="nativeName">FORM_II_VALIDITY</property>
+                    <property name="dataType">string</property>
+                </structure>
+                <structure>
+                    <property name="position">11</property>
+                    <property name="name">FORM_IV_VALIDITY</property>
+                    <property name="nativeName">FORM_IV_VALIDITY</property>
+                    <property name="dataType">date-time</property>
+                </structure>
+                <structure>
+                    <property name="position">12</property>
+                    <property name="name">FORM_V_VALIDITY</property>
+                    <property name="nativeName">FORM_V_VALIDITY</property>
+                    <property name="dataType">date-time</property>
+                </structure>
+                <structure>
+                    <property name="position">13</property>
+                    <property name="name">FORM_VI_VALIDITY</property>
+                    <property name="nativeName">FORM_VI_VALIDITY</property>
+                    <property name="dataType">date-time</property>
+                </structure>
+                <structure>
+                    <property name="position">14</property>
+                    <property name="name">SAFETY_OFFICER_VALIDITY</property>
+                    <property name="nativeName">SAFETY_OFFICER_VALIDITY</property>
+                    <property name="dataType">date-time</property>
+                </structure>
+            </list-property>
+            <xml-property name="queryText"><![CDATA[--SELECT A.EQUIP_TYPE_DESC, B.EQUIP_DETAILS, B.YEAR_OF_MANUFACTURE, C.AGENT_NM, B.EQUIP_ID_NO, B.LICENSE_VALID_FROM,  B.LICENSE_VALID_TO, B.PORT_INSP_DATE
+--FROM   EQ_MH_EQUIP_TYPE A, EQ_T_PRIV_EQUIP_LICENSE B, PO_MH_AGENT C
+--WHERE  A.EQUIP_TYPE_CD = B.EQUIP_TYPE_CD
+--AND    B.LICENSE_VALID_TO IS NOT NULL
+--AND    B.AGENT_CD = C.PARTY_CD
+--AND  B.LICENSE_VALID_TO BETWEEN TO_DATE(:P_FROM_DATE,'DD/MM/RRRR') AND TO_DATE(:P_TO_DATE,'DD/MM/RRRR')
+
+SELECT NVL(A.EQUIP_TYPE_DESC,'Others') EQUIP_TYPE_DESC, B.EQUIP_DETAILS, B.YEAR_OF_MANUFACTURE, C.AGENT_NM, 
+B.EQUIP_ID_NO, B.LICENSE_VALID_FROM,  B.LICENSE_VALID_TO, B.PORT_INSP_DATE,
+LICENSE_ID,DOC_FORM_2_VALIDITY Form_II_Validity, FORM_3_VALIDITY Form_IV_Validity,FORM_5_VALIDITY Form_V_Validity, 
+FORM_6_VALIDITY Form_VI_Validity,
+SAFETY_OFFICER_VALIDITY_DATE Safety_Officer_Validity
+FROM   EQ_MH_EQUIP_TYPE A, EQ_T_PRIV_EQUIP_LICENSE B, PO_MH_AGENT C
+WHERE  A.EQUIP_TYPE_CD (+) = B.EQUIP_TYPE_CD
+AND    B.LICENSE_VALID_TO IS NOT NULL
+AND    B.AGENT_CD = C.PARTY_CD (+)
+AND  B.LICENSE_VALID_TO BETWEEN TO_DATE(:P_FROM_DATE,'DD/MM/RRRR') AND
+TO_DATE(:P_TO_DATE,'DD/MM/RRRR')
+order by B.LICENSE_VALID_FROM
+
+]]></xml-property>
+        </oda-data-set>
+    </data-sets>
+    <styles>
+        <style name="report" id="24">
+            <property name="fontFamily">sans-serif</property>
+            <property name="fontSize">10pt</property>
+        </style>
+        <style name="crosstab-cell" id="25">
+            <property name="borderBottomColor">#CCCCCC</property>
+            <property name="borderBottomStyle">solid</property>
+            <property name="borderBottomWidth">1pt</property>
+            <property name="borderLeftColor">#CCCCCC</property>
+            <property name="borderLeftStyle">solid</property>
+            <property name="borderLeftWidth">1pt</property>
+            <property name="borderRightColor">#CCCCCC</property>
+            <property name="borderRightStyle">solid</property>
+            <property name="borderRightWidth">1pt</property>
+            <property name="borderTopColor">#CCCCCC</property>
+            <property name="borderTopStyle">solid</property>
+            <property name="borderTopWidth">1pt</property>
+        </style>
+        <style name="crosstab" id="26">
+            <property name="borderBottomColor">#CCCCCC</property>
+            <property name="borderBottomStyle">solid</property>
+            <property name="borderBottomWidth">1pt</property>
+            <property name="borderLeftColor">#CCCCCC</property>
+            <property name="borderLeftStyle">solid</property>
+            <property name="borderLeftWidth">1pt</property>
+            <property name="borderRightColor">#CCCCCC</property>
+            <property name="borderRightStyle">solid</property>
+            <property name="borderRightWidth">1pt</property>
+            <property name="borderTopColor">#CCCCCC</property>
+            <property name="borderTopStyle">solid</property>
+            <property name="borderTopWidth">1pt</property>
+        </style>
+    </styles>
+    <page-setup>
+        <simple-master-page name="Simple MasterPage" id="2">
+            <property name="type">custom</property>
+            <property name="height">12in</property>
+            <property name="width">18in</property>
+            <property name="orientation">auto</property>
+            <property name="headerHeight">1in</property>
+            <property name="footerHeight">0.7in</property>
+            <page-header>
+                <grid id="1590">
+                    <list-property name="boundDataColumns">
+                        <structure>
+                            <property name="name">Column Binding</property>
+                            <expression name="expression" type="javascript">"From  "+params["From Date"]+"  To  "+params["To Date"].value</expression>
+                            <property name="dataType">string</property>
+                        </structure>
+                    </list-property>
+                    <column id="1591"/>
+                    <row id="1592">
+                        <cell id="1593">
+                            <text id="1598">
+                                <property name="fontFamily">"Verdana"</property>
+                                <property name="textAlign">right</property>
+                                <property name="contentType">html</property>
+                                <text-property name="content"><![CDATA[<viewtime-value-of>
+pageNumber
+</viewtime-value-of> of <viewtime-value-of>
+totalPage
+</viewtime-value-of>]]></text-property>
+                            </text>
+                        </cell>
+                    </row>
+                    <row id="1594">
+                        <cell id="1595">
+                            <text id="1599">
+                                <property name="fontFamily">"Verdana"</property>
+                                <property name="fontSize">12pt</property>
+                                <property name="fontWeight">bold</property>
+                                <property name="textAlign">center</property>
+                                <property name="contentType">html</property>
+                                <text-property name="content"><![CDATA[<B>V.O.CHIDAMBARANAR PORT TRUST - TRAFFIC DEPARTMENT</B></BR>
+<B>List of Pvt. Equipment License Expiry for The Period</B>]]></text-property>
+                            </text>
+                        </cell>
+                    </row>
+                    <row id="1596">
+                        <cell id="1597">
+                            <data id="1600">
+                                <property name="fontFamily">"Verdana"</property>
+                                <property name="fontWeight">bold</property>
+                                <property name="textAlign">center</property>
+                                <property name="resultSetColumn">Column Binding</property>
+                            </data>
+                        </cell>
+                    </row>
+                </grid>
+            </page-header>
+            <page-footer>
+                <grid id="1377">
+                    <property name="height">0.6354166666666666in</property>
+                    <column id="1378"/>
+                    <column id="1379"/>
+                    <column id="1380"/>
+                    <row id="1381">
+                        <property name="height">0.28125in</property>
+                        <cell id="1382">
+                            <property name="colSpan">3</property>
+                            <property name="rowSpan">1</property>
+                            <label id="1576"/>
+                        </cell>
+                    </row>
+                    <row id="1385">
+                        <cell id="1386">
+                            <property name="colSpan">3</property>
+                            <property name="rowSpan">1</property>
+                            <text-data id="1589">
+                                <expression name="valueExpr">Formatter.format(BirtDateTime.now(),'dd-MMM-YYYY HH:mm')</expression>
+                                <property name="contentType">html</property>
+                            </text-data>
+                        </cell>
+                    </row>
+                </grid>
+            </page-footer>
+        </simple-master-page>
+    </page-setup>
+    <body>
+        <table id="4">
+            <property name="fontFamily">"Verdana"</property>
+            <property name="width">17.375in</property>
+            <property name="dataSet">equipmentExpiryReport Data Set</property>
+            <list-property name="boundDataColumns">
+                <structure>
+                    <property name="name">EQUIP_TYPE_DESC</property>
+                    <text-property name="displayName">EQUIP_TYPE_DESC</text-property>
+                    <expression name="expression" type="javascript">dataSetRow["EQUIP_TYPE_DESC"]</expression>
+                    <property name="dataType">string</property>
+                </structure>
+                <structure>
+                    <property name="name">EQUIP_DETAILS</property>
+                    <text-property name="displayName">EQUIP_DETAILS</text-property>
+                    <expression name="expression" type="javascript">dataSetRow["EQUIP_DETAILS"]</expression>
+                    <property name="dataType">string</property>
+                </structure>
+                <structure>
+                    <property name="name">YEAR_OF_MANUFACTURE</property>
+                    <text-property name="displayName">YEAR_OF_MANUFACTURE</text-property>
+                    <expression name="expression" type="javascript">dataSetRow["YEAR_OF_MANUFACTURE"]</expression>
+                    <property name="dataType">decimal</property>
+                </structure>
+                <structure>
+                    <property name="name">AGENT_NM</property>
+                    <text-property name="displayName">AGENT_NM</text-property>
+                    <expression name="expression" type="javascript">dataSetRow["AGENT_NM"]</expression>
+                    <property name="dataType">string</property>
+                </structure>
+                <structure>
+                    <property name="name">EQUIP_ID_NO</property>
+                    <text-property name="displayName">EQUIP_ID_NO</text-property>
+                    <expression name="expression" type="javascript">dataSetRow["EQUIP_ID_NO"]</expression>
+                    <property name="dataType">string</property>
+                </structure>
+                <structure>
+                    <property name="name">LICENSE_VALID_FROM</property>
+                    <text-property name="displayName">LICENSE_VALID_FROM</text-property>
+                    <expression name="expression" type="javascript">dataSetRow["LICENSE_VALID_FROM"]</expression>
+                    <property name="dataType">date-time</property>
+                </structure>
+                <structure>
+                    <property name="name">LICENSE_VALID_TO</property>
+                    <text-property name="displayName">LICENSE_VALID_TO</text-property>
+                    <expression name="expression" type="javascript">dataSetRow["LICENSE_VALID_TO"]</expression>
+                    <property name="dataType">date-time</property>
+                </structure>
+                <structure>
+                    <property name="name">PORT_INSP_DATE</property>
+                    <text-property name="displayName">PORT_INSP_DATE</text-property>
+                    <expression name="expression" type="javascript">dataSetRow["PORT_INSP_DATE"]</expression>
+                    <property name="dataType">date-time</property>
+                </structure>
+                <structure>
+                    <property name="name">LICENSE_ID</property>
+                    <text-property name="displayName">LICENSE_ID</text-property>
+                    <expression name="expression" type="javascript">dataSetRow["LICENSE_ID"]</expression>
+                    <property name="dataType">string</property>
+                </structure>
+                <structure>
+                    <property name="name">FORM_II_VALIDITY</property>
+                    <text-property name="displayName">FORM_II_VALIDITY</text-property>
+                    <expression name="expression" type="javascript">dataSetRow["FORM_II_VALIDITY"]</expression>
+                    <property name="dataType">string</property>
+                </structure>
+                <structure>
+                    <property name="name">FORM_IV_VALIDITY</property>
+                    <text-property name="displayName">FORM_IV_VALIDITY</text-property>
+                    <expression name="expression" type="javascript">dataSetRow["FORM_IV_VALIDITY"]</expression>
+                    <property name="dataType">date-time</property>
+                </structure>
+                <structure>
+                    <property name="name">FORM_V_VALIDITY</property>
+                    <text-property name="displayName">FORM_V_VALIDITY</text-property>
+                    <expression name="expression" type="javascript">dataSetRow["FORM_V_VALIDITY"]</expression>
+                    <property name="dataType">date-time</property>
+                </structure>
+                <structure>
+                    <property name="name">FORM_VI_VALIDITY</property>
+                    <text-property name="displayName">FORM_VI_VALIDITY</text-property>
+                    <expression name="expression" type="javascript">dataSetRow["FORM_VI_VALIDITY"]</expression>
+                    <property name="dataType">date-time</property>
+                </structure>
+                <structure>
+                    <property name="name">SAFETY_OFFICER_VALIDITY</property>
+                    <text-property name="displayName">SAFETY_OFFICER_VALIDITY</text-property>
+                    <expression name="expression" type="javascript">dataSetRow["SAFETY_OFFICER_VALIDITY"]</expression>
+                    <property name="dataType">date-time</property>
+                </structure>
+            </list-property>
+            <property name="pageBreakInterval">50</property>
+            <column id="20">
+                <property name="width">1.40625in</property>
+            </column>
+            <column id="21">
+                <property name="width">2.1458333333333335in</property>
+            </column>
+            <column id="22">
+                <property name="width">0.9791666666666666in</property>
+            </column>
+            <column id="23">
+                <property name="width">1.9895833333333333in</property>
+            </column>
+            <column id="35">
+                <property name="width">1.1770833333333333in</property>
+            </column>
+            <column id="39">
+                <property name="width">1.0104166666666667in</property>
+            </column>
+            <column id="53">
+                <property name="width">0.84375in</property>
+            </column>
+            <column id="163">
+                <property name="width">1.3229166666666667in</property>
+            </column>
+            <column id="170">
+                <property name="width">1.4270833333333333in</property>
+            </column>
+            <column id="177">
+                <property name="width">1.53125in</property>
+            </column>
+            <column id="184">
+                <property name="width">1.0104166666666667in</property>
+            </column>
+            <column id="191">
+                <property name="width">1.0520833333333333in</property>
+            </column>
+            <column id="198">
+                <property name="width">1.4791666666666667in</property>
+            </column>
+            <header>
+                <row id="83">
+                    <cell id="84">
+                        <property name="colSpan">7</property>
+                        <property name="rowSpan">1</property>
+                        <label id="1601"/>
+                    </cell>
+                    <cell id="159"/>
+                    <cell id="166"/>
+                    <cell id="173"/>
+                    <cell id="180"/>
+                    <cell id="187"/>
+                    <cell id="194"/>
+                </row>
+                <row id="5">
+                    <property name="fontWeight">bold</property>
+                    <property name="borderBottomColor">#000000</property>
+                    <property name="borderBottomStyle">solid</property>
+                    <property name="borderTopColor">#000000</property>
+                    <property name="borderTopStyle">solid</property>
+                    <cell id="6">
+                        <property name="borderBottomColor">#000000</property>
+                        <property name="borderBottomStyle">solid</property>
+                        <property name="borderBottomWidth">thin</property>
+                        <property name="borderTopColor">#000000</property>
+                        <property name="borderTopStyle">solid</property>
+                        <property name="borderTopWidth">thin</property>
+                        <label id="40">
+                            <text-property name="text">Equipment Type</text-property>
+                        </label>
+                    </cell>
+                    <cell id="7">
+                        <property name="borderBottomColor">#000000</property>
+                        <property name="borderBottomStyle">solid</property>
+                        <property name="borderBottomWidth">thin</property>
+                        <property name="borderTopColor">#000000</property>
+                        <property name="borderTopStyle">solid</property>
+                        <property name="borderTopWidth">thin</property>
+                        <label id="42">
+                            <text-property name="text">Equipment Description</text-property>
+                        </label>
+                    </cell>
+                    <cell id="8">
+                        <property name="borderBottomColor">#000000</property>
+                        <property name="borderBottomStyle">solid</property>
+                        <property name="borderBottomWidth">thin</property>
+                        <property name="borderTopColor">#000000</property>
+                        <property name="borderTopStyle">solid</property>
+                        <property name="borderTopWidth">thin</property>
+                        <label id="44">
+                            <text-property name="text">Year of Manufacture</text-property>
+                        </label>
+                    </cell>
+                    <cell id="9">
+                        <property name="borderBottomColor">#000000</property>
+                        <property name="borderBottomStyle">solid</property>
+                        <property name="borderBottomWidth">thin</property>
+                        <property name="borderTopColor">#000000</property>
+                        <property name="borderTopStyle">solid</property>
+                        <property name="borderTopWidth">thin</property>
+                        <label id="46">
+                            <property name="paddingLeft">5pt</property>
+                            <property name="textAlign">left</property>
+                            <text-property name="text">Agent Name</text-property>
+                        </label>
+                    </cell>
+                    <cell id="32">
+                        <property name="borderBottomColor">#000000</property>
+                        <property name="borderBottomStyle">solid</property>
+                        <property name="borderBottomWidth">thin</property>
+                        <property name="borderTopColor">#000000</property>
+                        <property name="borderTopStyle">solid</property>
+                        <property name="borderTopWidth">thin</property>
+                        <label id="48">
+                            <text-property name="text">Equipment Id</text-property>
+                        </label>
+                    </cell>
+                    <cell id="36">
+                        <property name="borderBottomColor">#000000</property>
+                        <property name="borderBottomStyle">solid</property>
+                        <property name="borderBottomWidth">thin</property>
+                        <property name="borderTopColor">#000000</property>
+                        <property name="borderTopStyle">solid</property>
+                        <property name="borderTopWidth">thin</property>
+                        <label id="58">
+                            <text-property name="text">Valid From</text-property>
+                        </label>
+                    </cell>
+                    <cell id="50">
+                        <property name="borderBottomColor">#000000</property>
+                        <property name="borderBottomStyle">solid</property>
+                        <property name="borderBottomWidth">thin</property>
+                        <property name="borderTopColor">#000000</property>
+                        <property name="borderTopStyle">solid</property>
+                        <property name="borderTopWidth">thin</property>
+                        <label id="60">
+                            <text-property name="text">Valid Till</text-property>
+                        </label>
+                    </cell>
+                    <cell id="160">
+                        <property name="borderBottomColor">#000000</property>
+                        <property name="borderBottomStyle">solid</property>
+                        <property name="borderBottomWidth">thin</property>
+                        <property name="borderTopColor">#000000</property>
+                        <property name="borderTopStyle">solid</property>
+                        <property name="borderTopWidth">thin</property>
+                        <label id="211">
+                            <text-property name="text">License Id</text-property>
+                        </label>
+                    </cell>
+                    <cell id="167">
+                        <property name="borderBottomColor">#000000</property>
+                        <property name="borderBottomStyle">solid</property>
+                        <property name="borderBottomWidth">thin</property>
+                        <property name="borderTopColor">#000000</property>
+                        <property name="borderTopStyle">solid</property>
+                        <property name="borderTopWidth">thin</property>
+                        <label id="212">
+                            <text-property name="text">Form II Validity</text-property>
+                        </label>
+                    </cell>
+                    <cell id="174">
+                        <property name="borderBottomColor">#000000</property>
+                        <property name="borderBottomStyle">solid</property>
+                        <property name="borderBottomWidth">thin</property>
+                        <property name="borderTopColor">#000000</property>
+                        <property name="borderTopStyle">solid</property>
+                        <property name="borderTopWidth">thin</property>
+                        <label id="213">
+                            <text-property name="text">Form IV Validity</text-property>
+                        </label>
+                    </cell>
+                    <cell id="181">
+                        <property name="borderBottomColor">#000000</property>
+                        <property name="borderBottomStyle">solid</property>
+                        <property name="borderBottomWidth">thin</property>
+                        <property name="borderTopColor">#000000</property>
+                        <property name="borderTopStyle">solid</property>
+                        <property name="borderTopWidth">thin</property>
+                        <label id="214">
+                            <text-property name="text">Form V Validity</text-property>
+                        </label>
+                    </cell>
+                    <cell id="188">
+                        <property name="borderBottomColor">#000000</property>
+                        <property name="borderBottomStyle">solid</property>
+                        <property name="borderBottomWidth">thin</property>
+                        <property name="borderTopColor">#000000</property>
+                        <property name="borderTopStyle">solid</property>
+                        <property name="borderTopWidth">thin</property>
+                        <label id="215">
+                            <text-property name="text">Form VI Validity</text-property>
+                        </label>
+                    </cell>
+                    <cell id="195">
+                        <property name="borderBottomColor">#000000</property>
+                        <property name="borderBottomStyle">solid</property>
+                        <property name="borderBottomWidth">thin</property>
+                        <property name="borderTopColor">#000000</property>
+                        <property name="borderTopStyle">solid</property>
+                        <property name="borderTopWidth">thin</property>
+                        <label id="216">
+                            <text-property name="text">Safty Officer Validity</text-property>
+                        </label>
+                    </cell>
+                </row>
+            </header>
+            <detail>
+                <row id="10">
+                    <property name="height">20pt</property>
+                    <property name="fontSize">9pt</property>
+                    <cell id="11">
+                        <data id="41">
+                            <property name="marginLeft">5pt</property>
+                            <property name="resultSetColumn">EQUIP_TYPE_DESC</property>
+                        </data>
+                    </cell>
+                    <cell id="12">
+                        <data id="43">
+                            <property name="marginLeft">10pt</property>
+                            <property name="resultSetColumn">EQUIP_DETAILS</property>
+                        </data>
+                    </cell>
+                    <cell id="13">
+                        <data id="45">
+                            <property name="textAlign">center</property>
+                            <property name="resultSetColumn">YEAR_OF_MANUFACTURE</property>
+                        </data>
+                    </cell>
+                    <cell id="14">
+                        <data id="1577">
+                            <property name="paddingLeft">5pt</property>
+                            <property name="resultSetColumn">AGENT_NM</property>
+                        </data>
+                    </cell>
+                    <cell id="33">
+                        <data id="49">
+                            <property name="textAlign">center</property>
+                            <property name="resultSetColumn">EQUIP_ID_NO</property>
+                        </data>
+                    </cell>
+                    <cell id="37">
+                        <data id="1578">
+                            <structure name="dateTimeFormat">
+                                <property name="category">Custom</property>
+                                <property name="pattern">dd/MM/yyyy</property>
+                            </structure>
+                            <property name="textAlign">center</property>
+                            <property name="resultSetColumn">LICENSE_VALID_FROM</property>
+                        </data>
+                    </cell>
+                    <cell id="51">
+                        <data id="1579">
+                            <structure name="dateTimeFormat">
+                                <property name="category">Custom</property>
+                                <property name="pattern">dd/MM/yyyy</property>
+                            </structure>
+                            <property name="textAlign">center</property>
+                            <property name="resultSetColumn">LICENSE_VALID_TO</property>
+                        </data>
+                    </cell>
+                    <cell id="161">
+                        <data id="200">
+                            <property name="textAlign">center</property>
+                            <property name="resultSetColumn">LICENSE_ID</property>
+                        </data>
+                    </cell>
+                    <cell id="168">
+                        <data id="202">
+                            <property name="marginLeft">3pt</property>
+                            <structure name="dateTimeFormat">
+                                <property name="category">Custom</property>
+                                <property name="pattern">dd-MMM-yyyy hh:mm a</property>
+                            </structure>
+                            <property name="textAlign">center</property>
+                            <property name="resultSetColumn">FORM_II_VALIDITY</property>
+                        </data>
+                    </cell>
+                    <cell id="175">
+                        <data id="204">
+                            <property name="marginLeft">3pt</property>
+                            <structure name="dateTimeFormat">
+                                <property name="category">Custom</property>
+                                <property name="pattern">dd-MMM-yyyy hh:mm a</property>
+                            </structure>
+                            <property name="textAlign">center</property>
+                            <property name="resultSetColumn">FORM_IV_VALIDITY</property>
+                        </data>
+                    </cell>
+                    <cell id="182">
+                        <data id="206">
+                            <property name="marginLeft">3pt</property>
+                            <structure name="dateTimeFormat">
+                                <property name="category">Custom</property>
+                                <property name="pattern">dd-MMM-yyyy hh:mm a</property>
+                            </structure>
+                            <property name="textAlign">center</property>
+                            <property name="resultSetColumn">FORM_V_VALIDITY</property>
+                        </data>
+                    </cell>
+                    <cell id="189">
+                        <data id="208">
+                            <property name="marginLeft">8pt</property>
+                            <structure name="dateTimeFormat">
+                                <property name="category">Custom</property>
+                                <property name="pattern">dd-MMM-yyyy hh:mm a</property>
+                            </structure>
+                            <property name="textAlign">center</property>
+                            <property name="resultSetColumn">FORM_VI_VALIDITY</property>
+                        </data>
+                    </cell>
+                    <cell id="196">
+                        <data id="210">
+                            <property name="marginLeft">3pt</property>
+                            <structure name="dateTimeFormat">
+                                <property name="category">Custom</property>
+                                <property name="pattern">dd-MMM-yyyy hh:mm a</property>
+                            </structure>
+                            <property name="textAlign">center</property>
+                            <property name="resultSetColumn">SAFETY_OFFICER_VALIDITY</property>
+                        </data>
+                    </cell>
+                </row>
+            </detail>
+            <footer>
+                <row id="15">
+                    <cell id="16">
+                        <property name="borderBottomColor">#000000</property>
+                        <property name="borderBottomStyle">solid</property>
+                    </cell>
+                    <cell id="17">
+                        <property name="borderBottomColor">#000000</property>
+                        <property name="borderBottomStyle">solid</property>
+                    </cell>
+                    <cell id="18">
+                        <property name="borderBottomColor">#000000</property>
+                        <property name="borderBottomStyle">solid</property>
+                    </cell>
+                    <cell id="19">
+                        <property name="borderBottomColor">#000000</property>
+                        <property name="borderBottomStyle">solid</property>
+                    </cell>
+                    <cell id="34">
+                        <property name="borderBottomColor">#000000</property>
+                        <property name="borderBottomStyle">solid</property>
+                    </cell>
+                    <cell id="38">
+                        <property name="borderBottomColor">#000000</property>
+                        <property name="borderBottomStyle">solid</property>
+                    </cell>
+                    <cell id="52">
+                        <property name="borderBottomColor">#000000</property>
+                        <property name="borderBottomStyle">solid</property>
+                    </cell>
+                    <cell id="162">
+                        <property name="borderBottomColor">#000000</property>
+                        <property name="borderBottomStyle">solid</property>
+                    </cell>
+                    <cell id="169">
+                        <property name="borderBottomColor">#000000</property>
+                        <property name="borderBottomStyle">solid</property>
+                    </cell>
+                    <cell id="176">
+                        <property name="borderBottomColor">#000000</property>
+                        <property name="borderBottomStyle">solid</property>
+                    </cell>
+                    <cell id="183">
+                        <property name="borderBottomColor">#000000</property>
+                        <property name="borderBottomStyle">solid</property>
+                    </cell>
+                    <cell id="190">
+                        <property name="borderBottomColor">#000000</property>
+                        <property name="borderBottomStyle">solid</property>
+                    </cell>
+                    <cell id="197">
+                        <property name="borderBottomColor">#000000</property>
+                        <property name="borderBottomStyle">solid</property>
+                    </cell>
+                </row>
+            </footer>
+        </table>
+    </body>
+</report>

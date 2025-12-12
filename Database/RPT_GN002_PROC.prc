@@ -1,0 +1,13 @@
+CREATE OR REPLACE PROCEDURE           "RPT_GN002_PROC" (
+           P_RECORDSET OUT SYS_REFCURSOR,
+           P_YEAR IN VARCHAR2
+                           )
+IS
+BEGIN
+     OPEN P_RECORDSET FOR
+           SELECT * FROM RPT_GN002_TEMP
+          WHERE YEAR = P_YEAR
+          ORDER BY CATEGORY_NO, SL_NO ;
+END; 
+/
+

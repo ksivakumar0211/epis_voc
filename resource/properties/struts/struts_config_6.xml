@@ -1,0 +1,288 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE struts PUBLIC
+        "-//Apache Software Foundation//DTD Struts Configuration 2.0//EN"
+        "http://struts.apache.org/dtds/struts-2.0.dtd">
+
+
+<!-- 
+**************************************************************************************************** 
+OWNER: Rittwika
+MODULE: 
+Example: follow sample.xml 
+
+Module Name : Port Operation
+Sub Module  : Master
+				  Page Names : (1) PCS Package Type
+				   			   (2) Reason
+				   			   (3) Store
+				   			   (4) Wharfage Rate
+				   			   (5) License Rent Rate
+			   			   
+Sub Module : Application
+				 Page Names	: (1) Agent Delivery Order
+				 			  (2) Out Of Charge
+			 			  		   			   
+Sub Module : Transaction
+				 Page Names : (1) Permit Application
+				 			  (2) Permit Application Approval
+				 			  (3) Permit Renewal
+				 			  (4) Permit Surrender
+				 			  (5) Dock Chit
+				 			  (6) Port Free Days
+				 			  (7) Cargo Congestion	
+				 			  (8) Stowage Planning
+				 			  (9) Discharge Planning 
+				 			  (10)Wharfage Endorsement
+				 			  
+Module Name : Railway Operation	
+Sub Module : Transaction
+				Page Names : (1) PCS/PD Account	
+				             (2) Payment Mode Transfer	
+				             (3) Payment Clearance	 			  
+
+Report :   Module Name: (1) CHLP
+								Report ID # (1) CH013
+											(2) CH015
+											(3) CH016
+											(4) CH017
+											(5) CH018	
+						 (2) Container Operation
+						         Report ID # (1) CT001
+						                     (2) CT003
+						                     (3) CT006
+						                     (4) CT007	 
+						  (3) Vessel
+						  		 Report ID # (1) VS045 	
+						  		             (2) VS048	   			   
+*****************************************************************************************************
+ -->
+
+
+<struts>
+ <package name="struts_config_6" namespace="/" extends="CommonAction"> 
+	<!-- Master Module Start -->
+		<!-- PCS Package Type Start --> 	
+		 	<action name="PCSPackageTypeAction" class="controller.portOperation.master.pcsPackageType.PCSPackageTypeAction">
+		       <result name="add">/jsp/portOperation/master/pcsPackageType/add.jsp</result>
+		       <result name="show">/jsp/portOperation/master/pcsPackageType/show.jsp</result>
+		       <result name="edit">/jsp/portOperation/master/pcsPackageType/edit.jsp</result>		     
+		    </action>  
+		<!-- PCS Package Type End -->
+		
+		<!-- Reason Master Start --> 	
+		 	<action name="ReasonMasterAction" class="controller.portOperation.master.reasonMaster.ReasonMasterAction">
+		       <result name="add">/jsp/portOperation/master/reasonMaster/add.jsp</result>
+		       <result name="show">/jsp/portOperation/master/reasonMaster/show.jsp</result>
+		       <result name="edit">/jsp/portOperation/master/reasonMaster/edit.jsp</result>		     
+		    </action>  
+		<!-- Reason Master End -->
+		
+		<!-- Store Start --> 	
+		 	<action name="StoreAction" class="controller.portOperation.master.store.StoreAction">
+		       <result name="add">/jsp/portOperation/master/store/add.jsp</result>
+		       <result name="show">/jsp/portOperation/master/store/show.jsp</result>
+		       <result name="edit">/jsp/portOperation/master/store/edit.jsp</result>		     
+		    </action>  
+		<!-- Store End -->
+		
+		<!-- Wharfage Rate Master Start --> 	
+		 	<action name="WharfageRateMasterAction" class="controller.portOperation.master.wharfageRateMaster.WharfageRateMasterAction">
+		       <result name="add">/jsp/portOperation/master/wharfageRateMaster/add.jsp</result>
+		       <result name="show">/jsp/portOperation/master/wharfageRateMaster/show.jsp</result>
+		       <result name="edit">/jsp/portOperation/master/wharfageRateMaster/edit.jsp</result>		     
+		    </action>  
+		<!-- Wharfage Rate Master End -->
+		
+		<!-- License Rent Rate Master Start --> 	
+		 	<action name="LicenseRentRateMasterAction" class="controller.portOperation.master.licenseRentRateMaster.LicenseRentRateMasterAction">
+		       <result name="add">/jsp/portOperation/master/licenseRentRateMaster/add.jsp</result>
+		       <result name="show">/jsp/portOperation/master/licenseRentRateMaster/show.jsp</result>
+		       <result name="edit">/jsp/portOperation/master/licenseRentRateMaster/edit.jsp</result>		     
+		    </action>  
+		<!-- License Rent Rate Master End -->
+		
+	<!-- Master Module End -->
+	<!-- Application Module Start -->	
+		<!-- Agent Delivery Order Start --> 	
+		 	<action name="AgentDeliveryOrderAction" class="controller.portOperation.application.agentDeliveryOrder.AgentDeliveryOrderAction">
+		       <result name="add">/jsp/portOperation/application/agentDeliveryOrder/add.jsp</result>
+		       <result name="show">/jsp/portOperation/application/agentDeliveryOrder/show.jsp</result>
+		       <result name="edit">/jsp/portOperation/application/agentDeliveryOrder/edit.jsp</result>
+		       <result name="upload">/jsp/portOperation/application/agentDeliveryOrder/upload.jsp</result>		     
+		    </action>  
+		<!-- Agent Delivery Order End -->
+		
+		<!-- Out Of Charge Start -->
+		 	<action name="OutOfChargeAction" class="controller.portOperation.application.outOfCharge.OutOfChargeAction">
+		       <result name="add">/jsp/portOperation/application/outOfCharge/add.jsp</result>
+		       <result name="show">/jsp/portOperation/application/outOfCharge/show.jsp</result>
+		       <result name="edit">/jsp/portOperation/application/outOfCharge/edit.jsp</result>	
+		       <result name="upload">/jsp/portOperation/application/outOfCharge/upload.jsp </result>
+		       <!-- Achintya Start - 31012014
+		   	   Type of Change: Add the following Mapping.
+		   	   Issue ID: CR17JAN14_0176 
+		   	   -->
+		   	   <result name="reportFrmShowPage">/jsp/portOperation/application/outOfCharge/reportOnLoadCall.jsp</result>
+		   	   <!-- Achintya End - 31012014 -->	     
+		    </action>  
+		<!-- Out Of Charge End -->
+	<!-- Application Module End -->
+	<!-- Transaction Module Start -->
+		<!-- Permit Application Start --> 	
+		 	<action name="PermitApplicationAction" class="controller.portOperation.transaction.permitApplication.PermitApplicationAction">
+		       <result name="add">/jsp/portOperation/transaction/permitApplication/add.jsp</result>
+		       <result name="show">/jsp/portOperation/transaction/permitApplication/show.jsp</result>
+		       <result name="edit">/jsp/portOperation/transaction/permitApplication/edit.jsp</result>
+		       <result name="bill">/jsp/portOperation/transaction/permitApplication/bill.jsp</result>
+		    </action>  
+		<!-- Permit Application End -->
+		
+		<!-- Permit Application Approval Start --> 	
+		 	<action name="PermitApplicationApprovalAction" class="controller.portOperation.transaction.permitApplicationApproval.PermitApplicationApprovalAction">
+		       <result name="show">/jsp/portOperation/transaction/permitApplicationApproval/show.jsp</result>
+		       <result name="edit">/jsp/portOperation/transaction/permitApplicationApproval/edit.jsp</result>
+		    </action>  
+		<!-- Permit Application Approval End -->
+		
+		<!-- Permit Renewal Start --> 	
+		 	<action name="PermitRenewalAction" class="controller.portOperation.transaction.permitRenewal.PermitRenewalAction">
+		       <result name="show">/jsp/portOperation/transaction/permitRenewal/show.jsp</result>
+		       <result name="edit">/jsp/portOperation/transaction/permitRenewal/edit.jsp</result>
+		    </action>  
+		<!-- Permit Renewal End -->
+		
+		<!-- Permit Surrender Start --> 	
+		 	<action name="PermitSurrenderAction" class="controller.portOperation.transaction.permitSurrender.PermitSurrenderAction">
+		       <result name="show">/jsp/portOperation/transaction/permitSurrender/show.jsp</result>
+		       <result name="edit">/jsp/portOperation/transaction/permitSurrender/edit.jsp</result>
+		    </action>  
+		<!-- Permit Surrender End -->
+		
+		<!-- Dock Chit Start --> 	
+		 	<action name="DockChallanAction" class="controller.portOperation.transaction.dockChallan.DockChallanAction">
+		       <result name="add">/jsp/portOperation/transaction/dockChallan/add.jsp</result>
+		       <result name="show">/jsp/portOperation/transaction/dockChallan/show.jsp</result>
+		       <result name="edit">/jsp/portOperation/transaction/dockChallan/edit.jsp</result>
+		    </action>  
+		<!-- Dock Chit End -->
+		
+		<!-- Port Free Days Start --> 	
+		 	<action name="PortFreeDaysAction" class="controller.portOperation.transaction.portFreeDays.PortFreeDaysAction">
+		       <result name="add">/jsp/portOperation/transaction/portFreeDays/add.jsp</result>
+		       <result name="show">/jsp/portOperation/transaction/portFreeDays/show.jsp</result>
+		       <result name="edit">/jsp/portOperation/transaction/portFreeDays/edit.jsp</result>
+		    </action>  
+		<!-- Port Free Days End -->
+		
+		<!-- Cargo Congestion Start --> 	
+		 	<action name="CargoCongestionAction" class="controller.portOperation.transaction.cargoCongestion.CargoCongestionAction">
+		       <result name="add">/jsp/portOperation/transaction/cargoCongestion/add.jsp</result>
+		       <result name="show">/jsp/portOperation/transaction/cargoCongestion/show.jsp</result>
+		       <result name="edit">/jsp/portOperation/transaction/cargoCongestion/edit.jsp</result>
+		    </action>  
+		<!-- Cargo Congestion End -->
+		
+		<!-- Stowage Planning Start --> 	
+		 	<action name="StowagePlanningAction" class="controller.portOperation.transaction.stowagePlanning.StowagePlanningAction">
+		 	   <result name="add">/jsp/portOperation/transaction/stowagePlanning/add.jsp</result>
+		       <result name="show">/jsp/portOperation/transaction/stowagePlanning/show.jsp</result>
+		       <result name="edit">/jsp/portOperation/transaction/stowagePlanning/edit.jsp</result>
+		    </action>  
+		<!-- Stowage Planning End -->
+		
+		<!-- Discharge Planning Start --> 	
+		 	<action name="DischargePlanningAction" class="controller.portOperation.transaction.dischargePlanning.DischargePlanningAction">
+		       <result name="show">/jsp/portOperation/transaction/dischargePlanning/show.jsp</result>
+		       <result name="edit">/jsp/portOperation/transaction/dischargePlanning/edit.jsp</result>
+		    </action>
+		<!-- Discharge Planning End -->
+		
+		<!-- Wharfage Endorsement Start --> 	
+		 	<action name="WharfageEndorsementAction" class="controller.portOperation.transaction.wharfageEndorsement.WharfageEndorsementAction">
+		 	   <result name="add">/jsp/portOperation/transaction/wharfageEndorsement/add.jsp</result>
+		       <result name="show">/jsp/portOperation/transaction/wharfageEndorsement/show.jsp</result>
+		       <result name="edit">/jsp/portOperation/transaction/wharfageEndorsement/edit.jsp</result>
+		       <result name="bill">/jsp/portOperation/transaction/wharfageEndorsement/bill.jsp</result>
+		    </action>  
+		<!-- Wharfage Endorsement End -->
+		
+		<!-- PCS/PD Account Start --> 	
+		 	<action name="PcsPdAccountAction" class="controller.railwayOperation.transaction.pcsPdAccount.PcsPdAccountAction">
+		       <result name="show">/jsp/railwayOperation/transaction/pcsPdAccount/show.jsp</result>
+		       <result name="edit">/jsp/railwayOperation/transaction/pcsPdAccount/edit.jsp</result>
+		    </action>
+		<!-- PCS/PD Account End -->
+		
+		<!-- Payment Mode Transfer Start --> 
+			<action name="PaymentModeTransferAction" class="controller.railwayOperation.transaction.paymentModeTransfer.PaymentModeTransferAction">
+		       <result name="show">/jsp/railwayOperation/transaction/paymentModeTransfer/show.jsp</result>
+		       <result name="edit">/jsp/railwayOperation/transaction/paymentModeTransfer/edit.jsp</result>
+		    </action>		
+		<!-- Payment Mode Transfer End -->
+		
+		<!-- Payment Clearance Start --> 
+			<action name="PaymentClearanceAction" class="controller.railwayOperation.transaction.paymentClearance.PaymentClearanceAction">
+		       <result name="show">/jsp/railwayOperation/transaction/paymentClearance/show.jsp</result>
+		       <result name="edit">/jsp/railwayOperation/transaction/paymentClearance/edit.jsp</result>
+		       <result name="editRefund">/jsp/railwayOperation/transaction/paymentClearance/editForRefund.jsp</result>
+		    </action>		
+		<!-- Payment Clearance End -->
+		
+	<!-- Transaction Module End -->	
+	
+	<!-- Report Start --> 
+	<action name="RRWagonReportAction" class="controller.railwayOperation.report.RRWagonReportAction">
+		       <result name="report">/jsp/railwayOperation/report/callRRWagonReport.jsp</result>
+	</action>	
+	
+	<action name="IAEAReportAction" class="controller.portOperation.reports.IAEAReportAction">
+		       <result name="report">/jsp/portOperation/reports/callIAEAReport.jsp</result>
+	</action>
+	
+	<action name="ContainersHandledAction" class="controller.containerOperations.report.ct001.ContainersHandledAction">
+		       <result name="report">/jsp/containerOperations/report/ct001/rpt_CT001.jsp</result>
+	</action>
+	
+	<action name="ContainerTrafficBreakupAction" class="controller.containerOperations.report.ct003.ContainerTrafficBreakupAction">
+		       <result name="report">/jsp/containerOperations/report/ct003/rpt_CT003.jsp</result>
+	</action>
+	
+	<action name="ContainerTrafficHandledAction" class="controller.containerOperations.report.ct006.ContainerTrafficHandledAction">
+		       <result name="report">/jsp/containerOperations/report/ct006/rpt_CT006.jsp</result>
+	</action>
+	
+	<action name="ContainerCargoHandledAndTareweightOfContainersAction" class="controller.containerOperations.report.ct007.ContainerCargoHandledAndTareweightOfContainersAction">
+		       <result name="report">/jsp/containerOperations/report/ct007/rpt_CT007.jsp</result>
+	</action>
+	
+	<action name="MechanisedSystemOperationAction" class="controller.chlp.report.ch018.MechanisedSystemOperationAction">
+		       <result name="report">/jsp/chlp/report/CH040_Payment Status/report.jsp</result>
+	</action>
+	
+	<action name="CargoHandlingLabourPoolAction" class="controller.chlp.report.ch016.CargoHandlingLabourPoolAction">
+		       <result name="report">/jsp/chlp/report/ch016/rpt_CH016.jsp</result>
+	</action>
+	
+	<action name="CustomsHouseAgentsAction" class="controller.chlp.report.ch013.CustomsHouseAgentsAction">
+		       <result name="report">/jsp/chlp/report/ch013/rpt_CH013.jsp</result>
+	</action>
+	
+	<action name="CargoHandlingDivisionAction" class="controller.chlp.report.ch015.CargoHandlingDivisionAction">
+		       <result name="report">/jsp/chlp/report/ch015/rpt_CH015.jsp</result>
+	</action>
+	
+	<action name="ProductivityOfPortAction" class="controller.chlp.report.ch017.ProductivityOfPortAction">
+		       <result name="report">/jsp/chlp/report/ch017/rpt_CH017.jsp</result>
+	</action>
+	
+	<action name="ExpectedVesselsAssesedAction" class="controller.vessel.report.vs045.ExpectedVesselsAssesedAction">
+		       <result name="report">/jsp/vessel/report/vs045/rpt_VS045.jsp</result>
+	</action>
+	
+	<action name="CFSNotBilledAction" class="controller.vessel.report.vs048.CFSNotBilledAction">
+		       <result name="report">/jsp/vessel/report/vs048/rpt_VS048.jsp</result>
+	</action>
+	<!-- Report End -->
+		     	     
+ </package>
+</struts>

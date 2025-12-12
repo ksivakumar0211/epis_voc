@@ -1,0 +1,76 @@
+CREATE OR REPLACE PROCEDURE "RPT_CN013_PROC" (
+           P_RECORDSET OUT SYS_REFCURSOR,
+           P_FROMDATE IN VARCHAR2 default null,
+           P_TODATE IN VARCHAR2 default null
+ )
+IS
+BEGIN
+
+-- OPEN P_RECORDSET FOR
+-- SELECT *  FROM RPT_CN013_TEMP
+--            WHERE to_date(TRANSACTION_DATE,'dd/mm/rrrr') between to_date(P_FROMDATE,'dd/mm/rrrr') and to_date(P_TODATE,'dd/mm/rrrr')
+--            order by SL ; 
+
+
+OPEN P_RECORDSET FOR
+select VESSEL_NO,VESSEL_NAME,SAILED_DT,
+SUM(IA_20L)    IA_20L,  
+SUM(IA_20E)    IA_20E,  
+SUM(IA_40L)    IA_40L,  
+SUM(IA_40E)    IA_40E,  
+SUM(IA_NOS)    IA_NOS,  
+SUM(IA_TEUS)   IA_TEUS,  
+SUM(EA_20L)    EA_20L,  
+SUM(EA_20E)    EA_20E,  
+SUM(EA_40L)    EA_40L,  
+SUM(EA_40E)    EA_40E,  
+SUM(EA_NOS)    EA_NOS,  
+SUM(EA_TEUS)   EA_TEUS,  
+SUM(RA_20L)    RA_20L,  
+SUM(RA_20E)    RA_20E,  
+SUM(RA_40L)    RA_40L,  
+SUM(RA_40E)    RA_40E,  
+SUM(RA_NOS)    RA_NOS,  
+SUM(RA_TEUS)   RA_TEUS,  
+SUM(G_NOS)     G_NOS,   
+SUM(G_TEUS)    G_TEUS
+from (
+select
+(select VESSEL_NO from vs_vsinfo_vw where CALINV_VCN=VCN) VESSEL_NO,
+(select VESSEL_NAME from vs_vsinfo_vw where CALINV_VCN=VCN) VESSEL_NAME,
+(select SAILED_DT from vs_vsinfo_vw where CALINV_VCN=VCN) SAILED_DT,
+NVL(IA_20L,0) IA_20L,
+NVL(IA_20E,0) IA_20E,
+NVL(IA_40L,0)+NVL(IA_GT_40L,0) IA_40L,
+NVL(IA_40E,0)+NVL(IA_GT_40E,0) IA_40E,
+NVL(IA_TOTAL,0) IA_NOs,
+NVL(IA_TEUS,0) IA_TEUS,
+NVL(EA_20L,0) EA_20L,
+NVL(EA_20E,0) EA_20E,
+NVL(EA_40L,0)+NVL(EA_GT_40L,0) EA_40L,
+NVL(EA_40E,0)+NVL(EA_GT_40E,0) EA_40E,
+NVL(EA_TOTAL,0) EA_NOs,
+NVL(EA_TEUS,0) EA_TEUS,
+NVL(RA_20L,0) RA_20L,
+NVL(RA_20E,0) RA_20E,
+NVL(RA_40L,0)+NVL(RA_GT_40L,0) RA_40L,
+NVL(RA_40E,0)+NVL(RA_GT_40E,0) RA_40E,
+NVL(RA_TOTAL,0) RA_NOs,
+NVL(RA_TEUS,0) RA_TEUS,
+NVL(IA_TOTAL,0)+NVL(EA_TOTAL,0)+NVL(RA_TOTAL,0) G_NOs,
+NVL(IA_TEUS,0)+NVL(EA_TEUS,0)+NVL(RA_TEUS,0) G_TEUs
+from 
+PO_TH_LOGSHEET_TR a,
+PO_TD_LOGSHEET_CONT_SUMM_TR b
+where a.LOG_SHEET_NO=b.LOG_SHEET_NO
+and to_date(LOGSHEET_DATE,'dd/mm/rrrr') between TO_DATE(P_FROMDATE,'dd-mm-rrrr') and TO_DATE(P_TODATE,'dd-mm-rrrr')
+and (select VESSEL_NO from vs_vsinfo_vw where CALINV_VCN=VCN) not like '%0000%'
+and IA_TEUS+EA_TEUS+RA_TEUS > 0
+--order by (select SAILED_DT from vs_vsinfo_vw where CALINV_VCN=VCN) DESC,(select VESSEL_NO from vs_vsinfo_vw where CALINV_VCN=VCN)
+)
+group by VESSEL_NO,VESSEL_NAME,SAILED_DT    
+order by VESSEL_NO;           
+                     
+END; 
+/
+

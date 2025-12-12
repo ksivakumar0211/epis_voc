@@ -1,0 +1,49 @@
+CREATE OR REPLACE PROCEDURE EPISVOC.PROC_VESSEL_BILL_ABSTRUCT (
+P_RECORDSET          OUT     SYS_REFCURSOR,
+P_VESSEL_NO          varchar2 default null
+)
+is
+ STR_SQLSTRING VARCHAR2(4000);
+begin
+
+ OPEN P_RECORDSET FOR 
+ SELECT VESSEL_NO,VESSEL_NAME,AGENT_CUSTOMER_ID,AGENT_CUSTOMER_NAME,
+case when tran_type = 'Port Dues' then 1
+when tran_type = 'Pilotage' then 2
+when tran_type = 'Berth Hire' then 3
+when tran_type = 'Anchorage Fee' then 4
+when tran_type = 'Tug Hire' then 5
+when tran_type = 'Misc. Pilotage' then 6
+when tran_type = 'Lighterage Charges' then 7
+when tran_type = 'Misc. Charges' then 8
+when tran_type = 'Water Supply' then 9
+end srl_no,
+TRAN_TYPE,BILL_NO,
+BILL_DT,REF_REFUND_NO,REF_REFUND_DATE,
+SUM(BILL_AMT) BILL_AMT,SUM(REFUND_AMT) REFUND_AMT
+FROM
+(
+SELECT A.VESSEL_NO,A.VESSEL_NAME,A.AGENT_CUSTOMER_ID,A.AGENT_CUSTOMER_NAME,
+decode(SUBSTR(A.REF_ENDORSEMENT_NO,-3),'PDE','Port Dues',
+'PLE','Pilotage','BHE','Berth Hire','ANE','Anchorage Fee','TGE','Tug 
+ Hire',
+'POE','Misc. Pilotage','LGE','Lighterage Charges','WTE','Water Supply',
+'MSE','Misc. Charges') TRAN_TYPE,
+A.BILL_NO,
+trunc(B.BILL_DT) BILL_DT,A.REF_REFUND_NO,
+trunc(A.REF_REFUND_DATE) REF_REFUND_DATE ,
+NVL(A.REF_ACTUAL_TOT_AMT,0) BILL_AMT,NVL(A.REF_REFUND_TOT_AMT,0) 
+REFUND_AMT
+FROM GN_TH_INVOICE A,GN_TH_BILL B
+WHERE SUBSTR(A.REF_ENDORSEMENT_NO,-3) IN
+('PDE','PLE','BHE','ANE','POE','LGE','POE','TGE','WTE','MSE')
+AND A.TRANSACTION_NO = B.TRANSACTION_NO
+AND (NVL(A.REF_ACTUAL_TOT_AMT,0) > 0 OR NVL(A.REF_REFUND_TOT_AMT,0) > 0)
+ )
+WHERE VESSEL_NO = NVL(P_VESSEL_NO,VESSEL_NO)
+GROUP BY VESSEL_NO,VESSEL_NAME,AGENT_CUSTOMER_ID,AGENT_CUSTOMER_NAME,TRAN_TYPE,BILL_NO,BILL_DT,REF_REFUND_NO,REF_REFUND_DATE
+ORDER BY VESSEL_NO,SRL_NO;
+ 
+ end PROC_VESSEL_BILL_ABSTRUCT; 
+/
+

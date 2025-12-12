@@ -1,0 +1,11 @@
+CREATE OR REPLACE PROCEDURE           "RPT_GN003_PROC" (
+P_RECORDSET          OUT     SYS_REFCURSOR)
+is
+begin
+
+ OPEN P_RECORDSET FOR
+  select * from GN_TH_INVOICE ;
+
+end ; 
+/
+

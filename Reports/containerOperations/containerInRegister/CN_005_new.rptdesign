@@ -1,0 +1,2910 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<report xmlns="http://www.eclipse.org/birt/2005/design" version="3.2.22" id="1">
+    <property name="createdBy">Eclipse BIRT Designer Version 3.7.0.v20110602 Build &lt;3.7.0.v20110607-1526></property>
+    <property name="units">in</property>
+    <property name="iconFile">/templates/blank_report.gif</property>
+    <property name="layoutPreference">fixed layout</property>
+    <property name="bidiLayoutOrientation">ltr</property>
+    <property name="imageDPI">96</property>
+    <parameters>
+        <scalar-parameter name="P_FROM_DATE" id="1574">
+            <property name="valueType">static</property>
+            <property name="isRequired">false</property>
+            <property name="dataType">string</property>
+            <property name="distinct">true</property>
+            <list-property name="selectionList"/>
+            <property name="paramType">simple</property>
+            <property name="concealValue">false</property>
+            <property name="controlType">text-box</property>
+            <structure name="format">
+                <property name="category">Unformatted</property>
+            </structure>
+        </scalar-parameter>
+        <scalar-parameter name="P_TO_DATE" id="1575">
+            <property name="valueType">static</property>
+            <property name="isRequired">false</property>
+            <property name="dataType">string</property>
+            <property name="distinct">true</property>
+            <list-property name="selectionList"/>
+            <property name="paramType">simple</property>
+            <property name="concealValue">false</property>
+            <property name="controlType">text-box</property>
+            <structure name="format">
+                <property name="category">Unformatted</property>
+            </structure>
+        </scalar-parameter>
+        <scalar-parameter name="P_SHIFT" id="1576">
+            <property name="valueType">static</property>
+            <property name="isRequired">false</property>
+            <property name="dataType">string</property>
+            <property name="distinct">true</property>
+            <list-property name="selectionList"/>
+            <property name="paramType">simple</property>
+            <property name="concealValue">false</property>
+            <property name="controlType">text-box</property>
+            <structure name="format">
+                <property name="category">Unformatted</property>
+            </structure>
+        </scalar-parameter>
+    </parameters>
+    <data-sources>
+        <oda-data-source extensionID="org.eclipse.birt.report.data.oda.jdbc" name="OracleDSVOC" id="7">
+            <text-property name="displayName">Oracle DataSource Connection Profiler</text-property>
+            <list-property name="privateDriverProperties">
+                <ex-property>
+                    <name>metadataBidiFormatStr</name>
+                    <value>ILYNN</value>
+                </ex-property>
+                <ex-property>
+                    <name>disabledMetadataBidiFormatStr</name>
+                </ex-property>
+                <ex-property>
+                    <name>contentBidiFormatStr</name>
+                    <value>ILYNN</value>
+                </ex-property>
+                <ex-property>
+                    <name>disabledContentBidiFormatStr</name>
+                </ex-property>
+            </list-property>
+            <property name="odaDriverClass">oracle.jdbc.OracleDriver</property>
+            <property name="odaURL">jdbc:oracle:thin:@10.1.11.185:1521:orcl</property>
+            <property name="odaUser">episvoc</property>
+            <encrypted-property name="odaPassword" encryptionID="base64">ZXBpc3ZvYw==</encrypted-property>
+            <property name="odaJndiName">java:/OracleDSVOC</property>
+        </oda-data-source>
+    </data-sources>
+    <data-sets>
+        <oda-data-set extensionID="org.eclipse.birt.report.data.oda.jdbc.JdbcSelectDataSet" name="HEADER" id="8">
+            <list-property name="columnHints">
+                <structure>
+                    <property name="columnName">REP_ID</property>
+                    <text-property name="displayName">REP_ID</text-property>
+                    <text-property name="heading">REP_ID</text-property>
+                </structure>
+                <structure>
+                    <property name="columnName">REP_DESC</property>
+                    <text-property name="displayName">REP_DESC</text-property>
+                    <text-property name="heading">REP_DESC</text-property>
+                </structure>
+                <structure>
+                    <property name="columnName">COMPANY_NAME</property>
+                    <text-property name="displayName">COMPANY_NAME</text-property>
+                    <text-property name="heading">COMPANY_NAME</text-property>
+                </structure>
+            </list-property>
+            <structure name="cachedMetaData">
+                <list-property name="resultSet">
+                    <structure>
+                        <property name="position">1</property>
+                        <property name="name">REP_ID</property>
+                        <property name="dataType">string</property>
+                    </structure>
+                    <structure>
+                        <property name="position">2</property>
+                        <property name="name">REP_DESC</property>
+                        <property name="dataType">string</property>
+                    </structure>
+                    <structure>
+                        <property name="position">3</property>
+                        <property name="name">COMPANY_NAME</property>
+                        <property name="dataType">string</property>
+                    </structure>
+                </list-property>
+            </structure>
+            <property name="dataSource">OracleDSVOC</property>
+            <list-property name="resultSet">
+                <structure>
+                    <property name="position">1</property>
+                    <property name="name">REP_ID</property>
+                    <property name="nativeName">REP_ID</property>
+                    <property name="dataType">string</property>
+                </structure>
+                <structure>
+                    <property name="position">2</property>
+                    <property name="name">REP_DESC</property>
+                    <property name="nativeName">REP_DESC</property>
+                    <property name="dataType">string</property>
+                </structure>
+                <structure>
+                    <property name="position">3</property>
+                    <property name="name">COMPANY_NAME</property>
+                    <property name="nativeName">COMPANY_NAME</property>
+                    <property name="dataType">string</property>
+                </structure>
+            </list-property>
+            <xml-property name="queryText"><![CDATA[select REP_ID,REP_DESC,(select a.company_name
+from GN_SW_DEV_COMPANY a
+where DEL_FLAG='N'
+and COMPANY_ID='C/2') company_name
+from GN_M_RPT_NO_DESC_MAPPING
+where REP_ID='CN005']]></xml-property>
+            <xml-property name="designerValues"><![CDATA[<?xml version="1.0" encoding="UTF-8"?>
+<model:DesignValues xmlns:design="http://www.eclipse.org/datatools/connectivity/oda/design" xmlns:model="http://www.eclipse.org/birt/report/model/adapter/odaModel">
+  <Version>2.0</Version>
+  <design:ResultSets derivedMetaData="true">
+    <design:resultSetDefinitions>
+      <design:resultSetColumns>
+        <design:resultColumnDefinitions>
+          <design:attributes>
+            <design:identifier>
+              <design:name>REP_ID</design:name>
+              <design:position>1</design:position>
+            </design:identifier>
+            <design:nativeDataTypeCode>12</design:nativeDataTypeCode>
+            <design:precision>5</design:precision>
+            <design:scale>0</design:scale>
+            <design:nullability>NotNullable</design:nullability>
+            <design:uiHints>
+              <design:displayName>REP_ID</design:displayName>
+            </design:uiHints>
+          </design:attributes>
+          <design:usageHints>
+            <design:label>REP_ID</design:label>
+            <design:formattingHints>
+              <design:displaySize>5</design:displaySize>
+            </design:formattingHints>
+          </design:usageHints>
+        </design:resultColumnDefinitions>
+        <design:resultColumnDefinitions>
+          <design:attributes>
+            <design:identifier>
+              <design:name>REP_DESC</design:name>
+              <design:position>2</design:position>
+            </design:identifier>
+            <design:nativeDataTypeCode>12</design:nativeDataTypeCode>
+            <design:precision>200</design:precision>
+            <design:scale>0</design:scale>
+            <design:nullability>NotNullable</design:nullability>
+            <design:uiHints>
+              <design:displayName>REP_DESC</design:displayName>
+            </design:uiHints>
+          </design:attributes>
+          <design:usageHints>
+            <design:label>REP_DESC</design:label>
+            <design:formattingHints>
+              <design:displaySize>200</design:displaySize>
+            </design:formattingHints>
+          </design:usageHints>
+        </design:resultColumnDefinitions>
+        <design:resultColumnDefinitions>
+          <design:attributes>
+            <design:identifier>
+              <design:name>COMPANY_NAME</design:name>
+              <design:position>3</design:position>
+            </design:identifier>
+            <design:nativeDataTypeCode>12</design:nativeDataTypeCode>
+            <design:precision>100</design:precision>
+            <design:scale>0</design:scale>
+            <design:nullability>Nullable</design:nullability>
+            <design:uiHints>
+              <design:displayName>COMPANY_NAME</design:displayName>
+            </design:uiHints>
+          </design:attributes>
+          <design:usageHints>
+            <design:label>COMPANY_NAME</design:label>
+            <design:formattingHints>
+              <design:displaySize>100</design:displaySize>
+            </design:formattingHints>
+          </design:usageHints>
+        </design:resultColumnDefinitions>
+      </design:resultSetColumns>
+      <design:criteria/>
+    </design:resultSetDefinitions>
+  </design:ResultSets>
+</model:DesignValues>]]></xml-property>
+        </oda-data-set>
+        <oda-data-set extensionID="org.eclipse.birt.report.data.oda.jdbc.SPSelectDataSet" name="Table" id="10">
+            <property name="nullsOrdering">nulls lowest</property>
+            <list-property name="parameters">
+                <structure>
+                    <property name="name">P_RECORDSET</property>
+                    <property name="nativeName">P_RECORDSET</property>
+                    <property name="dataType">string</property>
+                    <property name="nativeDataType">-10</property>
+                    <property name="position">1</property>
+                    <property name="allowNull">true</property>
+                    <property name="isOutput">true</property>
+                </structure>
+                <structure>
+                    <property name="name">P_FROM_DATE</property>
+                    <property name="paramName">P_FROM_DATE</property>
+                    <property name="nativeName">P_FROM_DATE</property>
+                    <property name="dataType">string</property>
+                    <property name="nativeDataType">12</property>
+                    <property name="position">2</property>
+                    <property name="isOptional">true</property>
+                    <property name="allowNull">true</property>
+                    <property name="isInput">true</property>
+                    <property name="isOutput">false</property>
+                </structure>
+                <structure>
+                    <property name="name">P_TO_DATE</property>
+                    <property name="paramName">P_TO_DATE</property>
+                    <property name="nativeName">P_TO_DATE</property>
+                    <property name="dataType">string</property>
+                    <property name="nativeDataType">12</property>
+                    <property name="position">3</property>
+                    <property name="isOptional">true</property>
+                    <property name="allowNull">true</property>
+                    <property name="isInput">true</property>
+                    <property name="isOutput">false</property>
+                </structure>
+                <structure>
+                    <property name="name">P_SUBREPORT_ID</property>
+                    <property name="nativeName">P_SUBREPORT_ID</property>
+                    <property name="dataType">decimal</property>
+                    <property name="nativeDataType">3</property>
+                    <property name="position">4</property>
+                    <expression name="defaultValue" type="javascript">1</expression>
+                    <property name="isOptional">true</property>
+                    <property name="allowNull">true</property>
+                    <property name="isInput">true</property>
+                    <property name="isOutput">false</property>
+                </structure>
+                <structure>
+                    <property name="name">P_SHIFT</property>
+                    <property name="paramName">P_SHIFT</property>
+                    <property name="nativeName">P_SHIFT</property>
+                    <property name="dataType">string</property>
+                    <property name="nativeDataType">12</property>
+                    <property name="position">5</property>
+                    <property name="isOptional">true</property>
+                    <property name="allowNull">true</property>
+                    <property name="isInput">true</property>
+                    <property name="isOutput">false</property>
+                </structure>
+            </list-property>
+            <structure name="cachedMetaData">
+                <list-property name="resultSet">
+                    <structure>
+                        <property name="position">1</property>
+                        <property name="name">CHIT_NO</property>
+                        <property name="dataType">string</property>
+                    </structure>
+                    <structure>
+                        <property name="position">2</property>
+                        <property name="name">CONTAINER</property>
+                        <property name="dataType">string</property>
+                    </structure>
+                    <structure>
+                        <property name="position">3</property>
+                        <property name="name">TYPE</property>
+                        <property name="dataType">string</property>
+                    </structure>
+                    <structure>
+                        <property name="position">4</property>
+                        <property name="name">AGENT</property>
+                        <property name="dataType">string</property>
+                    </structure>
+                    <structure>
+                        <property name="position">5</property>
+                        <property name="name">LINER</property>
+                        <property name="dataType">string</property>
+                    </structure>
+                    <structure>
+                        <property name="position">6</property>
+                        <property name="name">CARGO</property>
+                        <property name="dataType">string</property>
+                    </structure>
+                    <structure>
+                        <property name="position">7</property>
+                        <property name="name">VEHICLE_NO</property>
+                        <property name="dataType">string</property>
+                    </structure>
+                    <structure>
+                        <property name="position">8</property>
+                        <property name="name">QUANTITY</property>
+                        <property name="dataType">decimal</property>
+                    </structure>
+                    <structure>
+                        <property name="position">9</property>
+                        <property name="name">PACKAGES</property>
+                        <property name="dataType">string</property>
+                    </structure>
+                    <structure>
+                        <property name="position">10</property>
+                        <property name="name">DESTINATION</property>
+                        <property name="dataType">string</property>
+                    </structure>
+                    <structure>
+                        <property name="position">11</property>
+                        <property name="name">GATE_IN_DATE_TIME</property>
+                        <property name="dataType">date-time</property>
+                    </structure>
+                    <structure>
+                        <property name="position">12</property>
+                        <property name="name">SHIFT_NO</property>
+                        <property name="dataType">decimal</property>
+                    </structure>
+                </list-property>
+            </structure>
+            <property name="dataSource">OracleDSVOC</property>
+            <list-property name="resultSet">
+                <structure>
+                    <property name="position">1</property>
+                    <property name="name">CHIT_NO</property>
+                    <property name="nativeName">CHIT_NO</property>
+                    <property name="dataType">string</property>
+                </structure>
+                <structure>
+                    <property name="position">2</property>
+                    <property name="name">CONTAINER</property>
+                    <property name="nativeName">CONTAINER</property>
+                    <property name="dataType">string</property>
+                </structure>
+                <structure>
+                    <property name="position">3</property>
+                    <property name="name">TYPE</property>
+                    <property name="nativeName">TYPE</property>
+                    <property name="dataType">string</property>
+                </structure>
+                <structure>
+                    <property name="position">4</property>
+                    <property name="name">AGENT</property>
+                    <property name="nativeName">AGENT</property>
+                    <property name="dataType">string</property>
+                </structure>
+                <structure>
+                    <property name="position">5</property>
+                    <property name="name">LINER</property>
+                    <property name="nativeName">LINER</property>
+                    <property name="dataType">string</property>
+                </structure>
+                <structure>
+                    <property name="position">6</property>
+                    <property name="name">CARGO</property>
+                    <property name="nativeName">CARGO</property>
+                    <property name="dataType">string</property>
+                </structure>
+                <structure>
+                    <property name="position">7</property>
+                    <property name="name">VEHICLE_NO</property>
+                    <property name="nativeName">VEHICLE_NO</property>
+                    <property name="dataType">string</property>
+                </structure>
+                <structure>
+                    <property name="position">8</property>
+                    <property name="name">QUANTITY</property>
+                    <property name="nativeName">QUANTITY</property>
+                    <property name="dataType">decimal</property>
+                </structure>
+                <structure>
+                    <property name="position">9</property>
+                    <property name="name">PACKAGES</property>
+                    <property name="nativeName">PACKAGES</property>
+                    <property name="dataType">string</property>
+                </structure>
+                <structure>
+                    <property name="position">10</property>
+                    <property name="name">DESTINATION</property>
+                    <property name="nativeName">DESTINATION</property>
+                    <property name="dataType">string</property>
+                </structure>
+                <structure>
+                    <property name="position">11</property>
+                    <property name="name">GATE_IN_DATE_TIME</property>
+                    <property name="nativeName">GATE_IN_DATE_TIME</property>
+                    <property name="dataType">date-time</property>
+                </structure>
+                <structure>
+                    <property name="position">12</property>
+                    <property name="name">SHIFT_NO</property>
+                    <property name="nativeName">SHIFT_NO</property>
+                    <property name="dataType">decimal</property>
+                </structure>
+            </list-property>
+            <xml-property name="queryText"><![CDATA[{call RPT_CN005_PROC(?,?p,?p,?p,?p)}]]></xml-property>
+            <xml-property name="designerValues"><![CDATA[<?xml version="1.0" encoding="UTF-8"?>
+<model:DesignValues xmlns:design="http://www.eclipse.org/datatools/connectivity/oda/design" xmlns:model="http://www.eclipse.org/birt/report/model/adapter/odaModel">
+  <Version>2.0</Version>
+  <DataSetParameters>
+    <parameter>
+      <design:ParameterDefinition>
+        <design:inOutMode>Out</design:inOutMode>
+        <design:attributes>
+          <design:identifier>
+            <design:name>P_RECORDSET</design:name>
+            <design:position>1</design:position>
+          </design:identifier>
+          <design:nativeDataTypeCode>-10</design:nativeDataTypeCode>
+          <design:precision>0</design:precision>
+          <design:scale>0</design:scale>
+          <design:nullability>Nullable</design:nullability>
+        </design:attributes>
+      </design:ParameterDefinition>
+    </parameter>
+    <parameter>
+      <design:ParameterDefinition>
+        <design:inOutMode>In</design:inOutMode>
+        <design:attributes>
+          <design:identifier>
+            <design:name>P_FROM_DATE</design:name>
+            <design:position>2</design:position>
+          </design:identifier>
+          <design:nativeDataTypeCode>12</design:nativeDataTypeCode>
+          <design:precision>0</design:precision>
+          <design:scale>0</design:scale>
+          <design:nullability>Nullable</design:nullability>
+        </design:attributes>
+        <design:inputAttributes>
+          <design:elementAttributes>
+            <design:optional>true</design:optional>
+          </design:elementAttributes>
+        </design:inputAttributes>
+      </design:ParameterDefinition>
+    </parameter>
+    <parameter>
+      <design:ParameterDefinition>
+        <design:inOutMode>In</design:inOutMode>
+        <design:attributes>
+          <design:identifier>
+            <design:name>P_TO_DATE</design:name>
+            <design:position>3</design:position>
+          </design:identifier>
+          <design:nativeDataTypeCode>12</design:nativeDataTypeCode>
+          <design:precision>0</design:precision>
+          <design:scale>0</design:scale>
+          <design:nullability>Nullable</design:nullability>
+        </design:attributes>
+        <design:inputAttributes>
+          <design:elementAttributes>
+            <design:optional>true</design:optional>
+          </design:elementAttributes>
+        </design:inputAttributes>
+      </design:ParameterDefinition>
+    </parameter>
+    <parameter>
+      <design:ParameterDefinition>
+        <design:inOutMode>In</design:inOutMode>
+        <design:attributes>
+          <design:identifier>
+            <design:name>P_SUBREPORT_ID</design:name>
+            <design:position>4</design:position>
+          </design:identifier>
+          <design:nativeDataTypeCode>3</design:nativeDataTypeCode>
+          <design:precision>22</design:precision>
+          <design:scale>0</design:scale>
+          <design:nullability>Nullable</design:nullability>
+        </design:attributes>
+        <design:inputAttributes>
+          <design:elementAttributes>
+            <design:optional>true</design:optional>
+          </design:elementAttributes>
+        </design:inputAttributes>
+      </design:ParameterDefinition>
+    </parameter>
+    <parameter>
+      <design:ParameterDefinition>
+        <design:inOutMode>In</design:inOutMode>
+        <design:attributes>
+          <design:identifier>
+            <design:name>P_SHIFT</design:name>
+            <design:position>5</design:position>
+          </design:identifier>
+          <design:nativeDataTypeCode>12</design:nativeDataTypeCode>
+          <design:precision>0</design:precision>
+          <design:scale>0</design:scale>
+          <design:nullability>Nullable</design:nullability>
+        </design:attributes>
+        <design:inputAttributes>
+          <design:elementAttributes>
+            <design:optional>true</design:optional>
+          </design:elementAttributes>
+        </design:inputAttributes>
+      </design:ParameterDefinition>
+    </parameter>
+  </DataSetParameters>
+</model:DesignValues>]]></xml-property>
+        </oda-data-set>
+        <oda-data-set extensionID="org.eclipse.birt.report.data.oda.jdbc.SPSelectDataSet" name="CrossTab_Line" id="75">
+            <list-property name="parameters">
+                <structure>
+                    <property name="name">P_RECORDSET</property>
+                    <property name="nativeName">P_RECORDSET</property>
+                    <property name="dataType">string</property>
+                    <property name="nativeDataType">-10</property>
+                    <property name="position">1</property>
+                    <property name="allowNull">true</property>
+                    <property name="isOutput">true</property>
+                </structure>
+                <structure>
+                    <property name="name">P_FROM_DATE</property>
+                    <property name="paramName">P_FROM_DATE</property>
+                    <property name="nativeName">P_FROM_DATE</property>
+                    <property name="dataType">string</property>
+                    <property name="nativeDataType">12</property>
+                    <property name="position">2</property>
+                    <property name="isOptional">true</property>
+                    <property name="allowNull">true</property>
+                    <property name="isInput">true</property>
+                    <property name="isOutput">false</property>
+                </structure>
+                <structure>
+                    <property name="name">P_TO_DATE</property>
+                    <property name="paramName">P_TO_DATE</property>
+                    <property name="nativeName">P_TO_DATE</property>
+                    <property name="dataType">string</property>
+                    <property name="nativeDataType">12</property>
+                    <property name="position">3</property>
+                    <property name="isOptional">true</property>
+                    <property name="allowNull">true</property>
+                    <property name="isInput">true</property>
+                    <property name="isOutput">false</property>
+                </structure>
+                <structure>
+                    <property name="name">P_SUBREPORT_ID</property>
+                    <property name="nativeName">P_SUBREPORT_ID</property>
+                    <property name="dataType">decimal</property>
+                    <property name="nativeDataType">3</property>
+                    <property name="position">4</property>
+                    <expression name="defaultValue" type="javascript">2</expression>
+                    <property name="isOptional">true</property>
+                    <property name="allowNull">true</property>
+                    <property name="isInput">true</property>
+                    <property name="isOutput">false</property>
+                </structure>
+                <structure>
+                    <property name="name">P_SHIFT</property>
+                    <property name="paramName">P_SHIFT</property>
+                    <property name="nativeName">P_SHIFT</property>
+                    <property name="dataType">string</property>
+                    <property name="nativeDataType">12</property>
+                    <property name="position">5</property>
+                    <property name="isOptional">true</property>
+                    <property name="allowNull">true</property>
+                    <property name="isInput">true</property>
+                    <property name="isOutput">false</property>
+                </structure>
+            </list-property>
+            <structure name="cachedMetaData">
+                <list-property name="resultSet">
+                    <structure>
+                        <property name="position">1</property>
+                        <property name="name">LINER</property>
+                        <property name="dataType">string</property>
+                    </structure>
+                    <structure>
+                        <property name="position">2</property>
+                        <property name="name">LINE_NAME</property>
+                        <property name="dataType">string</property>
+                    </structure>
+                    <structure>
+                        <property name="position">3</property>
+                        <property name="name">E20</property>
+                        <property name="dataType">decimal</property>
+                    </structure>
+                    <structure>
+                        <property name="position">4</property>
+                        <property name="name">L20</property>
+                        <property name="dataType">decimal</property>
+                    </structure>
+                    <structure>
+                        <property name="position">5</property>
+                        <property name="name">E40</property>
+                        <property name="dataType">decimal</property>
+                    </structure>
+                    <structure>
+                        <property name="position">6</property>
+                        <property name="name">L40</property>
+                        <property name="dataType">decimal</property>
+                    </structure>
+                    <structure>
+                        <property name="position">7</property>
+                        <property name="name">A40E</property>
+                        <property name="dataType">decimal</property>
+                    </structure>
+                    <structure>
+                        <property name="position">8</property>
+                        <property name="name">A40L</property>
+                        <property name="dataType">decimal</property>
+                    </structure>
+                </list-property>
+            </structure>
+            <property name="dataSource">OracleDSVOC</property>
+            <list-property name="resultSet">
+                <structure>
+                    <property name="position">1</property>
+                    <property name="name">LINER</property>
+                    <property name="nativeName">LINER</property>
+                    <property name="dataType">string</property>
+                </structure>
+                <structure>
+                    <property name="position">2</property>
+                    <property name="name">LINE_NAME</property>
+                    <property name="nativeName">LINE_NAME</property>
+                    <property name="dataType">string</property>
+                </structure>
+                <structure>
+                    <property name="position">3</property>
+                    <property name="name">E20</property>
+                    <property name="nativeName">E20</property>
+                    <property name="dataType">decimal</property>
+                </structure>
+                <structure>
+                    <property name="position">4</property>
+                    <property name="name">L20</property>
+                    <property name="nativeName">L20</property>
+                    <property name="dataType">decimal</property>
+                </structure>
+                <structure>
+                    <property name="position">5</property>
+                    <property name="name">E40</property>
+                    <property name="nativeName">E40</property>
+                    <property name="dataType">decimal</property>
+                </structure>
+                <structure>
+                    <property name="position">6</property>
+                    <property name="name">L40</property>
+                    <property name="nativeName">L40</property>
+                    <property name="dataType">decimal</property>
+                </structure>
+                <structure>
+                    <property name="position">7</property>
+                    <property name="name">A40E</property>
+                    <property name="nativeName">A40E</property>
+                    <property name="dataType">decimal</property>
+                </structure>
+                <structure>
+                    <property name="position">8</property>
+                    <property name="name">A40L</property>
+                    <property name="nativeName">A40L</property>
+                    <property name="dataType">decimal</property>
+                </structure>
+            </list-property>
+            <xml-property name="queryText"><![CDATA[{call RPT_CN005_PROC(?,?p,?p,?p,?p)}]]></xml-property>
+            <xml-property name="designerValues"><![CDATA[<?xml version="1.0" encoding="UTF-8"?>
+<model:DesignValues xmlns:design="http://www.eclipse.org/datatools/connectivity/oda/design" xmlns:model="http://www.eclipse.org/birt/report/model/adapter/odaModel">
+  <Version>2.0</Version>
+  <DataSetParameters>
+    <parameter>
+      <design:ParameterDefinition>
+        <design:inOutMode>Out</design:inOutMode>
+        <design:attributes>
+          <design:identifier>
+            <design:name>P_RECORDSET</design:name>
+            <design:position>1</design:position>
+          </design:identifier>
+          <design:nativeDataTypeCode>-10</design:nativeDataTypeCode>
+          <design:precision>0</design:precision>
+          <design:scale>0</design:scale>
+          <design:nullability>Nullable</design:nullability>
+        </design:attributes>
+      </design:ParameterDefinition>
+    </parameter>
+    <parameter>
+      <design:ParameterDefinition>
+        <design:inOutMode>In</design:inOutMode>
+        <design:attributes>
+          <design:identifier>
+            <design:name>P_FROM_DATE</design:name>
+            <design:position>2</design:position>
+          </design:identifier>
+          <design:nativeDataTypeCode>12</design:nativeDataTypeCode>
+          <design:precision>0</design:precision>
+          <design:scale>0</design:scale>
+          <design:nullability>Nullable</design:nullability>
+        </design:attributes>
+        <design:inputAttributes>
+          <design:elementAttributes>
+            <design:optional>true</design:optional>
+          </design:elementAttributes>
+        </design:inputAttributes>
+      </design:ParameterDefinition>
+    </parameter>
+    <parameter>
+      <design:ParameterDefinition>
+        <design:inOutMode>In</design:inOutMode>
+        <design:attributes>
+          <design:identifier>
+            <design:name>P_TO_DATE</design:name>
+            <design:position>3</design:position>
+          </design:identifier>
+          <design:nativeDataTypeCode>12</design:nativeDataTypeCode>
+          <design:precision>0</design:precision>
+          <design:scale>0</design:scale>
+          <design:nullability>Nullable</design:nullability>
+        </design:attributes>
+        <design:inputAttributes>
+          <design:elementAttributes>
+            <design:optional>true</design:optional>
+          </design:elementAttributes>
+        </design:inputAttributes>
+      </design:ParameterDefinition>
+    </parameter>
+    <parameter>
+      <design:ParameterDefinition>
+        <design:inOutMode>In</design:inOutMode>
+        <design:attributes>
+          <design:identifier>
+            <design:name>P_SUBREPORT_ID</design:name>
+            <design:position>4</design:position>
+          </design:identifier>
+          <design:nativeDataTypeCode>3</design:nativeDataTypeCode>
+          <design:precision>22</design:precision>
+          <design:scale>0</design:scale>
+          <design:nullability>Nullable</design:nullability>
+        </design:attributes>
+        <design:inputAttributes>
+          <design:elementAttributes>
+            <design:optional>true</design:optional>
+          </design:elementAttributes>
+        </design:inputAttributes>
+      </design:ParameterDefinition>
+    </parameter>
+    <parameter>
+      <design:ParameterDefinition>
+        <design:inOutMode>In</design:inOutMode>
+        <design:attributes>
+          <design:identifier>
+            <design:name>P_SHIFT</design:name>
+            <design:position>5</design:position>
+          </design:identifier>
+          <design:nativeDataTypeCode>12</design:nativeDataTypeCode>
+          <design:precision>0</design:precision>
+          <design:scale>0</design:scale>
+          <design:nullability>Nullable</design:nullability>
+        </design:attributes>
+        <design:inputAttributes>
+          <design:elementAttributes>
+            <design:optional>true</design:optional>
+          </design:elementAttributes>
+        </design:inputAttributes>
+      </design:ParameterDefinition>
+    </parameter>
+  </DataSetParameters>
+</model:DesignValues>]]></xml-property>
+        </oda-data-set>
+        <oda-data-set extensionID="org.eclipse.birt.report.data.oda.jdbc.SPSelectDataSet" name="CrossTab_Agent" id="1157">
+            <list-property name="parameters">
+                <structure>
+                    <property name="name">P_RECORDSET</property>
+                    <property name="nativeName">P_RECORDSET</property>
+                    <property name="dataType">string</property>
+                    <property name="nativeDataType">-10</property>
+                    <property name="position">1</property>
+                    <property name="allowNull">true</property>
+                    <property name="isOutput">true</property>
+                </structure>
+                <structure>
+                    <property name="name">P_FROM_DATE</property>
+                    <property name="paramName">P_FROM_DATE</property>
+                    <property name="nativeName">P_FROM_DATE</property>
+                    <property name="dataType">string</property>
+                    <property name="nativeDataType">12</property>
+                    <property name="position">2</property>
+                    <property name="isOptional">true</property>
+                    <property name="allowNull">true</property>
+                    <property name="isInput">true</property>
+                    <property name="isOutput">false</property>
+                </structure>
+                <structure>
+                    <property name="name">P_TO_DATE</property>
+                    <property name="paramName">P_TO_DATE</property>
+                    <property name="nativeName">P_TO_DATE</property>
+                    <property name="dataType">string</property>
+                    <property name="nativeDataType">12</property>
+                    <property name="position">3</property>
+                    <property name="isOptional">true</property>
+                    <property name="allowNull">true</property>
+                    <property name="isInput">true</property>
+                    <property name="isOutput">false</property>
+                </structure>
+                <structure>
+                    <property name="name">P_SUBREPORT_ID</property>
+                    <property name="nativeName">P_SUBREPORT_ID</property>
+                    <property name="dataType">decimal</property>
+                    <property name="nativeDataType">3</property>
+                    <property name="position">4</property>
+                    <expression name="defaultValue" type="javascript">3</expression>
+                    <property name="isOptional">true</property>
+                    <property name="allowNull">true</property>
+                    <property name="isInput">true</property>
+                    <property name="isOutput">false</property>
+                </structure>
+                <structure>
+                    <property name="name">P_SHIFT</property>
+                    <property name="paramName">P_SHIFT</property>
+                    <property name="nativeName">P_SHIFT</property>
+                    <property name="dataType">string</property>
+                    <property name="nativeDataType">12</property>
+                    <property name="position">5</property>
+                    <property name="isOptional">true</property>
+                    <property name="allowNull">true</property>
+                    <property name="isInput">true</property>
+                    <property name="isOutput">false</property>
+                </structure>
+            </list-property>
+            <structure name="cachedMetaData">
+                <list-property name="resultSet">
+                    <structure>
+                        <property name="position">1</property>
+                        <property name="name">AGENT</property>
+                        <property name="dataType">string</property>
+                    </structure>
+                    <structure>
+                        <property name="position">2</property>
+                        <property name="name">AGENT_NAME</property>
+                        <property name="dataType">string</property>
+                    </structure>
+                    <structure>
+                        <property name="position">3</property>
+                        <property name="name">E20</property>
+                        <property name="dataType">decimal</property>
+                    </structure>
+                    <structure>
+                        <property name="position">4</property>
+                        <property name="name">L20</property>
+                        <property name="dataType">decimal</property>
+                    </structure>
+                    <structure>
+                        <property name="position">5</property>
+                        <property name="name">E40</property>
+                        <property name="dataType">decimal</property>
+                    </structure>
+                    <structure>
+                        <property name="position">6</property>
+                        <property name="name">L40</property>
+                        <property name="dataType">decimal</property>
+                    </structure>
+                    <structure>
+                        <property name="position">7</property>
+                        <property name="name">A40E</property>
+                        <property name="dataType">decimal</property>
+                    </structure>
+                    <structure>
+                        <property name="position">8</property>
+                        <property name="name">A40L</property>
+                        <property name="dataType">decimal</property>
+                    </structure>
+                </list-property>
+            </structure>
+            <property name="dataSource">OracleDSVOC</property>
+            <list-property name="resultSet">
+                <structure>
+                    <property name="position">1</property>
+                    <property name="name">AGENT</property>
+                    <property name="nativeName">AGENT</property>
+                    <property name="dataType">string</property>
+                </structure>
+                <structure>
+                    <property name="position">2</property>
+                    <property name="name">AGENT_NAME</property>
+                    <property name="nativeName">AGENT_NAME</property>
+                    <property name="dataType">string</property>
+                </structure>
+                <structure>
+                    <property name="position">3</property>
+                    <property name="name">E20</property>
+                    <property name="nativeName">E20</property>
+                    <property name="dataType">decimal</property>
+                </structure>
+                <structure>
+                    <property name="position">4</property>
+                    <property name="name">L20</property>
+                    <property name="nativeName">L20</property>
+                    <property name="dataType">decimal</property>
+                </structure>
+                <structure>
+                    <property name="position">5</property>
+                    <property name="name">E40</property>
+                    <property name="nativeName">E40</property>
+                    <property name="dataType">decimal</property>
+                </structure>
+                <structure>
+                    <property name="position">6</property>
+                    <property name="name">L40</property>
+                    <property name="nativeName">L40</property>
+                    <property name="dataType">decimal</property>
+                </structure>
+                <structure>
+                    <property name="position">7</property>
+                    <property name="name">A40E</property>
+                    <property name="nativeName">A40E</property>
+                    <property name="dataType">decimal</property>
+                </structure>
+                <structure>
+                    <property name="position">8</property>
+                    <property name="name">A40L</property>
+                    <property name="nativeName">A40L</property>
+                    <property name="dataType">decimal</property>
+                </structure>
+            </list-property>
+            <xml-property name="queryText"><![CDATA[{call RPT_CN005_PROC(?,?p,?p,?p,?p)}]]></xml-property>
+            <xml-property name="designerValues"><![CDATA[<?xml version="1.0" encoding="UTF-8"?>
+<model:DesignValues xmlns:design="http://www.eclipse.org/datatools/connectivity/oda/design" xmlns:model="http://www.eclipse.org/birt/report/model/adapter/odaModel">
+  <Version>2.0</Version>
+  <DataSetParameters>
+    <parameter>
+      <design:ParameterDefinition>
+        <design:inOutMode>Out</design:inOutMode>
+        <design:attributes>
+          <design:identifier>
+            <design:name>P_RECORDSET</design:name>
+            <design:position>1</design:position>
+          </design:identifier>
+          <design:nativeDataTypeCode>-10</design:nativeDataTypeCode>
+          <design:precision>0</design:precision>
+          <design:scale>0</design:scale>
+          <design:nullability>Nullable</design:nullability>
+        </design:attributes>
+      </design:ParameterDefinition>
+    </parameter>
+    <parameter>
+      <design:ParameterDefinition>
+        <design:inOutMode>In</design:inOutMode>
+        <design:attributes>
+          <design:identifier>
+            <design:name>P_FROM_DATE</design:name>
+            <design:position>2</design:position>
+          </design:identifier>
+          <design:nativeDataTypeCode>12</design:nativeDataTypeCode>
+          <design:precision>0</design:precision>
+          <design:scale>0</design:scale>
+          <design:nullability>Nullable</design:nullability>
+        </design:attributes>
+        <design:inputAttributes>
+          <design:elementAttributes>
+            <design:optional>true</design:optional>
+          </design:elementAttributes>
+        </design:inputAttributes>
+      </design:ParameterDefinition>
+    </parameter>
+    <parameter>
+      <design:ParameterDefinition>
+        <design:inOutMode>In</design:inOutMode>
+        <design:attributes>
+          <design:identifier>
+            <design:name>P_TO_DATE</design:name>
+            <design:position>3</design:position>
+          </design:identifier>
+          <design:nativeDataTypeCode>12</design:nativeDataTypeCode>
+          <design:precision>0</design:precision>
+          <design:scale>0</design:scale>
+          <design:nullability>Nullable</design:nullability>
+        </design:attributes>
+        <design:inputAttributes>
+          <design:elementAttributes>
+            <design:optional>true</design:optional>
+          </design:elementAttributes>
+        </design:inputAttributes>
+      </design:ParameterDefinition>
+    </parameter>
+    <parameter>
+      <design:ParameterDefinition>
+        <design:inOutMode>In</design:inOutMode>
+        <design:attributes>
+          <design:identifier>
+            <design:name>P_SUBREPORT_ID</design:name>
+            <design:position>4</design:position>
+          </design:identifier>
+          <design:nativeDataTypeCode>3</design:nativeDataTypeCode>
+          <design:precision>22</design:precision>
+          <design:scale>0</design:scale>
+          <design:nullability>Nullable</design:nullability>
+        </design:attributes>
+        <design:inputAttributes>
+          <design:elementAttributes>
+            <design:optional>true</design:optional>
+          </design:elementAttributes>
+        </design:inputAttributes>
+      </design:ParameterDefinition>
+    </parameter>
+    <parameter>
+      <design:ParameterDefinition>
+        <design:inOutMode>In</design:inOutMode>
+        <design:attributes>
+          <design:identifier>
+            <design:name>P_SHIFT</design:name>
+            <design:position>5</design:position>
+          </design:identifier>
+          <design:nativeDataTypeCode>12</design:nativeDataTypeCode>
+          <design:precision>0</design:precision>
+          <design:scale>0</design:scale>
+          <design:nullability>Nullable</design:nullability>
+        </design:attributes>
+        <design:inputAttributes>
+          <design:elementAttributes>
+            <design:optional>true</design:optional>
+          </design:elementAttributes>
+        </design:inputAttributes>
+      </design:ParameterDefinition>
+    </parameter>
+  </DataSetParameters>
+</model:DesignValues>]]></xml-property>
+        </oda-data-set>
+        <oda-data-set extensionID="org.eclipse.birt.report.data.oda.jdbc.JdbcSelectDataSet" name="Dummy Data Set" id="1779">
+            <list-property name="columnHints">
+                <structure>
+                    <property name="columnName">0</property>
+                    <text-property name="displayName">0</text-property>
+                    <text-property name="heading">0</text-property>
+                </structure>
+            </list-property>
+            <structure name="cachedMetaData">
+                <list-property name="resultSet">
+                    <structure>
+                        <property name="position">1</property>
+                        <property name="name">0</property>
+                        <property name="dataType">decimal</property>
+                    </structure>
+                </list-property>
+            </structure>
+            <property name="dataSource">OracleDSVOC</property>
+            <list-property name="resultSet">
+                <structure>
+                    <property name="position">1</property>
+                    <property name="name">0</property>
+                    <property name="nativeName">0</property>
+                    <property name="dataType">decimal</property>
+                    <property name="nativeDataType">2</property>
+                </structure>
+            </list-property>
+            <xml-property name="queryText"><![CDATA[select 0 from dual
+]]></xml-property>
+            <xml-property name="designerValues"><![CDATA[<?xml version="1.0" encoding="UTF-8"?>
+<model:DesignValues xmlns:design="http://www.eclipse.org/datatools/connectivity/oda/design" xmlns:model="http://www.eclipse.org/birt/report/model/adapter/odaModel">
+  <Version>2.0</Version>
+  <design:ResultSets derivedMetaData="true">
+    <design:resultSetDefinitions>
+      <design:resultSetColumns>
+        <design:resultColumnDefinitions>
+          <design:attributes>
+            <design:identifier>
+              <design:name>0</design:name>
+              <design:position>1</design:position>
+            </design:identifier>
+            <design:nativeDataTypeCode>2</design:nativeDataTypeCode>
+            <design:precision>0</design:precision>
+            <design:scale>0</design:scale>
+            <design:nullability>Nullable</design:nullability>
+            <design:uiHints>
+              <design:displayName>0</design:displayName>
+            </design:uiHints>
+          </design:attributes>
+          <design:usageHints>
+            <design:label>0</design:label>
+            <design:formattingHints>
+              <design:displaySize>22</design:displaySize>
+            </design:formattingHints>
+          </design:usageHints>
+        </design:resultColumnDefinitions>
+      </design:resultSetColumns>
+      <design:criteria/>
+    </design:resultSetDefinitions>
+  </design:ResultSets>
+</model:DesignValues>]]></xml-property>
+        </oda-data-set>
+        <oda-data-set extensionID="org.eclipse.birt.report.data.oda.jdbc.JdbcSelectDataSet" name="Data Set" id="2786">
+            <list-property name="columnHints">
+                <structure>
+                    <property name="columnName">0</property>
+                    <text-property name="displayName">0</text-property>
+                    <text-property name="heading">0</text-property>
+                </structure>
+            </list-property>
+            <structure name="cachedMetaData">
+                <list-property name="resultSet">
+                    <structure>
+                        <property name="position">1</property>
+                        <property name="name">0</property>
+                        <property name="dataType">decimal</property>
+                    </structure>
+                </list-property>
+            </structure>
+            <property name="dataSource">OracleDSVOC</property>
+            <list-property name="resultSet">
+                <structure>
+                    <property name="position">1</property>
+                    <property name="name">0</property>
+                    <property name="nativeName">0</property>
+                    <property name="dataType">decimal</property>
+                    <property name="nativeDataType">2</property>
+                </structure>
+            </list-property>
+            <xml-property name="queryText"><![CDATA[select 0
+from dual]]></xml-property>
+            <xml-property name="designerValues"><![CDATA[<?xml version="1.0" encoding="UTF-8"?>
+<model:DesignValues xmlns:design="http://www.eclipse.org/datatools/connectivity/oda/design" xmlns:model="http://www.eclipse.org/birt/report/model/adapter/odaModel">
+  <Version>2.0</Version>
+  <design:ResultSets derivedMetaData="true">
+    <design:resultSetDefinitions>
+      <design:resultSetColumns>
+        <design:resultColumnDefinitions>
+          <design:attributes>
+            <design:identifier>
+              <design:name>0</design:name>
+              <design:position>1</design:position>
+            </design:identifier>
+            <design:nativeDataTypeCode>2</design:nativeDataTypeCode>
+            <design:precision>0</design:precision>
+            <design:scale>-127</design:scale>
+            <design:nullability>Nullable</design:nullability>
+            <design:uiHints>
+              <design:displayName>0</design:displayName>
+            </design:uiHints>
+          </design:attributes>
+          <design:usageHints>
+            <design:label>0</design:label>
+            <design:formattingHints>
+              <design:displaySize>22</design:displaySize>
+            </design:formattingHints>
+          </design:usageHints>
+        </design:resultColumnDefinitions>
+      </design:resultSetColumns>
+      <design:criteria/>
+    </design:resultSetDefinitions>
+  </design:ResultSets>
+</model:DesignValues>]]></xml-property>
+        </oda-data-set>
+    </data-sets>
+    <styles>
+        <style name="report" id="4">
+            <property name="fontFamily">sans-serif</property>
+            <property name="fontSize">10pt</property>
+        </style>
+        <style name="crosstab-cell" id="5">
+            <property name="borderBottomColor">#FFFFFF</property>
+            <property name="borderBottomStyle">none</property>
+            <property name="borderBottomWidth">1pt</property>
+            <property name="borderLeftColor">#FFFFFF</property>
+            <property name="borderLeftStyle">none</property>
+            <property name="borderLeftWidth">1pt</property>
+            <property name="borderRightColor">#FFFFFF</property>
+            <property name="borderRightStyle">none</property>
+            <property name="borderRightWidth">1pt</property>
+            <property name="borderTopColor">#FFFFFF</property>
+            <property name="borderTopStyle">none</property>
+            <property name="borderTopWidth">1pt</property>
+        </style>
+        <style name="crosstab" id="6">
+            <property name="borderBottomColor">#FFFFFF</property>
+            <property name="borderBottomStyle">none</property>
+            <property name="borderBottomWidth">1pt</property>
+            <property name="borderLeftColor">#FFFFFF</property>
+            <property name="borderLeftStyle">none</property>
+            <property name="borderLeftWidth">1pt</property>
+            <property name="borderRightColor">#FFFFFF</property>
+            <property name="borderRightStyle">none</property>
+            <property name="borderRightWidth">1pt</property>
+            <property name="borderTopColor">#FFFFFF</property>
+            <property name="borderTopStyle">none</property>
+            <property name="borderTopWidth">1pt</property>
+        </style>
+    </styles>
+    <page-setup>
+        <simple-master-page name="Simple MasterPage" id="2">
+            <property name="type">custom</property>
+            <property name="height">11in</property>
+            <property name="width">15.2in</property>
+            <property name="headerHeight">1in</property>
+            <property name="footerHeight">0.6in</property>
+            <page-header>
+                <grid id="1601">
+                    <property name="fontFamily">"Verdana"</property>
+                    <property name="fontSize">11pt</property>
+                    <property name="fontWeight">bold</property>
+                    <property name="height">0.9166666666666666in</property>
+                    <property name="width">14.302083333333334in</property>
+                    <column id="1602">
+                        <property name="width">1.03125in</property>
+                    </column>
+                    <column id="1603">
+                        <property name="width">5.53125in</property>
+                    </column>
+                    <column id="1604">
+                        <property name="width">0.20833333333333334in</property>
+                    </column>
+                    <column id="1605">
+                        <property name="width">5.15625in</property>
+                    </column>
+                    <column id="1606">
+                        <property name="width">1.1979166666666667in</property>
+                    </column>
+                    <column id="1607">
+                        <property name="width">1.375in</property>
+                    </column>
+                    <row id="1608">
+                        <cell id="1609">
+                            <property name="colSpan">1</property>
+                            <property name="rowSpan">2</property>
+                        </cell>
+                        <cell id="1610">
+                            <property name="colSpan">4</property>
+                            <property name="rowSpan">1</property>
+                            <data id="1622">
+                                <property name="fontFamily">"Verdana"</property>
+                                <property name="fontSize">12pt</property>
+                                <property name="fontWeight">bold</property>
+                                <property name="textAlign">center</property>
+                                <property name="dataSet">HEADER</property>
+                                <list-property name="boundDataColumns">
+                                    <structure>
+                                        <property name="name">COMPANY_NAME</property>
+                                        <text-property name="displayName">COMPANY_NAME</text-property>
+                                        <expression name="expression" type="javascript">dataSetRow["COMPANY_NAME"]</expression>
+                                        <property name="dataType">string</property>
+                                    </structure>
+                                </list-property>
+                                <property name="resultSetColumn">COMPANY_NAME</property>
+                            </data>
+                        </cell>
+                        <cell id="1614">
+                            <text id="806">
+                                <property name="fontSize">10pt</property>
+                                <property name="fontWeight">normal</property>
+                                <property name="paddingRight">5pt</property>
+                                <property name="textAlign">right</property>
+                                <property name="contentType">html</property>
+                                <text-property name="content"><![CDATA[<viewtime-value-of>
+pageNumber
+</viewtime-value-of>
+of
+<viewtime-value-of>
+totalPage
+</viewtime-value-of>]]></text-property>
+                            </text>
+                        </cell>
+                    </row>
+                    <row id="1615">
+                        <property name="height">0.46875in</property>
+                        <cell id="1617">
+                            <data id="1626">
+                                <property name="textAlign">right</property>
+                                <property name="dataSet">HEADER</property>
+                                <list-property name="boundDataColumns">
+                                    <structure>
+                                        <property name="name">REP_DESC</property>
+                                        <text-property name="displayName">REP_DESC</text-property>
+                                        <expression name="expression" type="javascript">dataSetRow["REP_DESC"]</expression>
+                                        <property name="dataType">string</property>
+                                    </structure>
+                                </list-property>
+                                <property name="resultSetColumn">REP_DESC</property>
+                            </data>
+                        </cell>
+                        <cell id="1618">
+                            <property name="colSpan">2</property>
+                            <property name="rowSpan">1</property>
+                            <data id="1625">
+                                <property name="paddingLeft">3pt</property>
+                                <list-property name="boundDataColumns">
+                                    <structure>
+                                        <property name="name">P_FROM_DATE</property>
+                                        <expression name="expression" type="javascript">"From   "+params["P_FROM_DATE"].value+"   To   "+params["P_TO_DATE"].value</expression>
+                                        <property name="dataType">string</property>
+                                    </structure>
+                                </list-property>
+                                <property name="resultSetColumn">P_FROM_DATE</property>
+                            </data>
+                        </cell>
+                        <cell id="1620">
+                            <data id="1623">
+                                <property name="textAlign">right</property>
+                                <list-property name="boundDataColumns">
+                                    <structure>
+                                        <property name="name">P_SHIFT</property>
+                                        <expression name="expression" type="javascript">if(params["P_SHIFT"].value==1)x="I SHIFT";&#13;
+else if(params["P_SHIFT"].value==2)x="II SHIFT";&#13;
+else if(params["P_SHIFT"].value==3)x="III SHIFT";&#13;
+else x="ALL SHIFTS";</expression>
+                                        <property name="dataType">string</property>
+                                    </structure>
+                                </list-property>
+                                <property name="resultSetColumn">P_SHIFT</property>
+                            </data>
+                        </cell>
+                        <cell id="1621">
+                            <label id="1113">
+                                <property name="fontSize">11pt</property>
+                                <property name="fontWeight">bold</property>
+                                <property name="textAlign">right</property>
+                                <text-property name="text">QT/CCO/RAD</text-property>
+                            </label>
+                        </cell>
+                    </row>
+                </grid>
+            </page-header>
+            <page-footer>
+                <grid id="1553">
+                    <column id="1554"/>
+                    <row id="1555">
+                        <cell id="1556">
+                            <label id="1557"/>
+                        </cell>
+                    </row>
+                    <row id="1558">
+                        <cell id="1559">
+                            <text-data id="1560">
+                                <expression name="valueExpr">Formatter.format(BirtDateTime.now(),'dd-MMM-YYYY HH:mm')</expression>
+                                <property name="contentType">html</property>
+                            </text-data>
+                        </cell>
+                    </row>
+                </grid>
+            </page-footer>
+        </simple-master-page>
+    </page-setup>
+    <body>
+        <table id="2534">
+            <property name="fontFamily">"Verdana"</property>
+            <property name="fontSize">8pt</property>
+            <property name="width">14.645833333333334in</property>
+            <property name="dataSet">Data Set</property>
+            <list-property name="boundDataColumns">
+                <structure>
+                    <property name="name">0</property>
+                    <text-property name="displayName">0</text-property>
+                    <expression name="expression" type="javascript">dataSetRow["0"]</expression>
+                    <property name="dataType">decimal</property>
+                </structure>
+            </list-property>
+            <column id="2547">
+                <property name="width">0.2604166666666667in</property>
+            </column>
+            <column id="2548">
+                <property name="width">14.104166666666666in</property>
+            </column>
+            <column id="2549">
+                <property name="width">0.28125in</property>
+            </column>
+            <header>
+                <row id="2535">
+                    <cell id="2536"/>
+                    <cell id="2537"/>
+                    <cell id="2538"/>
+                </row>
+            </header>
+            <detail>
+                <row id="2539">
+                    <property name="pageBreakAfter">always</property>
+                    <cell id="2540">
+                        <property name="colSpan">3</property>
+                        <property name="rowSpan">1</property>
+                        <table id="2558">
+                            <property name="width">14.614583333333334in</property>
+                            <property name="dataSet">Table</property>
+                            <list-property name="boundDataColumns">
+                                <structure>
+                                    <property name="name">CHIT_NO</property>
+                                    <text-property name="displayName">CHIT_NO</text-property>
+                                    <expression name="expression" type="javascript">dataSetRow["CHIT_NO"]</expression>
+                                    <property name="dataType">string</property>
+                                </structure>
+                                <structure>
+                                    <property name="name">CONTAINER</property>
+                                    <text-property name="displayName">CONTAINER</text-property>
+                                    <expression name="expression" type="javascript">dataSetRow["CONTAINER"]</expression>
+                                    <property name="dataType">string</property>
+                                </structure>
+                                <structure>
+                                    <property name="name">TYPE</property>
+                                    <text-property name="displayName">TYPE</text-property>
+                                    <expression name="expression" type="javascript">dataSetRow["TYPE"]</expression>
+                                    <property name="dataType">string</property>
+                                </structure>
+                                <structure>
+                                    <property name="name">AGENT</property>
+                                    <text-property name="displayName">AGENT</text-property>
+                                    <expression name="expression" type="javascript">dataSetRow["AGENT"]</expression>
+                                    <property name="dataType">string</property>
+                                </structure>
+                                <structure>
+                                    <property name="name">LINER</property>
+                                    <text-property name="displayName">LINER</text-property>
+                                    <expression name="expression" type="javascript">dataSetRow["LINER"]</expression>
+                                    <property name="dataType">string</property>
+                                </structure>
+                                <structure>
+                                    <property name="name">CARGO</property>
+                                    <text-property name="displayName">CARGO</text-property>
+                                    <expression name="expression" type="javascript">dataSetRow["CARGO"]</expression>
+                                    <property name="dataType">string</property>
+                                </structure>
+                                <structure>
+                                    <property name="name">VEHICLE_NO</property>
+                                    <text-property name="displayName">VEHICLE_NO</text-property>
+                                    <expression name="expression" type="javascript">dataSetRow["VEHICLE_NO"]</expression>
+                                    <property name="dataType">string</property>
+                                </structure>
+                                <structure>
+                                    <property name="name">QUANTITY</property>
+                                    <text-property name="displayName">QUANTITY</text-property>
+                                    <expression name="expression" type="javascript">dataSetRow["QUANTITY"]</expression>
+                                    <property name="dataType">decimal</property>
+                                </structure>
+                                <structure>
+                                    <property name="name">PACKAGES</property>
+                                    <text-property name="displayName">PACKAGES</text-property>
+                                    <expression name="expression" type="javascript">dataSetRow["PACKAGES"]</expression>
+                                    <property name="dataType">string</property>
+                                </structure>
+                                <structure>
+                                    <property name="name">DESTINATION</property>
+                                    <text-property name="displayName">DESTINATION</text-property>
+                                    <expression name="expression" type="javascript">dataSetRow["DESTINATION"]</expression>
+                                    <property name="dataType">string</property>
+                                </structure>
+                                <structure>
+                                    <property name="name">GATE_IN_DATE_TIME</property>
+                                    <text-property name="displayName">GATE_IN_DATE_TIME</text-property>
+                                    <expression name="expression" type="javascript">dataSetRow["GATE_IN_DATE_TIME"]</expression>
+                                    <property name="dataType">date-time</property>
+                                </structure>
+                                <structure>
+                                    <property name="name">SHIFT_NO</property>
+                                    <text-property name="displayName">SHIFT_NO</text-property>
+                                    <expression name="expression" type="javascript">dataSetRow["SHIFT_NO"]</expression>
+                                    <property name="dataType">decimal</property>
+                                </structure>
+                            </list-property>
+                            <column id="2644">
+                                <property name="width">0.3854166666666667in</property>
+                            </column>
+                            <column id="2622">
+                                <property name="width">0.875in</property>
+                            </column>
+                            <column id="2623">
+                                <property name="width">0.9270833333333334in</property>
+                            </column>
+                            <column id="2624">
+                                <property name="width">0.5in</property>
+                            </column>
+                            <column id="2625">
+                                <property name="width">2.4375in</property>
+                            </column>
+                            <column id="2626">
+                                <property name="width">2.5729166666666665in</property>
+                            </column>
+                            <column id="2627">
+                                <property name="width">1.7708333333333333in</property>
+                            </column>
+                            <column id="2628">
+                                <property name="width">0.90625in</property>
+                            </column>
+                            <column id="2629">
+                                <property name="width">0.4166666666666667in</property>
+                            </column>
+                            <column id="2630">
+                                <property name="width">0.3854166666666667in</property>
+                            </column>
+                            <column id="2631">
+                                <property name="width">2.0729166666666665in</property>
+                            </column>
+                            <column id="2632">
+                                <property name="width">1.3645833333333333in</property>
+                            </column>
+                            <header>
+                                <row id="2559">
+                                    <property name="fontWeight">bold</property>
+                                    <cell id="2641">
+                                        <property name="borderBottomColor">#000000</property>
+                                        <property name="borderBottomStyle">solid</property>
+                                        <property name="borderBottomWidth">thin</property>
+                                        <property name="borderLeftColor">#000000</property>
+                                        <property name="borderLeftStyle">solid</property>
+                                        <property name="borderLeftWidth">thin</property>
+                                        <property name="borderTopColor">#000000</property>
+                                        <property name="borderTopStyle">solid</property>
+                                        <property name="borderTopWidth">thin</property>
+                                        <label id="2645">
+                                            <text-property name="text">Sl. No</text-property>
+                                        </label>
+                                    </cell>
+                                    <cell id="2560">
+                                        <property name="borderBottomColor">#000000</property>
+                                        <property name="borderBottomStyle">solid</property>
+                                        <property name="borderBottomWidth">thin</property>
+                                        <property name="borderTopColor">#000000</property>
+                                        <property name="borderTopStyle">solid</property>
+                                        <property name="borderTopWidth">thin</property>
+                                        <label id="2561">
+                                            <text-property name="text">Chit No</text-property>
+                                        </label>
+                                    </cell>
+                                    <cell id="2562">
+                                        <property name="borderBottomColor">#000000</property>
+                                        <property name="borderBottomStyle">solid</property>
+                                        <property name="borderBottomWidth">thin</property>
+                                        <property name="borderTopColor">#000000</property>
+                                        <property name="borderTopStyle">solid</property>
+                                        <property name="borderTopWidth">thin</property>
+                                        <label id="2563">
+                                            <text-property name="text">Container</text-property>
+                                        </label>
+                                    </cell>
+                                    <cell id="2564">
+                                        <property name="borderBottomColor">#000000</property>
+                                        <property name="borderBottomStyle">solid</property>
+                                        <property name="borderBottomWidth">thin</property>
+                                        <property name="borderTopColor">#000000</property>
+                                        <property name="borderTopStyle">solid</property>
+                                        <property name="borderTopWidth">thin</property>
+                                        <label id="2565">
+                                            <text-property name="text">Type</text-property>
+                                        </label>
+                                    </cell>
+                                    <cell id="2566">
+                                        <property name="borderBottomColor">#000000</property>
+                                        <property name="borderBottomStyle">solid</property>
+                                        <property name="borderBottomWidth">thin</property>
+                                        <property name="borderTopColor">#000000</property>
+                                        <property name="borderTopStyle">solid</property>
+                                        <property name="borderTopWidth">thin</property>
+                                        <label id="2567">
+                                            <property name="textAlign">left</property>
+                                            <text-property name="text">Agent</text-property>
+                                        </label>
+                                    </cell>
+                                    <cell id="2568">
+                                        <property name="borderBottomColor">#000000</property>
+                                        <property name="borderBottomStyle">solid</property>
+                                        <property name="borderBottomWidth">thin</property>
+                                        <property name="borderTopColor">#000000</property>
+                                        <property name="borderTopStyle">solid</property>
+                                        <property name="borderTopWidth">thin</property>
+                                        <label id="2569">
+                                            <property name="textAlign">left</property>
+                                            <text-property name="text">Line</text-property>
+                                        </label>
+                                    </cell>
+                                    <cell id="2570">
+                                        <property name="borderBottomColor">#000000</property>
+                                        <property name="borderBottomStyle">solid</property>
+                                        <property name="borderBottomWidth">thin</property>
+                                        <property name="borderTopColor">#000000</property>
+                                        <property name="borderTopStyle">solid</property>
+                                        <property name="borderTopWidth">thin</property>
+                                        <label id="2571">
+                                            <property name="textAlign">left</property>
+                                            <text-property name="text">Cargo</text-property>
+                                        </label>
+                                    </cell>
+                                    <cell id="2572">
+                                        <property name="borderBottomColor">#000000</property>
+                                        <property name="borderBottomStyle">solid</property>
+                                        <property name="borderBottomWidth">thin</property>
+                                        <property name="borderTopColor">#000000</property>
+                                        <property name="borderTopStyle">solid</property>
+                                        <property name="borderTopWidth">thin</property>
+                                        <label id="2573">
+                                            <property name="textAlign">left</property>
+                                            <text-property name="text">Vehicle No</text-property>
+                                        </label>
+                                    </cell>
+                                    <cell id="2574">
+                                        <property name="borderBottomColor">#000000</property>
+                                        <property name="borderBottomStyle">solid</property>
+                                        <property name="borderBottomWidth">thin</property>
+                                        <property name="borderTopColor">#000000</property>
+                                        <property name="borderTopStyle">solid</property>
+                                        <property name="borderTopWidth">thin</property>
+                                        <label id="2575">
+                                            <text-property name="text">Qty (MT)</text-property>
+                                        </label>
+                                    </cell>
+                                    <cell id="2576">
+                                        <property name="borderBottomColor">#000000</property>
+                                        <property name="borderBottomStyle">solid</property>
+                                        <property name="borderBottomWidth">thin</property>
+                                        <property name="borderTopColor">#000000</property>
+                                        <property name="borderTopStyle">solid</property>
+                                        <property name="borderTopWidth">thin</property>
+                                        <label id="2577">
+                                            <text-property name="text">Pkgs</text-property>
+                                        </label>
+                                    </cell>
+                                    <cell id="2578">
+                                        <property name="borderBottomColor">#000000</property>
+                                        <property name="borderBottomStyle">solid</property>
+                                        <property name="borderBottomWidth">thin</property>
+                                        <property name="borderTopColor">#000000</property>
+                                        <property name="borderTopStyle">solid</property>
+                                        <property name="borderTopWidth">thin</property>
+                                        <label id="2579">
+                                            <property name="textAlign">left</property>
+                                            <text-property name="text">Destination</text-property>
+                                        </label>
+                                    </cell>
+                                    <cell id="2580">
+                                        <property name="borderBottomColor">#000000</property>
+                                        <property name="borderBottomStyle">solid</property>
+                                        <property name="borderBottomWidth">thin</property>
+                                        <property name="borderRightColor">#000000</property>
+                                        <property name="borderRightStyle">solid</property>
+                                        <property name="borderRightWidth">thin</property>
+                                        <property name="borderTopColor">#000000</property>
+                                        <property name="borderTopStyle">solid</property>
+                                        <property name="borderTopWidth">thin</property>
+                                        <label id="2581">
+                                            <text-property name="text">Date</text-property>
+                                        </label>
+                                    </cell>
+                                </row>
+                            </header>
+                            <detail>
+                                <row id="2584">
+                                    <cell id="2642">
+                                        <property name="borderLeftColor">#000000</property>
+                                        <property name="borderLeftStyle">solid</property>
+                                        <property name="borderLeftWidth">thin</property>
+                                        <text-data id="2788">
+                                            <property name="paddingRight">5pt</property>
+                                            <property name="textAlign">right</property>
+                                            <expression name="valueExpr">row.__rownum+1</expression>
+                                            <property name="contentType">html</property>
+                                        </text-data>
+                                    </cell>
+                                    <cell id="2585">
+                                        <data id="2586">
+                                            <property name="textAlign">center</property>
+                                            <property name="resultSetColumn">CHIT_NO</property>
+                                        </data>
+                                    </cell>
+                                    <cell id="2587">
+                                        <data id="2588">
+                                            <property name="textAlign">left</property>
+                                            <property name="resultSetColumn">CONTAINER</property>
+                                        </data>
+                                    </cell>
+                                    <cell id="2589">
+                                        <data id="2590">
+                                            <property name="textAlign">center</property>
+                                            <property name="resultSetColumn">TYPE</property>
+                                        </data>
+                                    </cell>
+                                    <cell id="2591">
+                                        <data id="2592">
+                                            <property name="textAlign">left</property>
+                                            <property name="resultSetColumn">AGENT</property>
+                                        </data>
+                                    </cell>
+                                    <cell id="2593">
+                                        <data id="2594">
+                                            <property name="resultSetColumn">LINER</property>
+                                        </data>
+                                    </cell>
+                                    <cell id="2595">
+                                        <data id="2596">
+                                            <property name="textAlign">left</property>
+                                            <property name="resultSetColumn">CARGO</property>
+                                        </data>
+                                    </cell>
+                                    <cell id="2597">
+                                        <data id="2598">
+                                            <property name="textAlign">left</property>
+                                            <property name="resultSetColumn">VEHICLE_NO</property>
+                                        </data>
+                                    </cell>
+                                    <cell id="2599">
+                                        <data id="2600">
+                                            <property name="paddingRight">5pt</property>
+                                            <property name="textAlign">right</property>
+                                            <property name="resultSetColumn">QUANTITY</property>
+                                        </data>
+                                    </cell>
+                                    <cell id="2601">
+                                        <data id="2602">
+                                            <property name="paddingRight">3pt</property>
+                                            <property name="textAlign">right</property>
+                                            <property name="resultSetColumn">PACKAGES</property>
+                                        </data>
+                                    </cell>
+                                    <cell id="2603">
+                                        <data id="2604">
+                                            <property name="textAlign">left</property>
+                                            <property name="resultSetColumn">DESTINATION</property>
+                                        </data>
+                                    </cell>
+                                    <cell id="2605">
+                                        <property name="borderRightColor">#000000</property>
+                                        <property name="borderRightStyle">solid</property>
+                                        <property name="borderRightWidth">thin</property>
+                                        <data id="2606">
+                                            <structure name="dateTimeFormat">
+                                                <property name="category">Custom</property>
+                                                <property name="pattern">dd/MM/yyyy HH:mm</property>
+                                            </structure>
+                                            <property name="textAlign">center</property>
+                                            <property name="resultSetColumn">GATE_IN_DATE_TIME</property>
+                                        </data>
+                                    </cell>
+                                </row>
+                            </detail>
+                            <footer>
+                                <row id="2609">
+                                    <cell id="2643">
+                                        <property name="borderTopColor">#000000</property>
+                                        <property name="borderTopStyle">solid</property>
+                                        <property name="borderTopWidth">thin</property>
+                                    </cell>
+                                    <cell id="2610">
+                                        <property name="borderTopColor">#000000</property>
+                                        <property name="borderTopStyle">solid</property>
+                                        <property name="borderTopWidth">thin</property>
+                                    </cell>
+                                    <cell id="2611">
+                                        <property name="borderTopColor">#000000</property>
+                                        <property name="borderTopStyle">solid</property>
+                                        <property name="borderTopWidth">thin</property>
+                                    </cell>
+                                    <cell id="2612">
+                                        <property name="borderTopColor">#000000</property>
+                                        <property name="borderTopStyle">solid</property>
+                                        <property name="borderTopWidth">thin</property>
+                                    </cell>
+                                    <cell id="2613">
+                                        <property name="borderTopColor">#000000</property>
+                                        <property name="borderTopStyle">solid</property>
+                                        <property name="borderTopWidth">thin</property>
+                                    </cell>
+                                    <cell id="2614">
+                                        <property name="borderTopColor">#000000</property>
+                                        <property name="borderTopStyle">solid</property>
+                                        <property name="borderTopWidth">thin</property>
+                                    </cell>
+                                    <cell id="2615">
+                                        <property name="borderTopColor">#000000</property>
+                                        <property name="borderTopStyle">solid</property>
+                                        <property name="borderTopWidth">thin</property>
+                                    </cell>
+                                    <cell id="2616">
+                                        <property name="borderTopColor">#000000</property>
+                                        <property name="borderTopStyle">solid</property>
+                                        <property name="borderTopWidth">thin</property>
+                                    </cell>
+                                    <cell id="2617">
+                                        <property name="borderTopColor">#000000</property>
+                                        <property name="borderTopStyle">solid</property>
+                                        <property name="borderTopWidth">thin</property>
+                                    </cell>
+                                    <cell id="2618">
+                                        <property name="borderTopColor">#000000</property>
+                                        <property name="borderTopStyle">solid</property>
+                                        <property name="borderTopWidth">thin</property>
+                                    </cell>
+                                    <cell id="2619">
+                                        <property name="borderTopColor">#000000</property>
+                                        <property name="borderTopStyle">solid</property>
+                                        <property name="borderTopWidth">thin</property>
+                                    </cell>
+                                    <cell id="2620">
+                                        <property name="borderTopColor">#000000</property>
+                                        <property name="borderTopStyle">solid</property>
+                                        <property name="borderTopWidth">thin</property>
+                                    </cell>
+                                </row>
+                            </footer>
+                        </table>
+                    </cell>
+                </row>
+                <row id="2550">
+                    <property name="pageBreakAfter">always</property>
+                    <cell id="2551"/>
+                    <cell id="2552">
+                        <table id="2647">
+                            <property name="fontSize">10pt</property>
+                            <property name="width">14.020833333333334in</property>
+                            <property name="dataSet">CrossTab_Line</property>
+                            <list-property name="boundDataColumns">
+                                <structure>
+                                    <property name="name">LINER</property>
+                                    <text-property name="displayName">LINER</text-property>
+                                    <expression name="expression" type="javascript">dataSetRow["LINER"]</expression>
+                                    <property name="dataType">string</property>
+                                </structure>
+                                <structure>
+                                    <property name="name">LINE_NAME</property>
+                                    <text-property name="displayName">LINE_NAME</text-property>
+                                    <expression name="expression" type="javascript">dataSetRow["LINE_NAME"]</expression>
+                                    <property name="dataType">string</property>
+                                </structure>
+                                <structure>
+                                    <property name="name">E20</property>
+                                    <text-property name="displayName">E20</text-property>
+                                    <expression name="expression" type="javascript">dataSetRow["E20"]</expression>
+                                    <property name="dataType">decimal</property>
+                                </structure>
+                                <structure>
+                                    <property name="name">L20</property>
+                                    <text-property name="displayName">L20</text-property>
+                                    <expression name="expression" type="javascript">dataSetRow["L20"]</expression>
+                                    <property name="dataType">decimal</property>
+                                </structure>
+                                <structure>
+                                    <property name="name">E40</property>
+                                    <text-property name="displayName">E40</text-property>
+                                    <expression name="expression" type="javascript">dataSetRow["E40"]</expression>
+                                    <property name="dataType">decimal</property>
+                                </structure>
+                                <structure>
+                                    <property name="name">L40</property>
+                                    <text-property name="displayName">L40</text-property>
+                                    <expression name="expression" type="javascript">dataSetRow["L40"]</expression>
+                                    <property name="dataType">decimal</property>
+                                </structure>
+                                <structure>
+                                    <property name="name">Column Binding</property>
+                                    <expression name="expression" type="javascript">dataSetRow["E20"]+dataSetRow["L20"]+dataSetRow["E40"]+dataSetRow["L40"]+dataSetRow["A40E"]+dataSetRow["A40L"]</expression>
+                                    <property name="dataType">float</property>
+                                </structure>
+                                <structure>
+                                    <property name="name">TOT_TUES</property>
+                                    <expression name="expression" type="javascript">1*dataSetRow["E20"]+1*dataSetRow["L20"]+2*dataSetRow["E40"]+2*dataSetRow["L40"]+2*dataSetRow["A40E"]+2*dataSetRow["A40L"]</expression>
+                                    <property name="dataType">float</property>
+                                </structure>
+                                <structure>
+                                    <property name="name">sum_clbnd</property>
+                                    <property name="dataType">float</property>
+                                    <property name="aggregateFunction">SUM</property>
+                                    <list-property name="arguments">
+                                        <structure>
+                                            <property name="name">Expression</property>
+                                            <expression name="value" type="javascript">row["Column Binding"]</expression>
+                                        </structure>
+                                    </list-property>
+                                </structure>
+                                <structure>
+                                    <property name="name">sum_tues</property>
+                                    <property name="dataType">float</property>
+                                    <property name="aggregateFunction">SUM</property>
+                                    <list-property name="arguments">
+                                        <structure>
+                                            <property name="name">Expression</property>
+                                            <expression name="value" type="javascript">row["TOT_TUES"]</expression>
+                                        </structure>
+                                    </list-property>
+                                </structure>
+                                <structure>
+                                    <property name="name">tot_20E</property>
+                                    <property name="dataType">float</property>
+                                    <property name="aggregateFunction">SUM</property>
+                                    <list-property name="arguments">
+                                        <structure>
+                                            <property name="name">Expression</property>
+                                            <expression name="value" type="javascript">row["E20"]</expression>
+                                        </structure>
+                                    </list-property>
+                                </structure>
+                                <structure>
+                                    <property name="name">tot_L20</property>
+                                    <property name="dataType">float</property>
+                                    <property name="aggregateFunction">SUM</property>
+                                    <list-property name="arguments">
+                                        <structure>
+                                            <property name="name">Expression</property>
+                                            <expression name="value" type="javascript">row["L20"]</expression>
+                                        </structure>
+                                    </list-property>
+                                </structure>
+                                <structure>
+                                    <property name="name">tot_40E</property>
+                                    <property name="dataType">float</property>
+                                    <property name="aggregateFunction">SUM</property>
+                                    <list-property name="arguments">
+                                        <structure>
+                                            <property name="name">Expression</property>
+                                            <expression name="value" type="javascript">row["E40"]</expression>
+                                        </structure>
+                                    </list-property>
+                                </structure>
+                                <structure>
+                                    <property name="name">tot_L40</property>
+                                    <property name="dataType">float</property>
+                                    <property name="aggregateFunction">SUM</property>
+                                    <list-property name="arguments">
+                                        <structure>
+                                            <property name="name">Expression</property>
+                                            <expression name="value" type="javascript">row["L40"]</expression>
+                                        </structure>
+                                    </list-property>
+                                </structure>
+                                <structure>
+                                    <property name="name">A40E</property>
+                                    <text-property name="displayName">A40E</text-property>
+                                    <expression name="expression" type="javascript">dataSetRow["A40E"]</expression>
+                                    <property name="dataType">decimal</property>
+                                </structure>
+                                <structure>
+                                    <property name="name">A40L</property>
+                                    <text-property name="displayName">A40L</text-property>
+                                    <expression name="expression" type="javascript">dataSetRow["A40L"]</expression>
+                                    <property name="dataType">decimal</property>
+                                </structure>
+                                <structure>
+                                    <property name="name">tot_a40e</property>
+                                    <property name="dataType">float</property>
+                                    <property name="aggregateFunction">SUM</property>
+                                    <list-property name="arguments">
+                                        <structure>
+                                            <property name="name">Expression</property>
+                                            <expression name="value" type="javascript">row["A40E"]</expression>
+                                        </structure>
+                                    </list-property>
+                                </structure>
+                                <structure>
+                                    <property name="name">tot_a40L</property>
+                                    <property name="dataType">float</property>
+                                    <property name="aggregateFunction">SUM</property>
+                                    <list-property name="arguments">
+                                        <structure>
+                                            <property name="name">Expression</property>
+                                            <expression name="value" type="javascript">row["A40L"]</expression>
+                                        </structure>
+                                    </list-property>
+                                </structure>
+                            </list-property>
+                            <column id="2681">
+                                <property name="width">0.9375in</property>
+                            </column>
+                            <column id="2682">
+                                <property name="width">3.21875in</property>
+                            </column>
+                            <column id="2683">
+                                <property name="width">0.96875in</property>
+                            </column>
+                            <column id="2684">
+                                <property name="width">1.0625in</property>
+                            </column>
+                            <column id="2685">
+                                <property name="width">1.0833333333333333in</property>
+                            </column>
+                            <column id="2686">
+                                <property name="width">1.3125in</property>
+                            </column>
+                            <column id="2814">
+                                <property name="width">1.4166666666666667in</property>
+                            </column>
+                            <column id="2809">
+                                <property name="width">1.3020833333333333in</property>
+                            </column>
+                            <column id="2690">
+                                <property name="width">1.4270833333333333in</property>
+                            </column>
+                            <column id="2694">
+                                <property name="width">1.2916666666666667in</property>
+                            </column>
+                            <header>
+                                <row id="2697">
+                                    <property name="height">0.34375in</property>
+                                    <property name="fontSize">10pt</property>
+                                    <property name="fontWeight">bold</property>
+                                    <cell id="2698">
+                                        <property name="colSpan">2</property>
+                                        <property name="rowSpan">1</property>
+                                        <label id="2706">
+                                            <property name="textUnderline">underline</property>
+                                            <property name="textAlign">left</property>
+                                            <text-property name="text">LINER WISE SUMMARY</text-property>
+                                        </label>
+                                    </cell>
+                                    <cell id="2700"/>
+                                    <cell id="2701"/>
+                                    <cell id="2702"/>
+                                    <cell id="2703"/>
+                                    <cell id="2810"/>
+                                    <cell id="2805"/>
+                                    <cell id="2704"/>
+                                    <cell id="2705"/>
+                                </row>
+                                <row id="2648">
+                                    <property name="fontSize">10pt</property>
+                                    <property name="fontWeight">bold</property>
+                                    <cell id="2649">
+                                        <property name="borderBottomColor">#000000</property>
+                                        <property name="borderBottomStyle">solid</property>
+                                        <property name="borderBottomWidth">thin</property>
+                                        <property name="borderLeftColor">#000000</property>
+                                        <property name="borderLeftStyle">solid</property>
+                                        <property name="borderLeftWidth">thin</property>
+                                        <property name="borderTopColor">#000000</property>
+                                        <property name="borderTopStyle">solid</property>
+                                        <property name="borderTopWidth">thin</property>
+                                        <label id="2650">
+                                            <property name="paddingLeft">3pt</property>
+                                            <property name="textAlign">left</property>
+                                            <text-property name="text">Liner</text-property>
+                                        </label>
+                                    </cell>
+                                    <cell id="2651">
+                                        <property name="borderBottomColor">#000000</property>
+                                        <property name="borderBottomStyle">solid</property>
+                                        <property name="borderBottomWidth">thin</property>
+                                        <property name="borderTopColor">#000000</property>
+                                        <property name="borderTopStyle">solid</property>
+                                        <property name="borderTopWidth">thin</property>
+                                        <label id="2652">
+                                            <property name="textAlign">left</property>
+                                            <text-property name="text">Line Name</text-property>
+                                        </label>
+                                    </cell>
+                                    <cell id="2653">
+                                        <property name="borderBottomColor">#000000</property>
+                                        <property name="borderBottomStyle">solid</property>
+                                        <property name="borderBottomWidth">thin</property>
+                                        <property name="borderTopColor">#000000</property>
+                                        <property name="borderTopStyle">solid</property>
+                                        <property name="borderTopWidth">thin</property>
+                                        <label id="2654">
+                                            <text-property name="text">20 Empty</text-property>
+                                        </label>
+                                    </cell>
+                                    <cell id="2655">
+                                        <property name="borderBottomColor">#000000</property>
+                                        <property name="borderBottomStyle">solid</property>
+                                        <property name="borderBottomWidth">thin</property>
+                                        <property name="borderTopColor">#000000</property>
+                                        <property name="borderTopStyle">solid</property>
+                                        <property name="borderTopWidth">thin</property>
+                                        <label id="2656">
+                                            <text-property name="text">20 Load</text-property>
+                                        </label>
+                                    </cell>
+                                    <cell id="2657">
+                                        <property name="borderBottomColor">#000000</property>
+                                        <property name="borderBottomStyle">solid</property>
+                                        <property name="borderBottomWidth">thin</property>
+                                        <property name="borderTopColor">#000000</property>
+                                        <property name="borderTopStyle">solid</property>
+                                        <property name="borderTopWidth">thin</property>
+                                        <label id="2658">
+                                            <text-property name="text">40 Empty</text-property>
+                                        </label>
+                                    </cell>
+                                    <cell id="2659">
+                                        <property name="borderBottomColor">#000000</property>
+                                        <property name="borderBottomStyle">solid</property>
+                                        <property name="borderBottomWidth">thin</property>
+                                        <property name="borderTopColor">#000000</property>
+                                        <property name="borderTopStyle">solid</property>
+                                        <property name="borderTopWidth">thin</property>
+                                        <label id="2660">
+                                            <text-property name="text">40 Load</text-property>
+                                        </label>
+                                    </cell>
+                                    <cell id="2811">
+                                        <property name="borderBottomColor">#000000</property>
+                                        <property name="borderBottomStyle">solid</property>
+                                        <property name="borderBottomWidth">thin</property>
+                                        <property name="borderTopColor">#000000</property>
+                                        <property name="borderTopStyle">solid</property>
+                                        <property name="borderTopWidth">thin</property>
+                                        <label id="2825">
+                                            <text-property name="text">Above 40 Empty</text-property>
+                                        </label>
+                                    </cell>
+                                    <cell id="2806">
+                                        <property name="borderBottomColor">#000000</property>
+                                        <property name="borderBottomStyle">solid</property>
+                                        <property name="borderBottomWidth">thin</property>
+                                        <property name="borderTopColor">#000000</property>
+                                        <property name="borderTopStyle">solid</property>
+                                        <property name="borderTopWidth">thin</property>
+                                        <label id="2826">
+                                            <text-property name="text">Above 40 Load</text-property>
+                                        </label>
+                                    </cell>
+                                    <cell id="2687">
+                                        <property name="borderBottomColor">#000000</property>
+                                        <property name="borderBottomStyle">solid</property>
+                                        <property name="borderBottomWidth">thin</property>
+                                        <property name="borderTopColor">#000000</property>
+                                        <property name="borderTopStyle">solid</property>
+                                        <property name="borderTopWidth">thin</property>
+                                        <label id="2695">
+                                            <text-property name="text">Total</text-property>
+                                        </label>
+                                    </cell>
+                                    <cell id="2691">
+                                        <property name="borderBottomColor">#000000</property>
+                                        <property name="borderBottomStyle">solid</property>
+                                        <property name="borderBottomWidth">thin</property>
+                                        <property name="borderRightColor">#000000</property>
+                                        <property name="borderRightStyle">solid</property>
+                                        <property name="borderRightWidth">thin</property>
+                                        <property name="borderTopColor">#000000</property>
+                                        <property name="borderTopStyle">solid</property>
+                                        <property name="borderTopWidth">thin</property>
+                                        <label id="2696">
+                                            <text-property name="text">Tues</text-property>
+                                        </label>
+                                    </cell>
+                                </row>
+                            </header>
+                            <detail>
+                                <row id="2661">
+                                    <cell id="2662">
+                                        <property name="borderLeftColor">#000000</property>
+                                        <property name="borderLeftStyle">solid</property>
+                                        <property name="borderLeftWidth">thin</property>
+                                        <data id="2663">
+                                            <property name="paddingLeft">3pt</property>
+                                            <property name="paddingRight">1pt</property>
+                                            <property name="textAlign">left</property>
+                                            <property name="resultSetColumn">LINER</property>
+                                        </data>
+                                    </cell>
+                                    <cell id="2664">
+                                        <data id="2665">
+                                            <property name="textAlign">left</property>
+                                            <property name="resultSetColumn">LINE_NAME</property>
+                                        </data>
+                                    </cell>
+                                    <cell id="2666">
+                                        <data id="2667">
+                                            <property name="paddingRight">30pt</property>
+                                            <property name="textAlign">right</property>
+                                            <property name="resultSetColumn">E20</property>
+                                        </data>
+                                    </cell>
+                                    <cell id="2668">
+                                        <data id="2669">
+                                            <property name="paddingRight">30pt</property>
+                                            <property name="textAlign">right</property>
+                                            <property name="resultSetColumn">L20</property>
+                                        </data>
+                                    </cell>
+                                    <cell id="2670">
+                                        <data id="2671">
+                                            <property name="paddingRight">30pt</property>
+                                            <property name="textAlign">right</property>
+                                            <property name="resultSetColumn">E40</property>
+                                        </data>
+                                    </cell>
+                                    <cell id="2672">
+                                        <data id="2673">
+                                            <property name="paddingRight">35pt</property>
+                                            <property name="textAlign">right</property>
+                                            <property name="resultSetColumn">L40</property>
+                                        </data>
+                                    </cell>
+                                    <cell id="2812">
+                                        <data id="2836">
+                                            <property name="paddingRight">30pt</property>
+                                            <property name="textAlign">right</property>
+                                            <property name="resultSetColumn">A40E</property>
+                                        </data>
+                                    </cell>
+                                    <cell id="2807">
+                                        <data id="2838">
+                                            <property name="paddingRight">30pt</property>
+                                            <property name="textAlign">right</property>
+                                            <property name="resultSetColumn">A40L</property>
+                                        </data>
+                                    </cell>
+                                    <cell id="2688">
+                                        <data id="2707">
+                                            <property name="paddingRight">40pt</property>
+                                            <property name="textAlign">right</property>
+                                            <property name="resultSetColumn">Column Binding</property>
+                                        </data>
+                                    </cell>
+                                    <cell id="2692">
+                                        <property name="borderRightColor">#000000</property>
+                                        <property name="borderRightStyle">solid</property>
+                                        <property name="borderRightWidth">thin</property>
+                                        <data id="2708">
+                                            <property name="paddingRight">40pt</property>
+                                            <property name="textAlign">right</property>
+                                            <property name="resultSetColumn">TOT_TUES</property>
+                                        </data>
+                                    </cell>
+                                </row>
+                            </detail>
+                            <footer>
+                                <row id="2674">
+                                    <property name="fontWeight">bold</property>
+                                    <cell id="2675">
+                                        <property name="borderBottomColor">#000000</property>
+                                        <property name="borderBottomStyle">solid</property>
+                                        <property name="borderBottomWidth">thin</property>
+                                        <property name="borderLeftColor">#000000</property>
+                                        <property name="borderLeftStyle">solid</property>
+                                        <property name="borderLeftWidth">thin</property>
+                                        <property name="borderTopColor">#000000</property>
+                                        <property name="borderTopStyle">solid</property>
+                                        <property name="borderTopWidth">thin</property>
+                                    </cell>
+                                    <cell id="2676">
+                                        <property name="borderBottomColor">#000000</property>
+                                        <property name="borderBottomStyle">solid</property>
+                                        <property name="borderBottomWidth">thin</property>
+                                        <property name="borderTopColor">#000000</property>
+                                        <property name="borderTopStyle">solid</property>
+                                        <property name="borderTopWidth">thin</property>
+                                        <label id="2711">
+                                            <property name="fontWeight">bold</property>
+                                            <property name="textAlign">center</property>
+                                            <text-property name="text">Total</text-property>
+                                        </label>
+                                    </cell>
+                                    <cell id="2677">
+                                        <property name="borderBottomColor">#000000</property>
+                                        <property name="borderBottomStyle">solid</property>
+                                        <property name="borderBottomWidth">thin</property>
+                                        <property name="borderTopColor">#000000</property>
+                                        <property name="borderTopStyle">solid</property>
+                                        <property name="borderTopWidth">thin</property>
+                                        <data id="2712">
+                                            <property name="paddingRight">30pt</property>
+                                            <property name="textAlign">right</property>
+                                            <property name="resultSetColumn">tot_20E</property>
+                                        </data>
+                                    </cell>
+                                    <cell id="2678">
+                                        <property name="borderBottomColor">#000000</property>
+                                        <property name="borderBottomStyle">solid</property>
+                                        <property name="borderBottomWidth">thin</property>
+                                        <property name="borderTopColor">#000000</property>
+                                        <property name="borderTopStyle">solid</property>
+                                        <property name="borderTopWidth">thin</property>
+                                        <data id="2713">
+                                            <property name="paddingRight">30pt</property>
+                                            <property name="textAlign">right</property>
+                                            <property name="resultSetColumn">tot_L20</property>
+                                        </data>
+                                    </cell>
+                                    <cell id="2679">
+                                        <property name="borderBottomColor">#000000</property>
+                                        <property name="borderBottomStyle">solid</property>
+                                        <property name="borderBottomWidth">thin</property>
+                                        <property name="borderTopColor">#000000</property>
+                                        <property name="borderTopStyle">solid</property>
+                                        <property name="borderTopWidth">thin</property>
+                                        <data id="2714">
+                                            <property name="paddingRight">30pt</property>
+                                            <property name="textAlign">right</property>
+                                            <property name="resultSetColumn">tot_40E</property>
+                                        </data>
+                                    </cell>
+                                    <cell id="2680">
+                                        <property name="borderBottomColor">#000000</property>
+                                        <property name="borderBottomStyle">solid</property>
+                                        <property name="borderBottomWidth">thin</property>
+                                        <property name="borderTopColor">#000000</property>
+                                        <property name="borderTopStyle">solid</property>
+                                        <property name="borderTopWidth">thin</property>
+                                        <data id="2715">
+                                            <property name="paddingRight">35pt</property>
+                                            <property name="textAlign">right</property>
+                                            <property name="resultSetColumn">tot_L40</property>
+                                        </data>
+                                    </cell>
+                                    <cell id="2813">
+                                        <property name="borderBottomColor">#000000</property>
+                                        <property name="borderBottomStyle">solid</property>
+                                        <property name="borderBottomWidth">thin</property>
+                                        <property name="borderTopColor">#000000</property>
+                                        <property name="borderTopStyle">solid</property>
+                                        <property name="borderTopWidth">thin</property>
+                                        <data id="2839">
+                                            <property name="paddingRight">30pt</property>
+                                            <property name="textAlign">right</property>
+                                            <property name="resultSetColumn">tot_a40e</property>
+                                        </data>
+                                    </cell>
+                                    <cell id="2808">
+                                        <property name="borderBottomColor">#000000</property>
+                                        <property name="borderBottomStyle">solid</property>
+                                        <property name="borderBottomWidth">thin</property>
+                                        <property name="borderTopColor">#000000</property>
+                                        <property name="borderTopStyle">solid</property>
+                                        <property name="borderTopWidth">thin</property>
+                                        <data id="2840">
+                                            <property name="paddingRight">30pt</property>
+                                            <property name="textAlign">right</property>
+                                            <property name="resultSetColumn">tot_a40L</property>
+                                        </data>
+                                    </cell>
+                                    <cell id="2689">
+                                        <property name="borderBottomColor">#000000</property>
+                                        <property name="borderBottomStyle">solid</property>
+                                        <property name="borderBottomWidth">thin</property>
+                                        <property name="borderTopColor">#000000</property>
+                                        <property name="borderTopStyle">solid</property>
+                                        <property name="borderTopWidth">thin</property>
+                                        <data id="2709">
+                                            <property name="paddingRight">40pt</property>
+                                            <property name="textAlign">right</property>
+                                            <property name="resultSetColumn">sum_clbnd</property>
+                                        </data>
+                                    </cell>
+                                    <cell id="2693">
+                                        <property name="borderBottomColor">#000000</property>
+                                        <property name="borderBottomStyle">solid</property>
+                                        <property name="borderBottomWidth">thin</property>
+                                        <property name="borderRightColor">#000000</property>
+                                        <property name="borderRightStyle">solid</property>
+                                        <property name="borderRightWidth">thin</property>
+                                        <property name="borderTopColor">#000000</property>
+                                        <property name="borderTopStyle">solid</property>
+                                        <property name="borderTopWidth">thin</property>
+                                        <data id="2710">
+                                            <property name="paddingRight">40pt</property>
+                                            <property name="textAlign">right</property>
+                                            <property name="resultSetColumn">sum_tues</property>
+                                        </data>
+                                    </cell>
+                                </row>
+                            </footer>
+                        </table>
+                    </cell>
+                    <cell id="2553"/>
+                </row>
+                <row id="2554">
+                    <cell id="2555"/>
+                    <cell id="2556">
+                        <table id="2716">
+                            <property name="fontSize">10pt</property>
+                            <property name="width">14.020833333333334in</property>
+                            <property name="dataSet">CrossTab_Agent</property>
+                            <list-property name="boundDataColumns">
+                                <structure>
+                                    <property name="name">AGENT</property>
+                                    <text-property name="displayName">AGENT</text-property>
+                                    <expression name="expression" type="javascript">dataSetRow["AGENT"]</expression>
+                                    <property name="dataType">string</property>
+                                </structure>
+                                <structure>
+                                    <property name="name">AGENT_NAME</property>
+                                    <text-property name="displayName">AGENT_NAME</text-property>
+                                    <expression name="expression" type="javascript">dataSetRow["AGENT_NAME"]</expression>
+                                    <property name="dataType">string</property>
+                                </structure>
+                                <structure>
+                                    <property name="name">E20</property>
+                                    <text-property name="displayName">E20</text-property>
+                                    <expression name="expression" type="javascript">dataSetRow["E20"]</expression>
+                                    <property name="dataType">decimal</property>
+                                </structure>
+                                <structure>
+                                    <property name="name">L20</property>
+                                    <text-property name="displayName">L20</text-property>
+                                    <expression name="expression" type="javascript">dataSetRow["L20"]</expression>
+                                    <property name="dataType">decimal</property>
+                                </structure>
+                                <structure>
+                                    <property name="name">E40</property>
+                                    <text-property name="displayName">E40</text-property>
+                                    <expression name="expression" type="javascript">dataSetRow["E40"]</expression>
+                                    <property name="dataType">decimal</property>
+                                </structure>
+                                <structure>
+                                    <property name="name">L40</property>
+                                    <text-property name="displayName">L40</text-property>
+                                    <expression name="expression" type="javascript">dataSetRow["L40"]</expression>
+                                    <property name="dataType">decimal</property>
+                                </structure>
+                                <structure>
+                                    <property name="name">tot_agent</property>
+                                    <expression name="expression" type="javascript">dataSetRow["E20"]+dataSetRow["E40"]+dataSetRow["L20"]+dataSetRow["L40"]+dataSetRow["A40E"]+dataSetRow["A40L"]</expression>
+                                    <property name="dataType">float</property>
+                                </structure>
+                                <structure>
+                                    <property name="name">tot_tues</property>
+                                    <expression name="expression" type="javascript">1*dataSetRow["E20"]+1*dataSetRow["L20"]+2*dataSetRow["E40"]+2*dataSetRow["L40"]+2*dataSetRow["A40E"]+2*dataSetRow["A40L"]</expression>
+                                    <property name="dataType">float</property>
+                                </structure>
+                                <structure>
+                                    <property name="name">sum_tot</property>
+                                    <property name="dataType">float</property>
+                                    <property name="aggregateFunction">SUM</property>
+                                    <list-property name="arguments">
+                                        <structure>
+                                            <property name="name">Expression</property>
+                                            <expression name="value" type="javascript">row["tot_agent"]</expression>
+                                        </structure>
+                                    </list-property>
+                                </structure>
+                                <structure>
+                                    <property name="name">sum_tues</property>
+                                    <property name="dataType">float</property>
+                                    <property name="aggregateFunction">SUM</property>
+                                    <list-property name="arguments">
+                                        <structure>
+                                            <property name="name">Expression</property>
+                                            <expression name="value" type="javascript">row["tot_tues"]</expression>
+                                        </structure>
+                                    </list-property>
+                                </structure>
+                                <structure>
+                                    <property name="name">tot_e20</property>
+                                    <property name="dataType">float</property>
+                                    <property name="aggregateFunction">SUM</property>
+                                    <list-property name="arguments">
+                                        <structure>
+                                            <property name="name">Expression</property>
+                                            <expression name="value" type="javascript">row["E20"]</expression>
+                                        </structure>
+                                    </list-property>
+                                </structure>
+                                <structure>
+                                    <property name="name">tot_L20</property>
+                                    <property name="dataType">float</property>
+                                    <property name="aggregateFunction">SUM</property>
+                                    <list-property name="arguments">
+                                        <structure>
+                                            <property name="name">Expression</property>
+                                            <expression name="value" type="javascript">row["L20"]</expression>
+                                        </structure>
+                                    </list-property>
+                                </structure>
+                                <structure>
+                                    <property name="name">tot_e40</property>
+                                    <property name="dataType">float</property>
+                                    <property name="aggregateFunction">SUM</property>
+                                    <list-property name="arguments">
+                                        <structure>
+                                            <property name="name">Expression</property>
+                                            <expression name="value" type="javascript">row["E40"]</expression>
+                                        </structure>
+                                    </list-property>
+                                </structure>
+                                <structure>
+                                    <property name="name">tot_l40</property>
+                                    <property name="dataType">float</property>
+                                    <property name="aggregateFunction">SUM</property>
+                                    <list-property name="arguments">
+                                        <structure>
+                                            <property name="name">Expression</property>
+                                            <expression name="value" type="javascript">row["L40"]</expression>
+                                        </structure>
+                                    </list-property>
+                                </structure>
+                                <structure>
+                                    <property name="name">A40E</property>
+                                    <text-property name="displayName">A40E</text-property>
+                                    <expression name="expression" type="javascript">dataSetRow["A40E"]</expression>
+                                    <property name="dataType">decimal</property>
+                                </structure>
+                                <structure>
+                                    <property name="name">A40L</property>
+                                    <text-property name="displayName">A40L</text-property>
+                                    <expression name="expression" type="javascript">dataSetRow["A40L"]</expression>
+                                    <property name="dataType">decimal</property>
+                                </structure>
+                                <structure>
+                                    <property name="name">tot_a40e</property>
+                                    <property name="dataType">float</property>
+                                    <property name="aggregateFunction">SUM</property>
+                                    <list-property name="arguments">
+                                        <structure>
+                                            <property name="name">Expression</property>
+                                            <expression name="value" type="javascript">row["A40E"]</expression>
+                                        </structure>
+                                    </list-property>
+                                </structure>
+                                <structure>
+                                    <property name="name">tot_a40l</property>
+                                    <property name="dataType">float</property>
+                                    <property name="aggregateFunction">SUM</property>
+                                    <list-property name="arguments">
+                                        <structure>
+                                            <property name="name">Expression</property>
+                                            <expression name="value" type="javascript">row["A40L"]</expression>
+                                        </structure>
+                                    </list-property>
+                                </structure>
+                            </list-property>
+                            <column id="2750">
+                                <property name="width">0.9375in</property>
+                            </column>
+                            <column id="2751">
+                                <property name="width">3.21875in</property>
+                            </column>
+                            <column id="2752">
+                                <property name="width">0.96875in</property>
+                            </column>
+                            <column id="2753">
+                                <property name="width">1.0625in</property>
+                            </column>
+                            <column id="2754">
+                                <property name="width">1.0833333333333333in</property>
+                            </column>
+                            <column id="2755">
+                                <property name="width">1.3125in</property>
+                            </column>
+                            <column id="2824">
+                                <property name="width">1.4166666666666667in</property>
+                            </column>
+                            <column id="2819">
+                                <property name="width">1.3020833333333333in</property>
+                            </column>
+                            <column id="2759">
+                                <property name="width">1.4270833333333333in</property>
+                            </column>
+                            <column id="2763">
+                                <property name="width">1.2916666666666667in</property>
+                            </column>
+                            <header>
+                                <row id="2776">
+                                    <property name="height">0.3020833333333333in</property>
+                                    <property name="fontWeight">bold</property>
+                                    <cell id="2777">
+                                        <property name="colSpan">2</property>
+                                        <property name="rowSpan">1</property>
+                                        <label id="2785">
+                                            <property name="textUnderline">underline</property>
+                                            <property name="textAlign">left</property>
+                                            <text-property name="text">AGENT WISE SUMMARY</text-property>
+                                        </label>
+                                    </cell>
+                                    <cell id="2779"/>
+                                    <cell id="2780"/>
+                                    <cell id="2781"/>
+                                    <cell id="2782"/>
+                                    <cell id="2820"/>
+                                    <cell id="2815"/>
+                                    <cell id="2783"/>
+                                    <cell id="2784"/>
+                                </row>
+                                <row id="2717">
+                                    <property name="fontWeight">bold</property>
+                                    <cell id="2718">
+                                        <property name="borderBottomColor">#000000</property>
+                                        <property name="borderBottomStyle">solid</property>
+                                        <property name="borderBottomWidth">thin</property>
+                                        <property name="borderLeftColor">#000000</property>
+                                        <property name="borderLeftStyle">solid</property>
+                                        <property name="borderLeftWidth">thin</property>
+                                        <property name="borderTopColor">#000000</property>
+                                        <property name="borderTopStyle">solid</property>
+                                        <property name="borderTopWidth">thin</property>
+                                        <label id="2719">
+                                            <property name="paddingLeft">3pt</property>
+                                            <property name="textAlign">left</property>
+                                            <text-property name="text">AGENT</text-property>
+                                        </label>
+                                    </cell>
+                                    <cell id="2720">
+                                        <property name="borderBottomColor">#000000</property>
+                                        <property name="borderBottomStyle">solid</property>
+                                        <property name="borderBottomWidth">thin</property>
+                                        <property name="borderTopColor">#000000</property>
+                                        <property name="borderTopStyle">solid</property>
+                                        <property name="borderTopWidth">thin</property>
+                                        <label id="2721">
+                                            <property name="textAlign">left</property>
+                                            <text-property name="text">AGENT_NAME</text-property>
+                                        </label>
+                                    </cell>
+                                    <cell id="2722">
+                                        <property name="borderBottomColor">#000000</property>
+                                        <property name="borderBottomStyle">solid</property>
+                                        <property name="borderBottomWidth">thin</property>
+                                        <property name="borderTopColor">#000000</property>
+                                        <property name="borderTopStyle">solid</property>
+                                        <property name="borderTopWidth">thin</property>
+                                        <label id="2790">
+                                            <text-property name="text">20 Empty</text-property>
+                                        </label>
+                                    </cell>
+                                    <cell id="2724">
+                                        <property name="borderBottomColor">#000000</property>
+                                        <property name="borderBottomStyle">solid</property>
+                                        <property name="borderBottomWidth">thin</property>
+                                        <property name="borderTopColor">#000000</property>
+                                        <property name="borderTopStyle">solid</property>
+                                        <property name="borderTopWidth">thin</property>
+                                        <label id="2792">
+                                            <text-property name="text">20 Load</text-property>
+                                        </label>
+                                    </cell>
+                                    <cell id="2726">
+                                        <property name="borderBottomColor">#000000</property>
+                                        <property name="borderBottomStyle">solid</property>
+                                        <property name="borderBottomWidth">thin</property>
+                                        <property name="borderTopColor">#000000</property>
+                                        <property name="borderTopStyle">solid</property>
+                                        <property name="borderTopWidth">thin</property>
+                                        <label id="2793">
+                                            <text-property name="text">40 Empty</text-property>
+                                        </label>
+                                    </cell>
+                                    <cell id="2728">
+                                        <property name="borderBottomColor">#000000</property>
+                                        <property name="borderBottomStyle">solid</property>
+                                        <property name="borderBottomWidth">thin</property>
+                                        <property name="borderTopColor">#000000</property>
+                                        <property name="borderTopStyle">solid</property>
+                                        <property name="borderTopWidth">thin</property>
+                                        <label id="2794">
+                                            <text-property name="text">40 Load</text-property>
+                                        </label>
+                                    </cell>
+                                    <cell id="2821">
+                                        <property name="borderBottomColor">#000000</property>
+                                        <property name="borderBottomStyle">solid</property>
+                                        <property name="borderBottomWidth">thin</property>
+                                        <property name="borderTopColor">#000000</property>
+                                        <property name="borderTopStyle">solid</property>
+                                        <property name="borderTopWidth">thin</property>
+                                        <label id="2829">
+                                            <text-property name="text">Above 40 Empty</text-property>
+                                        </label>
+                                    </cell>
+                                    <cell id="2816">
+                                        <property name="borderBottomColor">#000000</property>
+                                        <property name="borderBottomStyle">solid</property>
+                                        <property name="borderBottomWidth">thin</property>
+                                        <property name="borderTopColor">#000000</property>
+                                        <property name="borderTopStyle">solid</property>
+                                        <property name="borderTopWidth">thin</property>
+                                        <label id="2830">
+                                            <text-property name="text">Above 40 Load</text-property>
+                                        </label>
+                                    </cell>
+                                    <cell id="2756">
+                                        <property name="borderBottomColor">#000000</property>
+                                        <property name="borderBottomStyle">solid</property>
+                                        <property name="borderBottomWidth">thin</property>
+                                        <property name="borderTopColor">#000000</property>
+                                        <property name="borderTopStyle">solid</property>
+                                        <property name="borderTopWidth">thin</property>
+                                        <label id="2768">
+                                            <text-property name="text">Total</text-property>
+                                        </label>
+                                    </cell>
+                                    <cell id="2760">
+                                        <property name="borderBottomColor">#000000</property>
+                                        <property name="borderBottomStyle">solid</property>
+                                        <property name="borderBottomWidth">thin</property>
+                                        <property name="borderRightColor">#000000</property>
+                                        <property name="borderRightStyle">solid</property>
+                                        <property name="borderRightWidth">thin</property>
+                                        <property name="borderTopColor">#000000</property>
+                                        <property name="borderTopStyle">solid</property>
+                                        <property name="borderTopWidth">thin</property>
+                                        <label id="2769">
+                                            <text-property name="text">Tues</text-property>
+                                        </label>
+                                    </cell>
+                                </row>
+                            </header>
+                            <detail>
+                                <row id="2730">
+                                    <cell id="2731">
+                                        <property name="borderLeftColor">#000000</property>
+                                        <property name="borderLeftStyle">solid</property>
+                                        <property name="borderLeftWidth">thin</property>
+                                        <data id="2732">
+                                            <property name="paddingLeft">3pt</property>
+                                            <property name="resultSetColumn">AGENT</property>
+                                        </data>
+                                    </cell>
+                                    <cell id="2733">
+                                        <data id="2734">
+                                            <property name="resultSetColumn">AGENT_NAME</property>
+                                        </data>
+                                    </cell>
+                                    <cell id="2735">
+                                        <data id="2736">
+                                            <property name="paddingRight">30pt</property>
+                                            <property name="textAlign">right</property>
+                                            <property name="resultSetColumn">E20</property>
+                                        </data>
+                                    </cell>
+                                    <cell id="2737">
+                                        <data id="2738">
+                                            <property name="paddingRight">30pt</property>
+                                            <property name="textAlign">right</property>
+                                            <property name="resultSetColumn">L20</property>
+                                        </data>
+                                    </cell>
+                                    <cell id="2739">
+                                        <data id="2740">
+                                            <property name="paddingRight">30pt</property>
+                                            <property name="textAlign">right</property>
+                                            <property name="resultSetColumn">E40</property>
+                                        </data>
+                                    </cell>
+                                    <cell id="2741">
+                                        <data id="2742">
+                                            <property name="paddingRight">35pt</property>
+                                            <property name="textAlign">right</property>
+                                            <property name="resultSetColumn">L40</property>
+                                        </data>
+                                    </cell>
+                                    <cell id="2822">
+                                        <data id="2832">
+                                            <property name="paddingRight">30pt</property>
+                                            <property name="textAlign">right</property>
+                                            <property name="resultSetColumn">A40E</property>
+                                        </data>
+                                    </cell>
+                                    <cell id="2817">
+                                        <data id="2834">
+                                            <property name="paddingRight">30pt</property>
+                                            <property name="textAlign">right</property>
+                                            <property name="resultSetColumn">A40L</property>
+                                        </data>
+                                    </cell>
+                                    <cell id="2757">
+                                        <data id="2766">
+                                            <property name="paddingRight">40pt</property>
+                                            <property name="textAlign">right</property>
+                                            <property name="resultSetColumn">tot_agent</property>
+                                        </data>
+                                    </cell>
+                                    <cell id="2761">
+                                        <property name="borderRightColor">#000000</property>
+                                        <property name="borderRightStyle">solid</property>
+                                        <property name="borderRightWidth">thin</property>
+                                        <data id="2767">
+                                            <property name="paddingRight">40pt</property>
+                                            <property name="textAlign">right</property>
+                                            <property name="resultSetColumn">tot_tues</property>
+                                        </data>
+                                    </cell>
+                                </row>
+                            </detail>
+                            <footer>
+                                <row id="2743">
+                                    <property name="fontWeight">bold</property>
+                                    <cell id="2744">
+                                        <property name="borderBottomColor">#000000</property>
+                                        <property name="borderBottomStyle">solid</property>
+                                        <property name="borderBottomWidth">thin</property>
+                                        <property name="borderLeftColor">#000000</property>
+                                        <property name="borderLeftStyle">solid</property>
+                                        <property name="borderLeftWidth">thin</property>
+                                        <property name="borderTopColor">#000000</property>
+                                        <property name="borderTopStyle">solid</property>
+                                        <property name="borderTopWidth">thin</property>
+                                    </cell>
+                                    <cell id="2745">
+                                        <property name="borderBottomColor">#000000</property>
+                                        <property name="borderBottomStyle">solid</property>
+                                        <property name="borderBottomWidth">thin</property>
+                                        <property name="borderTopColor">#000000</property>
+                                        <property name="borderTopStyle">solid</property>
+                                        <property name="borderTopWidth">thin</property>
+                                        <label id="2765">
+                                            <property name="textAlign">center</property>
+                                            <text-property name="text">Total</text-property>
+                                        </label>
+                                    </cell>
+                                    <cell id="2746">
+                                        <property name="borderBottomColor">#000000</property>
+                                        <property name="borderBottomStyle">solid</property>
+                                        <property name="borderBottomWidth">thin</property>
+                                        <property name="borderTopColor">#000000</property>
+                                        <property name="borderTopStyle">solid</property>
+                                        <property name="borderTopWidth">thin</property>
+                                        <data id="2772">
+                                            <property name="paddingRight">30pt</property>
+                                            <property name="textAlign">right</property>
+                                            <property name="resultSetColumn">tot_e20</property>
+                                        </data>
+                                    </cell>
+                                    <cell id="2747">
+                                        <property name="borderBottomColor">#000000</property>
+                                        <property name="borderBottomStyle">solid</property>
+                                        <property name="borderBottomWidth">thin</property>
+                                        <property name="borderTopColor">#000000</property>
+                                        <property name="borderTopStyle">solid</property>
+                                        <property name="borderTopWidth">thin</property>
+                                        <data id="2773">
+                                            <property name="paddingRight">30pt</property>
+                                            <property name="textAlign">right</property>
+                                            <property name="resultSetColumn">tot_L20</property>
+                                        </data>
+                                    </cell>
+                                    <cell id="2748">
+                                        <property name="borderBottomColor">#000000</property>
+                                        <property name="borderBottomStyle">solid</property>
+                                        <property name="borderBottomWidth">thin</property>
+                                        <property name="borderTopColor">#000000</property>
+                                        <property name="borderTopStyle">solid</property>
+                                        <property name="borderTopWidth">thin</property>
+                                        <data id="2774">
+                                            <property name="paddingRight">30pt</property>
+                                            <property name="textAlign">right</property>
+                                            <property name="resultSetColumn">tot_e40</property>
+                                        </data>
+                                    </cell>
+                                    <cell id="2749">
+                                        <property name="borderBottomColor">#000000</property>
+                                        <property name="borderBottomStyle">solid</property>
+                                        <property name="borderBottomWidth">thin</property>
+                                        <property name="borderTopColor">#000000</property>
+                                        <property name="borderTopStyle">solid</property>
+                                        <property name="borderTopWidth">thin</property>
+                                        <data id="2775">
+                                            <property name="paddingRight">35pt</property>
+                                            <property name="textAlign">right</property>
+                                            <property name="resultSetColumn">tot_l40</property>
+                                        </data>
+                                    </cell>
+                                    <cell id="2823">
+                                        <property name="borderBottomColor">#000000</property>
+                                        <property name="borderBottomStyle">solid</property>
+                                        <property name="borderBottomWidth">thin</property>
+                                        <property name="borderTopColor">#000000</property>
+                                        <property name="borderTopStyle">solid</property>
+                                        <property name="borderTopWidth">thin</property>
+                                        <data id="2841">
+                                            <property name="paddingRight">30pt</property>
+                                            <property name="textAlign">right</property>
+                                            <property name="resultSetColumn">tot_a40e</property>
+                                        </data>
+                                    </cell>
+                                    <cell id="2818">
+                                        <property name="borderBottomColor">#000000</property>
+                                        <property name="borderBottomStyle">solid</property>
+                                        <property name="borderBottomWidth">thin</property>
+                                        <property name="borderTopColor">#000000</property>
+                                        <property name="borderTopStyle">solid</property>
+                                        <property name="borderTopWidth">thin</property>
+                                        <data id="2842">
+                                            <property name="paddingRight">30pt</property>
+                                            <property name="textAlign">right</property>
+                                            <property name="resultSetColumn">tot_a40l</property>
+                                        </data>
+                                    </cell>
+                                    <cell id="2758">
+                                        <property name="borderBottomColor">#000000</property>
+                                        <property name="borderBottomStyle">solid</property>
+                                        <property name="borderBottomWidth">thin</property>
+                                        <property name="borderTopColor">#000000</property>
+                                        <property name="borderTopStyle">solid</property>
+                                        <property name="borderTopWidth">thin</property>
+                                        <data id="2770">
+                                            <property name="paddingRight">40pt</property>
+                                            <property name="textAlign">right</property>
+                                            <property name="resultSetColumn">sum_tot</property>
+                                        </data>
+                                    </cell>
+                                    <cell id="2762">
+                                        <property name="borderBottomColor">#000000</property>
+                                        <property name="borderBottomStyle">solid</property>
+                                        <property name="borderBottomWidth">thin</property>
+                                        <property name="borderRightColor">#000000</property>
+                                        <property name="borderRightStyle">solid</property>
+                                        <property name="borderRightWidth">thin</property>
+                                        <property name="borderTopColor">#000000</property>
+                                        <property name="borderTopStyle">solid</property>
+                                        <property name="borderTopWidth">thin</property>
+                                        <data id="2771">
+                                            <property name="paddingRight">40pt</property>
+                                            <property name="textAlign">right</property>
+                                            <property name="resultSetColumn">sum_tues</property>
+                                        </data>
+                                    </cell>
+                                </row>
+                            </footer>
+                        </table>
+                    </cell>
+                    <cell id="2557"/>
+                </row>
+            </detail>
+            <footer>
+                <row id="2543">
+                    <property name="height">0.34375in</property>
+                    <cell id="2544"/>
+                    <cell id="2545"/>
+                    <cell id="2546"/>
+                </row>
+            </footer>
+        </table>
+    </body>
+</report>

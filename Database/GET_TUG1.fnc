@@ -1,0 +1,21 @@
+CREATE OR REPLACE function EPISVOC.get_tug1(f_OW_PILOTAGE_CERTF_NO varchar2,f_tug_rowno number)
+return varchar2
+is
+l_tug_cd varchar2(100);
+begin
+   
+select tug_cd into l_tug_cd
+from(
+   select OW_PILOTAGE_CERTF_NO,tug_cd,rownum x   
+   from
+   VS_TD_OW_PILOTAGE_CERTF
+   where OW_PILOTAGE_CERTF_NO=f_OW_PILOTAGE_CERTF_NO)
+   where x=f_tug_rowno;
+
+return l_tug_cd;
+exception when others then
+return null;
+
+end; 
+/
+

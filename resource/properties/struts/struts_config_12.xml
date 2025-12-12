@@ -1,0 +1,308 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE struts PUBLIC
+        "-//Apache Software Foundation//DTD Struts Configuration 2.0//EN"
+        "http://struts.apache.org/dtds/struts-2.0.dtd">
+
+
+
+
+
+<struts>
+<!-- 
+**************************************************************************************************** 
+OWNER: Jayanta
+MODULE: Vessel
+*****************************************************************************************************
+ -->
+ <package name="struts_config_12" namespace="/" extends="CommonAction"> 
+ 
+ <!-- Master Module Start -->
+	
+		<!-- Levy Start --> 	
+		 	<action name="LevyAction" class="controller.vessel.master.levy.LevyAction">
+		       <result name="add">/jsp/vessel/master/levy/add.jsp</result>
+		       <result name="show">/jsp/vessel/master/levy/show.jsp</result>
+		       <result name="edit">/jsp/vessel/master/levy/edit.jsp</result>		     
+		    </action>  
+		<!-- Levy End -->
+		<!-- Port Start --> 	
+		 	<action name="PortAction" class="controller.vessel.master.port.PortAction">
+		       <result name="add">/jsp/vessel/master/port/add.jsp</result>
+		       <result name="show">/jsp/vessel/master/port/show.jsp</result>
+		       <result name="edit">/jsp/vessel/master/port/edit.jsp</result>		     
+		    </action>  
+		<!-- Port End -->
+		
+	<!-- Master Module End -->
+	
+	<!-- Transaction Module Start -->
+	
+	
+	<!-- Servuommap Start --> 	
+		 	<action name="ServiceUomMapAction" class="controller.vessel.master.servUomMap.ServiceUomMapAction">
+		       <result name="add">/jsp/vessel/master/servUomMap/add.jsp</result>
+		       <result name="show">/jsp/vessel/master/servUomMap/show.jsp</result>
+		       <result name="edit">/jsp/vessel/master/servUomMap/edit.jsp</result>		     
+		    </action>  
+		<!-- servuommap End -->
+		
+		<!-- Voyage Registration  Approval  Start --> 	
+		 	<action name="VoyageRegApprAction" class="controller.vessel.transaction.voyageRegAppr.VoyageRegApprAction">
+		       <result name="add">/jsp/vessel/transaction/voyageRegAppr/add.jsp</result>
+		       <result name="show">/jsp/vessel/transaction/voyageRegAppr/show.jsp</result>
+		       <result name="edit">/jsp/vessel/transaction/voyageRegAppr/edit.jsp</result>	
+		        <result name="mod">/jsp/vessel/transaction/voyageRegApprMod/show.jsp</result>	   
+		         <result name="modEdit">/jsp/vessel/transaction/voyageRegApprMod/edit.jsp</result>	  
+		    </action>  
+		<!--  Voyage Registration  Approval  End -->
+		
+		<!-- Vessel Clearance Certificate   Start --> 	
+		 	<action name="VesselClearanceCertificateAction" class="controller.vessel.transaction.vslClrCrt.VesselClearanceCertificateAction">
+		       <result name="add">/jsp/vessel/transaction/vslClrCrt/add.jsp</result>
+		       <result name="show">/jsp/vessel/transaction/vslClrCrt/show.jsp</result>
+		       <result name="edit">/jsp/vessel/transaction/vslClrCrt/edit.jsp</result>	
+		       <!-- Priyanka Starts -->
+		       <result name="report">/jsp/vessel/transaction/vslClrCrt/report.jsp</result>
+		       <!-- Priyanka Ends-->		     
+		    </action>  
+		<!--  Vessel Clearance Certificate   End -->
+		
+		<!-- Inward Pilotage Certificate    Start --> 	
+		 	<action name="InwardPilotageCertificateAction" class="controller.vessel.transaction.outPilotageCrt.OutwardPilotageCertificateAction">
+		       <result name="add">/jsp/vessel/transaction/outPilotageCrt/add.jsp</result>
+		       <result name="show">/jsp/vessel/transaction/outPilotageCrt/show.jsp</result>
+		       <result name="edit">/jsp/vessel/transaction/outPilotageCrt/edit.jsp</result>
+		       <!-- Priyanka Starts -->
+		       <result name="report">/jsp/vessel/transaction/outPilotageCrt/report.jsp</result>
+		       <!-- Priyanka Ends-->	     
+		    </action>  
+		<!--  Outward Pilotage Certificate    End -->
+		
+			<!-- Agent Conversion    Start --> 	
+		 	<action name="AgentConversionAction" class="controller.vessel.transaction.agentConversion.AgentConversionAction">
+		       <result name="add">/jsp/vessel/transaction/agentConversion/add.jsp</result>
+		       <result name="show">/jsp/vessel/transaction/agentConversion/show.jsp</result>
+		       <result name="edit">/jsp/vessel/transaction/agentConversion/edit.jsp</result>		     
+		    </action>  
+			<!--   Agent Conversion   End -->
+		
+		
+		<!-- Vessel Conversion    Start --> 	
+		 	<action name="VesselConversionAction" class="controller.vessel.transaction.vesselConversion.VesselConversionAction">
+		       <result name="add">/jsp/vessel/transaction/vesselConversion/add.jsp</result>
+		       <result name="show">/jsp/vessel/transaction/vesselConversion/show.jsp</result>
+		       <result name="edit">/jsp/vessel/transaction/vesselConversion/edit.jsp</result>		     
+		    </action>  
+		<!--   Vessel Conversion   End -->
+		
+		<!-- Service Planing    Start --> 	
+		 	<action name="ServicePlanAction" class="controller.vessel.transaction.servicePlan.ServicePlanAction">
+		       <result name="add">/jsp/vessel/transaction/servicePlan/add.jsp</result>
+		       <result name="show">/jsp/vessel/transaction/servicePlan/show.jsp</result>
+		       <result name="edit">/jsp/vessel/transaction/servicePlan/edit.jsp</result>
+		       <result name="tugHireShow">/jsp/vessel/transaction/tugHireAssessment/show.jsp</result>	  
+		       <result name="editTugHire">/jsp/vessel/transaction/tugHireAssessment/edit.jsp</result>   
+		       <result name="waterSupplyShow">/jsp/vessel/transaction/waterSupplyAssessment/show.jsp</result>	  
+		       <result name="editWaterSupply">/jsp/vessel/transaction/waterSupplyAssessment/edit.jsp</result>   
+		    </action>  
+			<action name="ServicePlanDODAction" class="controller.vessel.transaction.servicePlan.ServicePlanDODAction">
+		       <result name="edit">/jsp/vessel/transaction/servicePlan/servicePlanDOD.jsp</result>
+		       <result name="parent">/jsp/common/redirect.jsp?URL=ServicePlanAction.action</result>
+		       <result name="show">/jsp/vessel/transaction/servicePlan/show.jsp</result>
+		    </action> 
+		<!--  Service Planing   End -->
+		
+		
+		<!--Endorsement    Start --> 	
+		 	<action name="EndorsementAction" class="controller.vessel.transaction.endorsement.EndorsementAction">
+		       <result name="berthHireShow">/jsp/vessel/transaction/berthHireEndorsement/show.jsp</result>	  
+		       <result name="editBerthHire">/jsp/vessel/transaction/berthHireEndorsement/edit.jsp</result> 
+		       <result name="anchorageOperationShow">/jsp/vessel/transaction/anchorageEndorsement/show.jsp</result>	  
+		       <result name="editAnchorage">/jsp/vessel/transaction/anchorageEndorsement/edit.jsp</result>  
+		       <result name="pilotageShow">/jsp/vessel/transaction/pilotageEndorsement/show.jsp</result>	  
+		       <result name="editPilotage">/jsp/vessel/transaction/pilotageEndorsement/edit.jsp</result> 
+		       <result name="miscPilotageShow">/jsp/vessel/transaction/miscPilotageEndorsement/show.jsp</result>	  
+		       <result name="editMiscPilotage">/jsp/vessel/transaction/miscPilotageEndorsement/edit.jsp</result>      
+		       <result name="portDuesShow">/jsp/vessel/transaction/portDuesEndorsement/show.jsp</result>	  
+		       <result name="editPortDues">/jsp/vessel/transaction/portDuesEndorsement/edit.jsp</result> 
+		       <result name="tugHireShow">/jsp/vessel/transaction/tugHireEndorsement/show.jsp</result>	  
+		       <result name="editTugHire">/jsp/vessel/transaction/tugHireEndorsement/edit.jsp</result>  
+		       <result name="waterSupplyShow">/jsp/vessel/transaction/waterSupplyEndorsement/show.jsp</result>	  
+		       <result name="editWaterSupply">/jsp/vessel/transaction/waterSupplyEndorsement/edit.jsp</result> 
+		        
+		    </action>  
+			
+		<!--  Endorsement   End -->
+		
+		<!-- Change ETA    Start --> 	
+		 	<action name="ChangeETAAction" class="controller.vessel.transaction.changeETA.ChangeETAAction">
+		       <result name="add">/jsp/vessel/transaction/changeETA/add.jsp</result>
+		       <result name="show">/jsp/vessel/transaction/changeETA/show.jsp</result>
+		       <result name="edit">/jsp/vessel/transaction/changeETA/edit.jsp</result>		     
+		    </action>  
+		<!-- Change ETA   End -->
+		<!-- Change ETD    Start --> 	
+		 	<action name="ChangeETDAction" class="controller.vessel.transaction.changeETD.ChangeETDAction">
+		       <result name="add">/jsp/vessel/transaction/changeETD/add.jsp</result>
+		       <result name="show">/jsp/vessel/transaction/changeETD/show.jsp</result>
+		       <result name="edit">/jsp/vessel/transaction/changeETD/edit.jsp</result>		     
+		    </action>  
+		<!-- Change ETD   End -->
+		
+		
+		<!-- Actual Service  Start --> 	
+		 	<action name="ActualServiceAction" class="controller.vessel.transaction.actualService.ActualServiceAction">
+		       <result name="add">/jsp/vessel/transaction/actualService/add.jsp</result>
+		       <result name="show">/jsp/vessel/transaction/actualService/show.jsp</result>
+		       <result name="edit">/jsp/vessel/transaction/actualService/edit.jsp</result>		     
+		    </action>  
+			<action name="ActualServiceDODAction" class="controller.vessel.transaction.actualService.ActualServiceDODAction">
+		       <result name="edit">/jsp/vessel/transaction/actualService/dod.jsp</result>
+		       <result name="parent">/jsp/common/redirect.jsp?URL=ActualServiceAction.action</result>
+		       <result name="show">/jsp/vessel/transaction/actualService/show.jsp</result>
+		    </action> 
+		<!--  Actual Service  End -->
+ 
+ 
+ 
+ 
+		 <!-- Lighterage Operation    Start --> 	
+		 	<action name="LighterageOperationAction" class="controller.vessel.transaction.lighterageOperation.LighterageOperationAction">
+		       <result name="add">/jsp/vessel/transaction/lighterageOperation/add.jsp</result>
+		       <result name="show">/jsp/vessel/transaction/lighterageOperation/show.jsp</result>
+		       <result name="edit">/jsp/vessel/transaction/lighterageOperation/edit.jsp</result>		     
+		    </action>  
+			<!-- Lighterage Operation   End -->
+				<!-- 
+			**************************************************************************************************** 
+			OWNER: Jayanta
+			MODULE: Port Operation
+			*****************************************************************************************************
+			 -->
+ 		<!-- Toll Charge Entry Screen Start --> 	
+		 	<action name="TollChargeEntryScreenAction" class="controller.portOperation.transaction.tollChargeEntryScreen.TollChargeEntryScreenAction">
+		       <result name="add">/jsp/portOperation/transaction/tollChargeEntryScreen/add.jsp</result>
+		       <result name="show">/jsp/portOperation/transaction/tollChargeEntryScreen/show.jsp</result>
+		       <result name="edit">/jsp/portOperation/transaction/tollChargeEntryScreen/edit.jsp</result>
+		       <result name="report">/jsp/portOperation/transaction/tollChargeEntryScreen/report.jsp</result>
+		    </action>  
+		<!-- Toll Charge Entry Screen End -->          
+		<!-- Cargo Block Start --> 	
+		 	<action name="CargoBlockAction" class="controller.portOperation.transaction.cargoBlock.CargoBlockAction">
+		       <result name="add">/jsp/portOperation/transaction/cargoBlock/add.jsp</result>
+		       <result name="show">/jsp/portOperation/transaction/cargoBlock/show.jsp</result>
+		       <result name="edit">/jsp/portOperation/transaction/cargoBlock/edit.jsp</result>		     
+		    </action>  
+		<!-- Cargo Block End -->     
+		
+		<!-- Delivery Order Start --> 	
+		 	<action name="DeliveryOrderAction" class="controller.portOperation.transaction.deliveryOrder.DeliveryOrderAction">
+		       <result name="add">/jsp/portOperation/transaction/deliveryOrder/add.jsp</result>
+		       <result name="show">/jsp/portOperation/transaction/deliveryOrder/show.jsp</result>
+		       <result name="edit">/jsp/portOperation/transaction/deliveryOrder/edit.jsp</result>		     
+		    </action>  
+		<!-- Delivery Order End -->     
+		
+		
+		
+		
+		<!-- 
+			**************************************************************************************************** 
+			OWNER: Jayanta
+			MODULE: Eqipment
+			*****************************************************************************************************
+		-->
+	   <!-- Refund Start --> 	
+		 	<action name="RefundAction" class="controller.equipment.transaction.refund.RefundAction">	 
+		       <result name="add">/jsp/equipment/transaction/refund/add.jsp</result>
+		       <result name="show">/jsp/equipment/transaction/refund/show.jsp</result>		       
+		       <result name="edit">/jsp/equipment/transaction/refund/edit.jsp</result>		     
+		    </action>  
+	   <!-- Refund End -->     
+	   
+		<!-- 
+			**************************************************************************************************** 
+			OWNER: Jayanta
+			MODULE: ContainerOpertions START
+			*****************************************************************************************************
+		-->
+	  
+	    <!-- Assessment Start --> 	
+		 	<action name="AssessmentAction" class="controller.containerOperations.transaction.assessment.AssessmentAction">	 
+		       <result name="add">/jsp/containerOperations/transaction/assessment/add.jsp</result>	
+		       <result name="show">/jsp/containerOperations/transaction/assessment/show.jsp</result>
+		        <result name="edit">/jsp/containerOperations/transaction/assessment/edit.jsp</result>	     
+		    </action> 
+	   <!-- Assessment End -->   
+	   
+	   <!-- Electricity Service Transaction T  Start-->
+			<action name="ElectricityServiceAction" class="controller.containerOperations.transaction.electricityService.ElectricityServiceAction">
+			<result name="show">/jsp/containerOperations/transaction/electricityService/show.jsp</result>
+			<result name="edit">/jsp/containerOperations/transaction/electricityService/edit.jsp</result> 
+			</action> 
+	   
+	     <!-- Electricity Service Transaction T  End-->
+	     
+	     <!-- Handling Service Transaction T-->
+			<action name="HandlingServiceAction" class="controller.containerOperations.transaction.handlingService.HandlingServiceAction">
+			<result name="show">/jsp/containerOperations/transaction/handlingService/show.jsp</result>
+			<result name="edit">/jsp/containerOperations/transaction/handlingService/edit.jsp</result> 
+			</action> 
+			<!-- Wharfage Service Transaction T-->
+			<action name="WharfageServiceAction" class="controller.containerOperations.transaction.wharfageService.WharfageServiceAction">
+			<result name="show">/jsp/containerOperations/transaction/wharfageService/show.jsp</result>
+			<result name="edit">/jsp/containerOperations/transaction/wharfageService/edit.jsp</result> 
+			</action> 
+	     
+	         <!-- Rental Service Transaction T-->
+			<action name="RentalChargeAction" class="controller.containerOperations.transaction.rentalCharge.RentalChargeAction">
+			<result name="show">/jsp/containerOperations/transaction/rentalCharge/show.jsp</result>
+			<result name="edit">/jsp/containerOperations/transaction/rentalCharge/edit.jsp</result> 
+			</action> 
+			
+			
+			
+			 <!-- PSA SICAL End --> 
+	    <!-- Assessment Start --> 	
+		 	<action name="PsaSicalAction" class="controller.containerOperations.transaction.psaSical.PsaSicalAction">	
+		       <result name="add">/jsp/containerOperations/transaction/psaSical/add.jsp</result>	
+		       <result name="show">/jsp/containerOperations/transaction/psaSical/show.jsp</result>
+		        <result name="edit">/jsp/containerOperations/transaction/psaSical/edit.jsp</result>	     
+		    </action> 
+	   <!-- PSA SICAL End -->   
+			
+		<!-- 
+			**************************************************************************************************** 
+			OWNER: Jayanta
+			MODULE: ContainerOpertions END
+			*****************************************************************************************************
+		-->	
+	<!--
+		****************************************************** 
+		Module:: Reports - Start 
+		******************************************************
+	-->				    
+	<!--  ServicesAction Report -->
+			<action name="ContainerOperationsServiceAction" class="controller.containerOperations.report.services.ServicesAction">
+		       <result name="report">/jsp/containerOperations/report/services/report.jsp</result>     
+		    </action> 
+ 	
+ 	
+ 	
+ 	<!--  GatepassIssuedAction Report -->
+			<action name="GatepassIssuedAction" class="controller.portOperation.reports.GatepassIssuedAction">
+		       <result name="report">/jsp/portOperation/reports/gatePassIssuedReport.jsp</result>     
+		    </action> 
+		    
+		    <!--  PsaSicalContainerReportAction Report -->
+			<action name="PsaSicalContainerReportAction" class="controller.containerOperations.report.psaSical.PsaSicalContainerReportAction">
+		       <result name="report">/jsp/containerOperations/report/psaSical/report.jsp</result>     
+		    </action> 
+		    
+ 	<!--
+		****************************************************** 
+		Module:: Reports - End 
+		******************************************************
+	--> 
+ </package>
+</struts>

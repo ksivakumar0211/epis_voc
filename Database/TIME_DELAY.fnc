@@ -1,0 +1,17 @@
+CREATE OR REPLACE FUNCTION           "TIME_DELAY" 
+RETURN varchar2
+IS
+l_sysdate Date;
+BEGIN
+SELECT SYSDATE INTO l_sysdate from dual;
+LOOP
+
+IF SYSDATE > l_sysdate+(1.1/1440) THEN
+ EXIT;
+END IF;
+
+END LOOP;
+RETURN('Y');
+END;
+/
+

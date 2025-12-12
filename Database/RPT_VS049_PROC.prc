@@ -1,0 +1,18 @@
+CREATE OR REPLACE PROCEDURE           "RPT_VS049_PROC" (
+P_RECORDSET          OUT    SYS_REFCURSOR,
+F_FRMDT                     VARCHAR2 DEFAULT NULL,
+F_TODT                         VARCHAR2 DEFAULT NULL
+)
+IS
+BEGIN
+
+ OPEN P_RECORDSET FOR
+  select BERTH_CODE, BERTH_NAME, FOREIGN_COSTAL, VESSEL_NO, VESSEL_NAME,
+SERVICE, to_char(FROM_TIME,'rrrr/mm')MONTH_YEAR,FROM_TIME, TO_TIME,
+HOURS, SHIFT, GRT, EXTRATEL, EXRATE, BERTH_HIRE, BHIRE_DOL
+from RPT_VS049_TEMP where to_date(FROM_TIME,'dd/mm/rrrr')>=to_date(F_FRMDT,'mm/dd/rrrr')
+and to_date(TO_TIME,'dd/mm/rrrr')<=to_date(F_TODT,'mm/dd/rrrr');
+
+END ; 
+/
+

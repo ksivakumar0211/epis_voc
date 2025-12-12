@@ -1,0 +1,24 @@
+CREATE OR REPLACE FORCE VIEW EPISVOC.PO_T_SURVEY_SHOW_VW
+(SURVEY_DOCUMENT_NO, SURVEY_AMEND_NO, VCN_NO, SURVEY_DATE, SHIFT, 
+ LOCATION, START_OPR_TIME, END_OPR_TIME, CARGO_CODE, QUANTITY, 
+ UOM, IA_EA_NO, ITEM_NO, LLD)
+AS 
+SELECT   SURVEY_DOCUMENT_NO,
+            SURVEY_AMEND_NO,
+            VCN_NO,
+            SURVEY_DATE,
+            SHIFT,
+            LOCATION,
+            START_OPR_TIME,
+            END_OPR_TIME,
+            CARGO_CODE,
+            QUANTITY,
+            UOM,
+            IA_EA_NO,
+            ITEM_NO,
+            LLD
+     FROM   PO_T_SURVEY_REPORT_TR order by SURVEY_DOCUMENT_NO desc
+/
+
+
+

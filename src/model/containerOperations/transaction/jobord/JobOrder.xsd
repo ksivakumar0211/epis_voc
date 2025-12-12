@@ -1,0 +1,93 @@
+<xs:schema attributeFormDefault="unqualified" elementFormDefault="qualified" xmlns:xs="http://www.w3.org/2001/XMLSchema">
+  <xs:element name="JobOrder">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element name="DocumentHeader">
+          <xs:complexType>
+            <xs:sequence>
+              <xs:element name="DocumentReference">
+                <xs:complexType>
+                  <xs:sequence>
+                    <xs:element type="xs:string" name="DocumentType"/>
+                    <xs:element type="xs:string" name="DocumentName"/>
+                    <xs:element type="xs:int" name="DocumentNumber"/>
+                    <xs:element type="xs:long" name="CommonRefNumber"/>
+                    <xs:element type="xs:byte" name="MessageType"/>
+                    <xs:element type="xs:string" name="SenderID"/>
+                  </xs:sequence>
+                </xs:complexType>
+              </xs:element>
+              <xs:element name="DocumentExchangeDetails">
+                <xs:complexType>
+                  <xs:sequence>
+                    <xs:element name="ReceivingPartyDetails">
+                      <xs:complexType>
+                        <xs:sequence>
+                          <xs:element type="xs:string" name="ReceivingParty" maxOccurs="unbounded" minOccurs="0"/>
+                        </xs:sequence>
+                      </xs:complexType>
+                    </xs:element>
+                    <xs:element name="NotifyPartyDetails">
+                      <xs:complexType>
+                        <xs:sequence>
+                          <xs:element type="xs:string" name="NotifyParty" maxOccurs="unbounded" minOccurs="0"/>
+                        </xs:sequence>
+                      </xs:complexType>
+                    </xs:element>
+                  </xs:sequence>
+                </xs:complexType>
+              </xs:element>
+            </xs:sequence>
+          </xs:complexType>
+        </xs:element>
+        <xs:element name="DocumentDetails">
+          <xs:complexType>
+            <xs:sequence>
+              <xs:element name="JobOrderHeader">
+                <xs:complexType>
+                  <xs:sequence>
+                    <xs:element type="xs:string" name="VCNNumber"/>
+                    <xs:element type="xs:string" name="IMONumber"/>
+                    <xs:element type="xs:string" name="CallSign"/>
+                    <xs:element type="xs:string" name="VoyageNumber"/>
+                    <xs:element type="xs:string" name="VesselName"/>
+                    <xs:element type="xs:string" name="PortCode"/>
+                    <xs:element type="xs:string" name="DockOrTOCode"/>
+                    <xs:element type="xs:string" name="CFSCode"/>
+                    <xs:element type="xs:string" name="JobOrderNumber"/>
+                    <xs:element type="xs:int" name="JobOrderDate"/>
+                  </xs:sequence>
+                </xs:complexType>
+              </xs:element>
+              <xs:element name="JobOrderDetails">
+                <xs:complexType>
+                  <xs:sequence>
+                    <xs:element name="JobOrder" maxOccurs="unbounded" minOccurs="0">
+                      <xs:complexType>
+                        <xs:sequence>
+                          <xs:element type="xs:string" name="ContainerNumber"/>
+                          <xs:element type="xs:string" name="ContISOCode"/>
+                          <xs:element type="xs:string" name="ContClassificationCode"/>
+                          <xs:element type="xs:int" name="DateOfIssue"/>
+                          <xs:element type="xs:int" name="DateOfShifting"/>
+                          <xs:element type="xs:string" name="ScanningStatus"/>
+                        </xs:sequence>
+                      </xs:complexType>
+                    </xs:element>
+                  </xs:sequence>
+                </xs:complexType>
+              </xs:element>
+            </xs:sequence>
+          </xs:complexType>
+        </xs:element>
+        <xs:element name="DocumentSummary">
+          <xs:complexType>
+            <xs:sequence>
+              <xs:element type="xs:long" name="IssuedDateTime"/>
+            </xs:sequence>
+          </xs:complexType>
+        </xs:element>
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+</xs:schema>

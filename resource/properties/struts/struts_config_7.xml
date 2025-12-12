@@ -1,0 +1,897 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE struts PUBLIC
+        "-//Apache Software Foundation//DTD Struts Configuration 2.0//EN"
+        "http://struts.apache.org/dtds/struts-2.0.dtd">
+
+
+<!-- 
+**************************************************************************************************** 
+OWNER: Priyanka
+MODULE: 
+Example: follow sample.xml 
+*****************************************************************************************************
+ -->
+<!-- 
+Module:-Vessel:
+	Master:
+			Bow Type
+			Detention	 
+			Berthing Priority
+			Location
+			Trade Notice Exemption
+	Transaction:
+			Detention Details
+			Vessel Entry Certificate
+			Outward Pilotage Certificate
+			Pilotage Certificate For Shifting
+			Berth Planning
+			Actual Berthing
+			Actual Shifting
+			Berman Application Approval
+			Berth Meeting
+			Service Cancellation
+			Vessel Allow Berth Prog
+			Voyage Cancelled By Traffic
+			Misc.Endorsement
+			Misc.Aseessment
+			Pre-Berthing Notification
+			Vessel Vacating
+			Tug Indent
+			Tug Utilization
+Module:-Port Operation:
+	Transaction:
+			Weigment
+			Storage Order
+			Cargo Admission
+			Cargo Release
+			Unclaimed Cargo
+			Cargo Allocation
+	Master:
+			ScheduleOfFreePeriod
+Module:-RailWay Operation:
+	Transaction:
+			Rake Generation
+			Rake Departue
+			Map Rake With RR
+			Endorsement
+			Refund
+Module:-RailWay Operation:
+	Master:
+			Wagon Group
+Module:-Container Operation
+	Transaction:
+			Container Gate In
+			Container Gate Out
+			Demand Note Generation
+			Container Movement
+	Master:
+			Sical Line
+Module:-Cargo Operation:
+	Transaction:
+			Allotment Order Generation (struts_config_16.xml)
+			IA/EA Closure
+Module:-Vessel
+	Report:			
+			Commodity Wise Statement Report
+			Vessel Waiting
+			ANCHORAGE OPERATION VESSELS LIST
+			VESSELS GRT HANDLED - MONTHWISE
+			Vessel Handled List.
+			Vessel Related Charges For The Berth (with Levy)
+			GRT-NRT Details
+			Statement of Vessel Movement Timing
+			Coal Vessel Charges
+Module:-Port Operation
+	Report:
+			Cargo Performance
+			Commodity Wise Cargo Received
+			Import Cargo Originwise Cargo Handled For The Period From
+			Stevedor Agent wise cargo handled
+			Steamer Agent wise cargo handled
+			Coal Unloading
+			Commodity Wise General Cargo Traffic (UNLOADED)
+			Commodity Wise General Cargo Traffic (LOADED)
+			Summery Of Traffic Performance
+			Daily Information For Monitoring Of Port Performance
+			Weekly Information For Monitoring Of Port Performance
+Module:-Railway Operation
+	Report:
+	Only Parameter Form:
+			Penalty Amount
+Module:-Vessel
+	Report:
+	Only Parameter Form:
+			Anchorage Operation Vessel
+			Vessel Movement
+			Berth Plan
+			Vessel Sailing
+Module:-Finance
+	Report:
+			Payment Pending status
+			Income Head wise collection/refund
+			Assessed but not Endorsed
+			Assessed but not collected
+			
+Module:-Port Operation
+	Report:
+			2-Principal Commoditywise Details Under The Proforma-10 (I. Import, Export Transshipment And Total)
+			10-Daily Monitoring Of Port Performance To Ipa And Ministry
+			26-Berth Occupancy
+			50-Commodity Wise General Cargo Traffic Unloaded
+			58-Distribution Of Idle Time At Berth
+			74-Stevedore Agent Wise Cargo Handled – Copared With Corresponding Period Of Last Year
+-->
+
+<struts>
+ <package name="struts_config_7" namespace="/" extends="CommonAction"> 
+	
+	<!-- Vessel-Master Module Starts -->
+	
+		<!-- Bow Type Starts --> 	
+		 	<action name="BowTypeAction" class="controller.vessel.master.bowType.BowTypeAction">
+		       <result name="add">/jsp/vessel/master/bowType/add.jsp</result>
+		       <result name="show">/jsp/vessel/master/bowType/show.jsp</result>
+		       <result name="edit">/jsp/vessel/master/bowType/edit.jsp</result>		     
+		    </action>  
+		<!-- Bow Type Ends -->
+		
+		<!-- Detention Starts --> 	
+		 	<action name="DetentionAction" class="controller.vessel.master.detention.DetentionAction">
+		       <result name="add">/jsp/vessel/master/detention/add.jsp</result>
+		       <result name="show">/jsp/vessel/master/detention/show.jsp</result>
+		       <result name="edit">/jsp/vessel/master/detention/edit.jsp</result>		     
+		    </action>  
+		<!-- Detention Ends -->
+		
+		<!-- Berthing Priority Starts --> 	
+		 	<action name="BerthingPriorityAction" class="controller.vessel.master.berthingPriority.BerthingPriorityAction">
+		       <result name="add">/jsp/vessel/master/berthingPriority/add.jsp</result>
+		       <result name="show">/jsp/vessel/master/berthingPriority/show.jsp</result>
+		       <result name="edit">/jsp/vessel/master/berthingPriority/edit.jsp</result>		     
+		    </action>  
+		<!-- Berthing Priority Ends -->
+		
+		<!-- Location Starts -->
+	
+			<action name="LocationAction" class="controller.vessel.master.location.LocationAction">
+		       <result name="add">/jsp/vessel/master/location/add.jsp</result>
+		       <result name="edit">/jsp/vessel/master/location/edit.jsp</result>
+		       <result name="show">/jsp/vessel/master/location/show.jsp</result>		     
+		    </action>  
+		    <action name="LocationPositionAction" class="controller.vessel.master.location.LocationPositionAction">
+		       <result name="edit">/jsp/vessel/master/location/locationDOD.jsp</result>
+		       <result name="parent">/jsp/common/redirect.jsp?URL=LocationAction.action</result>
+		       <result name="show">/jsp/vessel/master/location/show.jsp</result>	
+		    </action> 
+		    
+	<!-- Location Ends -->
+	
+	<!-- Trade Notice Exemption Starts --> 	
+	 		<action name="TradeNoticeExemptionAction" class="controller.vessel.master.tradeNoticeExemption.TradeNoticeExemptionAction">
+	       	<result name="add">/jsp/vessel/master/tradeNoticeExemption/add.jsp</result>
+	       	<result name="show">/jsp/vessel/master/tradeNoticeExemption/show.jsp</result>
+	       	<result name="edit">/jsp/vessel/master/tradeNoticeExemption/edit.jsp</result>		     
+	    	</action>  
+	<!-- Trade Notice Exemption Ends -->
+		
+	<!-- Vessel-Master Module Ends -->
+	
+	<!--Vessel-Transaction Starts -->
+	
+	<!-- Detention Details Starts --> 
+		
+	 	<action name="DetentionDetailsAction" class="controller.vessel.transaction.detentionDetails.DetentionDetailsAction">
+	       <result name="add">/jsp/vessel/transaction/detentionDetails/add.jsp</result>       
+	       <result name="show">/jsp/vessel/transaction/detentionDetails/show.jsp</result>
+	       <result name="edit">/jsp/vessel/transaction/detentionDetails/edit.jsp</result>
+	    </action>   
+	    
+	<!-- Detention Details Ends -->
+		
+	<!-- Vessel Entry Certificate Starts --> 	
+	
+		 	<action name="VesselEntryCertificateAction" class="controller.vessel.transaction.vesselEntryCertificate.VesselEntryCertificateAction">
+		       <result name="add">/jsp/vessel/transaction/vesselEntryCertificate/add.jsp</result>
+		       <result name="show">/jsp/vessel/transaction/vesselEntryCertificate/show.jsp</result>
+		       <result name="edit">/jsp/vessel/transaction/vesselEntryCertificate/edit.jsp</result>
+		       <result name="report">/jsp/vessel/transaction/vesselEntryCertificate/report.jsp</result>		     
+		    </action>  
+		    
+	<!-- Vessel Entry Certificate Ends -->
+	
+	<!-- Outward Pilotage Certificate Starts --> 	
+	
+		 	<action name="OutwardPilotageCertAction" class="controller.vessel.transaction.outwardPilotageCertificate.OutwardPilotageCertificateAction">
+		       <result name="add">/jsp/vessel/transaction/outwardPilotageCertificate/add.jsp</result>
+		       <result name="show">/jsp/vessel/transaction/outwardPilotageCertificate/show.jsp</result>
+		       <result name="edit">/jsp/vessel/transaction/outwardPilotageCertificate/edit.jsp</result>
+		       <result name="report">/jsp/vessel/transaction/outwardPilotageCertificate/report.jsp</result>		     
+		    </action>  
+		    
+	<!-- Outward Pilotage Certificate Ends -->
+	
+	<!-- Pilotage Certificate For Shifting Starts -->
+	
+			<action name="PilotageCertificateForShiftingAction" class="controller.vessel.transaction.pilotageCertificateForShifting.PilotageCertificateForShiftingAction">
+		       <result name="add">/jsp/vessel/transaction/pilotageCertificateForShifting/add.jsp</result>
+		       <result name="show">/jsp/vessel/transaction/pilotageCertificateForShifting/show.jsp</result>
+		       <result name="edit">/jsp/vessel/transaction/pilotageCertificateForShifting/edit.jsp</result>
+			   <result name="report">/jsp/vessel/transaction/pilotageCertificateForShifting/report.jsp</result>	     
+		    </action>  
+	
+	<!-- Pilotage Certificate For Shifting Ends -->
+	
+	<!-- Berth Planning Starts --> 
+		
+	 	<action name="BerthPlanningAction" class="controller.vessel.transaction.berthPlanning.BerthPlanningAction">
+	       <result name="add">/jsp/vessel/transaction/berthPlanning/add.jsp</result>       
+	       <result name="show">/jsp/vessel/transaction/berthPlanning/show.jsp</result>
+	       <result name="edit">/jsp/vessel/transaction/berthPlanning/edit.jsp</result>
+	    </action>   
+	    
+	<!-- Berth Planning Ends -->
+	
+	<!-- Actual Berthing Starts --> 
+		
+	 	<action name="ActualBerthingAction" class="controller.vessel.transaction.actualBerthing.ActualBerthingAction">
+	       <result name="add">/jsp/vessel/transaction/actualBerthing/add.jsp</result>       
+	       <result name="show">/jsp/vessel/transaction/actualBerthing/show.jsp</result>
+	       <result name="edit">/jsp/vessel/transaction/actualBerthing/edit.jsp</result>
+	    </action>   
+	    
+	<!-- Actual Berthing Ends -->
+	
+	<!-- Actual Shifting Starts --> 
+		
+	 	<action name="ActualShiftingAction" class="controller.vessel.transaction.actualShifting.ActualShiftingAction">
+	       <result name="show">/jsp/vessel/transaction/actualShifting/show.jsp</result>
+	       <result name="edit">/jsp/vessel/transaction/actualShifting/edit.jsp</result>
+	    </action>   
+	    
+	<!-- Actual Shifting Ends -->
+	
+	<!--Berman Application Approval Starts -->
+	
+		<action name="BermanApplicationApprovalAction" class="controller.portOperation.application.bermanApplicationApproval.BermanApplicationApprovalAction">
+			<result name="add">/jsp/portOperation/application/bermanApplicationApproval/add.jsp</result>
+			<result name="edit">/jsp/portOperation/application/bermanApplicationApproval/edit.jsp</result>
+			<result name="show">/jsp/portOperation/application/bermanApplicationApproval/show.jsp</result>
+			<result name="upload">/jsp/portOperation/application/bermanApplicationApproval/upload.jsp</result>
+		</action>
+		<action name="BermanApplicationApprovalDODAction" class="controller.portOperation.application.bermanApplicationApproval.BermanApplicationApprovalDODAction">
+		       <result name="edit">/jsp/portOperation/application/bermanApplicationApproval/cargoDOD.jsp</result>
+		       <result name="parent">/jsp/common/redirect.jsp?URL=BermanApplicationAction.action</result>
+		    </action> 
+	<!--Berman Application Approval Ends -->
+	
+	<!-- Berth Meeting Starts --> 
+		
+	 	<action name="BerthMeetingAction" class="controller.vessel.transaction.berthMeeting.BerthMeetingAction">
+	       <result name="show">/jsp/vessel/transaction/berthMeeting/show.jsp</result>
+	       <result name="add">/jsp/vessel/transaction/berthMeeting/add.jsp</result>
+	       <result name="edit">/jsp/vessel/transaction/berthMeeting/edit.jsp</result>
+	    </action>   
+	    
+	<!-- Berth Meeting Ends -->
+	
+	<!-- Service Cancellation Starts --> 
+		
+		 	<action name="ServiceCancellationAction" class="controller.vessel.transaction.serviceCancellation.ServiceCancellationAction">
+		       <result name="add">/jsp/vessel/transaction/serviceCancellation/add.jsp</result>
+		       <result name="show">/jsp/vessel/transaction/serviceCancellation/show.jsp</result>
+		       <result name="edit">/jsp/vessel/transaction/serviceCancellation/edit.jsp</result>		     
+		    </action>  
+			
+	<!-- Service Cancellation Ends -->
+	
+	<!-- Vessel-Transaction Ends -->
+	
+	<!-- Port Operation-Transaction Starts -->
+	
+	<!-- Weighment Starts -->
+	
+		 	<action name="WeighmentAction" class="controller.portOperation.transaction.weighment.WeighmentAction">
+		       <result name="add">/jsp/portOperation/transaction/weighment/add.jsp</result>
+		       <result name="show">/jsp/portOperation/transaction/weighment/show.jsp</result>
+		       <result name="edit">/jsp/portOperation/transaction/weighment/edit.jsp</result>		     
+		    </action> 
+		    
+	<!-- Weighment Ends -->
+	
+	<!-- Storage Order Starts -->
+	
+		 	<action name="StorageOrderAction" class="controller.portOperation.transaction.storageOrder.StorageOrderAction">
+		       <result name="add">/jsp/portOperation/transaction/storageOrder/add.jsp</result>
+		       <result name="show">/jsp/portOperation/transaction/storageOrder/show.jsp</result>
+		       <result name="edit">/jsp/portOperation/transaction/storageOrder/edit.jsp</result>
+		       <!-- Added by Soumita Chanda on 12.12.12 for Report Generation -->
+		       <result name="report">/jsp/portOperation/transaction/storageOrder/report.jsp</result>
+		       <!-- End of addition by Soumita -->		     
+		    </action> 
+		    
+	<!-- Storage Order Ends -->
+	
+	<!-- Cargo Admission Starts -->
+	
+		 	<action name="CargoAdmissionAction" class="controller.portOperation.transaction.cargoAdmission.CargoAdmissionAction">
+		       <result name="add">/jsp/portOperation/transaction/cargoAdmission/add.jsp</result>
+		       <result name="show">/jsp/portOperation/transaction/cargoAdmission/show.jsp</result>
+		       <result name="edit">/jsp/portOperation/transaction/cargoAdmission/edit.jsp</result>		     
+		    </action> 
+		    
+	<!-- Cargo Admission Ends -->
+	
+	<!-- Cargo Release Starts -->
+	
+		 	<action name="CargoReleaseAction" class="controller.portOperation.transaction.cargoRelease.CargoReleaseAction">
+		       <result name="add">/jsp/portOperation/transaction/cargoRelease/add.jsp</result>
+		       <result name="show">/jsp/portOperation/transaction/cargoRelease/show.jsp</result>
+		       <result name="edit">/jsp/portOperation/transaction/cargoRelease/edit.jsp</result>		     
+		    </action> 
+		    
+	<!-- Cargo Release Ends -->
+	
+	<!-- Unclaimed Cargo Starts -->
+	
+		 	<action name="UnclaimedCargoAction" class="controller.portOperation.transaction.unclaimedCargo.UnclaimedCargoAction">
+		       <result name="add">/jsp/portOperation/transaction/unclaimedCargo/add.jsp</result>
+		       <result name="show">/jsp/portOperation/transaction/unclaimedCargo/show.jsp</result>
+		       <result name="edit">/jsp/portOperation/transaction/unclaimedCargo/edit.jsp</result>		     
+		    </action> 
+		    
+	<!-- Unclaimed Cargo Ends -->
+	
+	<!-- Schedule Of Free Period Starts -->
+	
+		 	<action name="ScheduleOfFreePeriodAction" class="controller.portOperation.master.scheduleOfFreePeriod.ScheduleOfFreePeriodAction">
+		       <result name="add">/jsp/portOperation/master/scheduleOfFreePeriod/add.jsp</result>
+		       <result name="show">/jsp/portOperation/master/scheduleOfFreePeriod/show.jsp</result>
+		       <result name="edit">/jsp/portOperation/master/scheduleOfFreePeriod/edit.jsp</result>		     
+		    </action> 
+		    
+	<!-- Schedule Of Free Period Ends -->
+	
+	<!-- Rake Generation Starts -->
+	
+		 	<action name="RakeGenerationAction" class="controller.railwayOperation.transaction.rakeGeneration.RakeGenerationAction">
+		       <result name="add">/jsp/railwayOperation/transaction/rakeGeneration/add.jsp</result>
+		       <result name="show">/jsp/railwayOperation/transaction/rakeGeneration/show.jsp</result>
+		       <result name="edit">/jsp/railwayOperation/transaction/rakeGeneration/edit.jsp</result>		     
+		    </action> 
+		    
+	<!-- Rake Generation Ends -->
+	
+	<!-- Rake Departure Starts -->
+	
+		   <action name="RakeDepartureAction" class="controller.railwayOperation.transaction.rakeDeparture.RakeDepartureAction">
+		       <result name="add">/jsp/railwayOperation/transaction/rakeDeparture/add.jsp</result>
+		       <result name="edit">/jsp/railwayOperation/transaction/rakeDeparture/edit.jsp</result>
+		       <result name="show">/jsp/railwayOperation/transaction/rakeDeparture/show.jsp</result>		     
+		    </action> 
+		    
+	<!-- Rake Departure Ends -->
+	
+	<!-- Map Rake With RR Starts -->
+	
+		   <action name="RRwagonRecvAction" class="controller.railwayOperation.transaction.mapRakeWithRR.RRwagonRecvAction">
+		       <result name="add">/jsp/railwayOperation/transaction/mapRakeWithRR/add.jsp</result>
+		       <result name="edit">/jsp/railwayOperation/transaction/mapRakeWithRR/edit.jsp</result>
+		       <result name="show">/jsp/railwayOperation/transaction/mapRakeWithRR/show.jsp</result>		     
+		    </action> 
+		    
+	<!-- Map Rake With RR Ends -->
+	
+	<!-- Wagon Group Starts -->
+	
+		   <action name="WagonGroupAction" class="controller.railwayOperation.master.wagonGroup.WagonGroupAction">
+		       <result name="add">/jsp/railwayOperation/master/wagonGroup/add.jsp</result>
+		       <result name="edit">/jsp/railwayOperation/master/wagonGroup/edit.jsp</result>
+		       <result name="show">/jsp/railwayOperation/master/wagonGroup/show.jsp</result>		     
+		    </action> 
+		    
+	<!-- Wagon Group Ends -->
+	
+	<!-- Endorsement Starts -->
+	
+		   <action name="RailEndorsementAction" class="controller.railwayOperation.transaction.endorsement.EndorsementAction">
+		       <result name="add">/jsp/railwayOperation/transaction/endorsement/add.jsp</result>
+		       <result name="edit">/jsp/railwayOperation/transaction/endorsement/edit.jsp</result>
+		       <result name="show">/jsp/railwayOperation/transaction/endorsement/show.jsp</result>		     
+		    </action> 
+		    
+	<!-- Endorsement Ends -->
+	
+	<!-- Refund Starts -->
+	
+		   <action name="RailRefundAction" class="controller.railwayOperation.transaction.refund.RailRefundAction">
+		       <result name="add">/jsp/railwayOperation/transaction/refund/add.jsp</result>
+		       <result name="edit">/jsp/railwayOperation/transaction/refund/edit.jsp</result>
+		       <result name="show">/jsp/railwayOperation/transaction/refund/show.jsp</result>		     
+		    </action> 
+		    
+	<!-- Refund Ends -->
+	
+	<!-- Container Gate In Starts -->
+	
+		   <action name="ContainerGateInAction" class="controller.containerOperations.transaction.containerGateIn.ContainerGateInAction">
+		       <result name="add">/jsp/containerOperations/transaction/containerGateIn/add.jsp</result>
+		       <result name="edit">/jsp/containerOperations/transaction/containerGateIn/edit.jsp</result>
+		       <result name="show">/jsp/containerOperations/transaction/containerGateIn/show.jsp</result>		     
+		       <result name="addMod">/jsp/containerOperations/transaction/containerGateIn/addMod.jsp</result>
+		    </action> 
+		    
+	<!-- Container Gate In Ends -->
+	
+	<!-- Container Gate Out Starts -->
+	
+		   <action name="ContainerGateOutAction" class="controller.containerOperations.transaction.containerGateOut.ContainerGateOutAction">
+		       <result name="add">/jsp/containerOperations/transaction/containerGateOut/add.jsp</result>
+		       <result name="edit">/jsp/containerOperations/transaction/containerGateOut/edit.jsp</result>
+		       <result name="show">/jsp/containerOperations/transaction/containerGateOut/show.jsp</result>
+		       <result name="searchForContainer">/jsp/containerOperations/transaction/containerGateOut/searchForContainer.jsp</result>		     
+		       <result name="addMod">/jsp/containerOperations/transaction/containerGateOut/addMod.jsp</result>
+		    </action> 
+		    
+	<!-- Container Gate Out Ends -->
+
+
+	<!-- EIR Gate In/out Starts -->
+	
+		   <action name="EIRGateInAction" class="controller.containerOperations.transaction.eirGateIn.EIRGateInAction">
+		       <result name="add">/jsp/containerOperations/transaction/eirGateIn/add.jsp</result>
+		       <result name="edit">/jsp/containerOperations/transaction/eirGateIn/edit.jsp</result>
+		       <result name="show">/jsp/containerOperations/transaction/eirGateIn/show.jsp</result>		     
+		    </action>
+		     
+		   <action name="EIRGateOutAction" class="controller.containerOperations.transaction.eirGateOut.EIRGateOutAction">
+		       <result name="add">/jsp/containerOperations/transaction/eirGateOut/add.jsp</result>
+		       <result name="edit">/jsp/containerOperations/transaction/eirGateOut/edit.jsp</result>
+		       <result name="show">/jsp/containerOperations/transaction/eirGateOut/show.jsp</result>		     
+		    </action> 
+		    
+	<!-- EIR Gate In/out Ends -->
+
+	
+	<!-- Demand Note Generation Starts -->
+	
+		   <action name="ContainerDemandNoteAction" class="controller.containerOperations.transaction.containerDemandNote.ContainerDemandNoteAction">
+		       <result name="add">/jsp/containerOperations/transaction/containerDemandNote/add.jsp</result>	
+		       <result name="process">/jsp/containerOperations/transaction/containerDemandNote/next.jsp</result>
+		       <result name="hdr">/jsp/containerOperations/transaction/containerDemandNote/hdr.jsp</result>
+		       <result name="dtl">/jsp/containerOperations/transaction/containerDemandNote/dtl.jsp</result>
+		       <result name="show">/jsp/containerOperations/transaction/containerDemandNote/show.jsp</result>
+		       <result name="dtlForShow">/jsp/containerOperations/transaction/containerDemandNote/dtlForShow.jsp</result>
+		       <result name="rollback">/jsp/containerOperations/transaction/containerDemandNote/rollBack.jsp</result>
+		       		     		     
+		    </action> 
+		    
+	<!-- Demand Note Generation Ends -->
+	
+	
+	<!-- Container Movement Starts -->
+	
+		   <action name="ContainerMovementAction" class="controller.containerOperations.transaction.containerMovement.ContainerMovementAction">
+		       <result name="add">/jsp/containerOperations/transaction/containerMovement/add.jsp</result>
+		       <result name="show">/jsp/containerOperations/transaction/containerMovement/show.jsp</result>
+		       <result name="edit">/jsp/containerOperations/transaction/containerMovement/edit.jsp</result>
+		       		     		     
+		    </action> 
+		    
+	<!-- Container Movement Ends -->
+	
+	
+	<!-- Sical Line Starts -->
+	
+		   <action name="SicalLineAction" class="controller.containerOperations.master.sicalLine.SicalLineAction">
+		       <result name="add">/jsp/containerOperations/master/sicalLine/add.jsp</result>
+		       <result name="edit">/jsp/containerOperations/master/sicalLine/edit.jsp</result>
+		       <result name="show">/jsp/containerOperations/master/sicalLine/show.jsp</result>
+		    </action> 
+		    
+	<!-- Sical Line Ends -->
+	
+	<!-- Commodity Wise Statement Report -->
+	
+	<action name="CommodityWiseStatementAction" class="controller.vessel.report.commodityWiseStatement.CommodityWiseStatementAction">
+		       <result name="report">/jsp/vessel/report/commodityWiseStatement/report.jsp</result>
+	</action>	
+	
+	<!-- Commodity Wise Statement Report -->
+	
+	<!-- Vessel Waiting -->
+	
+	<action name="VesselWaitingAction" class="controller.vessel.report.vesselWaiting.VesselWaitingAction">
+		       <result name="report">/jsp/vessel/report/vesselWaiting/report.jsp</result>
+	</action>
+	
+	<!-- Vessel Waiting -->
+	
+	<!-- ANCHORAGE OPERATION VESSELS LIST -->
+	
+	<action name="RPTvS244_AnchrageOpVslListAction" class="controller.vessel.report.vs244_AnchrageOpVslList.RPTvS244_AnchrageOpVslListAction">
+		       <result name="report">/jsp/vessel/report/vs244_AnchrageOpVslList/report.jsp</result>
+	</action>
+
+	<!-- ANCHORAGE OPERATION VESSELS LIST -->
+	
+	<!-- VESSELS GRT HANDLED - MONTHWISE -->
+	
+	<action name="RPTvs245_vslAndGrtHandledAction" class="controller.vessel.report.vs245_vslAndGrtHandled.RPTvs245_vslAndGrtHandledAction">
+		       <result name="report">/jsp/vessel/report/vs245_vslAndGrtHandled/report.jsp</result>
+	</action>
+	
+	<!-- VESSELS GRT HANDLED - MONTHWISE -->
+	
+	<!-- Vessel Handled List -->
+	
+	<action name="RPTVS246_VesselHandledListAction" class="controller.vessel.report.vs246_VesselHandledList.RPTVS246_VesselHandledListAction">
+		       <result name="report">/jsp/vessel/report/vs246_VesselHandledList/report.jsp</result>
+	</action>
+	
+	<!-- Vessel Handled List -->
+	
+	<!-- Vessel Related Charges For The Berth (with Levy) -->
+	
+	<action name="RPTvs247_vesselRelatedChargesforTheBillAction" class="controller.vessel.report.vs247_vesselRelatedChargesforTheBill.RPTvs247_vesselRelatedChargesforTheBillAction">
+		       <result name="report">/jsp/vessel/report/vs247_vesselRelatedChargesforTheBill/report.jsp</result>
+	</action>
+	
+	<!-- Vessel Related Charges For The Berth (with Levy) -->
+	
+	<!-- GRT-NRT Details -->
+	
+	<action name="RPTvs248_grtNrtDetailsAction" class="controller.vessel.report.vs248_grtNrtDetails.RPTvs248_grtNrtDetailsAction">
+		       <result name="report">/jsp/vessel/report/vs248_grtNrtDetails/report.jsp</result>
+	</action>
+	
+	<!-- GRT-NRT Details -->
+	
+	<!-- Statement of Vessel Movement Timing -->
+	
+	<action name="RPTvs249_statementOfVsllWiseMovementTimingAction" class="controller.vessel.report.vs249_statementOfVsllWiseMovementTiming.RPTvs249_statementOfVsllWiseMovementTimingAction">
+		       <result name="report">/jsp/vessel/report/vs249_statementOfVsllWiseMovementTiming/report.jsp</result>
+	</action>
+	
+	<!-- Statement of Vessel Movement Timing -->
+	
+	
+	<!-- Coal Vessel Charges -->
+	
+	<action name="RPTvs250_coalVslChargesAction" class="controller.vessel.report.vs250_coalVslCharges.RPTvs250_coalVslChargesAction">
+		       <result name="report">/jsp/vessel/report/vs250_coalVslCharges/report.jsp</result>
+	</action>
+	
+	<!-- Coal Vessel Charges -->
+	
+			
+	<!-- Cargo Performance -->
+	
+	<action name="CargoPerformanceAction" class="controller.portOperation.reports.cargoPerformance.CargoPerformanceAction">
+		       <result name="report">/jsp/portOperation/reports/cargoPerformance/report.jsp</result>
+	</action>
+	
+	<!-- Cargo Performance -->
+	
+	<!-- Traffic By DWT Size -->
+	
+	<action name="TrafficByDWTsizeRPTAction" class="controller.portOperation.reports.trafficByDWT.TrafficByDWTsizeRPTAction">
+		       <result name="report">/jsp/portOperation/reports/trafficByDWT/report.jsp</result>
+	</action>
+	
+	<!-- Cargo Performance -->
+	
+	<!-- Commodity Wise Cargo Received -->
+	
+	<action name="CommodityWiseCargoReceivedAction" class="controller.portOperation.reports.po020.CommodityWiseCargoReceivedAction">
+		       <result name="report">/jsp/portOperation/reports/po020/report.jsp</result>
+	</action>
+	
+	<!-- Commodity Wise Cargo Received -->
+	
+	<!-- Commodity Wise Cargo Despatched -->
+	
+	<action name="CommodityWiseCargoDespatchedAction" class="controller.portOperation.reports.po021.CommodityWiseCargoDespatchedAction">
+		       <result name="report">/jsp/portOperation/reports/po021/report.jsp</result>
+	</action>
+	
+	<!-- Commodity Wise Cargo Despatched -->
+	
+	<!-- Import Cargo Originwise Cargo Handled For The Period From -->
+	
+	<action name="ImportCargoOriginwiseAction" class="controller.portOperation.reports.po025.ImportCargoOriginwiseAction">
+		       <result name="report">/jsp/portOperation/reports/po025/report.jsp</result>
+	</action>
+	
+	<!-- Import Cargo Originwise Cargo Handled For The Period From -->
+	
+	<!-- Stevedor Agent wise cargo handled  -->
+	
+	<action name="StevedorAgentWiseCargoHandledAction" class="controller.portOperation.reports.po022.StevedorAgentWiseCargoHandledAction">
+		       <result name="report">/jsp/portOperation/reports/po022/report.jsp</result>
+	</action>
+	
+	<!-- Stevedor Agent wise cargo handled  -->
+	
+	<!-- Steamer Agent wise cargo handled -->
+	
+	<action name="SteamerAgentWiseCargoHandledAction" class="controller.portOperation.reports.po023.SteamerAgentWiseCargoHandledAction">
+		       <result name="report">/jsp/portOperation/reports/po023/report.jsp</result>
+	</action>
+	
+	<!-- Steamer Agent wise cargo handled -->
+	
+	<!-- Coal Unloading -->
+	
+	<action name="CoalUnloadingAction" class="controller.portOperation.reports.po024.CoalUnloadingAction">
+		       <result name="report">/jsp/portOperation/reports/po024/report.jsp</result>
+	</action>
+	
+	<!-- Coal Unloading -->
+	
+	<!-- Commodity Wise General Cargo Traffic (UNLOADED) -->
+	
+	<action name="CommodityWiseUnloadedGenCargoAction" class="controller.portOperation.reports.po018.CommodityWiseUnloadedGenCargoAction">
+		       <result name="report">/jsp/portOperation/reports/po018/report.jsp</result>
+	</action>
+	
+	<!-- Commodity Wise General Cargo Traffic (UNLOADED) -->
+	
+	<!-- Commodity Wise General Cargo Traffic (LOADED) -->
+	
+	<action name="CommodityWiseLoadedGenCargoAction" class="controller.portOperation.reports.po019.CommodityWiseLoadedGenCargoAction">
+		       <result name="report">/jsp/portOperation/reports/po019/report.jsp</result>
+	</action>
+	
+	<!-- Commodity Wise General Cargo Traffic (LOADED) -->
+	
+	<!-- Summery Of Traffic Performance -->
+	
+	<action name="SummeryOfTrafficPerformanceAction" class="controller.portOperation.reports.po010.SummeryOfTrafficPerformanceAction">
+		       <result name="report">/jsp/portOperation/reports/po010/report.jsp</result>
+	</action>
+	
+	<!-- Summery Of Traffic Performance -->
+	
+	<!-- Daily Information For Monitoring Of Port Performance -->
+	
+	<action name="DailyInfOnMonitoringPortPerformanceAction" class="controller.portOperation.reports.po017.DailyInfOnMonitoringPortPerformanceAction">
+		       <result name="report">/jsp/portOperation/reports/po017/report.jsp</result>
+	</action>
+	
+	<!-- Daily Information For Monitoring Of Port Performance -->
+	
+	<!-- Weekly Information For Monitoring Of Port Performance -->
+	
+	<action name="WeeklyInformationForMonitoringOfPortPerformanceAction" class="controller.portOperation.reports.po012.WeeklyInformationForMonitoringOfPortPerformanceAction">
+		       <result name="report">/jsp/portOperation/reports/po012/report.jsp</result>
+	</action>
+	
+	<!-- Weekly Information For Monitoring Of Port Performance -->
+	
+	<!-- Payment Pending status -->
+	
+	<action name="PaymentPendingStatusAction" class="controller.general.reports.gn009.PaymentPendingStatusAction">
+		       <result name="report">/jsp/general/reports/gn009/report.jsp</result>
+	</action>
+	
+	<!-- Payment Pending status -->
+	
+	<!-- Income Head wise collection/refund -->
+	
+	<action name="IncomeHeadWiseCollectionOrRefundAction" class="controller.general.reports.gn008.IncomeHeadWiseCollectionOrRefundAction">
+		       <result name="report">/jsp/general/reports/gn008/report.jsp</result>
+	</action>
+	
+	<!-- Income Head wise collection/refund -->
+	
+	<!-- Assessed but not Endorsed -->
+	
+	<action name="AssessedButNotEndorsedAction" class="controller.general.reports.gn007.AssessedButNotEndorsedAction">
+		       <result name="report">/jsp/general/reports/gn007/report.jsp</result>
+	</action>
+	
+	<!-- Assessed but not Endorsed -->
+	
+	<!-- Assessed but not collected -->
+	
+	<action name="AssessedButNotCollectedAction" class="controller.general.reports.gn006.AssessedButNotCollectedAction">
+		       <result name="report">/jsp/general/reports/gn006/report.jsp</result>
+	</action>
+	
+	<!-- Assessed but not collected -->
+	
+	<!-- 2-Principal Commoditywise Details Under The Proforma-10 (I. Import, Export Transshipment And Total) -->
+	
+	<action name="RptPO511PrincipalCommoditywiseDetailsAction" class="controller.portOperation.reports.principalCommoditywiseDetailsP2.RptPO511PrincipalCommoditywiseDetailsAction">
+		       <result name="report">/jsp/portOperation/reports/principalCommoditywiseDetailsP2/report.jsp</result>
+	</action>
+	
+	<!-- 2-Principal Commoditywise Details Under The Proforma-10 (I. Import, Export Transshipment And Total) -->
+	
+	<!-- 10-Daily Monitoring Of Port Performance To Ipa And Ministry -->
+	
+	<action name="RptPO512DailyMonitoringOfPortPerformanceAction" class="controller.portOperation.reports.dailyInfForMonitoringofPortPerformanceP10.RptPO512DailyMonitoringOfPortPerformanceAction">
+		       <result name="report">/jsp/portOperation/reports/dailyInfForMonitoringofPortPerformanceP10/report.jsp</result>
+	</action>
+	
+	<!-- 10-Daily Monitoring Of Port Performance To Ipa And Ministry -->
+	
+	<!-- 26-Berth Occupancy -->
+	
+	<action name="RptPO513BerthOccupancyAction" class="controller.portOperation.reports.berthOccupancyP26.RptPO513BerthOccupancyAction">
+		       <result name="report">/jsp/portOperation/reports/berthOccupancyP26/report.jsp</result>
+	</action>
+	
+	<!-- 26-Berth Occupancy -->
+	
+	<!-- 50-Commodity Wise General Cargo Traffic Unloaded -->
+	
+	<action name="RptPO514CommodityWiseGenCargoAction" class="controller.portOperation.reports.commodityWiseGenCargoTrafficP50.RptPO514CommodityWiseGenCargoAction">
+		       <result name="report">/jsp/portOperation/reports/commodityWiseGenCargoTrafficP50/report.jsp</result>
+	</action>
+	
+	<!-- 50-Commodity Wise General Cargo Traffic Unloaded -->
+	
+	<!-- 58-Distribution Of Idle Time At Berth  -->
+	
+	<action name="RptPO517DistributionOfIdleTimeAtBerthAction" class="controller.portOperation.reports.distributionOfIdleBerthP58.RptPO517DistributionOfIdleTimeAtBerthAction">
+		       <result name="report">/jsp/portOperation/reports/distributionOfIdleBerthP58/report.jsp</result>
+	</action>
+	
+	<!-- 58-Distribution Of Idle Time At Berth  -->
+	
+	<!-- 74-Stevedore Agent Wise Cargo Handled – Copared With Corresponding Period Of Last Year -->
+		
+	<action name="RptPO563StevAgWiseCargoHandledAction" class="controller.portOperation.reports.stevAgWiseCargoHandledP74.RptPO563StevAgWiseCargoHandledAction">
+		       <result name="report">/jsp/portOperation/reports/stevAgWiseCargoHandledP74/report.jsp</result>
+	</action>
+		
+	<!-- 74-Stevedore Agent Wise Cargo Handled – Copared With Corresponding Period Of Last Year -->
+		
+	<!-- Vessel Allow Berth Prog -->
+	
+	<action name="VesselAllowBerthProgAction" class="controller.vessel.transaction.vesselAllowBerthProg.VesselAllowBerthProgAction">
+      <result name="add">/jsp/vessel/transaction/vesselAllowBerthProg/add.jsp</result>
+      <result name="show">/jsp/vessel/transaction/vesselAllowBerthProg/show.jsp</result>
+      <result name="edit">/jsp/vessel/transaction/vesselAllowBerthProg/edit.jsp</result>		     
+   </action> 
+		    
+	<!-- Vessel Allow Berth Prog -->
+	
+	<!-- Voyage Cancelled By Traffic -->
+	
+	<action name="VoyageCancellationByTrafficAction" class="controller.vessel.transaction.voyageCancellationByTraffic.VoyageCancellationByTrafficAction">
+      <result name="add">/jsp/vessel/transaction/voyageCancellationByTraffic/add.jsp</result>
+      <result name="show">/jsp/vessel/transaction/voyageCancellationByTraffic/show.jsp</result>
+      <result name="edit">/jsp/vessel/transaction/voyageCancellationByTraffic/edit.jsp</result>		     
+   </action> 
+		    
+	<!-- Voyage Cancelled By Traffic -->
+	
+	<!-- Misc.Endorsement -->
+	
+	<action name="MiscellaneousEndorsementAction" class="controller.vessel.transaction.miscellaneousEndorsement.MiscellaneousEndorsementAction">
+      <result name="add">/jsp/vessel/transaction/miscellaneousEndorsement/add.jsp</result>
+      <result name="show">/jsp/vessel/transaction/miscellaneousEndorsement/show.jsp</result>
+      <result name="edit">/jsp/vessel/transaction/miscellaneousEndorsement/edit.jsp</result>		     
+   </action> 
+		    
+	<!-- Misc.Endorsement -->
+	
+	<!-- Misc.Aseessment -->
+	
+	<action name="VesselMiscellaneousAssessmentAction" class="controller.vessel.transaction.vesselMiscellaneousAssessment.VesselMiscellaneousAssessmentAction">
+      <result name="add">/jsp/vessel/transaction/vesselMiscellaneousAssessment/add.jsp</result>
+      <result name="show">/jsp/vessel/transaction/vesselMiscellaneousAssessment/show.jsp</result>
+      <result name="edit">/jsp/vessel/transaction/vesselMiscellaneousAssessment/edit.jsp</result>		     
+   </action> 
+		    
+	<!-- Misc.Aseessment -->
+	
+	<!-- Pre-Berthing Notification -->
+	
+	<action name="PreArrivalNotificationAction" class="controller.vessel.transaction.preArrivalNotification.PreArrivalNotificationAction">
+      <result name="add">/jsp/vessel/transaction/preArrivalNotification/add.jsp</result>
+      <result name="show">/jsp/vessel/transaction/preArrivalNotification/show.jsp</result>
+      <result name="edit">/jsp/vessel/transaction/preArrivalNotification/edit.jsp</result>		     
+   </action> 
+		    
+	<!-- Pre-Berthing Notification -->
+	
+	<!-- Vessel Vacating Starts --> 
+		
+	 	<action name="VesselVacatingAction" class="controller.vessel.transaction.vesselVacating.VesselVacatingAction">
+	       <result name="show">/jsp/vessel/transaction/vesselVacating/show.jsp</result>
+	       <result name="edit">/jsp/vessel/transaction/vesselVacating/edit.jsp</result>
+	    </action>   
+	    
+	<!-- Vessel Vacating Ends -->
+	
+	<!-- Tug Indent -->
+	
+	<action name="TugIndentAction" class="controller.vessel.transaction.tugIndent.TugIndentAction">
+      <result name="add">/jsp/vessel/transaction/tugIndent/add.jsp</result>
+      <result name="show">/jsp/vessel/transaction/tugIndent/show.jsp</result>
+      <result name="edit">/jsp/vessel/transaction/tugIndent/edit.jsp</result>		     
+   </action> 
+	
+	<!-- Tug Indent -->
+	
+	<!-- Tug Utilization -->
+	
+	<action name="TugUtilizationAction" class="controller.vessel.transaction.tugUtilization.TugUtilizationAction">
+      <result name="add">/jsp/vessel/transaction/tugUtilization/add.jsp</result>
+      <result name="show">/jsp/vessel/transaction/tugUtilization/show.jsp</result>
+      <result name="edit">/jsp/vessel/transaction/tugUtilization/edit.jsp</result>		     
+   </action> 
+	
+	<!-- Tug Utilization -->
+	
+	<!-- Cargo Allocation Starts -->
+	
+		 	<action name="CargoAllocationAction" class="controller.portOperation.transaction.cargoAllocation.CargoAllocationAction">
+		 	   <result name="add">/jsp/portOperation/transaction/cargoAllocation/add.jsp</result>	
+		 	   <result name="edit">/jsp/portOperation/transaction/cargoAllocation/edit.jsp</result>	
+		       <result name="show">/jsp/portOperation/transaction/cargoAllocation/show.jsp</result>
+		    </action> 
+		    
+	<!-- Cargo Allocation Ends -->
+	
+	<!-- IA/EA Closure Starts -->
+	
+		 	<action name="IaEaClosureAction" class="controller.cargoOperation.transaction.iaEaClosure.IaEaClosureAction">
+		 	   <result name="add">/jsp/cargoOperation/transaction/iaEaClosure/add.jsp</result>	
+		 	   <result name="edit">/jsp/cargoOperation/transaction/iaEaClosure/edit.jsp</result>	
+		       <result name="show">/jsp/cargoOperation/transaction/iaEaClosure/show.jsp</result>
+		    </action> 
+		    
+	<!-- IA/EA Closure Ends -->
+	
+	
+	<!-- Penalty Amount -->
+	
+	<action name="PenaltyAmountAction" class="controller.railwayOperation.report.RL06.PenaltyAmountAction">
+		       <result name="report">/jsp/railwayOperation/report/RL06/report.jsp</result>
+	</action>
+	
+	<!-- Penalty Amount -->
+	
+	<!-- Anchorage Operation Vessel -->
+	
+	<action name="AnchorageOperationVesselAction" class="controller.vessel.report.anchorageOperationVessel.AnchorageOperationVesselAction">
+		       <result name="report">/jsp/vessel/report/anchorageOperationVessel/report.jsp</result>
+	</action>
+	
+	<!-- Anchorage Operation Vessel -->
+	
+	<!-- Vessel Movement -->
+	
+	<action name="VesselMovementAction" class="controller.vessel.report.vesselMovement.VesselMovementAction">
+		       <result name="report">/jsp/vessel/report/vesselMovement/report.jsp</result>
+	</action>
+	
+	<!-- Vessel Movement -->
+	
+	
+	<!-- Berth Plan -->
+	
+	<action name="BerthPlanReportAction" class="controller.vessel.report.berthPlanReport.BerthPlanReportAction">
+		       <result name="report">/jsp/vessel/report/berthPlanReport/report.jsp</result>
+	</action>
+	
+	<!-- Berth Plan -->
+	
+	<!-- Vessel Sailing -->
+	
+	<action name="VesselSailingAction" class="controller.vessel.report.vesselSailing.VesselSailingAction">
+		       <result name="report">/jsp/vessel/report/vesselSailing/report.jsp</result>
+	</action>
+	
+	<!-- Vessel Sailing -->
+	
+	
+	
+	
+	
+ </package>
+</struts>

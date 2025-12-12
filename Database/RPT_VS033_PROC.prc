@@ -1,0 +1,12 @@
+CREATE OR REPLACE PROCEDURE           "RPT_VS033_PROC" (
+P_RECORDSET          OUT     SYS_REFCURSOR
+)
+is
+begin
+
+ OPEN P_RECORDSET FOR
+   select * from RPT_VS033_TEMP
+   ORDER BY SL_NO;
+end ; 
+/
+

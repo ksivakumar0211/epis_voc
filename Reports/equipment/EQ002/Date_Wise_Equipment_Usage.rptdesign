@@ -1,0 +1,1465 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<report xmlns="http://www.eclipse.org/birt/2005/design" version="3.2.22" id="1">
+    <property name="createdBy">Eclipse BIRT Designer Version 3.7.0.v20110602 Build &lt;3.7.0.v20110607-1526></property>
+    <property name="units">in</property>
+    <property name="iconFile">/templates/blank_report.gif</property>
+    <property name="layoutPreference">fixed layout</property>
+    <property name="bidiLayoutOrientation">ltr</property>
+    <property name="imageDPI">96</property>
+    <parameters>
+        <scalar-parameter name="FROM" id="9">
+            <property name="valueType">static</property>
+            <property name="isRequired">false</property>
+            <property name="dataType">string</property>
+            <property name="distinct">true</property>
+            <list-property name="selectionList"/>
+            <property name="paramType">simple</property>
+            <property name="concealValue">false</property>
+            <property name="controlType">text-box</property>
+            <structure name="format">
+                <property name="category">Unformatted</property>
+            </structure>
+        </scalar-parameter>
+        <scalar-parameter name="TO" id="10">
+            <property name="valueType">static</property>
+            <property name="isRequired">false</property>
+            <property name="dataType">string</property>
+            <property name="distinct">true</property>
+            <list-property name="selectionList"/>
+            <property name="paramType">simple</property>
+            <property name="concealValue">false</property>
+            <property name="controlType">text-box</property>
+            <structure name="format">
+                <property name="category">Unformatted</property>
+            </structure>
+        </scalar-parameter>
+    </parameters>
+    <data-sources>
+        <oda-data-source extensionID="org.eclipse.birt.report.data.oda.jdbc" name="OracleDSVOC" id="7">
+            <text-property name="displayName">Oracle DataSource Connection Profiler</text-property>
+            <list-property name="privateDriverProperties">
+                <ex-property>
+                    <name>metadataBidiFormatStr</name>
+                    <value>ILYNN</value>
+                </ex-property>
+                <ex-property>
+                    <name>disabledMetadataBidiFormatStr</name>
+                </ex-property>
+                <ex-property>
+                    <name>contentBidiFormatStr</name>
+                    <value>ILYNN</value>
+                </ex-property>
+                <ex-property>
+                    <name>disabledContentBidiFormatStr</name>
+                </ex-property>
+            </list-property>
+            <property name="odaDriverClass">oracle.jdbc.OracleDriver</property>
+            <property name="odaURL">jdbc:oracle:thin:@10.12.1.195:1521:orcl</property>
+            <property name="odaUser">episvoc</property>
+            <encrypted-property name="odaPassword" encryptionID="base64">ZXBpc3ZvYw==</encrypted-property>
+            <property name="odaJndiName">java:/OracleDSVOC</property>
+        </oda-data-source>
+    </data-sources>
+    <data-sets>
+        <oda-data-set extensionID="org.eclipse.birt.report.data.oda.jdbc.SPSelectDataSet" name="Data Set" id="8">
+            <list-property name="parameters">
+                <structure>
+                    <property name="name">P_RECORDSET</property>
+                    <property name="nativeName">P_RECORDSET</property>
+                    <property name="dataType">string</property>
+                    <property name="nativeDataType">-10</property>
+                    <property name="position">1</property>
+                    <property name="allowNull">true</property>
+                    <property name="isOutput">true</property>
+                </structure>
+                <structure>
+                    <property name="name">P_FROM_TIME</property>
+                    <property name="paramName">FROM</property>
+                    <property name="nativeName">P_FROM_TIME</property>
+                    <property name="dataType">string</property>
+                    <property name="nativeDataType">12</property>
+                    <property name="position">2</property>
+                    <property name="isOptional">true</property>
+                    <property name="allowNull">true</property>
+                    <property name="isInput">true</property>
+                    <property name="isOutput">false</property>
+                </structure>
+                <structure>
+                    <property name="name">P_TO_TIME</property>
+                    <property name="paramName">TO</property>
+                    <property name="nativeName">P_TO_TIME</property>
+                    <property name="dataType">string</property>
+                    <property name="nativeDataType">12</property>
+                    <property name="position">3</property>
+                    <property name="isOptional">true</property>
+                    <property name="allowNull">true</property>
+                    <property name="isInput">true</property>
+                    <property name="isOutput">false</property>
+                </structure>
+            </list-property>
+            <structure name="cachedMetaData">
+                <list-property name="resultSet">
+                    <structure>
+                        <property name="position">1</property>
+                        <property name="name">CFS_NO</property>
+                        <property name="dataType">string</property>
+                    </structure>
+                    <structure>
+                        <property name="position">2</property>
+                        <property name="name">VESSEL_NO</property>
+                        <property name="dataType">string</property>
+                    </structure>
+                    <structure>
+                        <property name="position">3</property>
+                        <property name="name">AGENT_NAME</property>
+                        <property name="dataType">string</property>
+                    </structure>
+                    <structure>
+                        <property name="position">4</property>
+                        <property name="name">ASSESSED</property>
+                        <property name="dataType">decimal</property>
+                    </structure>
+                    <structure>
+                        <property name="position">5</property>
+                        <property name="name">ACTUAL</property>
+                        <property name="dataType">decimal</property>
+                    </structure>
+                    <structure>
+                        <property name="position">6</property>
+                        <property name="name">BALANCE_USAGE</property>
+                        <property name="dataType">decimal</property>
+                    </structure>
+                    <structure>
+                        <property name="position">7</property>
+                        <property name="name">LOCATION_NAME</property>
+                        <property name="dataType">string</property>
+                    </structure>
+                    <structure>
+                        <property name="position">8</property>
+                        <property name="name">EQUIP_NO</property>
+                        <property name="dataType">string</property>
+                    </structure>
+                    <structure>
+                        <property name="position">9</property>
+                        <property name="name">FROM_TIME</property>
+                        <property name="dataType">date-time</property>
+                    </structure>
+                    <structure>
+                        <property name="position">10</property>
+                        <property name="name">TO_TIME</property>
+                        <property name="dataType">date-time</property>
+                    </structure>
+                    <structure>
+                        <property name="position">11</property>
+                        <property name="name">DURATION</property>
+                        <property name="dataType">decimal</property>
+                    </structure>
+                    <structure>
+                        <property name="position">12</property>
+                        <property name="name">UOM</property>
+                        <property name="dataType">string</property>
+                    </structure>
+                </list-property>
+            </structure>
+            <property name="dataSource">OracleDSVOC</property>
+            <list-property name="resultSet">
+                <structure>
+                    <property name="position">1</property>
+                    <property name="name">CFS_NO</property>
+                    <property name="nativeName">CFS_NO</property>
+                    <property name="dataType">string</property>
+                </structure>
+                <structure>
+                    <property name="position">2</property>
+                    <property name="name">VESSEL_NO</property>
+                    <property name="nativeName">VESSEL_NO</property>
+                    <property name="dataType">string</property>
+                </structure>
+                <structure>
+                    <property name="position">3</property>
+                    <property name="name">AGENT_NAME</property>
+                    <property name="nativeName">AGENT_NAME</property>
+                    <property name="dataType">string</property>
+                </structure>
+                <structure>
+                    <property name="position">4</property>
+                    <property name="name">ASSESSED</property>
+                    <property name="nativeName">ASSESSED</property>
+                    <property name="dataType">decimal</property>
+                </structure>
+                <structure>
+                    <property name="position">5</property>
+                    <property name="name">ACTUAL</property>
+                    <property name="nativeName">ACTUAL</property>
+                    <property name="dataType">decimal</property>
+                </structure>
+                <structure>
+                    <property name="position">6</property>
+                    <property name="name">BALANCE_USAGE</property>
+                    <property name="nativeName">BALANCE_USAGE</property>
+                    <property name="dataType">decimal</property>
+                </structure>
+                <structure>
+                    <property name="position">7</property>
+                    <property name="name">LOCATION_NAME</property>
+                    <property name="nativeName">LOCATION_NAME</property>
+                    <property name="dataType">string</property>
+                </structure>
+                <structure>
+                    <property name="position">8</property>
+                    <property name="name">EQUIP_NO</property>
+                    <property name="nativeName">EQUIP_NO</property>
+                    <property name="dataType">string</property>
+                </structure>
+                <structure>
+                    <property name="position">9</property>
+                    <property name="name">FROM_TIME</property>
+                    <property name="nativeName">FROM_TIME</property>
+                    <property name="dataType">date-time</property>
+                </structure>
+                <structure>
+                    <property name="position">10</property>
+                    <property name="name">TO_TIME</property>
+                    <property name="nativeName">TO_TIME</property>
+                    <property name="dataType">date-time</property>
+                </structure>
+                <structure>
+                    <property name="position">11</property>
+                    <property name="name">DURATION</property>
+                    <property name="nativeName">DURATION</property>
+                    <property name="dataType">decimal</property>
+                </structure>
+                <structure>
+                    <property name="position">12</property>
+                    <property name="name">UOM</property>
+                    <property name="nativeName">UOM</property>
+                    <property name="dataType">string</property>
+                </structure>
+            </list-property>
+            <xml-property name="queryText"><![CDATA[{call PROC_EQ017(?,?P,?P)} ]]></xml-property>
+            <xml-property name="designerValues"><![CDATA[<?xml version="1.0" encoding="UTF-8"?>
+<model:DesignValues xmlns:design="http://www.eclipse.org/datatools/connectivity/oda/design" xmlns:model="http://www.eclipse.org/birt/report/model/adapter/odaModel">
+  <Version>2.0</Version>
+  <DataSetParameters>
+    <parameter>
+      <design:ParameterDefinition>
+        <design:inOutMode>Out</design:inOutMode>
+        <design:attributes>
+          <design:identifier>
+            <design:name>P_RECORDSET</design:name>
+            <design:position>1</design:position>
+          </design:identifier>
+          <design:nativeDataTypeCode>-10</design:nativeDataTypeCode>
+          <design:precision>0</design:precision>
+          <design:scale>0</design:scale>
+          <design:nullability>Nullable</design:nullability>
+        </design:attributes>
+      </design:ParameterDefinition>
+    </parameter>
+    <parameter>
+      <design:ParameterDefinition>
+        <design:inOutMode>In</design:inOutMode>
+        <design:attributes>
+          <design:identifier>
+            <design:name>P_FROM_TIME</design:name>
+            <design:position>2</design:position>
+          </design:identifier>
+          <design:nativeDataTypeCode>12</design:nativeDataTypeCode>
+          <design:precision>0</design:precision>
+          <design:scale>0</design:scale>
+          <design:nullability>Nullable</design:nullability>
+        </design:attributes>
+        <design:inputAttributes>
+          <design:elementAttributes>
+            <design:optional>true</design:optional>
+          </design:elementAttributes>
+        </design:inputAttributes>
+      </design:ParameterDefinition>
+    </parameter>
+    <parameter>
+      <design:ParameterDefinition>
+        <design:inOutMode>In</design:inOutMode>
+        <design:attributes>
+          <design:identifier>
+            <design:name>P_TO_TIME</design:name>
+            <design:position>3</design:position>
+          </design:identifier>
+          <design:nativeDataTypeCode>12</design:nativeDataTypeCode>
+          <design:precision>0</design:precision>
+          <design:scale>0</design:scale>
+          <design:nullability>Nullable</design:nullability>
+        </design:attributes>
+        <design:inputAttributes>
+          <design:elementAttributes>
+            <design:optional>true</design:optional>
+          </design:elementAttributes>
+        </design:inputAttributes>
+      </design:ParameterDefinition>
+    </parameter>
+  </DataSetParameters>
+</model:DesignValues>]]></xml-property>
+        </oda-data-set>
+        <oda-data-set extensionID="org.eclipse.birt.report.data.oda.jdbc.JdbcSelectDataSet" name="Header Data Set" id="898">
+            <list-property name="columnHints">
+                <structure>
+                    <property name="columnName">REP_ID</property>
+                    <property name="analysis">dimension</property>
+                    <text-property name="displayName">REP_ID</text-property>
+                    <text-property name="heading">REP_ID</text-property>
+                </structure>
+                <structure>
+                    <property name="columnName">REP_DESC</property>
+                    <property name="analysis">attribute</property>
+                    <text-property name="displayName">REP_DESC</text-property>
+                    <text-property name="heading">REP_DESC</text-property>
+                </structure>
+                <structure>
+                    <property name="columnName">TITLE1</property>
+                    <property name="analysis">attribute</property>
+                    <text-property name="displayName">TITLE1</text-property>
+                    <text-property name="heading">TITLE1</text-property>
+                </structure>
+                <structure>
+                    <property name="columnName">COMPANY_NAME</property>
+                    <property name="analysis">attribute</property>
+                    <text-property name="displayName">COMPANY_NAME</text-property>
+                    <text-property name="heading">COMPANY_NAME</text-property>
+                </structure>
+            </list-property>
+            <list-property name="parameters"/>
+            <structure name="cachedMetaData">
+                <list-property name="resultSet">
+                    <structure>
+                        <property name="position">1</property>
+                        <property name="name">REP_ID</property>
+                        <property name="dataType">string</property>
+                    </structure>
+                    <structure>
+                        <property name="position">2</property>
+                        <property name="name">REP_DESC</property>
+                        <property name="dataType">string</property>
+                    </structure>
+                    <structure>
+                        <property name="position">3</property>
+                        <property name="name">TITLE1</property>
+                        <property name="dataType">string</property>
+                    </structure>
+                    <structure>
+                        <property name="position">4</property>
+                        <property name="name">COMPANY_NAME</property>
+                        <property name="dataType">string</property>
+                    </structure>
+                </list-property>
+            </structure>
+            <property name="dataSource">OracleDSVOC</property>
+            <list-property name="resultSet">
+                <structure>
+                    <property name="position">1</property>
+                    <property name="name">REP_ID</property>
+                    <property name="nativeName">REP_ID</property>
+                    <property name="dataType">string</property>
+                    <property name="nativeDataType">12</property>
+                </structure>
+                <structure>
+                    <property name="position">2</property>
+                    <property name="name">REP_DESC</property>
+                    <property name="nativeName">REP_DESC</property>
+                    <property name="dataType">string</property>
+                    <property name="nativeDataType">12</property>
+                </structure>
+                <structure>
+                    <property name="position">3</property>
+                    <property name="name">TITLE1</property>
+                    <property name="nativeName">TITLE1</property>
+                    <property name="dataType">string</property>
+                    <property name="nativeDataType">12</property>
+                </structure>
+                <structure>
+                    <property name="position">4</property>
+                    <property name="name">COMPANY_NAME</property>
+                    <property name="nativeName">COMPANY_NAME</property>
+                    <property name="dataType">string</property>
+                    <property name="nativeDataType">12</property>
+                </structure>
+            </list-property>
+            <xml-property name="queryText"><![CDATA[select REP_ID,REP_DESC,TITLE1,(select a.company_name
+from GN_SW_DEV_COMPANY a
+where DEL_FLAG='N'
+and COMPANY_ID='C/2') company_name
+from GN_M_RPT_NO_DESC_MAPPING
+where REP_ID='EQ017']]></xml-property>
+            <xml-property name="designerValues"><![CDATA[<?xml version="1.0" encoding="UTF-8"?>
+<model:DesignValues xmlns:design="http://www.eclipse.org/datatools/connectivity/oda/design" xmlns:model="http://www.eclipse.org/birt/report/model/adapter/odaModel">
+  <Version>2.0</Version>
+  <design:ResultSets derivedMetaData="true">
+    <design:resultSetDefinitions>
+      <design:resultSetColumns>
+        <design:resultColumnDefinitions>
+          <design:attributes>
+            <design:identifier>
+              <design:name>REP_ID</design:name>
+              <design:position>1</design:position>
+            </design:identifier>
+            <design:nativeDataTypeCode>12</design:nativeDataTypeCode>
+            <design:precision>5</design:precision>
+            <design:scale>0</design:scale>
+            <design:nullability>NotNullable</design:nullability>
+            <design:uiHints>
+              <design:displayName>REP_ID</design:displayName>
+            </design:uiHints>
+          </design:attributes>
+          <design:usageHints>
+            <design:label>REP_ID</design:label>
+            <design:formattingHints>
+              <design:displaySize>5</design:displaySize>
+            </design:formattingHints>
+          </design:usageHints>
+        </design:resultColumnDefinitions>
+        <design:resultColumnDefinitions>
+          <design:attributes>
+            <design:identifier>
+              <design:name>REP_DESC</design:name>
+              <design:position>2</design:position>
+            </design:identifier>
+            <design:nativeDataTypeCode>12</design:nativeDataTypeCode>
+            <design:precision>200</design:precision>
+            <design:scale>0</design:scale>
+            <design:nullability>NotNullable</design:nullability>
+            <design:uiHints>
+              <design:displayName>REP_DESC</design:displayName>
+            </design:uiHints>
+          </design:attributes>
+          <design:usageHints>
+            <design:label>REP_DESC</design:label>
+            <design:formattingHints>
+              <design:displaySize>200</design:displaySize>
+            </design:formattingHints>
+          </design:usageHints>
+        </design:resultColumnDefinitions>
+        <design:resultColumnDefinitions>
+          <design:attributes>
+            <design:identifier>
+              <design:name>TITLE1</design:name>
+              <design:position>3</design:position>
+            </design:identifier>
+            <design:nativeDataTypeCode>12</design:nativeDataTypeCode>
+            <design:precision>100</design:precision>
+            <design:scale>0</design:scale>
+            <design:nullability>Nullable</design:nullability>
+            <design:uiHints>
+              <design:displayName>TITLE1</design:displayName>
+            </design:uiHints>
+          </design:attributes>
+          <design:usageHints>
+            <design:label>TITLE1</design:label>
+            <design:formattingHints>
+              <design:displaySize>100</design:displaySize>
+            </design:formattingHints>
+          </design:usageHints>
+        </design:resultColumnDefinitions>
+        <design:resultColumnDefinitions>
+          <design:attributes>
+            <design:identifier>
+              <design:name>COMPANY_NAME</design:name>
+              <design:position>4</design:position>
+            </design:identifier>
+            <design:nativeDataTypeCode>12</design:nativeDataTypeCode>
+            <design:precision>100</design:precision>
+            <design:scale>0</design:scale>
+            <design:nullability>Nullable</design:nullability>
+            <design:uiHints>
+              <design:displayName>COMPANY_NAME</design:displayName>
+            </design:uiHints>
+          </design:attributes>
+          <design:usageHints>
+            <design:label>COMPANY_NAME</design:label>
+            <design:formattingHints>
+              <design:displaySize>100</design:displaySize>
+            </design:formattingHints>
+          </design:usageHints>
+        </design:resultColumnDefinitions>
+      </design:resultSetColumns>
+      <design:criteria/>
+    </design:resultSetDefinitions>
+  </design:ResultSets>
+</model:DesignValues>]]></xml-property>
+        </oda-data-set>
+    </data-sets>
+    <styles>
+        <style name="report" id="4">
+            <property name="fontFamily">sans-serif</property>
+            <property name="fontSize">10pt</property>
+        </style>
+        <style name="crosstab-cell" id="5">
+            <property name="borderBottomColor">#CCCCCC</property>
+            <property name="borderBottomStyle">solid</property>
+            <property name="borderBottomWidth">1pt</property>
+            <property name="borderLeftColor">#CCCCCC</property>
+            <property name="borderLeftStyle">solid</property>
+            <property name="borderLeftWidth">1pt</property>
+            <property name="borderRightColor">#CCCCCC</property>
+            <property name="borderRightStyle">solid</property>
+            <property name="borderRightWidth">1pt</property>
+            <property name="borderTopColor">#CCCCCC</property>
+            <property name="borderTopStyle">solid</property>
+            <property name="borderTopWidth">1pt</property>
+        </style>
+        <style name="crosstab" id="6">
+            <property name="borderBottomColor">#CCCCCC</property>
+            <property name="borderBottomStyle">solid</property>
+            <property name="borderBottomWidth">1pt</property>
+            <property name="borderLeftColor">#CCCCCC</property>
+            <property name="borderLeftStyle">solid</property>
+            <property name="borderLeftWidth">1pt</property>
+            <property name="borderRightColor">#CCCCCC</property>
+            <property name="borderRightStyle">solid</property>
+            <property name="borderRightWidth">1pt</property>
+            <property name="borderTopColor">#CCCCCC</property>
+            <property name="borderTopStyle">solid</property>
+            <property name="borderTopWidth">1pt</property>
+        </style>
+    </styles>
+    <page-setup>
+        <simple-master-page name="Simple MasterPage" id="2">
+            <property name="type">custom</property>
+            <property name="height">12in</property>
+            <property name="width">11in</property>
+            <property name="headerHeight">1.4in</property>
+            <property name="footerHeight">0.6in</property>
+            <page-header>
+                <grid id="1564">
+                    <property name="width">9.822916666666666in</property>
+                    <column id="1565">
+                        <property name="width">9.1875in</property>
+                    </column>
+                    <column id="1566">
+                        <property name="width">0.6354166666666666in</property>
+                    </column>
+                    <row id="1567">
+                        <cell id="1568">
+                            <data id="1581">
+                                <property name="fontFamily">"Verdana"</property>
+                                <property name="fontSize">12pt</property>
+                                <property name="fontWeight">bold</property>
+                                <property name="textAlign">center</property>
+                                <property name="dataSet">Header Data Set</property>
+                                <list-property name="boundDataColumns">
+                                    <structure>
+                                        <property name="name">COMPANY_NAME</property>
+                                        <text-property name="displayName">COMPANY_NAME</text-property>
+                                        <expression name="expression" type="javascript">dataSetRow["COMPANY_NAME"]</expression>
+                                        <property name="dataType">string</property>
+                                    </structure>
+                                </list-property>
+                                <property name="resultSetColumn">COMPANY_NAME</property>
+                            </data>
+                        </cell>
+                        <cell id="1569">
+                            <text id="1580">
+                                <property name="fontFamily">"Verdana"</property>
+                                <property name="textAlign">right</property>
+                                <property name="contentType">html</property>
+                                <text-property name="content"><![CDATA[<viewtime-value-of>
+pageNumber
+</viewtime-value-of> of 
+<viewtime-value-of>
+totalPage
+</viewtime-value-of>]]></text-property>
+                            </text>
+                        </cell>
+                    </row>
+                    <row id="1570">
+                        <cell id="1571">
+                            <data id="1582">
+                                <property name="fontFamily">"Verdana"</property>
+                                <property name="fontSize">11pt</property>
+                                <property name="fontWeight">bold</property>
+                                <property name="textAlign">center</property>
+                                <property name="dataSet">Header Data Set</property>
+                                <list-property name="boundDataColumns">
+                                    <structure>
+                                        <property name="name">TITLE1</property>
+                                        <text-property name="displayName">TITLE1</text-property>
+                                        <expression name="expression" type="javascript">dataSetRow["TITLE1"]</expression>
+                                        <property name="dataType">string</property>
+                                    </structure>
+                                </list-property>
+                                <property name="resultSetColumn">TITLE1</property>
+                            </data>
+                        </cell>
+                        <cell id="1572"/>
+                    </row>
+                    <row id="1573">
+                        <cell id="1574">
+                            <data id="1583">
+                                <property name="fontFamily">"Verdana"</property>
+                                <property name="fontSize">11pt</property>
+                                <property name="fontWeight">bold</property>
+                                <property name="textAlign">center</property>
+                                <property name="dataSet">Header Data Set</property>
+                                <list-property name="boundDataColumns">
+                                    <structure>
+                                        <property name="name">REP_DESC</property>
+                                        <text-property name="displayName">REP_DESC</text-property>
+                                        <expression name="expression" type="javascript">dataSetRow["REP_DESC"]</expression>
+                                        <property name="dataType">string</property>
+                                    </structure>
+                                </list-property>
+                                <property name="resultSetColumn">REP_DESC</property>
+                            </data>
+                        </cell>
+                        <cell id="1575"/>
+                    </row>
+                    <row id="1576">
+                        <cell id="1577">
+                            <text-data id="1584">
+                                <property name="fontFamily">"Verdana"</property>
+                                <property name="fontSize">11pt</property>
+                                <property name="fontWeight">bold</property>
+                                <property name="textAlign">center</property>
+                                <expression name="valueExpr">'For the Period from '+params["FROM"].value+' to '+params["TO"].value</expression>
+                                <property name="contentType">html</property>
+                            </text-data>
+                        </cell>
+                        <cell id="1578"/>
+                    </row>
+                </grid>
+            </page-header>
+            <page-footer>
+                <grid id="883">
+                    <property name="fontFamily">"Verdana"</property>
+                    <column id="884"/>
+                    <row id="885">
+                        <cell id="886">
+                            <label id="890"/>
+                        </cell>
+                    </row>
+                    <row id="887">
+                        <cell id="888">
+                            <text-data id="889">
+                                <expression name="valueExpr">Formatter.format(BirtDateTime.now(),'dd-MMM-YYYY HH:mm')</expression>
+                                <property name="contentType">html</property>
+                            </text-data>
+                        </cell>
+                    </row>
+                </grid>
+            </page-footer>
+        </simple-master-page>
+    </page-setup>
+    <body>
+        <table id="39">
+            <property name="fontFamily">"Verdana"</property>
+            <property name="width">9.697916666666666in</property>
+            <property name="dataSet">Data Set</property>
+            <list-property name="boundDataColumns">
+                <structure>
+                    <property name="name">CFS_NO</property>
+                    <text-property name="displayName">CFS_NO</text-property>
+                    <expression name="expression" type="javascript">dataSetRow["CFS_NO"]</expression>
+                    <property name="dataType">string</property>
+                </structure>
+                <structure>
+                    <property name="name">VESSEL_NO</property>
+                    <text-property name="displayName">VESSEL_NO</text-property>
+                    <expression name="expression" type="javascript">dataSetRow["VESSEL_NO"]</expression>
+                    <property name="dataType">string</property>
+                </structure>
+                <structure>
+                    <property name="name">AGENT_NAME</property>
+                    <text-property name="displayName">AGENT_NAME</text-property>
+                    <expression name="expression" type="javascript">dataSetRow["AGENT_NAME"]</expression>
+                    <property name="dataType">string</property>
+                </structure>
+                <structure>
+                    <property name="name">ASSESSED</property>
+                    <text-property name="displayName">ASSESSED</text-property>
+                    <expression name="expression" type="javascript">dataSetRow["ASSESSED"]</expression>
+                    <property name="dataType">decimal</property>
+                </structure>
+                <structure>
+                    <property name="name">ACTUAL</property>
+                    <text-property name="displayName">ACTUAL</text-property>
+                    <expression name="expression" type="javascript">dataSetRow["ACTUAL"]</expression>
+                    <property name="dataType">decimal</property>
+                </structure>
+                <structure>
+                    <property name="name">BALANCE_USAGE</property>
+                    <text-property name="displayName">BALANCE_USAGE</text-property>
+                    <expression name="expression" type="javascript">dataSetRow["BALANCE_USAGE"]</expression>
+                    <property name="dataType">decimal</property>
+                </structure>
+                <structure>
+                    <property name="name">LOCATION_NAME</property>
+                    <text-property name="displayName">LOCATION_NAME</text-property>
+                    <expression name="expression" type="javascript">dataSetRow["LOCATION_NAME"]</expression>
+                    <property name="dataType">string</property>
+                </structure>
+                <structure>
+                    <property name="name">EQUIP_NO</property>
+                    <text-property name="displayName">EQUIP_NO</text-property>
+                    <expression name="expression" type="javascript">dataSetRow["EQUIP_NO"]</expression>
+                    <property name="dataType">string</property>
+                </structure>
+                <structure>
+                    <property name="name">FROM_TIME</property>
+                    <text-property name="displayName">FROM_TIME</text-property>
+                    <expression name="expression" type="javascript">dataSetRow["FROM_TIME"]</expression>
+                    <property name="dataType">date-time</property>
+                </structure>
+                <structure>
+                    <property name="name">TO_TIME</property>
+                    <text-property name="displayName">TO_TIME</text-property>
+                    <expression name="expression" type="javascript">dataSetRow["TO_TIME"]</expression>
+                    <property name="dataType">date-time</property>
+                </structure>
+                <structure>
+                    <property name="name">assessed</property>
+                    <property name="dataType">float</property>
+                    <simple-property-list name="aggregateOn">
+                        <value>cfsNo</value>
+                    </simple-property-list>
+                    <property name="aggregateFunction">AVE</property>
+                    <list-property name="arguments">
+                        <structure>
+                            <property name="name">Expression</property>
+                            <expression name="value" type="javascript">row["ASSESSED"]</expression>
+                        </structure>
+                    </list-property>
+                </structure>
+                <structure>
+                    <property name="name">actual</property>
+                    <property name="dataType">float</property>
+                    <simple-property-list name="aggregateOn">
+                        <value>cfsNo</value>
+                    </simple-property-list>
+                    <property name="aggregateFunction">AVE</property>
+                    <list-property name="arguments">
+                        <structure>
+                            <property name="name">Expression</property>
+                            <expression name="value" type="javascript">row["ACTUAL"]</expression>
+                        </structure>
+                    </list-property>
+                </structure>
+                <structure>
+                    <property name="name">balance</property>
+                    <property name="dataType">float</property>
+                    <simple-property-list name="aggregateOn">
+                        <value>cfsNo</value>
+                    </simple-property-list>
+                    <property name="aggregateFunction">AVE</property>
+                    <list-property name="arguments">
+                        <structure>
+                            <property name="name">Expression</property>
+                            <expression name="value" type="javascript">row["BALANCE_USAGE"]</expression>
+                        </structure>
+                    </list-property>
+                </structure>
+                <structure>
+                    <property name="name">tot_assess</property>
+                    <property name="dataType">float</property>
+                    <simple-property-list name="aggregateOn">
+                        <value>vesselNo</value>
+                    </simple-property-list>
+                    <property name="aggregateFunction">SUM</property>
+                    <list-property name="arguments">
+                        <structure>
+                            <property name="name">Expression</property>
+                            <expression name="value" type="javascript">row["assessed"]</expression>
+                        </structure>
+                    </list-property>
+                </structure>
+                <structure>
+                    <property name="name">tot_actual</property>
+                    <property name="dataType">float</property>
+                    <simple-property-list name="aggregateOn">
+                        <value>vesselNo</value>
+                    </simple-property-list>
+                    <property name="aggregateFunction">SUM</property>
+                    <list-property name="arguments">
+                        <structure>
+                            <property name="name">Expression</property>
+                            <expression name="value" type="javascript">row["actual"]</expression>
+                        </structure>
+                    </list-property>
+                </structure>
+                <structure>
+                    <property name="name">tot_balance</property>
+                    <property name="dataType">float</property>
+                    <simple-property-list name="aggregateOn">
+                        <value>vesselNo</value>
+                    </simple-property-list>
+                    <property name="aggregateFunction">SUM</property>
+                    <list-property name="arguments">
+                        <structure>
+                            <property name="name">Expression</property>
+                            <expression name="value" type="javascript">row["balance"]</expression>
+                        </structure>
+                    </list-property>
+                </structure>
+                <structure>
+                    <property name="name">UOM</property>
+                    <text-property name="displayName">UOM</text-property>
+                    <expression name="expression" type="javascript">dataSetRow["UOM"]</expression>
+                    <property name="dataType">string</property>
+                </structure>
+                <structure>
+                    <property name="name">DURATION</property>
+                    <text-property name="displayName">DURATION</text-property>
+                    <expression name="expression" type="javascript">dataSetRow["DURATION"]</expression>
+                    <property name="dataType">decimal</property>
+                </structure>
+            </list-property>
+            <column id="95">
+                <property name="width">1.2395833333333333in</property>
+            </column>
+            <column id="96">
+                <property name="width">1.6979166666666667in</property>
+            </column>
+            <column id="97">
+                <property name="width">0.6041666666666666in</property>
+            </column>
+            <column id="98">
+                <property name="width">1.8854166666666667in</property>
+            </column>
+            <column id="99">
+                <property name="width">1.4375in</property>
+            </column>
+            <column id="1420">
+                <property name="width">0.7916666666666666in</property>
+            </column>
+            <column id="100">
+                <property name="width">0.5208333333333334in</property>
+            </column>
+            <column id="101">
+                <property name="width">1.2916666666666667in</property>
+            </column>
+            <header>
+                <row id="1554">
+                    <cell id="1555">
+                        <label id="1563"/>
+                    </cell>
+                    <cell id="1556"/>
+                    <cell id="1557"/>
+                    <cell id="1558"/>
+                    <cell id="1559"/>
+                    <cell id="1560"/>
+                    <cell id="1561"/>
+                    <cell id="1562"/>
+                </row>
+            </header>
+            <group id="103">
+                <property name="groupName">vesselNo</property>
+                <expression name="keyExpr" type="javascript">row["VESSEL_NO"]</expression>
+                <structure name="toc">
+                    <expression name="expressionValue" type="javascript">row["VESSEL_NO"]</expression>
+                </structure>
+                <property name="hideDetail">false</property>
+                <header>
+                    <row id="127">
+                        <cell id="130">
+                            <label id="1071"/>
+                        </cell>
+                        <cell id="131"/>
+                        <cell id="132"/>
+                        <cell id="133"/>
+                        <cell id="134"/>
+                        <cell id="1407"/>
+                        <cell id="135"/>
+                        <cell id="136"/>
+                    </row>
+                    <row id="104">
+                        <property name="height">0.375in</property>
+                        <cell id="107">
+                            <property name="colSpan">1</property>
+                            <property name="rowSpan">1</property>
+                        </cell>
+                        <cell id="1551">
+                            <property name="colSpan">2</property>
+                            <property name="rowSpan">1</property>
+                            <label id="1247">
+                                <property name="fontWeight">bold</property>
+                                <property name="paddingRight">1pt</property>
+                                <property name="textAlign">right</property>
+                                <text-property name="text">VESSEL NO : </text-property>
+                            </label>
+                        </cell>
+                        <cell id="1553">
+                            <data id="126">
+                                <property name="resultSetColumn">VESSEL_NO</property>
+                            </data>
+                        </cell>
+                        <cell id="1452"/>
+                        <cell id="1408"/>
+                        <cell id="112"/>
+                        <cell id="113"/>
+                    </row>
+                </header>
+                <footer>
+                    <row id="115">
+                        <cell id="118">
+                            <property name="colSpan">8</property>
+                            <property name="rowSpan">1</property>
+                            <property name="paddingLeft">70pt</property>
+                            <grid id="1455">
+                                <property name="width">4.666666666666667in</property>
+                                <column id="1456">
+                                    <property name="width">2.3229166666666665in</property>
+                                </column>
+                                <column id="1457">
+                                    <property name="width">0.34375in</property>
+                                </column>
+                                <column id="1458">
+                                    <property name="width">0.9166666666666666in</property>
+                                    <property name="textAlign">right</property>
+                                </column>
+                                <column id="1487">
+                                    <property name="width">1.0833333333333333in</property>
+                                </column>
+                                <row id="1459">
+                                    <cell id="1460">
+                                        <label id="1298">
+                                            <property name="fontWeight">bold</property>
+                                            <property name="marginLeft">8pt</property>
+                                            <text-property name="text">Assessed Units</text-property>
+                                        </label>
+                                    </cell>
+                                    <cell id="1461">
+                                        <label id="1463">
+                                            <text-property name="text">:</text-property>
+                                        </label>
+                                    </cell>
+                                    <cell id="1462">
+                                        <data id="1304">
+                                            <structure name="numberFormat">
+                                                <property name="category">Custom</property>
+                                                <property name="pattern">###,##0.0</property>
+                                            </structure>
+                                            <property name="resultSetColumn">tot_assess</property>
+                                        </data>
+                                    </cell>
+                                    <cell id="1484"/>
+                                </row>
+                                <row id="1464">
+                                    <cell id="1465">
+                                        <label id="1299">
+                                            <property name="fontWeight">bold</property>
+                                            <property name="marginLeft">8pt</property>
+                                            <text-property name="text">Actual Units</text-property>
+                                        </label>
+                                    </cell>
+                                    <cell id="1466">
+                                        <label id="1472">
+                                            <text-property name="text">:</text-property>
+                                        </label>
+                                    </cell>
+                                    <cell id="1467">
+                                        <data id="1305">
+                                            <structure name="numberFormat">
+                                                <property name="category">Custom</property>
+                                                <property name="pattern">###,##0.0</property>
+                                            </structure>
+                                            <property name="resultSetColumn">tot_actual</property>
+                                        </data>
+                                    </cell>
+                                    <cell id="1485"/>
+                                </row>
+                                <row id="1468">
+                                    <cell id="1469">
+                                        <label id="1300">
+                                            <property name="fontWeight">bold</property>
+                                            <property name="marginLeft">8pt</property>
+                                            <text-property name="text">Balance Units Not Utilised</text-property>
+                                        </label>
+                                    </cell>
+                                    <cell id="1470">
+                                        <label id="1473">
+                                            <text-property name="text">:</text-property>
+                                        </label>
+                                    </cell>
+                                    <cell id="1471">
+                                        <data id="1306">
+                                            <structure name="numberFormat">
+                                                <property name="category">Custom</property>
+                                                <property name="pattern">###,##0.0</property>
+                                            </structure>
+                                            <property name="resultSetColumn">tot_balance</property>
+                                        </data>
+                                    </cell>
+                                    <cell id="1486"/>
+                                </row>
+                            </grid>
+                        </cell>
+                    </row>
+                    <row id="1290">
+                        <cell id="1291">
+                            <property name="colSpan">3</property>
+                            <property name="rowSpan">1</property>
+                            <property name="paddingLeft">70pt</property>
+                        </cell>
+                        <cell id="1294"/>
+                        <cell id="1295"/>
+                        <cell id="1417"/>
+                        <cell id="1296"/>
+                        <cell id="1297"/>
+                    </row>
+                    <row id="1282">
+                        <cell id="1283">
+                            <property name="colSpan">3</property>
+                            <property name="rowSpan">1</property>
+                            <property name="paddingLeft">70pt</property>
+                        </cell>
+                        <cell id="1286"/>
+                        <cell id="1287"/>
+                        <cell id="1418"/>
+                        <cell id="1288"/>
+                        <cell id="1289"/>
+                    </row>
+                </footer>
+            </group>
+            <group id="138">
+                <property name="groupName">cfsNo</property>
+                <expression name="keyExpr" type="javascript">row["CFS_NO"]</expression>
+                <structure name="toc">
+                    <expression name="expressionValue" type="javascript">row["CFS_NO"]</expression>
+                </structure>
+                <property name="hideDetail">false</property>
+                <header>
+                    <row id="139">
+                        <property name="height">0.28125in</property>
+                        <cell id="142">
+                            <property name="borderLeftColor">#000000</property>
+                            <property name="borderLeftStyle">solid</property>
+                            <property name="borderLeftWidth">thin</property>
+                            <property name="borderTopColor">#000000</property>
+                            <property name="borderTopStyle">solid</property>
+                            <property name="borderTopWidth">thin</property>
+                            <label id="1041">
+                                <property name="fontWeight">bold</property>
+                                <property name="marginLeft">8pt</property>
+                                <text-property name="text">CFS Number:</text-property>
+                            </label>
+                        </cell>
+                        <cell id="143">
+                            <property name="colSpan">1</property>
+                            <property name="rowSpan">1</property>
+                            <property name="borderTopColor">#000000</property>
+                            <property name="borderTopStyle">solid</property>
+                            <property name="borderTopWidth">thin</property>
+                            <data id="161">
+                                <property name="resultSetColumn">CFS_NO</property>
+                            </data>
+                        </cell>
+                        <cell id="1550">
+                            <property name="colSpan">2</property>
+                            <property name="rowSpan">1</property>
+                            <property name="borderTopColor">#000000</property>
+                            <property name="borderTopStyle">solid</property>
+                            <property name="borderTopWidth">thin</property>
+                            <label id="1044">
+                                <property name="fontWeight">bold</property>
+                                <property name="marginRight">8pt</property>
+                                <property name="textAlign">right</property>
+                                <text-property name="text">Agent Name :</text-property>
+                            </label>
+                        </cell>
+                        <cell id="146">
+                            <property name="colSpan">4</property>
+                            <property name="rowSpan">1</property>
+                            <property name="borderRightColor">#000000</property>
+                            <property name="borderRightStyle">solid</property>
+                            <property name="borderRightWidth">thin</property>
+                            <property name="borderTopColor">#000000</property>
+                            <property name="borderTopStyle">solid</property>
+                            <property name="borderTopWidth">thin</property>
+                            <data id="67">
+                                <property name="resultSetColumn">AGENT_NAME</property>
+                            </data>
+                        </cell>
+                    </row>
+                    <row id="162">
+                        <property name="height">0.34375in</property>
+                        <cell id="163">
+                            <property name="colSpan">8</property>
+                            <property name="rowSpan">1</property>
+                            <property name="borderLeftColor">#000000</property>
+                            <property name="borderLeftStyle">solid</property>
+                            <property name="borderLeftWidth">thin</property>
+                            <property name="borderRightColor">#000000</property>
+                            <property name="borderRightStyle">solid</property>
+                            <property name="borderRightWidth">thin</property>
+                            <grid id="1421">
+                                <property name="width">7.9375in</property>
+                                <column id="1422">
+                                    <property name="width">1.0416666666666667in</property>
+                                </column>
+                                <column id="1423">
+                                    <property name="width">1.0208333333333333in</property>
+                                </column>
+                                <column id="1424">
+                                    <property name="width">0.8541666666666666in</property>
+                                </column>
+                                <column id="1425">
+                                    <property name="width">1in</property>
+                                </column>
+                                <column id="1426">
+                                    <property name="width">0.46875in</property>
+                                </column>
+                                <column id="1427">
+                                    <property name="width">0.65625in</property>
+                                </column>
+                                <column id="1428">
+                                    <property name="width">1.4479166666666667in</property>
+                                </column>
+                                <column id="1429">
+                                    <property name="width">0.5104166666666666in</property>
+                                </column>
+                                <column id="1430">
+                                    <property name="width">0.9375in</property>
+                                </column>
+                                <row id="1431">
+                                    <cell id="1432">
+                                        <label id="1059">
+                                            <property name="fontWeight">bold</property>
+                                            <property name="marginLeft">8pt</property>
+                                            <text-property name="text">Assessed :</text-property>
+                                        </label>
+                                    </cell>
+                                    <cell id="1433">
+                                        <data id="1063">
+                                            <structure name="numberFormat">
+                                                <property name="category">Custom</property>
+                                                <property name="pattern">###,##0.0</property>
+                                            </structure>
+                                            <property name="resultSetColumn">assessed</property>
+                                        </data>
+                                    </cell>
+                                    <cell id="1434">
+                                        <data id="1443">
+                                            <property name="resultSetColumn">UOM</property>
+                                        </data>
+                                    </cell>
+                                    <cell id="1435">
+                                        <label id="1060">
+                                            <property name="fontWeight">bold</property>
+                                            <property name="textAlign">right</property>
+                                            <text-property name="text">Actual :</text-property>
+                                        </label>
+                                    </cell>
+                                    <cell id="1436">
+                                        <data id="1065">
+                                            <structure name="numberFormat">
+                                                <property name="category">Custom</property>
+                                                <property name="pattern">###,##0.0</property>
+                                            </structure>
+                                            <property name="resultSetColumn">actual</property>
+                                        </data>
+                                    </cell>
+                                    <cell id="1437">
+                                        <data id="1442">
+                                            <property name="resultSetColumn">UOM</property>
+                                        </data>
+                                    </cell>
+                                    <cell id="1438">
+                                        <label id="1066">
+                                            <property name="fontWeight">bold</property>
+                                            <property name="textAlign">right</property>
+                                            <text-property name="text">Balance :</text-property>
+                                        </label>
+                                    </cell>
+                                    <cell id="1439">
+                                        <data id="1068">
+                                            <structure name="numberFormat">
+                                                <property name="category">Custom</property>
+                                                <property name="pattern">###,##0.0</property>
+                                            </structure>
+                                            <property name="resultSetColumn">balance</property>
+                                        </data>
+                                    </cell>
+                                    <cell id="1440">
+                                        <data id="1441">
+                                            <property name="resultSetColumn">UOM</property>
+                                        </data>
+                                    </cell>
+                                </row>
+                            </grid>
+                        </cell>
+                    </row>
+                    <row id="171">
+                        <property name="height">0.23958333333333334in</property>
+                        <cell id="172">
+                            <property name="borderLeftColor">#000000</property>
+                            <property name="borderLeftStyle">solid</property>
+                            <property name="borderLeftWidth">thin</property>
+                        </cell>
+                        <cell id="173"/>
+                        <cell id="174"/>
+                        <cell id="175"/>
+                        <cell id="176"/>
+                        <cell id="1411"/>
+                        <cell id="177"/>
+                        <cell id="178">
+                            <property name="borderRightColor">#000000</property>
+                            <property name="borderRightStyle">solid</property>
+                            <property name="borderRightWidth">thin</property>
+                        </cell>
+                    </row>
+                    <row id="180">
+                        <cell id="181">
+                            <property name="borderLeftColor">#000000</property>
+                            <property name="borderLeftStyle">solid</property>
+                            <property name="borderLeftWidth">thin</property>
+                            <label id="1067">
+                                <property name="fontWeight">bold</property>
+                                <property name="textAlign">center</property>
+                                <text-property name="text">EQP CODE</text-property>
+                            </label>
+                        </cell>
+                        <cell id="182">
+                            <property name="colSpan">2</property>
+                            <property name="rowSpan">1</property>
+                            <label id="1072">
+                                <property name="fontWeight">bold</property>
+                                <property name="textAlign">center</property>
+                                <text-property name="text">From Date</text-property>
+                            </label>
+                        </cell>
+                        <cell id="184">
+                            <property name="textAlign">center</property>
+                            <label id="1069">
+                                <property name="fontWeight">bold</property>
+                                <property name="textAlign">center</property>
+                                <text-property name="text">To Date</text-property>
+                            </label>
+                        </cell>
+                        <cell id="185">
+                            <property name="colSpan">1</property>
+                            <property name="rowSpan">1</property>
+                            <label id="1451">
+                                <property name="fontWeight">bold</property>
+                                <property name="textAlign">center</property>
+                                <text-property name="text">Duration (Hours)</text-property>
+                            </label>
+                        </cell>
+                        <cell id="1444">
+                            <property name="colSpan">3</property>
+                            <property name="rowSpan">1</property>
+                            <property name="borderRightColor">#000000</property>
+                            <property name="borderRightStyle">solid</property>
+                            <property name="borderRightWidth">thin</property>
+                            <label id="1307">
+                                <property name="fontWeight">bold</property>
+                                <property name="textAlign">center</property>
+                                <text-property name="text">Location</text-property>
+                            </label>
+                        </cell>
+                    </row>
+                </header>
+                <footer>
+                    <row id="1257">
+                        <cell id="1258">
+                            <property name="borderTopColor">#000000</property>
+                            <property name="borderTopStyle">solid</property>
+                            <property name="borderTopWidth">thin</property>
+                            <label id="1483"/>
+                        </cell>
+                        <cell id="1259">
+                            <property name="borderTopColor">#000000</property>
+                            <property name="borderTopStyle">solid</property>
+                            <property name="borderTopWidth">thin</property>
+                        </cell>
+                        <cell id="1260">
+                            <property name="borderTopColor">#000000</property>
+                            <property name="borderTopStyle">solid</property>
+                            <property name="borderTopWidth">thin</property>
+                        </cell>
+                        <cell id="1261">
+                            <property name="borderTopColor">#000000</property>
+                            <property name="borderTopStyle">solid</property>
+                            <property name="borderTopWidth">thin</property>
+                        </cell>
+                        <cell id="1262">
+                            <property name="borderTopColor">#000000</property>
+                            <property name="borderTopStyle">solid</property>
+                            <property name="borderTopWidth">thin</property>
+                        </cell>
+                        <cell id="1414">
+                            <property name="borderTopColor">#000000</property>
+                            <property name="borderTopStyle">solid</property>
+                            <property name="borderTopWidth">thin</property>
+                        </cell>
+                        <cell id="1263">
+                            <property name="borderTopColor">#000000</property>
+                            <property name="borderTopStyle">solid</property>
+                            <property name="borderTopWidth">thin</property>
+                        </cell>
+                        <cell id="1264">
+                            <property name="borderTopColor">#000000</property>
+                            <property name="borderTopStyle">solid</property>
+                            <property name="borderTopWidth">thin</property>
+                        </cell>
+                    </row>
+                    <row id="1265">
+                        <property name="height">0.2916666666666667in</property>
+                        <cell id="1266">
+                            <property name="colSpan">5</property>
+                            <property name="rowSpan">1</property>
+                            <property name="textAlign">center</property>
+                            <label id="1453">
+                                <property name="fontWeight">bold</property>
+                                <property name="paddingRight">20pt</property>
+                                <text-property name="text">Abstract</text-property>
+                            </label>
+                        </cell>
+                        <cell id="1415"/>
+                        <cell id="1271"/>
+                        <cell id="1272"/>
+                    </row>
+                </footer>
+            </group>
+            <detail>
+                <row id="61">
+                    <property name="height">0.34375in</property>
+                    <cell id="66">
+                        <property name="borderLeftColor">#000000</property>
+                        <property name="borderLeftStyle">solid</property>
+                        <property name="borderLeftWidth">thin</property>
+                        <data id="77">
+                            <property name="textAlign">center</property>
+                            <property name="resultSetColumn">EQUIP_NO</property>
+                        </data>
+                    </cell>
+                    <cell id="68">
+                        <property name="colSpan">2</property>
+                        <property name="rowSpan">1</property>
+                        <data id="79">
+                            <structure name="dateTimeFormat">
+                                <property name="category">Custom</property>
+                                <property name="pattern">dd-MMM-yyyy h:mm: a</property>
+                            </structure>
+                            <property name="textAlign">center</property>
+                            <property name="resultSetColumn">FROM_TIME</property>
+                        </data>
+                    </cell>
+                    <cell id="72">
+                        <data id="81">
+                            <structure name="dateTimeFormat">
+                                <property name="category">Custom</property>
+                                <property name="pattern">dd-MMM-yyyy h:mm: a</property>
+                            </structure>
+                            <property name="textAlign">center</property>
+                            <property name="resultSetColumn">TO_TIME</property>
+                        </data>
+                    </cell>
+                    <cell id="74">
+                        <property name="colSpan">1</property>
+                        <property name="rowSpan">1</property>
+                        <data id="1450">
+                            <property name="paddingRight">40pt</property>
+                            <structure name="numberFormat">
+                                <property name="category">Custom</property>
+                                <property name="pattern">#0.00</property>
+                            </structure>
+                            <property name="textAlign">right</property>
+                            <property name="resultSetColumn">DURATION</property>
+                        </data>
+                    </cell>
+                    <cell id="1447">
+                        <property name="colSpan">3</property>
+                        <property name="rowSpan">1</property>
+                        <property name="borderRightColor">#000000</property>
+                        <property name="borderRightStyle">solid</property>
+                        <property name="borderRightWidth">thin</property>
+                        <data id="75">
+                            <property name="textAlign">center</property>
+                            <property name="resultSetColumn">LOCATION_NAME</property>
+                        </data>
+                    </cell>
+                </row>
+            </detail>
+            <footer>
+                <row id="1515">
+                    <cell id="1516">
+                        <label id="1542"/>
+                    </cell>
+                    <cell id="1517"/>
+                    <cell id="1518"/>
+                    <cell id="1519"/>
+                    <cell id="1520"/>
+                    <cell id="1521"/>
+                    <cell id="1522"/>
+                    <cell id="1523"/>
+                </row>
+                <row id="1506">
+                    <cell id="1507">
+                        <label id="1543"/>
+                    </cell>
+                    <cell id="1508"/>
+                    <cell id="1509"/>
+                    <cell id="1510"/>
+                    <cell id="1511"/>
+                    <cell id="1512"/>
+                    <cell id="1513"/>
+                    <cell id="1514"/>
+                </row>
+                <row id="1533">
+                    <cell id="1534">
+                        <label id="1544"/>
+                    </cell>
+                    <cell id="1535"/>
+                    <cell id="1536"/>
+                    <cell id="1537"/>
+                    <cell id="1538"/>
+                    <cell id="1539"/>
+                    <cell id="1540"/>
+                    <cell id="1541"/>
+                </row>
+                <row id="1524">
+                    <cell id="1525">
+                        <label id="1545"/>
+                    </cell>
+                    <cell id="1526"/>
+                    <cell id="1527"/>
+                    <cell id="1528"/>
+                    <cell id="1529"/>
+                    <cell id="1530"/>
+                    <cell id="1531"/>
+                    <cell id="1532"/>
+                </row>
+                <row id="1497">
+                    <cell id="1498">
+                        <label id="1546"/>
+                    </cell>
+                    <cell id="1499"/>
+                    <cell id="1500"/>
+                    <cell id="1501"/>
+                    <cell id="1502"/>
+                    <cell id="1503"/>
+                    <cell id="1504"/>
+                    <cell id="1505"/>
+                </row>
+                <row id="82">
+                    <cell id="85">
+                        <property name="colSpan">1</property>
+                        <property name="rowSpan">1</property>
+                        <label id="1495">
+                            <property name="fontWeight">bold</property>
+                            <text-property name="text">Supervisor</text-property>
+                        </label>
+                    </cell>
+                    <cell id="1488"/>
+                    <cell id="1489"/>
+                    <cell id="1490"/>
+                    <cell id="1491">
+                        <property name="colSpan">4</property>
+                        <property name="rowSpan">1</property>
+                        <label id="1496">
+                            <property name="fontWeight">bold</property>
+                            <property name="textAlign">center</property>
+                            <text-property name="text">ATM</text-property>
+                        </label>
+                    </cell>
+                </row>
+            </footer>
+        </table>
+    </body>
+</report>

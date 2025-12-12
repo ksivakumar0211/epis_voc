@@ -1,0 +1,15 @@
+CREATE OR REPLACE PROCEDURE "PROC_RPT_PO420_TMP" (
+P_RECORDSET OUT SYS_REFCURSOR,
+p_f_year varchar2)
+is
+ STR_SQLSTRING VARCHAR2(4000);
+begin
+
+ 
+ OPEN P_RECORDSET FOR 
+ select *
+ from RPT_PO420_TMP where P_YEAR= p_f_year order by REP_SL ;
+ 
+ end EPISVOC.PROC_RPT_PO420_TMP; 
+/
+

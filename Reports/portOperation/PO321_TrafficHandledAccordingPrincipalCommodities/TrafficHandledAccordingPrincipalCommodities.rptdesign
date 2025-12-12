@@ -1,0 +1,1603 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<report xmlns="http://www.eclipse.org/birt/2005/design" version="3.2.22" id="1">
+    <property name="createdBy">Eclipse BIRT Designer Version 3.7.0.v20110602 Build &lt;3.7.0.v20110607-1526></property>
+    <property name="units">in</property>
+    <property name="iconFile">/templates/blank_report.gif</property>
+    <property name="layoutPreference">auto layout</property>
+    <property name="bidiLayoutOrientation">ltr</property>
+    <property name="imageDPI">96</property>
+    <parameters>
+        <scalar-parameter name="P_FROM_DATE" id="337">
+            <property name="valueType">static</property>
+            <property name="isRequired">false</property>
+            <property name="dataType">string</property>
+            <property name="distinct">true</property>
+            <list-property name="selectionList"/>
+            <property name="paramType">simple</property>
+            <property name="concealValue">false</property>
+            <property name="controlType">text-box</property>
+            <structure name="format">
+                <property name="category">Unformatted</property>
+            </structure>
+        </scalar-parameter>
+        <scalar-parameter name="P_TO_DATE" id="338">
+            <property name="valueType">static</property>
+            <property name="isRequired">false</property>
+            <property name="dataType">string</property>
+            <property name="distinct">true</property>
+            <list-property name="selectionList"/>
+            <property name="paramType">simple</property>
+            <property name="concealValue">false</property>
+            <property name="controlType">text-box</property>
+            <structure name="format">
+                <property name="category">Unformatted</property>
+            </structure>
+        </scalar-parameter>
+    </parameters>
+    <data-sources>
+        <oda-data-source extensionID="org.eclipse.birt.report.data.oda.jdbc" name="OracleDSVOC" id="7">
+            <list-property name="privateDriverProperties">
+                <ex-property>
+                    <name>metadataBidiFormatStr</name>
+                    <value>ILYNN</value>
+                </ex-property>
+                <ex-property>
+                    <name>disabledMetadataBidiFormatStr</name>
+                </ex-property>
+                <ex-property>
+                    <name>contentBidiFormatStr</name>
+                    <value>ILYNN</value>
+                </ex-property>
+                <ex-property>
+                    <name>disabledContentBidiFormatStr</name>
+                </ex-property>
+            </list-property>
+            <property name="odaDriverClass">oracle.jdbc.OracleDriver</property>
+            <property name="odaURL">jdbc:oracle:thin:@10.12.1.195:1521:orcl</property>
+            <property name="odaUser">episvoc</property>
+            <encrypted-property name="odaPassword" encryptionID="base64">ZXBpc3ZvYw==</encrypted-property>
+            <property name="odaJndiName">java:/OracleDSVOC</property>
+        </oda-data-source>
+    </data-sources>
+    <data-sets>
+        <oda-data-set extensionID="org.eclipse.birt.report.data.oda.jdbc.JdbcSelectDataSet" name="header_Data_Set" id="11">
+            <list-property name="columnHints">
+                <structure>
+                    <property name="columnName">REP_ID</property>
+                    <property name="analysis">dimension</property>
+                    <text-property name="displayName">REP_ID</text-property>
+                    <text-property name="heading">REP_ID</text-property>
+                </structure>
+                <structure>
+                    <property name="columnName">REP_DESC</property>
+                    <property name="analysis">attribute</property>
+                    <text-property name="displayName">REP_DESC</text-property>
+                    <text-property name="heading">REP_DESC</text-property>
+                </structure>
+                <structure>
+                    <property name="columnName">COMPANY_NAME</property>
+                    <property name="analysis">attribute</property>
+                    <text-property name="displayName">COMPANY_NAME</text-property>
+                    <text-property name="heading">COMPANY_NAME</text-property>
+                </structure>
+            </list-property>
+            <list-property name="parameters"/>
+            <structure name="cachedMetaData">
+                <list-property name="resultSet">
+                    <structure>
+                        <property name="position">1</property>
+                        <property name="name">REP_ID</property>
+                        <property name="dataType">string</property>
+                    </structure>
+                    <structure>
+                        <property name="position">2</property>
+                        <property name="name">REP_DESC</property>
+                        <property name="dataType">string</property>
+                    </structure>
+                    <structure>
+                        <property name="position">3</property>
+                        <property name="name">COMPANY_NAME</property>
+                        <property name="dataType">string</property>
+                    </structure>
+                </list-property>
+            </structure>
+            <property name="dataSource">OracleDSVOC</property>
+            <list-property name="resultSet">
+                <structure>
+                    <property name="position">1</property>
+                    <property name="name">REP_ID</property>
+                    <property name="nativeName">REP_ID</property>
+                    <property name="dataType">string</property>
+                    <property name="nativeDataType">12</property>
+                </structure>
+                <structure>
+                    <property name="position">2</property>
+                    <property name="name">REP_DESC</property>
+                    <property name="nativeName">REP_DESC</property>
+                    <property name="dataType">string</property>
+                    <property name="nativeDataType">12</property>
+                </structure>
+                <structure>
+                    <property name="position">3</property>
+                    <property name="name">COMPANY_NAME</property>
+                    <property name="nativeName">COMPANY_NAME</property>
+                    <property name="dataType">string</property>
+                    <property name="nativeDataType">12</property>
+                </structure>
+            </list-property>
+            <xml-property name="queryText"><![CDATA[select REP_ID,REP_DESC,(select a.company_name
+from GN_SW_DEV_COMPANY a
+where DEL_FLAG='N'
+and COMPANY_ID='C/2') company_name
+from GN_M_RPT_NO_DESC_MAPPING
+where REP_ID='PO321' ]]></xml-property>
+        </oda-data-set>
+        <oda-data-set extensionID="org.eclipse.birt.report.data.oda.jdbc.SPSelectDataSet" name="Detail Data Set" id="2765">
+            <list-property name="parameters">
+                <structure>
+                    <property name="name">P_RECORDSET</property>
+                    <property name="nativeName">P_RECORDSET</property>
+                    <property name="dataType">string</property>
+                    <property name="nativeDataType">-10</property>
+                    <property name="position">1</property>
+                    <property name="allowNull">true</property>
+                    <property name="isOutput">true</property>
+                </structure>
+                <structure>
+                    <property name="name">P_FROM_DATE</property>
+                    <property name="paramName">P_FROM_DATE</property>
+                    <property name="nativeName">P_FROM_DATE</property>
+                    <property name="dataType">string</property>
+                    <property name="nativeDataType">12</property>
+                    <property name="position">2</property>
+                    <property name="isOptional">true</property>
+                    <property name="allowNull">true</property>
+                    <property name="isInput">true</property>
+                    <property name="isOutput">false</property>
+                </structure>
+                <structure>
+                    <property name="name">P_TO_DATE</property>
+                    <property name="paramName">P_TO_DATE</property>
+                    <property name="nativeName">P_TO_DATE</property>
+                    <property name="dataType">string</property>
+                    <property name="nativeDataType">12</property>
+                    <property name="position">3</property>
+                    <property name="isOptional">true</property>
+                    <property name="allowNull">true</property>
+                    <property name="isInput">true</property>
+                    <property name="isOutput">false</property>
+                </structure>
+            </list-property>
+            <structure name="cachedMetaData">
+                <list-property name="resultSet">
+                    <structure>
+                        <property name="position">1</property>
+                        <property name="name">SL_NO</property>
+                        <property name="dataType">decimal</property>
+                    </structure>
+                    <structure>
+                        <property name="position">2</property>
+                        <property name="name">COMMODITY</property>
+                        <property name="dataType">string</property>
+                    </structure>
+                    <structure>
+                        <property name="position">3</property>
+                        <property name="name">IMP_OVERSEAS_PY</property>
+                        <property name="dataType">decimal</property>
+                    </structure>
+                    <structure>
+                        <property name="position">4</property>
+                        <property name="name">IMP_OVERSEAS_CY</property>
+                        <property name="dataType">decimal</property>
+                    </structure>
+                    <structure>
+                        <property name="position">5</property>
+                        <property name="name">IMP_COASTAL_PY</property>
+                        <property name="dataType">decimal</property>
+                    </structure>
+                    <structure>
+                        <property name="position">6</property>
+                        <property name="name">IMP_COASTAL_CY</property>
+                        <property name="dataType">decimal</property>
+                    </structure>
+                    <structure>
+                        <property name="position">7</property>
+                        <property name="name">IMP_TOTAL_PY</property>
+                        <property name="dataType">decimal</property>
+                    </structure>
+                    <structure>
+                        <property name="position">8</property>
+                        <property name="name">IMP_TOTAL_CY</property>
+                        <property name="dataType">decimal</property>
+                    </structure>
+                    <structure>
+                        <property name="position">9</property>
+                        <property name="name">EXP_OVERSEAS_PY</property>
+                        <property name="dataType">decimal</property>
+                    </structure>
+                    <structure>
+                        <property name="position">10</property>
+                        <property name="name">EXP_OVERSEAS_CY</property>
+                        <property name="dataType">decimal</property>
+                    </structure>
+                    <structure>
+                        <property name="position">11</property>
+                        <property name="name">EXP_COASTAL_PY</property>
+                        <property name="dataType">decimal</property>
+                    </structure>
+                    <structure>
+                        <property name="position">12</property>
+                        <property name="name">EXP_COASTAL_CY</property>
+                        <property name="dataType">decimal</property>
+                    </structure>
+                    <structure>
+                        <property name="position">13</property>
+                        <property name="name">EXP_TOTAL_PY</property>
+                        <property name="dataType">decimal</property>
+                    </structure>
+                    <structure>
+                        <property name="position">14</property>
+                        <property name="name">EXP_TOTAL_CY</property>
+                        <property name="dataType">decimal</property>
+                    </structure>
+                    <structure>
+                        <property name="position">15</property>
+                        <property name="name">TOT_OVERSEAS_PY</property>
+                        <property name="dataType">decimal</property>
+                    </structure>
+                    <structure>
+                        <property name="position">16</property>
+                        <property name="name">TOT_OVERSEAS_CY</property>
+                        <property name="dataType">decimal</property>
+                    </structure>
+                    <structure>
+                        <property name="position">17</property>
+                        <property name="name">TOT_COASTAL_PY</property>
+                        <property name="dataType">decimal</property>
+                    </structure>
+                    <structure>
+                        <property name="position">18</property>
+                        <property name="name">TOT_COASTAL_CY</property>
+                        <property name="dataType">decimal</property>
+                    </structure>
+                    <structure>
+                        <property name="position">19</property>
+                        <property name="name">TOT_TOTAL_PY</property>
+                        <property name="dataType">decimal</property>
+                    </structure>
+                    <structure>
+                        <property name="position">20</property>
+                        <property name="name">TOT_TOTAL_CY</property>
+                        <property name="dataType">decimal</property>
+                    </structure>
+                    <structure>
+                        <property name="position">21</property>
+                        <property name="name">TRANSACTION_DATE</property>
+                        <property name="dataType">date-time</property>
+                    </structure>
+                    <structure>
+                        <property name="position">22</property>
+                        <property name="name">COMMODITY_TYPE</property>
+                        <property name="dataType">string</property>
+                    </structure>
+                </list-property>
+            </structure>
+            <property name="dataSource">OracleDSVOC</property>
+            <list-property name="resultSet">
+                <structure>
+                    <property name="position">1</property>
+                    <property name="name">SL_NO</property>
+                    <property name="nativeName">SL_NO</property>
+                    <property name="dataType">decimal</property>
+                </structure>
+                <structure>
+                    <property name="position">2</property>
+                    <property name="name">COMMODITY</property>
+                    <property name="nativeName">COMMODITY</property>
+                    <property name="dataType">string</property>
+                </structure>
+                <structure>
+                    <property name="position">3</property>
+                    <property name="name">IMP_OVERSEAS_PY</property>
+                    <property name="nativeName">IMP_OVERSEAS_PY</property>
+                    <property name="dataType">decimal</property>
+                </structure>
+                <structure>
+                    <property name="position">4</property>
+                    <property name="name">IMP_OVERSEAS_CY</property>
+                    <property name="nativeName">IMP_OVERSEAS_CY</property>
+                    <property name="dataType">decimal</property>
+                </structure>
+                <structure>
+                    <property name="position">5</property>
+                    <property name="name">IMP_COASTAL_PY</property>
+                    <property name="nativeName">IMP_COASTAL_PY</property>
+                    <property name="dataType">decimal</property>
+                </structure>
+                <structure>
+                    <property name="position">6</property>
+                    <property name="name">IMP_COASTAL_CY</property>
+                    <property name="nativeName">IMP_COASTAL_CY</property>
+                    <property name="dataType">decimal</property>
+                </structure>
+                <structure>
+                    <property name="position">7</property>
+                    <property name="name">IMP_TOTAL_PY</property>
+                    <property name="nativeName">IMP_TOTAL_PY</property>
+                    <property name="dataType">decimal</property>
+                </structure>
+                <structure>
+                    <property name="position">8</property>
+                    <property name="name">IMP_TOTAL_CY</property>
+                    <property name="nativeName">IMP_TOTAL_CY</property>
+                    <property name="dataType">decimal</property>
+                </structure>
+                <structure>
+                    <property name="position">9</property>
+                    <property name="name">EXP_OVERSEAS_PY</property>
+                    <property name="nativeName">EXP_OVERSEAS_PY</property>
+                    <property name="dataType">decimal</property>
+                </structure>
+                <structure>
+                    <property name="position">10</property>
+                    <property name="name">EXP_OVERSEAS_CY</property>
+                    <property name="nativeName">EXP_OVERSEAS_CY</property>
+                    <property name="dataType">decimal</property>
+                </structure>
+                <structure>
+                    <property name="position">11</property>
+                    <property name="name">EXP_COASTAL_PY</property>
+                    <property name="nativeName">EXP_COASTAL_PY</property>
+                    <property name="dataType">decimal</property>
+                </structure>
+                <structure>
+                    <property name="position">12</property>
+                    <property name="name">EXP_COASTAL_CY</property>
+                    <property name="nativeName">EXP_COASTAL_CY</property>
+                    <property name="dataType">decimal</property>
+                </structure>
+                <structure>
+                    <property name="position">13</property>
+                    <property name="name">EXP_TOTAL_PY</property>
+                    <property name="nativeName">EXP_TOTAL_PY</property>
+                    <property name="dataType">decimal</property>
+                </structure>
+                <structure>
+                    <property name="position">14</property>
+                    <property name="name">EXP_TOTAL_CY</property>
+                    <property name="nativeName">EXP_TOTAL_CY</property>
+                    <property name="dataType">decimal</property>
+                </structure>
+                <structure>
+                    <property name="position">15</property>
+                    <property name="name">TOT_OVERSEAS_PY</property>
+                    <property name="nativeName">TOT_OVERSEAS_PY</property>
+                    <property name="dataType">decimal</property>
+                </structure>
+                <structure>
+                    <property name="position">16</property>
+                    <property name="name">TOT_OVERSEAS_CY</property>
+                    <property name="nativeName">TOT_OVERSEAS_CY</property>
+                    <property name="dataType">decimal</property>
+                </structure>
+                <structure>
+                    <property name="position">17</property>
+                    <property name="name">TOT_COASTAL_PY</property>
+                    <property name="nativeName">TOT_COASTAL_PY</property>
+                    <property name="dataType">decimal</property>
+                </structure>
+                <structure>
+                    <property name="position">18</property>
+                    <property name="name">TOT_COASTAL_CY</property>
+                    <property name="nativeName">TOT_COASTAL_CY</property>
+                    <property name="dataType">decimal</property>
+                </structure>
+                <structure>
+                    <property name="position">19</property>
+                    <property name="name">TOT_TOTAL_PY</property>
+                    <property name="nativeName">TOT_TOTAL_PY</property>
+                    <property name="dataType">decimal</property>
+                </structure>
+                <structure>
+                    <property name="position">20</property>
+                    <property name="name">TOT_TOTAL_CY</property>
+                    <property name="nativeName">TOT_TOTAL_CY</property>
+                    <property name="dataType">decimal</property>
+                </structure>
+                <structure>
+                    <property name="position">21</property>
+                    <property name="name">TRANSACTION_DATE</property>
+                    <property name="nativeName">TRANSACTION_DATE</property>
+                    <property name="dataType">date-time</property>
+                </structure>
+                <structure>
+                    <property name="position">22</property>
+                    <property name="name">COMMODITY_TYPE</property>
+                    <property name="nativeName">COMMODITY_TYPE</property>
+                    <property name="dataType">string</property>
+                </structure>
+            </list-property>
+            <xml-property name="queryText"><![CDATA[{call RPT_PO321_PROC(?,?p_from_date,?p_to_date)}   ]]></xml-property>
+            <xml-property name="designerValues"><![CDATA[<?xml version="1.0" encoding="UTF-8"?>
+<model:DesignValues xmlns:design="http://www.eclipse.org/datatools/connectivity/oda/design" xmlns:model="http://www.eclipse.org/birt/report/model/adapter/odaModel">
+  <Version>2.0</Version>
+  <DataSetParameters>
+    <parameter>
+      <design:ParameterDefinition>
+        <design:inOutMode>Out</design:inOutMode>
+        <design:attributes>
+          <design:identifier>
+            <design:name>P_RECORDSET</design:name>
+            <design:position>1</design:position>
+          </design:identifier>
+          <design:nativeDataTypeCode>-10</design:nativeDataTypeCode>
+          <design:precision>0</design:precision>
+          <design:scale>0</design:scale>
+          <design:nullability>Nullable</design:nullability>
+        </design:attributes>
+      </design:ParameterDefinition>
+    </parameter>
+    <parameter>
+      <design:ParameterDefinition>
+        <design:inOutMode>In</design:inOutMode>
+        <design:attributes>
+          <design:identifier>
+            <design:name>P_FROM_DATE</design:name>
+            <design:position>2</design:position>
+          </design:identifier>
+          <design:nativeDataTypeCode>12</design:nativeDataTypeCode>
+          <design:precision>0</design:precision>
+          <design:scale>0</design:scale>
+          <design:nullability>Nullable</design:nullability>
+        </design:attributes>
+        <design:inputAttributes>
+          <design:elementAttributes>
+            <design:optional>true</design:optional>
+          </design:elementAttributes>
+        </design:inputAttributes>
+      </design:ParameterDefinition>
+    </parameter>
+    <parameter>
+      <design:ParameterDefinition>
+        <design:inOutMode>In</design:inOutMode>
+        <design:attributes>
+          <design:identifier>
+            <design:name>P_TO_DATE</design:name>
+            <design:position>3</design:position>
+          </design:identifier>
+          <design:nativeDataTypeCode>12</design:nativeDataTypeCode>
+          <design:precision>0</design:precision>
+          <design:scale>0</design:scale>
+          <design:nullability>Nullable</design:nullability>
+        </design:attributes>
+        <design:inputAttributes>
+          <design:elementAttributes>
+            <design:optional>true</design:optional>
+          </design:elementAttributes>
+        </design:inputAttributes>
+      </design:ParameterDefinition>
+    </parameter>
+  </DataSetParameters>
+</model:DesignValues>]]></xml-property>
+        </oda-data-set>
+        <oda-data-set extensionID="org.eclipse.birt.report.data.oda.jdbc.JdbcSelectDataSet" name="Financial_Year_From" id="2786">
+            <list-property name="parameters">
+                <structure>
+                    <property name="name">p_from_date</property>
+                    <property name="paramName">P_FROM_DATE</property>
+                    <property name="dataType">string</property>
+                    <property name="position">1</property>
+                    <property name="isInput">true</property>
+                    <property name="isOutput">false</property>
+                </structure>
+            </list-property>
+            <structure name="cachedMetaData">
+                <list-property name="resultSet">
+                    <structure>
+                        <property name="position">1</property>
+                        <property name="name">GET_FIN_YEAR(:P_FROM_DATE)</property>
+                        <property name="dataType">string</property>
+                    </structure>
+                </list-property>
+            </structure>
+            <property name="dataSource">OracleDSVOC</property>
+            <list-property name="resultSet">
+                <structure>
+                    <property name="position">1</property>
+                    <property name="name">GET_FIN_YEAR(:P_FROM_DATE)</property>
+                    <property name="nativeName">GET_FIN_YEAR(:P_FROM_DATE)</property>
+                    <property name="dataType">string</property>
+                </structure>
+            </list-property>
+            <xml-property name="queryText"><![CDATA[select get_fin_year( :p_from_date)
+from dual]]></xml-property>
+        </oda-data-set>
+    </data-sets>
+    <styles>
+        <style name="report" id="4">
+            <property name="fontFamily">sans-serif</property>
+            <property name="fontSize">10pt</property>
+        </style>
+        <style name="crosstab-cell" id="5">
+            <property name="borderBottomColor">#CCCCCC</property>
+            <property name="borderBottomStyle">solid</property>
+            <property name="borderBottomWidth">1pt</property>
+            <property name="borderLeftColor">#CCCCCC</property>
+            <property name="borderLeftStyle">solid</property>
+            <property name="borderLeftWidth">1pt</property>
+            <property name="borderRightColor">#CCCCCC</property>
+            <property name="borderRightStyle">solid</property>
+            <property name="borderRightWidth">1pt</property>
+            <property name="borderTopColor">#CCCCCC</property>
+            <property name="borderTopStyle">solid</property>
+            <property name="borderTopWidth">1pt</property>
+        </style>
+        <style name="crosstab" id="6">
+            <property name="borderBottomColor">#CCCCCC</property>
+            <property name="borderBottomStyle">solid</property>
+            <property name="borderBottomWidth">1pt</property>
+            <property name="borderLeftColor">#CCCCCC</property>
+            <property name="borderLeftStyle">solid</property>
+            <property name="borderLeftWidth">1pt</property>
+            <property name="borderRightColor">#CCCCCC</property>
+            <property name="borderRightStyle">solid</property>
+            <property name="borderRightWidth">1pt</property>
+            <property name="borderTopColor">#CCCCCC</property>
+            <property name="borderTopStyle">solid</property>
+            <property name="borderTopWidth">1pt</property>
+        </style>
+    </styles>
+    <page-setup>
+        <simple-master-page name="Simple MasterPage" id="2">
+            <property name="type">custom</property>
+            <property name="height">8.5in</property>
+            <property name="width">12in</property>
+            <property name="orientation">landscape</property>
+            <property name="headerHeight">1.3in</property>
+            <property name="footerHeight">0.6in</property>
+            <page-header>
+                <grid id="764">
+                    <property name="fontFamily">"Verdana"</property>
+                    <property name="fontWeight">bold</property>
+                    <property name="textAlign">center</property>
+                    <property name="height">0.9583333333333334in</property>
+                    <property name="width">11.208333333333334in</property>
+                    <property name="dataSet">header_Data_Set</property>
+                    <list-property name="boundDataColumns">
+                        <structure>
+                            <property name="name">REP_ID</property>
+                            <text-property name="displayName">REP_ID</text-property>
+                            <expression name="expression" type="javascript">dataSetRow["REP_ID"]</expression>
+                            <property name="dataType">string</property>
+                        </structure>
+                        <structure>
+                            <property name="name">REP_DESC</property>
+                            <text-property name="displayName">REP_DESC</text-property>
+                            <expression name="expression" type="javascript">dataSetRow["REP_DESC"]</expression>
+                            <property name="dataType">string</property>
+                        </structure>
+                        <structure>
+                            <property name="name">COMPANY_NAME</property>
+                            <text-property name="displayName">COMPANY_NAME</text-property>
+                            <expression name="expression" type="javascript">dataSetRow["COMPANY_NAME"]</expression>
+                            <property name="dataType">string</property>
+                        </structure>
+                    </list-property>
+                    <column id="765">
+                        <property name="width">0.9479166666666666in</property>
+                    </column>
+                    <column id="766">
+                        <property name="width">8.635416666666666in</property>
+                    </column>
+                    <column id="767">
+                        <property name="width">1.625in</property>
+                    </column>
+                    <row id="810">
+                        <property name="height">0.22916666666666666in</property>
+                        <cell id="811">
+                            <property name="colSpan">3</property>
+                            <property name="rowSpan">1</property>
+                            <property name="textAlign">left</property>
+                            <text id="814">
+                                <property name="fontWeight">normal</property>
+                                <property name="textAlign">right</property>
+                                <property name="contentType">html</property>
+                                <text-property name="content"><![CDATA[<viewtime-value-of>
+pageNumber
+</viewtime-value-of>
+of
+<viewtime-value-of>
+totalPage
+</viewtime-value-of>]]></text-property>
+                            </text>
+                        </cell>
+                    </row>
+                    <row id="768">
+                        <property name="height">0.34375in</property>
+                        <cell id="2583">
+                            <property name="colSpan">3</property>
+                            <property name="rowSpan">1</property>
+                            <property name="textAlign">left</property>
+                            <data id="2577">
+                                <property name="fontSize">12pt</property>
+                                <property name="textAlign">center</property>
+                                <property name="resultSetColumn">COMPANY_NAME</property>
+                            </data>
+                        </cell>
+                    </row>
+                    <row id="1189">
+                        <property name="height">0.2708333333333333in</property>
+                        <cell id="1190">
+                            <property name="colSpan">3</property>
+                            <property name="rowSpan">1</property>
+                            <data id="2576">
+                                <property name="fontSize">11pt</property>
+                                <property name="resultSetColumn">REP_DESC</property>
+                            </data>
+                        </cell>
+                    </row>
+                    <row id="2578">
+                        <property name="height">0.2708333333333333in</property>
+                        <cell id="2579">
+                            <property name="colSpan">2</property>
+                            <property name="rowSpan">1</property>
+                            <data id="2764">
+                                <property name="paddingLeft">300pt</property>
+                                <property name="textAlign">left</property>
+                                <list-property name="boundDataColumns">
+                                    <structure>
+                                        <property name="name">P_FROM_DATE</property>
+                                        <expression name="expression" type="javascript">"Form  "+params["P_FROM_DATE"]+"  To  "+params["P_TO_DATE"].value</expression>
+                                        <property name="dataType">string</property>
+                                    </structure>
+                                </list-property>
+                                <property name="resultSetColumn">P_FROM_DATE</property>
+                            </data>
+                        </cell>
+                        <cell id="3286">
+                            <label id="3287">
+                                <text-property name="text">(In '000 tonnes)</text-property>
+                            </label>
+                        </cell>
+                    </row>
+                </grid>
+            </page-header>
+            <page-footer>
+                <grid id="1377">
+                    <property name="fontFamily">"Verdana"</property>
+                    <property name="height">0.6354166666666666in</property>
+                    <column id="1378"/>
+                    <column id="1379"/>
+                    <column id="1380"/>
+                    <row id="1381">
+                        <property name="height">0.28125in</property>
+                        <cell id="1382">
+                            <property name="colSpan">3</property>
+                            <property name="rowSpan">1</property>
+                            <label id="1576"/>
+                        </cell>
+                    </row>
+                    <row id="1385">
+                        <cell id="1386">
+                            <property name="colSpan">3</property>
+                            <property name="rowSpan">1</property>
+                            <text-data id="736">
+                                <property name="fontFamily">"Verdana"</property>
+                                <expression name="valueExpr">Formatter.format(BirtDateTime.now(),'dd-MMM-YYYY kk:mm')</expression>
+                                <property name="contentType">html</property>
+                            </text-data>
+                        </cell>
+                    </row>
+                </grid>
+            </page-footer>
+        </simple-master-page>
+    </page-setup>
+    <body>
+        <table id="2965">
+            <property name="fontFamily">"Verdana"</property>
+            <property name="width">11.46875in</property>
+            <property name="dataSet">Detail Data Set</property>
+            <list-property name="boundDataColumns">
+                <structure>
+                    <property name="name">SL_NO</property>
+                    <text-property name="displayName">SL_NO</text-property>
+                    <expression name="expression" type="javascript">dataSetRow["SL_NO"]</expression>
+                    <property name="dataType">decimal</property>
+                </structure>
+                <structure>
+                    <property name="name">COMMODITY</property>
+                    <text-property name="displayName">COMMODITY</text-property>
+                    <expression name="expression" type="javascript">dataSetRow["COMMODITY"]</expression>
+                    <property name="dataType">string</property>
+                </structure>
+                <structure>
+                    <property name="name">IMP_OVERSEAS_PY</property>
+                    <text-property name="displayName">IMP_OVERSEAS_PY</text-property>
+                    <expression name="expression" type="javascript">dataSetRow["IMP_OVERSEAS_PY"]</expression>
+                    <property name="dataType">decimal</property>
+                </structure>
+                <structure>
+                    <property name="name">IMP_OVERSEAS_CY</property>
+                    <text-property name="displayName">IMP_OVERSEAS_CY</text-property>
+                    <expression name="expression" type="javascript">dataSetRow["IMP_OVERSEAS_CY"]</expression>
+                    <property name="dataType">decimal</property>
+                </structure>
+                <structure>
+                    <property name="name">IMP_COASTAL_PY</property>
+                    <text-property name="displayName">IMP_COASTAL_PY</text-property>
+                    <expression name="expression" type="javascript">dataSetRow["IMP_COASTAL_PY"]</expression>
+                    <property name="dataType">decimal</property>
+                </structure>
+                <structure>
+                    <property name="name">IMP_COASTAL_CY</property>
+                    <text-property name="displayName">IMP_COASTAL_CY</text-property>
+                    <expression name="expression" type="javascript">dataSetRow["IMP_COASTAL_CY"]</expression>
+                    <property name="dataType">decimal</property>
+                </structure>
+                <structure>
+                    <property name="name">IMP_TOTAL_PY</property>
+                    <text-property name="displayName">IMP_TOTAL_PY</text-property>
+                    <expression name="expression" type="javascript">dataSetRow["IMP_TOTAL_PY"]</expression>
+                    <property name="dataType">decimal</property>
+                </structure>
+                <structure>
+                    <property name="name">IMP_TOTAL_CY</property>
+                    <text-property name="displayName">IMP_TOTAL_CY</text-property>
+                    <expression name="expression" type="javascript">dataSetRow["IMP_TOTAL_CY"]</expression>
+                    <property name="dataType">decimal</property>
+                </structure>
+                <structure>
+                    <property name="name">EXP_OVERSEAS_PY</property>
+                    <text-property name="displayName">EXP_OVERSEAS_PY</text-property>
+                    <expression name="expression" type="javascript">dataSetRow["EXP_OVERSEAS_PY"]</expression>
+                    <property name="dataType">decimal</property>
+                </structure>
+                <structure>
+                    <property name="name">EXP_OVERSEAS_CY</property>
+                    <text-property name="displayName">EXP_OVERSEAS_CY</text-property>
+                    <expression name="expression" type="javascript">dataSetRow["EXP_OVERSEAS_CY"]</expression>
+                    <property name="dataType">decimal</property>
+                </structure>
+                <structure>
+                    <property name="name">EXP_COASTAL_PY</property>
+                    <text-property name="displayName">EXP_COASTAL_PY</text-property>
+                    <expression name="expression" type="javascript">dataSetRow["EXP_COASTAL_PY"]</expression>
+                    <property name="dataType">decimal</property>
+                </structure>
+                <structure>
+                    <property name="name">EXP_COASTAL_CY</property>
+                    <text-property name="displayName">EXP_COASTAL_CY</text-property>
+                    <expression name="expression" type="javascript">dataSetRow["EXP_COASTAL_CY"]</expression>
+                    <property name="dataType">decimal</property>
+                </structure>
+                <structure>
+                    <property name="name">EXP_TOTAL_PY</property>
+                    <text-property name="displayName">EXP_TOTAL_PY</text-property>
+                    <expression name="expression" type="javascript">dataSetRow["EXP_TOTAL_PY"]</expression>
+                    <property name="dataType">decimal</property>
+                </structure>
+                <structure>
+                    <property name="name">EXP_TOTAL_CY</property>
+                    <text-property name="displayName">EXP_TOTAL_CY</text-property>
+                    <expression name="expression" type="javascript">dataSetRow["EXP_TOTAL_CY"]</expression>
+                    <property name="dataType">decimal</property>
+                </structure>
+                <structure>
+                    <property name="name">TOT_OVERSEAS_PY</property>
+                    <text-property name="displayName">TOT_OVERSEAS_PY</text-property>
+                    <expression name="expression" type="javascript">dataSetRow["TOT_OVERSEAS_PY"]</expression>
+                    <property name="dataType">decimal</property>
+                </structure>
+                <structure>
+                    <property name="name">TOT_OVERSEAS_CY</property>
+                    <text-property name="displayName">TOT_OVERSEAS_CY</text-property>
+                    <expression name="expression" type="javascript">dataSetRow["TOT_OVERSEAS_CY"]</expression>
+                    <property name="dataType">decimal</property>
+                </structure>
+                <structure>
+                    <property name="name">TOT_COASTAL_PY</property>
+                    <text-property name="displayName">TOT_COASTAL_PY</text-property>
+                    <expression name="expression" type="javascript">dataSetRow["TOT_COASTAL_PY"]</expression>
+                    <property name="dataType">decimal</property>
+                </structure>
+                <structure>
+                    <property name="name">TOT_COASTAL_CY</property>
+                    <text-property name="displayName">TOT_COASTAL_CY</text-property>
+                    <expression name="expression" type="javascript">dataSetRow["TOT_COASTAL_CY"]</expression>
+                    <property name="dataType">decimal</property>
+                </structure>
+                <structure>
+                    <property name="name">TOT_TOTAL_PY</property>
+                    <text-property name="displayName">TOT_TOTAL_PY</text-property>
+                    <expression name="expression" type="javascript">dataSetRow["TOT_TOTAL_PY"]</expression>
+                    <property name="dataType">decimal</property>
+                </structure>
+                <structure>
+                    <property name="name">TOT_TOTAL_CY</property>
+                    <text-property name="displayName">TOT_TOTAL_CY</text-property>
+                    <expression name="expression" type="javascript">dataSetRow["TOT_TOTAL_CY"]</expression>
+                    <property name="dataType">decimal</property>
+                </structure>
+                <structure>
+                    <property name="name">TRANSACTION_DATE</property>
+                    <text-property name="displayName">TRANSACTION_DATE</text-property>
+                    <expression name="expression" type="javascript">dataSetRow["TRANSACTION_DATE"]</expression>
+                    <property name="dataType">date-time</property>
+                </structure>
+                <structure>
+                    <property name="name">COMMODITY_TYPE</property>
+                    <text-property name="displayName">COMMODITY_TYPE</text-property>
+                    <expression name="expression" type="javascript">dataSetRow["COMMODITY_TYPE"]</expression>
+                    <property name="dataType">string</property>
+                </structure>
+                <structure>
+                    <property name="name">n1</property>
+                    <expression name="expression" type="javascript">"("+dataSetRow["IMP_OVERSEAS_PY"]+")"</expression>
+                    <property name="dataType">string</property>
+                </structure>
+                <structure>
+                    <property name="name">gtot_ImpOCY</property>
+                    <property name="dataType">float</property>
+                    <property name="aggregateFunction">SUM</property>
+                    <list-property name="arguments">
+                        <structure>
+                            <property name="name">Expression</property>
+                            <expression name="value" type="javascript">row["IMP_OVERSEAS_CY"]</expression>
+                        </structure>
+                    </list-property>
+                </structure>
+                <structure>
+                    <property name="name">gtot_ImpOPY</property>
+                    <property name="dataType">float</property>
+                    <property name="aggregateFunction">SUM</property>
+                    <list-property name="arguments">
+                        <structure>
+                            <property name="name">Expression</property>
+                            <expression name="value" type="javascript">row["IMP_OVERSEAS_PY"]</expression>
+                        </structure>
+                    </list-property>
+                </structure>
+                <structure>
+                    <property name="name">n2</property>
+                    <expression name="expression" type="javascript">"("+row["gtot_ImpOPY"]+")"</expression>
+                    <property name="dataType">string</property>
+                </structure>
+                <structure>
+                    <property name="name">gtot_ImpCcy</property>
+                    <property name="dataType">float</property>
+                    <property name="aggregateFunction">SUM</property>
+                    <list-property name="arguments">
+                        <structure>
+                            <property name="name">Expression</property>
+                            <expression name="value" type="javascript">row["IMP_COASTAL_CY"]</expression>
+                        </structure>
+                    </list-property>
+                </structure>
+                <structure>
+                    <property name="name">gtot_ImpCpy</property>
+                    <property name="dataType">float</property>
+                    <property name="aggregateFunction">SUM</property>
+                    <list-property name="arguments">
+                        <structure>
+                            <property name="name">Expression</property>
+                            <expression name="value" type="javascript">row["IMP_COASTAL_PY"]</expression>
+                        </structure>
+                    </list-property>
+                </structure>
+                <structure>
+                    <property name="name">n4</property>
+                    <expression name="expression" type="javascript">"("+row["gtot_ImpCpy"]+")"</expression>
+                    <property name="dataType">string</property>
+                </structure>
+                <structure>
+                    <property name="name">n5</property>
+                    <expression name="expression" type="javascript">"("+dataSetRow["IMP_TOTAL_PY"]+")"</expression>
+                    <property name="dataType">string</property>
+                </structure>
+                <structure>
+                    <property name="name">gtot_totPY</property>
+                    <property name="dataType">float</property>
+                    <property name="aggregateFunction">SUM</property>
+                    <list-property name="arguments">
+                        <structure>
+                            <property name="name">Expression</property>
+                            <expression name="value" type="javascript">row["IMP_TOTAL_PY"]</expression>
+                        </structure>
+                    </list-property>
+                </structure>
+                <structure>
+                    <property name="name">n6</property>
+                    <expression name="expression" type="javascript">"("+row["gtot_totPY"]+")"</expression>
+                    <property name="dataType">string</property>
+                </structure>
+                <structure>
+                    <property name="name">n7</property>
+                    <expression name="expression" type="javascript">"("+dataSetRow["EXP_OVERSEAS_PY"]+")"</expression>
+                    <property name="dataType">string</property>
+                </structure>
+                <structure>
+                    <property name="name">gtot_imptotPY</property>
+                    <property name="dataType">float</property>
+                    <property name="aggregateFunction">SUM</property>
+                    <list-property name="arguments">
+                        <structure>
+                            <property name="name">Expression</property>
+                            <expression name="value" type="javascript">row["IMP_TOTAL_CY"]</expression>
+                        </structure>
+                    </list-property>
+                </structure>
+                <structure>
+                    <property name="name">gtot_ExpOcy</property>
+                    <property name="dataType">float</property>
+                    <property name="aggregateFunction">SUM</property>
+                    <list-property name="arguments">
+                        <structure>
+                            <property name="name">Expression</property>
+                            <expression name="value" type="javascript">row["EXP_OVERSEAS_CY"]</expression>
+                        </structure>
+                    </list-property>
+                </structure>
+                <structure>
+                    <property name="name">gtot_expOpy</property>
+                    <property name="dataType">float</property>
+                    <property name="aggregateFunction">SUM</property>
+                    <list-property name="arguments">
+                        <structure>
+                            <property name="name">Expression</property>
+                            <expression name="value" type="javascript">row["EXP_OVERSEAS_PY"]</expression>
+                        </structure>
+                    </list-property>
+                </structure>
+                <structure>
+                    <property name="name">n8</property>
+                    <expression name="expression" type="javascript">"("+row["gtot_expOpy"]+")"</expression>
+                    <property name="dataType">string</property>
+                </structure>
+                <structure>
+                    <property name="name">gtot_ExpCcy</property>
+                    <property name="dataType">float</property>
+                    <property name="aggregateFunction">SUM</property>
+                    <list-property name="arguments">
+                        <structure>
+                            <property name="name">Expression</property>
+                            <expression name="value" type="javascript">row["EXP_COASTAL_CY"]</expression>
+                        </structure>
+                    </list-property>
+                </structure>
+                <structure>
+                    <property name="name">gtot_ExpCpy</property>
+                    <property name="dataType">float</property>
+                    <property name="aggregateFunction">SUM</property>
+                    <list-property name="arguments">
+                        <structure>
+                            <property name="name">Expression</property>
+                            <expression name="value" type="javascript">row["EXP_COASTAL_PY"]</expression>
+                        </structure>
+                    </list-property>
+                </structure>
+                <structure>
+                    <property name="name">n9</property>
+                    <expression name="expression" type="javascript">"("+dataSetRow["EXP_COASTAL_PY"]+")"</expression>
+                    <property name="dataType">string</property>
+                </structure>
+                <structure>
+                    <property name="name">n10</property>
+                    <expression name="expression" type="javascript">"("+row["gtot_ExpCpy"]+")"</expression>
+                    <property name="dataType">string</property>
+                </structure>
+                <structure>
+                    <property name="name">n11</property>
+                    <expression name="expression" type="javascript">"("+dataSetRow["EXP_TOTAL_PY"]+")"</expression>
+                    <property name="dataType">string</property>
+                </structure>
+                <structure>
+                    <property name="name">gtot_expTcy</property>
+                    <property name="dataType">float</property>
+                    <property name="aggregateFunction">SUM</property>
+                    <list-property name="arguments">
+                        <structure>
+                            <property name="name">Expression</property>
+                            <expression name="value" type="javascript">row["EXP_TOTAL_CY"]</expression>
+                        </structure>
+                    </list-property>
+                </structure>
+                <structure>
+                    <property name="name">gtot_expTpy</property>
+                    <property name="dataType">float</property>
+                    <property name="aggregateFunction">SUM</property>
+                    <list-property name="arguments">
+                        <structure>
+                            <property name="name">Expression</property>
+                            <expression name="value" type="javascript">row["EXP_TOTAL_PY"]</expression>
+                        </structure>
+                    </list-property>
+                </structure>
+                <structure>
+                    <property name="name">n12</property>
+                    <expression name="expression" type="javascript">"("+row["gtot_expTpy"]+")"</expression>
+                    <property name="dataType">string</property>
+                </structure>
+                <structure>
+                    <property name="name">n13</property>
+                    <expression name="expression" type="javascript">"("+dataSetRow["TOT_OVERSEAS_PY"]+")"</expression>
+                    <property name="dataType">string</property>
+                </structure>
+                <structure>
+                    <property name="name">gtot_tOcy</property>
+                    <property name="dataType">float</property>
+                    <property name="aggregateFunction">SUM</property>
+                    <list-property name="arguments">
+                        <structure>
+                            <property name="name">Expression</property>
+                            <expression name="value" type="javascript">row["TOT_OVERSEAS_CY"]</expression>
+                        </structure>
+                    </list-property>
+                </structure>
+                <structure>
+                    <property name="name">gtot_tOpy</property>
+                    <property name="dataType">float</property>
+                    <property name="aggregateFunction">SUM</property>
+                    <list-property name="arguments">
+                        <structure>
+                            <property name="name">Expression</property>
+                            <expression name="value" type="javascript">row["TOT_OVERSEAS_PY"]</expression>
+                        </structure>
+                    </list-property>
+                </structure>
+                <structure>
+                    <property name="name">n14</property>
+                    <expression name="expression" type="javascript">"("+row["gtot_tOpy"]+")"</expression>
+                    <property name="dataType">string</property>
+                </structure>
+                <structure>
+                    <property name="name">n15</property>
+                    <expression name="expression" type="javascript">"("+dataSetRow["TOT_COASTAL_PY"]+")"</expression>
+                    <property name="dataType">string</property>
+                </structure>
+                <structure>
+                    <property name="name">gtot_tCcy</property>
+                    <property name="dataType">float</property>
+                    <property name="aggregateFunction">SUM</property>
+                    <list-property name="arguments">
+                        <structure>
+                            <property name="name">Expression</property>
+                            <expression name="value" type="javascript">row["TOT_COASTAL_CY"]</expression>
+                        </structure>
+                    </list-property>
+                </structure>
+                <structure>
+                    <property name="name">gtot_tCpy</property>
+                    <property name="dataType">float</property>
+                    <property name="aggregateFunction">SUM</property>
+                    <list-property name="arguments">
+                        <structure>
+                            <property name="name">Expression</property>
+                            <expression name="value" type="javascript">row["TOT_COASTAL_PY"]</expression>
+                        </structure>
+                    </list-property>
+                </structure>
+                <structure>
+                    <property name="name">n16</property>
+                    <expression name="expression" type="javascript">"("+row["gtot_tCpy"]+")"</expression>
+                    <property name="dataType">string</property>
+                </structure>
+                <structure>
+                    <property name="name">gtot_tCY</property>
+                    <property name="dataType">float</property>
+                    <property name="aggregateFunction">SUM</property>
+                    <list-property name="arguments">
+                        <structure>
+                            <property name="name">Expression</property>
+                            <expression name="value" type="javascript">row["TOT_TOTAL_CY"]</expression>
+                        </structure>
+                    </list-property>
+                </structure>
+                <structure>
+                    <property name="name">gtot_tPY</property>
+                    <property name="dataType">float</property>
+                    <property name="aggregateFunction">SUM</property>
+                    <list-property name="arguments">
+                        <structure>
+                            <property name="name">Expression</property>
+                            <expression name="value" type="javascript">row["TOT_TOTAL_PY"]</expression>
+                        </structure>
+                    </list-property>
+                </structure>
+                <structure>
+                    <property name="name">n18</property>
+                    <expression name="expression" type="javascript">"("+row["gtot_tPY"]+")"</expression>
+                    <property name="dataType">string</property>
+                </structure>
+                <structure>
+                    <property name="name">n17</property>
+                    <expression name="expression" type="javascript">"("+dataSetRow["TOT_TOTAL_PY"]+")"</expression>
+                    <property name="dataType">string</property>
+                </structure>
+                <structure>
+                    <property name="name">Column Binding</property>
+                    <expression name="expression" type="javascript">row["gtot_ImpCpy"]</expression>
+                    <property name="dataType">string</property>
+                </structure>
+                <structure>
+                    <property name="name">gtot_ImpCPy</property>
+                    <property name="dataType">float</property>
+                    <property name="aggregateFunction">SUM</property>
+                    <list-property name="arguments">
+                        <structure>
+                            <property name="name">Expression</property>
+                            <expression name="value" type="javascript">row["IMP_COASTAL_PY"]</expression>
+                        </structure>
+                    </list-property>
+                </structure>
+                <structure>
+                    <property name="name">n3</property>
+                    <expression name="expression" type="javascript">"("+dataSetRow["IMP_COASTAL_PY"]+")"</expression>
+                    <property name="dataType">string</property>
+                </structure>
+            </list-property>
+            <column id="3079">
+                <property name="width">0.53125in</property>
+            </column>
+            <column id="3080">
+                <property name="width">2.2291666666666665in</property>
+            </column>
+            <column id="3081">
+                <property name="width">0.6in</property>
+            </column>
+            <column id="3082">
+                <property name="width">0.6in</property>
+            </column>
+            <column id="3083">
+                <property name="width">0.6in</property>
+            </column>
+            <column id="3084">
+                <property name="width">0.6in</property>
+            </column>
+            <column id="3085">
+                <property name="width">0.6in</property>
+            </column>
+            <column id="3086">
+                <property name="width">0.6in</property>
+            </column>
+            <column id="3087">
+                <property name="width">0.6in</property>
+            </column>
+            <column id="3088">
+                <property name="width">0.6in</property>
+            </column>
+            <column id="3089">
+                <property name="width">0.6in</property>
+            </column>
+            <header>
+                <row id="2966">
+                    <property name="fontWeight">bold</property>
+                    <cell id="2967">
+                        <label id="2968">
+                            <text-property name="text">Sl. No.</text-property>
+                        </label>
+                    </cell>
+                    <cell id="2969">
+                        <label id="2970">
+                            <text-property name="text">Commodity</text-property>
+                        </label>
+                    </cell>
+                    <cell id="2971">
+                        <property name="colSpan">3</property>
+                        <property name="rowSpan">1</property>
+                        <label id="3238">
+                            <text-property name="text">Imports</text-property>
+                        </label>
+                    </cell>
+                    <cell id="2977">
+                        <property name="colSpan">3</property>
+                        <property name="rowSpan">1</property>
+                        <label id="3239">
+                            <text-property name="text">Exports</text-property>
+                        </label>
+                    </cell>
+                    <cell id="2983">
+                        <property name="colSpan">3</property>
+                        <property name="rowSpan">1</property>
+                        <label id="3240">
+                            <text-property name="text">Total</text-property>
+                        </label>
+                    </cell>
+                </row>
+                <row id="3217">
+                    <property name="fontWeight">bold</property>
+                    <cell id="3218"/>
+                    <cell id="3219"/>
+                    <cell id="3220">
+                        <label id="3229">
+                            <text-property name="text">Overseas</text-property>
+                        </label>
+                    </cell>
+                    <cell id="3221">
+                        <label id="3232">
+                            <text-property name="text">Coastal</text-property>
+                        </label>
+                    </cell>
+                    <cell id="3222">
+                        <label id="3235">
+                            <text-property name="text">Total</text-property>
+                        </label>
+                    </cell>
+                    <cell id="3223">
+                        <label id="3230">
+                            <text-property name="text">Overseas</text-property>
+                        </label>
+                    </cell>
+                    <cell id="3224">
+                        <label id="3233">
+                            <text-property name="text">Coastal</text-property>
+                        </label>
+                    </cell>
+                    <cell id="3225">
+                        <label id="3236">
+                            <text-property name="text">Total</text-property>
+                        </label>
+                    </cell>
+                    <cell id="3226">
+                        <label id="3231">
+                            <text-property name="text">Overseas</text-property>
+                        </label>
+                    </cell>
+                    <cell id="3227">
+                        <label id="3234">
+                            <text-property name="text">Coastal</text-property>
+                        </label>
+                    </cell>
+                    <cell id="3228">
+                        <label id="3237">
+                            <text-property name="text">Total</text-property>
+                        </label>
+                    </cell>
+                </row>
+            </header>
+            <group id="3101">
+                <property name="groupName">group1_slno</property>
+                <expression name="keyExpr" type="javascript">row["SL_NO"]</expression>
+                <structure name="toc">
+                    <expression name="expressionValue" type="javascript">row["SL_NO"]</expression>
+                </structure>
+                <property name="hideDetail">false</property>
+                <header>
+                    <row id="3102">
+                        <property name="fontWeight">bold</property>
+                        <cell id="3103">
+                            <data id="3148">
+                                <property name="paddingRight">15pt</property>
+                                <property name="textAlign">right</property>
+                                <property name="resultSetColumn">SL_NO</property>
+                            </data>
+                        </cell>
+                        <cell id="3104">
+                            <data id="3055">
+                                <property name="resultSetColumn">COMMODITY_TYPE</property>
+                            </data>
+                        </cell>
+                        <cell id="3105"/>
+                        <cell id="3106"/>
+                        <cell id="3107"/>
+                        <cell id="3108"/>
+                        <cell id="3109"/>
+                        <cell id="3110"/>
+                        <cell id="3111"/>
+                        <cell id="3112"/>
+                        <cell id="3113"/>
+                    </row>
+                </header>
+                <footer>
+                    <row id="3125">
+                        <cell id="3126"/>
+                        <cell id="3127"/>
+                        <cell id="3128">
+                            <property name="textAlign">center</property>
+                        </cell>
+                        <cell id="3129">
+                            <property name="textAlign">center</property>
+                        </cell>
+                        <cell id="3130">
+                            <property name="textAlign">center</property>
+                        </cell>
+                        <cell id="3131">
+                            <property name="textAlign">center</property>
+                        </cell>
+                        <cell id="3132">
+                            <property name="textAlign">center</property>
+                        </cell>
+                        <cell id="3133">
+                            <property name="textAlign">center</property>
+                        </cell>
+                        <cell id="3134">
+                            <property name="textAlign">center</property>
+                        </cell>
+                        <cell id="3135">
+                            <property name="textAlign">center</property>
+                        </cell>
+                        <cell id="3136">
+                            <property name="textAlign">center</property>
+                        </cell>
+                    </row>
+                </footer>
+            </group>
+            <detail>
+                <row id="3011">
+                    <property name="fontWeight">bold</property>
+                    <cell id="3012"/>
+                    <cell id="3014">
+                        <data id="3203">
+                            <property name="resultSetColumn">COMMODITY</property>
+                        </data>
+                    </cell>
+                    <cell id="3016">
+                        <property name="textAlign">center</property>
+                        <data id="3019">
+                            <property name="resultSetColumn">IMP_OVERSEAS_CY</property>
+                        </data>
+                    </cell>
+                    <cell id="3018">
+                        <property name="textAlign">center</property>
+                        <data id="3023">
+                            <property name="resultSetColumn">IMP_COASTAL_CY</property>
+                        </data>
+                    </cell>
+                    <cell id="3020">
+                        <property name="textAlign">center</property>
+                        <data id="3027">
+                            <property name="resultSetColumn">IMP_TOTAL_CY</property>
+                        </data>
+                    </cell>
+                    <cell id="3022">
+                        <property name="textAlign">center</property>
+                        <data id="3031">
+                            <property name="resultSetColumn">EXP_OVERSEAS_CY</property>
+                        </data>
+                    </cell>
+                    <cell id="3024">
+                        <property name="textAlign">center</property>
+                        <data id="3035">
+                            <property name="resultSetColumn">EXP_COASTAL_CY</property>
+                        </data>
+                    </cell>
+                    <cell id="3026">
+                        <property name="textAlign">center</property>
+                        <data id="3039">
+                            <property name="resultSetColumn">EXP_TOTAL_CY</property>
+                        </data>
+                    </cell>
+                    <cell id="3028">
+                        <property name="textAlign">center</property>
+                        <data id="3043">
+                            <property name="resultSetColumn">TOT_OVERSEAS_CY</property>
+                        </data>
+                    </cell>
+                    <cell id="3030">
+                        <property name="textAlign">center</property>
+                        <data id="3047">
+                            <property name="resultSetColumn">TOT_COASTAL_CY</property>
+                        </data>
+                    </cell>
+                    <cell id="3032">
+                        <property name="textAlign">center</property>
+                        <data id="3051">
+                            <property name="resultSetColumn">TOT_TOTAL_CY</property>
+                        </data>
+                    </cell>
+                </row>
+                <row id="3149">
+                    <cell id="3150"/>
+                    <cell id="3151"/>
+                    <cell id="3152">
+                        <property name="textAlign">center</property>
+                        <data id="3185">
+                            <property name="resultSetColumn">n1</property>
+                        </data>
+                    </cell>
+                    <cell id="3153">
+                        <property name="textAlign">center</property>
+                        <data id="3299">
+                            <property name="resultSetColumn">n3</property>
+                        </data>
+                    </cell>
+                    <cell id="3154">
+                        <property name="textAlign">center</property>
+                        <data id="3212">
+                            <property name="resultSetColumn">n5</property>
+                        </data>
+                    </cell>
+                    <cell id="3155">
+                        <property name="textAlign">center</property>
+                        <data id="3215">
+                            <property name="resultSetColumn">n7</property>
+                        </data>
+                    </cell>
+                    <cell id="3156">
+                        <property name="textAlign">center</property>
+                        <data id="3251">
+                            <property name="resultSetColumn">n9</property>
+                        </data>
+                    </cell>
+                    <cell id="3157">
+                        <property name="textAlign">center</property>
+                        <data id="3253">
+                            <property name="resultSetColumn">n11</property>
+                        </data>
+                    </cell>
+                    <cell id="3158">
+                        <property name="textAlign">center</property>
+                        <data id="3258">
+                            <property name="resultSetColumn">n13</property>
+                        </data>
+                    </cell>
+                    <cell id="3159">
+                        <property name="textAlign">center</property>
+                        <data id="3262">
+                            <property name="resultSetColumn">n15</property>
+                        </data>
+                    </cell>
+                    <cell id="3160">
+                        <property name="textAlign">center</property>
+                        <data id="3270">
+                            <property name="resultSetColumn">n17</property>
+                        </data>
+                    </cell>
+                </row>
+            </detail>
+            <footer>
+                <row id="3056">
+                    <property name="fontWeight">bold</property>
+                    <cell id="3057"/>
+                    <cell id="3058"/>
+                    <cell id="3059">
+                        <property name="textAlign">center</property>
+                        <data id="3200">
+                            <property name="resultSetColumn">gtot_ImpOCY</property>
+                        </data>
+                    </cell>
+                    <cell id="3060">
+                        <property name="textAlign">center</property>
+                        <data id="3208">
+                            <property name="resultSetColumn">gtot_ImpCcy</property>
+                        </data>
+                    </cell>
+                    <cell id="3061">
+                        <property name="textAlign">center</property>
+                        <data id="3244">
+                            <property name="resultSetColumn">gtot_imptotPY</property>
+                        </data>
+                    </cell>
+                    <cell id="3062">
+                        <property name="textAlign">center</property>
+                        <data id="3245">
+                            <property name="resultSetColumn">gtot_ExpOcy</property>
+                        </data>
+                    </cell>
+                    <cell id="3063">
+                        <property name="textAlign">center</property>
+                        <data id="3248">
+                            <property name="resultSetColumn">gtot_ExpCcy</property>
+                        </data>
+                    </cell>
+                    <cell id="3064">
+                        <property name="textAlign">center</property>
+                        <data id="3254">
+                            <property name="resultSetColumn">gtot_expTcy</property>
+                        </data>
+                    </cell>
+                    <cell id="3065">
+                        <property name="textAlign">center</property>
+                        <data id="3259">
+                            <property name="resultSetColumn">gtot_tOcy</property>
+                        </data>
+                    </cell>
+                    <cell id="3066">
+                        <property name="textAlign">center</property>
+                        <data id="3263">
+                            <property name="resultSetColumn">gtot_tCcy</property>
+                        </data>
+                    </cell>
+                    <cell id="3067">
+                        <property name="textAlign">center</property>
+                        <data id="3266">
+                            <property name="resultSetColumn">gtot_tCY</property>
+                        </data>
+                    </cell>
+                </row>
+                <row id="3170">
+                    <property name="fontWeight">bold</property>
+                    <cell id="3171"/>
+                    <cell id="3172">
+                        <label id="3283">
+                            <text-property name="text">Total</text-property>
+                        </label>
+                    </cell>
+                    <cell id="3173">
+                        <property name="textAlign">center</property>
+                        <data id="3205">
+                            <property name="resultSetColumn">n2</property>
+                        </data>
+                    </cell>
+                    <cell id="3174">
+                        <property name="textAlign">center</property>
+                        <data id="3210">
+                            <property name="resultSetColumn">n4</property>
+                        </data>
+                    </cell>
+                    <cell id="3175">
+                        <property name="textAlign">center</property>
+                        <data id="3214">
+                            <property name="resultSetColumn">n6</property>
+                        </data>
+                    </cell>
+                    <cell id="3176">
+                        <property name="textAlign">center</property>
+                        <data id="3247">
+                            <property name="resultSetColumn">n8</property>
+                        </data>
+                    </cell>
+                    <cell id="3177">
+                        <property name="textAlign">center</property>
+                        <data id="3252">
+                            <property name="resultSetColumn">n10</property>
+                        </data>
+                    </cell>
+                    <cell id="3178">
+                        <property name="textAlign">center</property>
+                        <data id="3256">
+                            <property name="resultSetColumn">n12</property>
+                        </data>
+                    </cell>
+                    <cell id="3179">
+                        <property name="textAlign">center</property>
+                        <data id="3261">
+                            <property name="resultSetColumn">n14</property>
+                        </data>
+                    </cell>
+                    <cell id="3180">
+                        <property name="textAlign">center</property>
+                        <data id="3265">
+                            <property name="resultSetColumn">n16</property>
+                        </data>
+                    </cell>
+                    <cell id="3181">
+                        <property name="textAlign">center</property>
+                        <data id="3269">
+                            <property name="resultSetColumn">n18</property>
+                        </data>
+                    </cell>
+                </row>
+                <row id="3271">
+                    <property name="height">0.53125in</property>
+                    <property name="fontWeight">bold</property>
+                    <cell id="3272"/>
+                    <cell id="3273">
+                        <property name="colSpan">10</property>
+                        <property name="rowSpan">1</property>
+                        <property name="verticalAlign">bottom</property>
+                        <grid id="3288">
+                            <property name="dataSet">Financial_Year_From</property>
+                            <list-property name="boundDataColumns">
+                                <structure>
+                                    <property name="name">GET_FIN_YEAR(:P_FROM_DATE)</property>
+                                    <text-property name="displayName">GET_FIN_YEAR(:P_FROM_DATE)</text-property>
+                                    <expression name="expression" type="javascript">"Figures in brackets relate to the previous year ("+dataSetRow["GET_FIN_YEAR(:P_FROM_DATE)"]+")"</expression>
+                                    <property name="dataType">string</property>
+                                </structure>
+                            </list-property>
+                            <column id="3289"/>
+                            <row id="3290">
+                                <cell id="3291">
+                                    <data id="3293">
+                                        <property name="textAlign">center</property>
+                                        <property name="resultSetColumn">GET_FIN_YEAR(:P_FROM_DATE)</property>
+                                    </data>
+                                </cell>
+                            </row>
+                        </grid>
+                    </cell>
+                </row>
+            </footer>
+        </table>
+    </body>
+</report>

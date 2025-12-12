@@ -1,0 +1,128 @@
+<?xml version="1.0"?>
+<!DOCTYPE project>
+
+<project name="Build ePIS-VOC" basedir="." default="build-min">
+
+	
+	<property name="src" value="src" />
+	<property name="output" value="build\classes" />
+	<property name="war_name" value="epis_voc.war" />
+	<property name="ear_name" value="epis_voc_ee.ear" />
+	
+	<property name="build" value="antbuild" />
+	<path id="libs">
+		<fileset dir="./ejb-lib" includes="*.jar" />
+		<fileset dir="./lib" includes="*.jar" />
+		<fileset dir="./other-lib" includes="*.jar" />
+	</path>	
+	
+	
+	<path id="svnant.classpath">
+		<fileset dir="./svn-lib" includes="*.jar" />
+	</path>
+	<typedef resource="org/tigris/subversion/svnant/svnantlib.xml" classpathref="svnant.classpath" />
+	<svnSetting javahl="false" svnkit="true" id="svn.settings"  />
+	<target name="svn-update">
+		   <svn  refid="svn.settings">
+		   	   <update dir="./" />
+		       <status path="./" revisionProperty="svn.revision" />
+		    </svn>
+			<echo>Latest Revision: ${svn.revision}</echo>
+	</target>
+	
+	
+	
+	<target name="build" depends="clean,ear" >
+		<delete dir="${build}/classes" />
+		<delete dir="${build}/jars" />
+		<delete file="${build}/${war_name}" />
+	</target>
+	<target name="build-min" depends="clean,ear-min" >
+		<delete dir="${build}/classes" />
+		<delete dir="${build}/jars" />
+		<delete file="${build}/${war_name}" />
+	</target>
+	
+	<target name="clean">
+		<delete dir="${build}" />
+	</target>
+	
+	<target name="compile">
+		  <mkdir dir="${build}"/>
+		  <mkdir dir="${build}/classes"/>
+		  <javac srcdir="${src}" destdir="${build}/classes" includeantruntime="false" >
+		  		<classpath><path refid="libs"/></classpath>
+		  </javac>		
+	</target>
+	
+	<target name="jars" depends="compile">
+		<jar destfile="${build}/jars/controller.jar">
+			<fileset dir="${build}/classes" />
+			<fileset dir="${src}" includes="**/*.html,**/hibernate.cfg.xml,**/hibernate-configuration-3.0.dtd" />
+		</jar>
+		<jar destfile="${build}/jars/model.jar">
+				<metainf dir="ejb-resource" />
+				<fileset dir="${build}/classes" excludes="**/controller/**" />
+			    <fileset dir="ejb-property" />
+		</jar>
+	</target>
+	<target name="war" depends="jars">
+		<mkdir dir="${build}/tmp" />
+		<copy todir="${build}/tmp">
+			<fileset dir="WebContent" />
+		</copy>
+		<copy todir="${build}/tmp/WEB-INF/classes">
+			<fileset dir="resource" />
+		</copy>
+	    <copy todir="${build}/tmp/WEB-INF/lib">
+	        <fileset dir="lib" includes="*.jar" />
+	    </copy>
+		<copy todir="${build}/lib">
+		     <fileset dir="lib" includes="*.jar" />
+		</copy>
+		<copy file="${build}/jars/controller.jar" todir="${build}/tmp/WEB-INF/lib"/>
+		<jar destfile="${build}/${war_name}">
+			<fileset dir="${build}/tmp" />
+		</jar>
+		<delete dir="${build}/tmp" />
+	</target>
+	<target name="war-min" depends="jars">
+		<mkdir dir="${build}/tmp" />
+		<copy todir="${build}/tmp">
+			<fileset dir="WebContent" />
+		</copy>
+		<copy todir="${build}/tmp/WEB-INF/classes">
+			<fileset dir="resource" />
+		</copy>
+		<copy file="${build}/jars/controller.jar" todir="${build}/tmp/WEB-INF/lib"/>
+		<jar destfile="${build}/${war_name}">
+			<fileset dir="${build}/tmp" />
+		</jar>
+		<delete dir="${build}/tmp" />
+	</target>
+	
+	<target name="ear" depends="war">
+		<mkdir dir="${build}/tmp" />
+		<copy file="${build}/jars/model.jar" todir="${build}/tmp"/>
+		<copy file="${build}/${war_name}" todir="${build}/tmp"/>
+		<mkdir dir="${build}/tmp/lib" />
+		 <copy todir="${build}/tmp/lib">
+			<fileset dir="ejb-lib" />
+		</copy>
+		<jar destfile="${build}/${ear_name}">
+			<fileset dir="${build}/tmp" />
+		</jar>
+		<delete dir="${build}/tmp" />
+	</target>
+	
+	<target name="ear-min" depends="war-min">
+		<mkdir dir="${build}/tmp" />
+		<copy file="${build}/jars/model.jar" todir="${build}/tmp"/>
+		<copy file="${build}/${war_name}" todir="${build}/tmp"/>
+		<jar destfile="${build}/${ear_name}">
+			<fileset dir="${build}/tmp" />
+		</jar>
+		<delete dir="${build}/tmp" />
+	</target>
+	
+</project>

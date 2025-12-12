@@ -1,0 +1,21 @@
+CREATE OR REPLACE PROCEDURE           "PROC_REPORT_X" 
+is
+ TYPE GEN_CURSOR IS REF CURSOR;
+ c1 GEN_CURSOR; 
+ v_CARGO_CD varchar2(10);
+ v_CARGO_CD_DESC varchar2(100);
+begin
+  PO_REPORT_PKG.proc_report(c1);
+
+ LOOP
+   FETCH c1 INTO  v_CARGO_CD,v_CARGO_CD_DESC ;
+       EXIT WHEN c1%NOTFOUND;
+       INSERT INTO X_CARGO VALUES(v_CARGO_CD,v_CARGO_CD_DESC);
+       
+ END LOOP;
+ COMMIT;
+ CLOSE c1;
+  
+end; 
+/
+

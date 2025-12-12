@@ -1,0 +1,169 @@
+<?xml version="1.0"?>
+<!-- THIS IS THE .class BUILD FILE FOR ePIS_voc *************************************** 
+	source codes are put inside web-inf/lib as .jar JAR OK TESTED -->
+<project name="Quick Build ePIS-VOC" basedir="." default="2 Build All">
+
+	<property name="src" value="src" />
+	<property name="output" value="build\classes" />
+	<property name="model_src" value="src\model" />
+	<property name="model_output" value="build\classes\model" />
+	<property environment="env"/> 
+	<property name="quick_deploy" value="${env.JBOSS_HOME}\server\default\deploy" />
+	<property name="war_name" value="epis_voc.war" />
+	<property name="ear_name" value="epis_voc_ee.ear" />
+	
+	<!-- ****************************************************************************** -->
+
+	<target name="Undeploy (Please make sure the server is OFF)" depends="">	
+		<echo>${env.JBOSS_HOME}</echo>
+		<delete file="${quick_deploy}\${ear_name}" quiet="true" />
+		<delete file="${quick_deploy}\${war_name}" quiet="true" />
+		<delete dir="${quick_deploy}\${war_name}" quiet="true" />
+	</target>
+	<!-- ****************************************************************************** -->
+	<target name="1 initialize" depends="">
+		<delete dir="dist" quiet="true" />
+		<mkdir dir="dist" />
+		<antcall target="Prepare" />
+		<antcall target="5 Build Model" />
+	</target>
+	<!-- ****************************************************************************** -->
+	<condition property="dir.exists">
+		<available file="${quick_deploy}\${war_name}" type="dir" />
+	</condition>
+
+	<target name="Prepare" depends="" unless="dir.exists">
+
+		<echo>${quick_deploy}\${war_name} - No Previous Deployement Found...</echo>
+		
+		<delete file="${quick_deploy}\${war_name}" quiet="true" />
+		<mkdir dir="${quick_deploy}\${war_name}" />
+		
+		<copy todir="${quick_deploy}\${war_name}">
+			<fileset dir="WebContent" />
+		</copy>
+
+		<copy todir="${quick_deploy}\${war_name}\WEB-INF\classes">
+			<fileset dir="resource" />
+		</copy>
+		
+		<copy todir="${quick_deploy}\${war_name}\WEB-INF\lib">
+			<fileset dir="lib" />
+		</copy>
+		
+		<copy todir="${quick_deploy}\${war_name}\WEB-INF\classes">
+			<fileset dir="build\classes" />
+		</copy>
+		
+	</target>
+	<!-- ****************************************************************************** -->
+	<target name="5 Build Model" depends="">
+
+		<antcall target="9 Create EAR In Dist" />
+		<copy file="dist\${ear_name}" todir="${env.JBOSS_HOME}\server\default\deploy" />
+		<delete file="dist\${ear_name}" quiet="true" />
+	</target>
+
+	<!-- ****************************************************************************** -->
+
+	<target name="4 Build Controller" depends="">
+		<copy todir="${quick_deploy}\${war_name}\WEB-INF\classes">
+			<fileset dir="build\classes" />
+		</copy>
+	</target>
+
+	<!-- ****************************************************************************** -->
+
+	<target name="3 Build View" depends="">
+		<delete dir="${quick_deploy}\${war_name}\image" quiet="true" />
+		<copy todir="${quick_deploy}\${war_name}">
+			<fileset dir="WebContent" />
+		</copy>
+	</target>
+	<!-- ****************************************************************************** -->
+
+	<target name="6 Build Resource" depends="">
+		<copy todir="${quick_deploy}\${war_name}\WEB-INF\classes">
+			<fileset dir="resource" />
+		</copy>
+	</target>
+	<target name="7 Build Lib" depends="">
+		<copy todir="${quick_deploy}\${war_name}\WEB-INF\lib">
+			<fileset dir="lib" />
+		</copy>
+	</target>
+	<!-- ****************************************************************************** -->
+	<target name="2 Build All" depends="1 initialize">
+
+		<antcall target="1 initialize" />
+		<antcall target="4 Build Controller" />
+		<antcall target="3 Build View" />
+		<antcall target="6 Build Resource" />
+		<antcall target="7 Build Lib" />
+		<antcall target="5 Build Model" />
+	</target>
+	<!-- ****************************************************************************** -->
+	<target name="8 Create WAR In Dist" depends="">
+
+		<mkdir dir="tmp_dist" />
+
+		<copy todir="tmp_dist">
+			<fileset dir="WebContent" />
+		</copy>
+
+		<copy todir="tmp_dist\WEB-INF\classes">
+			<fileset dir="resource" />
+		</copy>
+		
+		<copy todir="tmp_dist\WEB-INF\lib">
+			<fileset dir="lib" />
+		</copy>
+
+		<jar destfile="controller.jar">
+			<fileset dir="${output}" excludes="**/model/**" />
+		</jar>
+		<copy file="controller.jar" todir="tmp_dist\WEB-INF\lib" />
+
+		<jar destfile="model.jar">
+			<fileset dir="${output}" excludes="**/controller/**" />
+		</jar>
+		<copy file="model.jar" todir="tmp_dist\WEB-INF\lib" />
+
+
+		<jar destfile="${war_name}">
+			<fileset dir="tmp_dist" />
+		</jar>
+
+		<copy file="${war_name}" todir="dist" />
+
+		<delete file="controller.jar" quiet="true" />
+		<delete file="model.jar" quiet="true" />
+		<delete file="${war_name}" quiet="true" />
+		<delete dir="tmp_dist" quiet="true" />
+	</target>
+	<!-- ****************************************************************************** -->
+	<target name="9 Create EAR In Dist" depends="">
+		<mkdir dir="dist" />
+		<delete file="dist\${ear_name}" quiet="true" />
+		<copy todir="${output}">
+			<fileset dir="ejb-property" />
+		</copy>
+		<jar destfile="model.jar">
+			<metainf dir="ejb-resource" />
+			<fileset dir="${output}" excludes="**/controller/**" />
+		</jar>
+		<copy file="model.jar" todir="dist" />
+		<jar destfile="${ear_name}">
+			<fileset dir="ejb-lib" />
+			<fileset dir="dist" />
+		</jar>
+		<copy file="${ear_name}" todir="dist" />
+		
+		<delete>
+		  <fileset dir="${output}" includes="**/*.properties"/>
+		</delete>
+		<delete file="${ear_name}" quiet="true" />
+		<delete file="model.jar" quiet="true" />
+		<delete file="dist\model.jar" quiet="true" />
+	</target>
+</project>

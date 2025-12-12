@@ -1,0 +1,25 @@
+CREATE OR REPLACE FORCE VIEW EPISVOC.PO_T_CARGO_BLOCK_VW139
+(IA_EA_NO, CARGO_CODE, CARGO_CD_DESC, LOGSHEET_ID, LOGSHEET_SERIAL, 
+ DC_NO, RECEIVE_ID, BLOCKING_FROM_DT, BLOCKING_TO_DT, CARGO_BLOCK_ID, 
+ CARGO_BLOCK_DATE)
+AS 
+SELECT   a.IA_EA_NO,
+            a.CARGO_CODE,
+            (SELECT   CARGO_CD_DESC
+               FROM   VS_M_CARGOMST
+              WHERE   CARGO_CD = a.CARGO_CODE)
+               CARGO_CD_DESC,
+            a.LOGSHEET_ID,
+            a.LOGSHEET_SERIAL,
+            a.DC_NO,
+            a.RECEIVE_ID,
+            TO_CHAR (a.BLOCKING_FROM_DT, 'dd-mm-rrrr') BLOCKING_FROM_DT,
+            TO_CHAR (a.BLOCKING_TO_DT, 'dd-mm-rrrr') BLOCKING_TO_DT,
+            CARGO_BLOCK_ID,
+            TO_CHAR (a.CARGO_BLOCK_DATE, 'dd-mm-rrrr') CARGO_BLOCK_DATE
+     FROM   PO_T_CARGO_BLOCK_TR a
+    WHERE   CARGO_BLOCK_CLOSURE = 'N' order by CARGO_BLOCK_ID desc
+/
+
+
+

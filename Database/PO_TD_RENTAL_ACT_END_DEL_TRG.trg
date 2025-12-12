@@ -1,0 +1,14 @@
+CREATE OR REPLACE TRIGGER EPISVOC."PO_TD_RENTAL_ACT_END_DEL_TRG" after delete on PO_TD_RENTAL_ACTUAL_ENDORSE
+for each row
+begin
+ delete from PO_RENTAL_SCH_DLY_ENDORSE where PROCESS_ID=:old.PROCESS_ID;
+ 
+ delete from PO_RENTAL_SCH_ENDORSE where PROCESS_ID=:old.PROCESS_ID;
+ 
+ delete from PO_RENTAL_ENDORSE where PROCESS_ID=:old.PROCESS_ID;
+end;
+/
+
+
+
+

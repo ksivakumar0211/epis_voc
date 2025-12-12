@@ -1,0 +1,3457 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<report xmlns="http://www.eclipse.org/birt/2005/design" version="3.2.22" id="1">
+    <property name="createdBy">Eclipse BIRT Designer Version 3.7.0.v20110602 Build &lt;3.7.0.v20110607-1526></property>
+    <property name="units">in</property>
+    <property name="iconFile">/templates/blank_report.gif</property>
+    <property name="layoutPreference">auto layout</property>
+    <property name="bidiLayoutOrientation">ltr</property>
+    <property name="imageDPI">96</property>
+    <parameters>
+        <scalar-parameter name="FROM_YR" id="430">
+            <property name="valueType">static</property>
+            <property name="isRequired">false</property>
+            <property name="dataType">string</property>
+            <property name="distinct">true</property>
+            <simple-property-list name="defaultValue">
+                <value type="constant">01-05-2015</value>
+            </simple-property-list>
+            <list-property name="selectionList"/>
+            <property name="paramType">simple</property>
+            <property name="concealValue">false</property>
+            <property name="controlType">text-box</property>
+            <structure name="format">
+                <property name="category">Unformatted</property>
+            </structure>
+        </scalar-parameter>
+        <scalar-parameter name="TO_YR" id="431">
+            <property name="valueType">static</property>
+            <property name="isRequired">false</property>
+            <property name="dataType">string</property>
+            <property name="distinct">true</property>
+            <list-property name="selectionList"/>
+            <property name="paramType">simple</property>
+            <property name="concealValue">false</property>
+            <property name="controlType">text-box</property>
+            <structure name="format">
+                <property name="category">Unformatted</property>
+            </structure>
+        </scalar-parameter>
+        <scalar-parameter name="p_vessel_no" id="4136">
+            <property name="valueType">dynamic</property>
+            <property name="isRequired">false</property>
+            <property name="dataSetName">Detail Data Set</property>
+            <expression name="valueExpr" type="javascript">dataSetRow["VESSEL_NO"]</expression>
+            <expression name="labelExpr" type="javascript">dataSetRow["VESSEL_NO"]</expression>
+            <property name="dataType">string</property>
+            <property name="distinct">true</property>
+            <simple-property-list name="defaultValue">
+                <value type="constant">14-15/0984</value>
+            </simple-property-list>
+            <list-property name="selectionList"/>
+            <property name="paramType">simple</property>
+            <property name="controlType">list-box</property>
+            <property name="mustMatch">false</property>
+            <property name="fixedOrder">true</property>
+            <structure name="format">
+                <property name="category">Unformatted</property>
+            </structure>
+        </scalar-parameter>
+    </parameters>
+    <data-sources>
+        <oda-data-source extensionID="org.eclipse.birt.report.data.oda.jdbc" name="OracleDSVOC" id="9">
+            <list-property name="privateDriverProperties">
+                <ex-property>
+                    <name>metadataBidiFormatStr</name>
+                    <value>ILYNN</value>
+                </ex-property>
+                <ex-property>
+                    <name>disabledMetadataBidiFormatStr</name>
+                </ex-property>
+                <ex-property>
+                    <name>contentBidiFormatStr</name>
+                    <value>ILYNN</value>
+                </ex-property>
+                <ex-property>
+                    <name>disabledContentBidiFormatStr</name>
+                </ex-property>
+            </list-property>
+            <property name="odaDriverClass">oracle.jdbc.OracleDriver</property>
+            <property name="odaURL">jdbc:oracle:thin:@10.12.1.147:1521:orcl</property>
+            <property name="odaUser">episvoc</property>
+            <encrypted-property name="odaPassword" encryptionID="base64">ZXBpc3ZvYw==</encrypted-property>
+            <property name="odaJndiName">java:/OracleDSVOC</property>
+        </oda-data-source>
+    </data-sources>
+    <data-sets>
+        <oda-data-set extensionID="org.eclipse.birt.report.data.oda.jdbc.JdbcSelectDataSet" name="Header Data Set" id="10">
+            <list-property name="columnHints">
+                <structure>
+                    <property name="columnName">REP_ID</property>
+                    <property name="analysis">dimension</property>
+                    <text-property name="displayName">REP_ID</text-property>
+                    <text-property name="heading">REP_ID</text-property>
+                </structure>
+                <structure>
+                    <property name="columnName">REP_DESC</property>
+                    <property name="analysis">attribute</property>
+                    <text-property name="displayName">REP_DESC</text-property>
+                    <text-property name="heading">REP_DESC</text-property>
+                </structure>
+                <structure>
+                    <property name="columnName">COMPANY_NAME</property>
+                    <property name="analysis">attribute</property>
+                    <text-property name="displayName">COMPANY_NAME</text-property>
+                    <text-property name="heading">COMPANY_NAME</text-property>
+                </structure>
+            </list-property>
+            <list-property name="parameters"/>
+            <structure name="cachedMetaData">
+                <list-property name="resultSet">
+                    <structure>
+                        <property name="position">1</property>
+                        <property name="name">REP_ID</property>
+                        <property name="dataType">string</property>
+                    </structure>
+                    <structure>
+                        <property name="position">2</property>
+                        <property name="name">REP_DESC</property>
+                        <property name="dataType">string</property>
+                    </structure>
+                    <structure>
+                        <property name="position">3</property>
+                        <property name="name">COMPANY_NAME</property>
+                        <property name="dataType">string</property>
+                    </structure>
+                </list-property>
+            </structure>
+            <property name="dataSource">OracleDSVOC</property>
+            <list-property name="resultSet">
+                <structure>
+                    <property name="position">1</property>
+                    <property name="name">REP_ID</property>
+                    <property name="nativeName">REP_ID</property>
+                    <property name="dataType">string</property>
+                    <property name="nativeDataType">12</property>
+                </structure>
+                <structure>
+                    <property name="position">2</property>
+                    <property name="name">REP_DESC</property>
+                    <property name="nativeName">REP_DESC</property>
+                    <property name="dataType">string</property>
+                    <property name="nativeDataType">12</property>
+                </structure>
+                <structure>
+                    <property name="position">3</property>
+                    <property name="name">COMPANY_NAME</property>
+                    <property name="nativeName">COMPANY_NAME</property>
+                    <property name="dataType">string</property>
+                    <property name="nativeDataType">12</property>
+                </structure>
+            </list-property>
+            <xml-property name="queryText"><![CDATA[select REP_ID,initcap(REP_DESC) REP_DESC,(select a.company_name
+from GN_SW_DEV_COMPANY a
+where DEL_FLAG='N'
+and COMPANY_ID='C/2') company_name
+from GN_M_RPT_NO_DESC_MAPPING
+where REP_ID='PO024']]></xml-property>
+            <xml-property name="designerValues"><![CDATA[<?xml version="1.0" encoding="UTF-8"?>
+<model:DesignValues xmlns:design="http://www.eclipse.org/datatools/connectivity/oda/design" xmlns:model="http://www.eclipse.org/birt/report/model/adapter/odaModel">
+  <Version>2.0</Version>
+  <design:ResultSets derivedMetaData="true">
+    <design:resultSetDefinitions>
+      <design:resultSetColumns>
+        <design:resultColumnDefinitions>
+          <design:attributes>
+            <design:identifier>
+              <design:name>REP_ID</design:name>
+              <design:position>1</design:position>
+            </design:identifier>
+            <design:nativeDataTypeCode>12</design:nativeDataTypeCode>
+            <design:precision>5</design:precision>
+            <design:scale>0</design:scale>
+            <design:nullability>NotNullable</design:nullability>
+            <design:uiHints>
+              <design:displayName>REP_ID</design:displayName>
+            </design:uiHints>
+          </design:attributes>
+          <design:usageHints>
+            <design:label>REP_ID</design:label>
+            <design:formattingHints>
+              <design:displaySize>5</design:displaySize>
+            </design:formattingHints>
+          </design:usageHints>
+        </design:resultColumnDefinitions>
+        <design:resultColumnDefinitions>
+          <design:attributes>
+            <design:identifier>
+              <design:name>REP_DESC</design:name>
+              <design:position>2</design:position>
+            </design:identifier>
+            <design:nativeDataTypeCode>12</design:nativeDataTypeCode>
+            <design:precision>200</design:precision>
+            <design:scale>0</design:scale>
+            <design:nullability>NotNullable</design:nullability>
+            <design:uiHints>
+              <design:displayName>REP_DESC</design:displayName>
+            </design:uiHints>
+          </design:attributes>
+          <design:usageHints>
+            <design:label>REP_DESC</design:label>
+            <design:formattingHints>
+              <design:displaySize>200</design:displaySize>
+            </design:formattingHints>
+          </design:usageHints>
+        </design:resultColumnDefinitions>
+        <design:resultColumnDefinitions>
+          <design:attributes>
+            <design:identifier>
+              <design:name>COMPANY_NAME</design:name>
+              <design:position>3</design:position>
+            </design:identifier>
+            <design:nativeDataTypeCode>12</design:nativeDataTypeCode>
+            <design:precision>100</design:precision>
+            <design:scale>0</design:scale>
+            <design:nullability>Nullable</design:nullability>
+            <design:uiHints>
+              <design:displayName>COMPANY_NAME</design:displayName>
+            </design:uiHints>
+          </design:attributes>
+          <design:usageHints>
+            <design:label>COMPANY_NAME</design:label>
+            <design:formattingHints>
+              <design:displaySize>100</design:displaySize>
+            </design:formattingHints>
+          </design:usageHints>
+        </design:resultColumnDefinitions>
+      </design:resultSetColumns>
+      <design:criteria/>
+    </design:resultSetDefinitions>
+  </design:ResultSets>
+</model:DesignValues>]]></xml-property>
+        </oda-data-set>
+        <oda-data-set extensionID="org.eclipse.birt.report.data.oda.jdbc.SPSelectDataSet" name="Detail Data Set" id="1168">
+            <property name="nullsOrdering">nulls lowest</property>
+            <list-property name="parameters">
+                <structure>
+                    <property name="name">P_RECORDSET</property>
+                    <property name="nativeName">P_RECORDSET</property>
+                    <property name="dataType">string</property>
+                    <property name="nativeDataType">-10</property>
+                    <property name="position">1</property>
+                    <property name="allowNull">true</property>
+                    <property name="isOutput">true</property>
+                </structure>
+                <structure>
+                    <property name="name">P_FROM_DATE</property>
+                    <property name="paramName">FROM_YR</property>
+                    <property name="nativeName">P_FROM_DATE</property>
+                    <property name="dataType">string</property>
+                    <property name="nativeDataType">12</property>
+                    <property name="position">2</property>
+                    <property name="isOptional">true</property>
+                    <property name="allowNull">true</property>
+                    <property name="isInput">true</property>
+                    <property name="isOutput">false</property>
+                </structure>
+                <structure>
+                    <property name="name">P_TO_DATE</property>
+                    <property name="paramName">TO_YR</property>
+                    <property name="nativeName">P_TO_DATE</property>
+                    <property name="dataType">string</property>
+                    <property name="nativeDataType">12</property>
+                    <property name="position">3</property>
+                    <property name="isOptional">true</property>
+                    <property name="allowNull">true</property>
+                    <property name="isInput">true</property>
+                    <property name="isOutput">false</property>
+                </structure>
+            </list-property>
+            <structure name="cachedMetaData">
+                <list-property name="resultSet">
+                    <structure>
+                        <property name="position">1</property>
+                        <property name="name">NAME_OF_VESSEL</property>
+                        <property name="dataType">string</property>
+                    </structure>
+                    <structure>
+                        <property name="position">2</property>
+                        <property name="name">VESSEL_NO</property>
+                        <property name="dataType">string</property>
+                    </structure>
+                    <structure>
+                        <property name="position">3</property>
+                        <property name="name">TYPE_OF_COAL</property>
+                        <property name="dataType">string</property>
+                    </structure>
+                    <structure>
+                        <property name="position">4</property>
+                        <property name="name">CATEGORY_OF_COAL</property>
+                        <property name="dataType">string</property>
+                    </structure>
+                    <structure>
+                        <property name="position">5</property>
+                        <property name="name">ARRIVAL_TIME</property>
+                        <property name="dataType">string</property>
+                    </structure>
+                    <structure>
+                        <property name="position">6</property>
+                        <property name="name">VESSEL_ARRIVED_WITH_COAL</property>
+                        <property name="dataType">string</property>
+                    </structure>
+                    <structure>
+                        <property name="position">7</property>
+                        <property name="name">BERTHED_AT</property>
+                        <property name="dataType">string</property>
+                    </structure>
+                    <structure>
+                        <property name="position">8</property>
+                        <property name="name">BERTHING_TIME</property>
+                        <property name="dataType">string</property>
+                    </structure>
+                    <structure>
+                        <property name="position">9</property>
+                        <property name="name">PREBERTHING_DELAYTIME</property>
+                        <property name="dataType">string</property>
+                    </structure>
+                    <structure>
+                        <property name="position">10</property>
+                        <property name="name">PREBERTHING_DELAYREASON</property>
+                        <property name="dataType">string</property>
+                    </structure>
+                    <structure>
+                        <property name="position">11</property>
+                        <property name="name">WORK_COMMENCEMENT_TIME</property>
+                        <property name="dataType">string</property>
+                    </structure>
+                    <structure>
+                        <property name="position">12</property>
+                        <property name="name">WORK_COMPLETION_TIME</property>
+                        <property name="dataType">string</property>
+                    </structure>
+                    <structure>
+                        <property name="position">13</property>
+                        <property name="name">UNBERTHING_TIME</property>
+                        <property name="dataType">string</property>
+                    </structure>
+                    <structure>
+                        <property name="position">14</property>
+                        <property name="name">SAILING_TIME</property>
+                        <property name="dataType">string</property>
+                    </structure>
+                    <structure>
+                        <property name="position">15</property>
+                        <property name="name">QUANTITY_UNLOADED_DURING_DAYIN</property>
+                        <property name="dataType">decimal</property>
+                    </structure>
+                    <structure>
+                        <property name="position">16</property>
+                        <property name="name">REASON_FOR_POOR_UNLOADING_DESC</property>
+                        <property name="dataType">string</property>
+                    </structure>
+                    <structure>
+                        <property name="position">17</property>
+                        <property name="name">REASON_FOR_POOR_UNLOADING_CD</property>
+                        <property name="dataType">string</property>
+                    </structure>
+                    <structure>
+                        <property name="position">18</property>
+                        <property name="name">TNEB_STOCK_OPN_BAL</property>
+                        <property name="dataType">decimal</property>
+                    </structure>
+                    <structure>
+                        <property name="position">19</property>
+                        <property name="name">INDUS_STOCK_OPN_BAL</property>
+                        <property name="dataType">decimal</property>
+                    </structure>
+                    <structure>
+                        <property name="position">20</property>
+                        <property name="name">TNEB_STOCK_CLOSE_BAL</property>
+                        <property name="dataType">decimal</property>
+                    </structure>
+                    <structure>
+                        <property name="position">21</property>
+                        <property name="name">INDUS_STOCK_CLOSE_BAL</property>
+                        <property name="dataType">decimal</property>
+                    </structure>
+                    <structure>
+                        <property name="position">22</property>
+                        <property name="name">DATE_SHIP_WAITING</property>
+                        <property name="dataType">string</property>
+                    </structure>
+                    <structure>
+                        <property name="position">23</property>
+                        <property name="name">SHIP_NAME</property>
+                        <property name="dataType">string</property>
+                    </structure>
+                    <structure>
+                        <property name="position">24</property>
+                        <property name="name">WAITING_REASON_CD</property>
+                        <property name="dataType">string</property>
+                    </structure>
+                    <structure>
+                        <property name="position">25</property>
+                        <property name="name">TNEB_NO_SHIP_UNLOAD_MONTH</property>
+                        <property name="dataType">decimal</property>
+                    </structure>
+                    <structure>
+                        <property name="position">26</property>
+                        <property name="name">INDUS_NO_SHIP_UNLOAD_MONTH</property>
+                        <property name="dataType">decimal</property>
+                    </structure>
+                    <structure>
+                        <property name="position">27</property>
+                        <property name="name">SRLY_NO_SHIP_UNLOAD_MONTH</property>
+                        <property name="dataType">decimal</property>
+                    </structure>
+                    <structure>
+                        <property name="position">28</property>
+                        <property name="name">OTHERS_NO_SHIP_UNLOAD_MONTH</property>
+                        <property name="dataType">decimal</property>
+                    </structure>
+                    <structure>
+                        <property name="position">29</property>
+                        <property name="name">TNEB_NO_SHIP_UNLOAD_YEAR</property>
+                        <property name="dataType">decimal</property>
+                    </structure>
+                    <structure>
+                        <property name="position">30</property>
+                        <property name="name">INDUS_NO_SHIP_UNLOAD_YEAR</property>
+                        <property name="dataType">decimal</property>
+                    </structure>
+                    <structure>
+                        <property name="position">31</property>
+                        <property name="name">SRLY_NO_SHIP_UNLOAD_YEAR</property>
+                        <property name="dataType">decimal</property>
+                    </structure>
+                    <structure>
+                        <property name="position">32</property>
+                        <property name="name">OTHERS_NO_SHIP_UNLOAD_YEAR</property>
+                        <property name="dataType">decimal</property>
+                    </structure>
+                    <structure>
+                        <property name="position">33</property>
+                        <property name="name">TNEB_COAL_UNLOAD_YEAR</property>
+                        <property name="dataType">decimal</property>
+                    </structure>
+                    <structure>
+                        <property name="position">34</property>
+                        <property name="name">INDUS_COAL_UNLOAD_YEAR</property>
+                        <property name="dataType">decimal</property>
+                    </structure>
+                    <structure>
+                        <property name="position">35</property>
+                        <property name="name">SRLY_COAL_UNLOAD_YEAR</property>
+                        <property name="dataType">decimal</property>
+                    </structure>
+                    <structure>
+                        <property name="position">36</property>
+                        <property name="name">OTHERS_COAL_UNLOAD_YEAR</property>
+                        <property name="dataType">decimal</property>
+                    </structure>
+                    <structure>
+                        <property name="position">37</property>
+                        <property name="name">TNEB_COAL_UNLOAD_MONTH</property>
+                        <property name="dataType">decimal</property>
+                    </structure>
+                    <structure>
+                        <property name="position">38</property>
+                        <property name="name">INDUS_COAL_UNLOAD_MONTH</property>
+                        <property name="dataType">decimal</property>
+                    </structure>
+                    <structure>
+                        <property name="position">39</property>
+                        <property name="name">SRLY_COAL_UNLOAD_MONTH</property>
+                        <property name="dataType">decimal</property>
+                    </structure>
+                    <structure>
+                        <property name="position">40</property>
+                        <property name="name">OTHERS_COAL_UNLOAD_MONTH</property>
+                        <property name="dataType">decimal</property>
+                    </structure>
+                    <structure>
+                        <property name="position">41</property>
+                        <property name="name">TNEB_COAL_PROJECTION_MONTH</property>
+                        <property name="dataType">decimal</property>
+                    </structure>
+                    <structure>
+                        <property name="position">42</property>
+                        <property name="name">INDUS_COAL_PROJECTION_MONTH</property>
+                        <property name="dataType">decimal</property>
+                    </structure>
+                    <structure>
+                        <property name="position">43</property>
+                        <property name="name">SRLY_COAL_PROJECTION_MONTH</property>
+                        <property name="dataType">decimal</property>
+                    </structure>
+                    <structure>
+                        <property name="position">44</property>
+                        <property name="name">OTHERS_COAL_PROJECTION_MONTH</property>
+                        <property name="dataType">decimal</property>
+                    </structure>
+                    <structure>
+                        <property name="position">45</property>
+                        <property name="name">TNEB_COAL_UNLD_HAULAGE_DATE</property>
+                        <property name="dataType">decimal</property>
+                    </structure>
+                    <structure>
+                        <property name="position">46</property>
+                        <property name="name">INDUS_COAL_UNLD_HAULAGE_DATE</property>
+                        <property name="dataType">decimal</property>
+                    </structure>
+                    <structure>
+                        <property name="position">47</property>
+                        <property name="name">SRLY_COAL_UNLD_HAULAGE_DATE</property>
+                        <property name="dataType">decimal</property>
+                    </structure>
+                    <structure>
+                        <property name="position">48</property>
+                        <property name="name">OTHERS_COAL_UNLD_HAULAGE_DATE</property>
+                        <property name="dataType">decimal</property>
+                    </structure>
+                    <structure>
+                        <property name="position">49</property>
+                        <property name="name">TRANS_YEAR</property>
+                        <property name="dataType">date-time</property>
+                    </structure>
+                </list-property>
+            </structure>
+            <property name="dataSource">OracleDSVOC</property>
+            <list-property name="resultSet">
+                <structure>
+                    <property name="position">1</property>
+                    <property name="name">NAME_OF_VESSEL</property>
+                    <property name="nativeName">NAME_OF_VESSEL</property>
+                    <property name="dataType">string</property>
+                </structure>
+                <structure>
+                    <property name="position">2</property>
+                    <property name="name">VESSEL_NO</property>
+                    <property name="nativeName">VESSEL_NO</property>
+                    <property name="dataType">string</property>
+                </structure>
+                <structure>
+                    <property name="position">3</property>
+                    <property name="name">TYPE_OF_COAL</property>
+                    <property name="nativeName">TYPE_OF_COAL</property>
+                    <property name="dataType">string</property>
+                </structure>
+                <structure>
+                    <property name="position">4</property>
+                    <property name="name">CATEGORY_OF_COAL</property>
+                    <property name="nativeName">CATEGORY_OF_COAL</property>
+                    <property name="dataType">string</property>
+                </structure>
+                <structure>
+                    <property name="position">5</property>
+                    <property name="name">ARRIVAL_TIME</property>
+                    <property name="nativeName">ARRIVAL_TIME</property>
+                    <property name="dataType">string</property>
+                </structure>
+                <structure>
+                    <property name="position">6</property>
+                    <property name="name">VESSEL_ARRIVED_WITH_COAL</property>
+                    <property name="nativeName">VESSEL_ARRIVED_WITH_COAL</property>
+                    <property name="dataType">string</property>
+                </structure>
+                <structure>
+                    <property name="position">7</property>
+                    <property name="name">BERTHED_AT</property>
+                    <property name="nativeName">BERTHED_AT</property>
+                    <property name="dataType">string</property>
+                </structure>
+                <structure>
+                    <property name="position">8</property>
+                    <property name="name">BERTHING_TIME</property>
+                    <property name="nativeName">BERTHING_TIME</property>
+                    <property name="dataType">string</property>
+                </structure>
+                <structure>
+                    <property name="position">9</property>
+                    <property name="name">PREBERTHING_DELAYTIME</property>
+                    <property name="nativeName">PREBERTHING_DELAYTIME</property>
+                    <property name="dataType">string</property>
+                </structure>
+                <structure>
+                    <property name="position">10</property>
+                    <property name="name">PREBERTHING_DELAYREASON</property>
+                    <property name="nativeName">PREBERTHING_DELAYREASON</property>
+                    <property name="dataType">string</property>
+                </structure>
+                <structure>
+                    <property name="position">11</property>
+                    <property name="name">WORK_COMMENCEMENT_TIME</property>
+                    <property name="nativeName">WORK_COMMENCEMENT_TIME</property>
+                    <property name="dataType">string</property>
+                </structure>
+                <structure>
+                    <property name="position">12</property>
+                    <property name="name">WORK_COMPLETION_TIME</property>
+                    <property name="nativeName">WORK_COMPLETION_TIME</property>
+                    <property name="dataType">string</property>
+                </structure>
+                <structure>
+                    <property name="position">13</property>
+                    <property name="name">UNBERTHING_TIME</property>
+                    <property name="nativeName">UNBERTHING_TIME</property>
+                    <property name="dataType">string</property>
+                </structure>
+                <structure>
+                    <property name="position">14</property>
+                    <property name="name">SAILING_TIME</property>
+                    <property name="nativeName">SAILING_TIME</property>
+                    <property name="dataType">string</property>
+                </structure>
+                <structure>
+                    <property name="position">15</property>
+                    <property name="name">QUANTITY_UNLOADED_DURING_DAYIN</property>
+                    <property name="nativeName">QUANTITY_UNLOADED_DURING_DAYIN</property>
+                    <property name="dataType">decimal</property>
+                </structure>
+                <structure>
+                    <property name="position">16</property>
+                    <property name="name">REASON_FOR_POOR_UNLOADING_DESC</property>
+                    <property name="nativeName">REASON_FOR_POOR_UNLOADING_DESC</property>
+                    <property name="dataType">string</property>
+                </structure>
+                <structure>
+                    <property name="position">17</property>
+                    <property name="name">REASON_FOR_POOR_UNLOADING_CD</property>
+                    <property name="nativeName">REASON_FOR_POOR_UNLOADING_CD</property>
+                    <property name="dataType">string</property>
+                </structure>
+                <structure>
+                    <property name="position">18</property>
+                    <property name="name">TNEB_STOCK_OPN_BAL</property>
+                    <property name="nativeName">TNEB_STOCK_OPN_BAL</property>
+                    <property name="dataType">decimal</property>
+                </structure>
+                <structure>
+                    <property name="position">19</property>
+                    <property name="name">INDUS_STOCK_OPN_BAL</property>
+                    <property name="nativeName">INDUS_STOCK_OPN_BAL</property>
+                    <property name="dataType">decimal</property>
+                </structure>
+                <structure>
+                    <property name="position">20</property>
+                    <property name="name">TNEB_STOCK_CLOSE_BAL</property>
+                    <property name="nativeName">TNEB_STOCK_CLOSE_BAL</property>
+                    <property name="dataType">decimal</property>
+                </structure>
+                <structure>
+                    <property name="position">21</property>
+                    <property name="name">INDUS_STOCK_CLOSE_BAL</property>
+                    <property name="nativeName">INDUS_STOCK_CLOSE_BAL</property>
+                    <property name="dataType">decimal</property>
+                </structure>
+                <structure>
+                    <property name="position">22</property>
+                    <property name="name">DATE_SHIP_WAITING</property>
+                    <property name="nativeName">DATE_SHIP_WAITING</property>
+                    <property name="dataType">string</property>
+                </structure>
+                <structure>
+                    <property name="position">23</property>
+                    <property name="name">SHIP_NAME</property>
+                    <property name="nativeName">SHIP_NAME</property>
+                    <property name="dataType">string</property>
+                </structure>
+                <structure>
+                    <property name="position">24</property>
+                    <property name="name">WAITING_REASON_CD</property>
+                    <property name="nativeName">WAITING_REASON_CD</property>
+                    <property name="dataType">string</property>
+                </structure>
+                <structure>
+                    <property name="position">25</property>
+                    <property name="name">TNEB_NO_SHIP_UNLOAD_MONTH</property>
+                    <property name="nativeName">TNEB_NO_SHIP_UNLOAD_MONTH</property>
+                    <property name="dataType">decimal</property>
+                </structure>
+                <structure>
+                    <property name="position">26</property>
+                    <property name="name">INDUS_NO_SHIP_UNLOAD_MONTH</property>
+                    <property name="nativeName">INDUS_NO_SHIP_UNLOAD_MONTH</property>
+                    <property name="dataType">decimal</property>
+                </structure>
+                <structure>
+                    <property name="position">27</property>
+                    <property name="name">SRLY_NO_SHIP_UNLOAD_MONTH</property>
+                    <property name="nativeName">SRLY_NO_SHIP_UNLOAD_MONTH</property>
+                    <property name="dataType">decimal</property>
+                </structure>
+                <structure>
+                    <property name="position">28</property>
+                    <property name="name">OTHERS_NO_SHIP_UNLOAD_MONTH</property>
+                    <property name="nativeName">OTHERS_NO_SHIP_UNLOAD_MONTH</property>
+                    <property name="dataType">decimal</property>
+                </structure>
+                <structure>
+                    <property name="position">29</property>
+                    <property name="name">TNEB_NO_SHIP_UNLOAD_YEAR</property>
+                    <property name="nativeName">TNEB_NO_SHIP_UNLOAD_YEAR</property>
+                    <property name="dataType">decimal</property>
+                </structure>
+                <structure>
+                    <property name="position">30</property>
+                    <property name="name">INDUS_NO_SHIP_UNLOAD_YEAR</property>
+                    <property name="nativeName">INDUS_NO_SHIP_UNLOAD_YEAR</property>
+                    <property name="dataType">decimal</property>
+                </structure>
+                <structure>
+                    <property name="position">31</property>
+                    <property name="name">SRLY_NO_SHIP_UNLOAD_YEAR</property>
+                    <property name="nativeName">SRLY_NO_SHIP_UNLOAD_YEAR</property>
+                    <property name="dataType">decimal</property>
+                </structure>
+                <structure>
+                    <property name="position">32</property>
+                    <property name="name">OTHERS_NO_SHIP_UNLOAD_YEAR</property>
+                    <property name="nativeName">OTHERS_NO_SHIP_UNLOAD_YEAR</property>
+                    <property name="dataType">decimal</property>
+                </structure>
+                <structure>
+                    <property name="position">33</property>
+                    <property name="name">TNEB_COAL_UNLOAD_YEAR</property>
+                    <property name="nativeName">TNEB_COAL_UNLOAD_YEAR</property>
+                    <property name="dataType">decimal</property>
+                </structure>
+                <structure>
+                    <property name="position">34</property>
+                    <property name="name">INDUS_COAL_UNLOAD_YEAR</property>
+                    <property name="nativeName">INDUS_COAL_UNLOAD_YEAR</property>
+                    <property name="dataType">decimal</property>
+                </structure>
+                <structure>
+                    <property name="position">35</property>
+                    <property name="name">SRLY_COAL_UNLOAD_YEAR</property>
+                    <property name="nativeName">SRLY_COAL_UNLOAD_YEAR</property>
+                    <property name="dataType">decimal</property>
+                </structure>
+                <structure>
+                    <property name="position">36</property>
+                    <property name="name">OTHERS_COAL_UNLOAD_YEAR</property>
+                    <property name="nativeName">OTHERS_COAL_UNLOAD_YEAR</property>
+                    <property name="dataType">decimal</property>
+                </structure>
+                <structure>
+                    <property name="position">37</property>
+                    <property name="name">TNEB_COAL_UNLOAD_MONTH</property>
+                    <property name="nativeName">TNEB_COAL_UNLOAD_MONTH</property>
+                    <property name="dataType">decimal</property>
+                </structure>
+                <structure>
+                    <property name="position">38</property>
+                    <property name="name">INDUS_COAL_UNLOAD_MONTH</property>
+                    <property name="nativeName">INDUS_COAL_UNLOAD_MONTH</property>
+                    <property name="dataType">decimal</property>
+                </structure>
+                <structure>
+                    <property name="position">39</property>
+                    <property name="name">SRLY_COAL_UNLOAD_MONTH</property>
+                    <property name="nativeName">SRLY_COAL_UNLOAD_MONTH</property>
+                    <property name="dataType">decimal</property>
+                </structure>
+                <structure>
+                    <property name="position">40</property>
+                    <property name="name">OTHERS_COAL_UNLOAD_MONTH</property>
+                    <property name="nativeName">OTHERS_COAL_UNLOAD_MONTH</property>
+                    <property name="dataType">decimal</property>
+                </structure>
+                <structure>
+                    <property name="position">41</property>
+                    <property name="name">TNEB_COAL_PROJECTION_MONTH</property>
+                    <property name="nativeName">TNEB_COAL_PROJECTION_MONTH</property>
+                    <property name="dataType">decimal</property>
+                </structure>
+                <structure>
+                    <property name="position">42</property>
+                    <property name="name">INDUS_COAL_PROJECTION_MONTH</property>
+                    <property name="nativeName">INDUS_COAL_PROJECTION_MONTH</property>
+                    <property name="dataType">decimal</property>
+                </structure>
+                <structure>
+                    <property name="position">43</property>
+                    <property name="name">SRLY_COAL_PROJECTION_MONTH</property>
+                    <property name="nativeName">SRLY_COAL_PROJECTION_MONTH</property>
+                    <property name="dataType">decimal</property>
+                </structure>
+                <structure>
+                    <property name="position">44</property>
+                    <property name="name">OTHERS_COAL_PROJECTION_MONTH</property>
+                    <property name="nativeName">OTHERS_COAL_PROJECTION_MONTH</property>
+                    <property name="dataType">decimal</property>
+                </structure>
+                <structure>
+                    <property name="position">45</property>
+                    <property name="name">TNEB_COAL_UNLD_HAULAGE_DATE</property>
+                    <property name="nativeName">TNEB_COAL_UNLD_HAULAGE_DATE</property>
+                    <property name="dataType">decimal</property>
+                </structure>
+                <structure>
+                    <property name="position">46</property>
+                    <property name="name">INDUS_COAL_UNLD_HAULAGE_DATE</property>
+                    <property name="nativeName">INDUS_COAL_UNLD_HAULAGE_DATE</property>
+                    <property name="dataType">decimal</property>
+                </structure>
+                <structure>
+                    <property name="position">47</property>
+                    <property name="name">SRLY_COAL_UNLD_HAULAGE_DATE</property>
+                    <property name="nativeName">SRLY_COAL_UNLD_HAULAGE_DATE</property>
+                    <property name="dataType">decimal</property>
+                </structure>
+                <structure>
+                    <property name="position">48</property>
+                    <property name="name">OTHERS_COAL_UNLD_HAULAGE_DATE</property>
+                    <property name="nativeName">OTHERS_COAL_UNLD_HAULAGE_DATE</property>
+                    <property name="dataType">decimal</property>
+                </structure>
+                <structure>
+                    <property name="position">49</property>
+                    <property name="name">TRANS_YEAR</property>
+                    <property name="nativeName">TRANS_YEAR</property>
+                    <property name="dataType">date-time</property>
+                </structure>
+            </list-property>
+            <xml-property name="queryText"><![CDATA[{call RPT_PO024_PROC(?,?p,?p)}]]></xml-property>
+            <xml-property name="designerValues"><![CDATA[<?xml version="1.0" encoding="UTF-8"?>
+<model:DesignValues xmlns:design="http://www.eclipse.org/datatools/connectivity/oda/design" xmlns:model="http://www.eclipse.org/birt/report/model/adapter/odaModel">
+  <Version>2.0</Version>
+  <DataSetParameters>
+    <parameter>
+      <design:ParameterDefinition>
+        <design:inOutMode>Out</design:inOutMode>
+        <design:attributes>
+          <design:identifier>
+            <design:name>P_RECORDSET</design:name>
+            <design:position>1</design:position>
+          </design:identifier>
+          <design:nativeDataTypeCode>-10</design:nativeDataTypeCode>
+          <design:precision>0</design:precision>
+          <design:scale>0</design:scale>
+          <design:nullability>Nullable</design:nullability>
+        </design:attributes>
+      </design:ParameterDefinition>
+    </parameter>
+    <parameter>
+      <design:ParameterDefinition>
+        <design:inOutMode>In</design:inOutMode>
+        <design:attributes>
+          <design:identifier>
+            <design:name>P_FROM_DATE</design:name>
+            <design:position>2</design:position>
+          </design:identifier>
+          <design:nativeDataTypeCode>12</design:nativeDataTypeCode>
+          <design:precision>0</design:precision>
+          <design:scale>0</design:scale>
+          <design:nullability>Nullable</design:nullability>
+        </design:attributes>
+        <design:inputAttributes>
+          <design:elementAttributes>
+            <design:optional>true</design:optional>
+          </design:elementAttributes>
+        </design:inputAttributes>
+      </design:ParameterDefinition>
+    </parameter>
+    <parameter>
+      <design:ParameterDefinition>
+        <design:inOutMode>In</design:inOutMode>
+        <design:attributes>
+          <design:identifier>
+            <design:name>P_TO_DATE</design:name>
+            <design:position>3</design:position>
+          </design:identifier>
+          <design:nativeDataTypeCode>12</design:nativeDataTypeCode>
+          <design:precision>0</design:precision>
+          <design:scale>0</design:scale>
+          <design:nullability>Nullable</design:nullability>
+        </design:attributes>
+        <design:inputAttributes>
+          <design:elementAttributes>
+            <design:optional>true</design:optional>
+          </design:elementAttributes>
+        </design:inputAttributes>
+      </design:ParameterDefinition>
+    </parameter>
+  </DataSetParameters>
+</model:DesignValues>]]></xml-property>
+        </oda-data-set>
+        <oda-data-set extensionID="org.eclipse.birt.report.data.oda.jdbc.JdbcSelectDataSet" name="detention" id="4105">
+            <property name="nullsOrdering">nulls lowest</property>
+            <list-property name="parameters">
+                <structure>
+                    <property name="name">vessel_no</property>
+                    <property name="paramName">p_vessel_no</property>
+                    <property name="dataType">string</property>
+                    <property name="position">1</property>
+                    <property name="isInput">true</property>
+                    <property name="isOutput">false</property>
+                </structure>
+            </list-property>
+            <structure name="cachedMetaData">
+                <list-property name="resultSet">
+                    <structure>
+                        <property name="position">1</property>
+                        <property name="name">VESSEL_NO</property>
+                        <property name="dataType">string</property>
+                    </structure>
+                    <structure>
+                        <property name="position">2</property>
+                        <property name="name">DTN_DETAIL</property>
+                        <property name="dataType">string</property>
+                    </structure>
+                    <structure>
+                        <property name="position">3</property>
+                        <property name="name">PREBERTHING_DELAYTIME</property>
+                        <property name="dataType">decimal</property>
+                    </structure>
+                </list-property>
+            </structure>
+            <property name="dataSource">OracleDSVOC</property>
+            <list-property name="resultSet">
+                <structure>
+                    <property name="position">1</property>
+                    <property name="name">VESSEL_NO</property>
+                    <property name="nativeName">VESSEL_NO</property>
+                    <property name="dataType">string</property>
+                </structure>
+                <structure>
+                    <property name="position">2</property>
+                    <property name="name">DTN_DETAIL</property>
+                    <property name="nativeName">DTN_DETAIL</property>
+                    <property name="dataType">string</property>
+                </structure>
+                <structure>
+                    <property name="position">3</property>
+                    <property name="name">PREBERTHING_DELAYTIME</property>
+                    <property name="nativeName">PREBERTHING_DELAYTIME</property>
+                    <property name="dataType">decimal</property>
+                </structure>
+            </list-property>
+            <xml-property name="queryText"><![CDATA[select c.vessel_no,a.dtn_detail,
+       round(c.total_dtn_time / 60,2) as preberthing_delaytime 
+from vs_td_detention b, vs_th_detention c , vs_m_detention a
+where c.dtn_id = b.dtn_id
+and b.dtn_cd=a.dtn_cd
+and c.vessel_no=:p_vessel_no]]></xml-property>
+        </oda-data-set>
+    </data-sets>
+    <styles>
+        <style name="report" id="4">
+            <property name="fontFamily">sans-serif</property>
+            <property name="fontSize">10pt</property>
+        </style>
+        <style name="crosstab-cell" id="5">
+            <property name="borderBottomColor">#CCCCCC</property>
+            <property name="borderBottomStyle">solid</property>
+            <property name="borderBottomWidth">1pt</property>
+            <property name="borderLeftColor">#CCCCCC</property>
+            <property name="borderLeftStyle">solid</property>
+            <property name="borderLeftWidth">1pt</property>
+            <property name="borderRightColor">#CCCCCC</property>
+            <property name="borderRightStyle">solid</property>
+            <property name="borderRightWidth">1pt</property>
+            <property name="borderTopColor">#CCCCCC</property>
+            <property name="borderTopStyle">solid</property>
+            <property name="borderTopWidth">1pt</property>
+        </style>
+        <style name="crosstab" id="6">
+            <property name="borderBottomColor">#CCCCCC</property>
+            <property name="borderBottomStyle">solid</property>
+            <property name="borderBottomWidth">1pt</property>
+            <property name="borderLeftColor">#CCCCCC</property>
+            <property name="borderLeftStyle">solid</property>
+            <property name="borderLeftWidth">1pt</property>
+            <property name="borderRightColor">#CCCCCC</property>
+            <property name="borderRightStyle">solid</property>
+            <property name="borderRightWidth">1pt</property>
+            <property name="borderTopColor">#CCCCCC</property>
+            <property name="borderTopStyle">solid</property>
+            <property name="borderTopWidth">1pt</property>
+        </style>
+    </styles>
+    <page-setup>
+        <simple-master-page name="Simple MasterPage" id="2">
+            <property name="type">custom</property>
+            <property name="height">11in</property>
+            <property name="width">8in</property>
+            <property name="orientation">portrait</property>
+            <property name="bottomMargin">0.25in</property>
+            <property name="headerHeight">1in</property>
+            <property name="footerHeight">0.6in</property>
+            <page-header>
+                <grid id="1867">
+                    <property name="fontFamily">"Verdana"</property>
+                    <property name="fontSize">12pt</property>
+                    <property name="height">0.7604166666666666in</property>
+                    <property name="width">7.364583333333333in</property>
+                    <column id="1869">
+                        <property name="width">1.21875in</property>
+                    </column>
+                    <column id="1871">
+                        <property name="width">0.6979166666666666in</property>
+                    </column>
+                    <column id="1872">
+                        <property name="width">1.7083333333333333in</property>
+                    </column>
+                    <column id="1873">
+                        <property name="width">1.15625in</property>
+                    </column>
+                    <column id="1875">
+                        <property name="width">0.9583333333333334in</property>
+                    </column>
+                    <row id="1949">
+                        <property name="height">0.3229166666666667in</property>
+                        <cell id="1951">
+                            <property name="colSpan">5</property>
+                            <property name="rowSpan">1</property>
+                            <text id="591">
+                                <property name="fontFamily">"Verdana"</property>
+                                <property name="fontSize">10pt</property>
+                                <property name="textAlign">right</property>
+                                <property name="contentType">html</property>
+                                <text-property name="content"><![CDATA[<viewtime-value-of>pageNumber</viewtime-value-of> of <viewtime-value-of>totalPage</viewtime-value-of>]]></text-property>
+                            </text>
+                        </cell>
+                    </row>
+                    <row id="1877">
+                        <property name="height">0.4375in</property>
+                        <cell id="1879">
+                            <property name="colSpan">5</property>
+                            <property name="rowSpan">1</property>
+                            <data id="1928">
+                                <property name="backgroundAttachment">scroll</property>
+                                <property name="backgroundPositionX">0%</property>
+                                <property name="backgroundPositionY">0%</property>
+                                <property name="backgroundRepeat">repeat</property>
+                                <property name="fontFamily">"Verdana"</property>
+                                <property name="fontSize">12pt</property>
+                                <property name="fontWeight">bold</property>
+                                <property name="fontStyle">normal</property>
+                                <property name="fontVariant">normal</property>
+                                <property name="color">black</property>
+                                <property name="textLineThrough">none</property>
+                                <property name="textOverline">none</property>
+                                <property name="textUnderline">none</property>
+                                <property name="borderBottomColor">black</property>
+                                <property name="borderBottomStyle">none</property>
+                                <property name="borderBottomWidth">medium</property>
+                                <property name="borderLeftColor">black</property>
+                                <property name="borderLeftStyle">none</property>
+                                <property name="borderLeftWidth">medium</property>
+                                <property name="borderRightColor">black</property>
+                                <property name="borderRightStyle">none</property>
+                                <property name="borderRightWidth">medium</property>
+                                <property name="borderTopColor">black</property>
+                                <property name="borderTopStyle">none</property>
+                                <property name="borderTopWidth">medium</property>
+                                <property name="marginTop">0pt</property>
+                                <property name="marginLeft">0pt</property>
+                                <property name="marginBottom">0pt</property>
+                                <property name="marginRight">0pt</property>
+                                <property name="paddingTop">1pt</property>
+                                <property name="paddingLeft">1pt</property>
+                                <property name="paddingBottom">1pt</property>
+                                <property name="paddingRight">1pt</property>
+                                <property name="textAlign">center</property>
+                                <property name="letterSpacing">normal</property>
+                                <property name="lineHeight">normal</property>
+                                <property name="orphans">2</property>
+                                <property name="textTransform">none</property>
+                                <property name="whiteSpace">normal</property>
+                                <property name="widows">2</property>
+                                <property name="wordSpacing">normal</property>
+                                <property name="display">block</property>
+                                <property name="pageBreakAfter">auto</property>
+                                <property name="pageBreakBefore">auto</property>
+                                <property name="pageBreakInside">auto</property>
+                                <property name="showIfBlank">false</property>
+                                <property name="canShrink">false</property>
+                                <property name="overflow">hidden</property>
+                                <property name="dataSet">Header Data Set</property>
+                                <list-property name="boundDataColumns">
+                                    <structure>
+                                        <property name="name">COMPANY_NAME</property>
+                                        <text-property name="displayName">COMPANY_NAME</text-property>
+                                        <expression name="expression" type="javascript">dataSetRow["COMPANY_NAME"]</expression>
+                                        <property name="dataType">string</property>
+                                    </structure>
+                                </list-property>
+                                <property name="resultSetColumn">COMPANY_NAME</property>
+                            </data>
+                        </cell>
+                    </row>
+                </grid>
+            </page-header>
+            <page-footer>
+                <grid id="838">
+                    <column id="839"/>
+                    <row id="840">
+                        <cell id="841">
+                            <label id="844"/>
+                        </cell>
+                    </row>
+                    <row id="842">
+                        <cell id="843">
+                            <text-data id="845">
+                                <expression name="valueExpr">Formatter.format(BirtDateTime.today(),'dd-MMM-YYYY')</expression>
+                                <property name="contentType">html</property>
+                            </text-data>
+                        </cell>
+                    </row>
+                </grid>
+            </page-footer>
+        </simple-master-page>
+    </page-setup>
+    <body>
+        <table id="2012">
+            <property name="fontFamily">"Verdana"</property>
+            <property name="pageBreakAfter">auto</property>
+            <property name="width">7.416666666666667in</property>
+            <property name="dataSet">Detail Data Set</property>
+            <list-property name="boundDataColumns">
+                <structure>
+                    <property name="name">NAME_OF_VESSEL</property>
+                    <text-property name="displayName">NAME_OF_VESSEL</text-property>
+                    <expression name="expression" type="javascript">dataSetRow["NAME_OF_VESSEL"]</expression>
+                    <property name="dataType">string</property>
+                </structure>
+                <structure>
+                    <property name="name">VESSEL_NO</property>
+                    <text-property name="displayName">VESSEL_NO</text-property>
+                    <expression name="expression" type="javascript">dataSetRow["VESSEL_NO"]</expression>
+                    <property name="dataType">string</property>
+                </structure>
+                <structure>
+                    <property name="name">TYPE_OF_COAL</property>
+                    <text-property name="displayName">TYPE_OF_COAL</text-property>
+                    <expression name="expression" type="javascript">dataSetRow["TYPE_OF_COAL"]</expression>
+                    <property name="dataType">string</property>
+                </structure>
+                <structure>
+                    <property name="name">CATEGORY_OF_COAL</property>
+                    <text-property name="displayName">CATEGORY_OF_COAL</text-property>
+                    <expression name="expression" type="javascript">dataSetRow["CATEGORY_OF_COAL"]</expression>
+                    <property name="dataType">string</property>
+                </structure>
+                <structure>
+                    <property name="name">ARRIVAL_TIME</property>
+                    <text-property name="displayName">ARRIVAL_TIME</text-property>
+                    <expression name="expression" type="javascript">dataSetRow["ARRIVAL_TIME"]</expression>
+                    <property name="dataType">string</property>
+                </structure>
+                <structure>
+                    <property name="name">VESSEL_ARRIVED_WITH_COAL</property>
+                    <text-property name="displayName">VESSEL_ARRIVED_WITH_COAL</text-property>
+                    <expression name="expression" type="javascript">dataSetRow["VESSEL_ARRIVED_WITH_COAL"]</expression>
+                    <property name="dataType">string</property>
+                </structure>
+                <structure>
+                    <property name="name">BERTHED_AT</property>
+                    <text-property name="displayName">BERTHED_AT</text-property>
+                    <expression name="expression" type="javascript">dataSetRow["BERTHED_AT"]</expression>
+                    <property name="dataType">string</property>
+                </structure>
+                <structure>
+                    <property name="name">BERTHING_TIME</property>
+                    <text-property name="displayName">BERTHING_TIME</text-property>
+                    <expression name="expression" type="javascript">dataSetRow["BERTHING_TIME"]</expression>
+                    <property name="dataType">string</property>
+                </structure>
+                <structure>
+                    <property name="name">PREBERTHING_DELAYTIME</property>
+                    <text-property name="displayName">PREBERTHING_DELAYTIME</text-property>
+                    <expression name="expression" type="javascript">dataSetRow["PREBERTHING_DELAYTIME"]</expression>
+                    <property name="dataType">string</property>
+                </structure>
+                <structure>
+                    <property name="name">PREBERTHING_DELAYREASON</property>
+                    <text-property name="displayName">PREBERTHING_DELAYREASON</text-property>
+                    <expression name="expression" type="javascript">dataSetRow["PREBERTHING_DELAYREASON"]</expression>
+                    <property name="dataType">string</property>
+                </structure>
+                <structure>
+                    <property name="name">WORK_COMMENCEMENT_TIME</property>
+                    <text-property name="displayName">WORK_COMMENCEMENT_TIME</text-property>
+                    <expression name="expression" type="javascript">dataSetRow["WORK_COMMENCEMENT_TIME"]</expression>
+                    <property name="dataType">string</property>
+                </structure>
+                <structure>
+                    <property name="name">WORK_COMPLETION_TIME</property>
+                    <text-property name="displayName">WORK_COMPLETION_TIME</text-property>
+                    <expression name="expression" type="javascript">dataSetRow["WORK_COMPLETION_TIME"]</expression>
+                    <property name="dataType">string</property>
+                </structure>
+                <structure>
+                    <property name="name">UNBERTHING_TIME</property>
+                    <text-property name="displayName">UNBERTHING_TIME</text-property>
+                    <expression name="expression" type="javascript">dataSetRow["UNBERTHING_TIME"]</expression>
+                    <property name="dataType">string</property>
+                </structure>
+                <structure>
+                    <property name="name">SAILING_TIME</property>
+                    <text-property name="displayName">SAILING_TIME</text-property>
+                    <expression name="expression" type="javascript">dataSetRow["SAILING_TIME"]</expression>
+                    <property name="dataType">string</property>
+                </structure>
+                <structure>
+                    <property name="name">QUANTITY_UNLOADED_DURING_DAYIN</property>
+                    <text-property name="displayName">QUANTITY_UNLOADED_DURING_DAYIN</text-property>
+                    <expression name="expression" type="javascript">dataSetRow["QUANTITY_UNLOADED_DURING_DAYIN"]</expression>
+                    <property name="dataType">decimal</property>
+                </structure>
+                <structure>
+                    <property name="name">REASON_FOR_POOR_UNLOADING_DESC</property>
+                    <text-property name="displayName">REASON_FOR_POOR_UNLOADING_DESC</text-property>
+                    <expression name="expression" type="javascript">dataSetRow["REASON_FOR_POOR_UNLOADING_DESC"]</expression>
+                    <property name="dataType">string</property>
+                </structure>
+                <structure>
+                    <property name="name">REASON_FOR_POOR_UNLOADING_CD</property>
+                    <text-property name="displayName">REASON_FOR_POOR_UNLOADING_CD</text-property>
+                    <expression name="expression" type="javascript">dataSetRow["REASON_FOR_POOR_UNLOADING_CD"]</expression>
+                    <property name="dataType">string</property>
+                </structure>
+                <structure>
+                    <property name="name">TNEB_STOCK_OPN_BAL</property>
+                    <text-property name="displayName">TNEB_STOCK_OPN_BAL</text-property>
+                    <expression name="expression" type="javascript">dataSetRow["TNEB_STOCK_OPN_BAL"]</expression>
+                    <property name="dataType">decimal</property>
+                </structure>
+                <structure>
+                    <property name="name">INDUS_STOCK_OPN_BAL</property>
+                    <text-property name="displayName">INDUS_STOCK_OPN_BAL</text-property>
+                    <expression name="expression" type="javascript">dataSetRow["INDUS_STOCK_OPN_BAL"]</expression>
+                    <property name="dataType">decimal</property>
+                </structure>
+                <structure>
+                    <property name="name">TNEB_STOCK_CLOSE_BAL</property>
+                    <text-property name="displayName">TNEB_STOCK_CLOSE_BAL</text-property>
+                    <expression name="expression" type="javascript">dataSetRow["TNEB_STOCK_CLOSE_BAL"]</expression>
+                    <property name="dataType">decimal</property>
+                </structure>
+                <structure>
+                    <property name="name">INDUS_STOCK_CLOSE_BAL</property>
+                    <text-property name="displayName">INDUS_STOCK_CLOSE_BAL</text-property>
+                    <expression name="expression" type="javascript">dataSetRow["INDUS_STOCK_CLOSE_BAL"]</expression>
+                    <property name="dataType">decimal</property>
+                </structure>
+                <structure>
+                    <property name="name">DATE_SHIP_WAITING</property>
+                    <text-property name="displayName">DATE_SHIP_WAITING</text-property>
+                    <expression name="expression" type="javascript">dataSetRow["DATE_SHIP_WAITING"]</expression>
+                    <property name="dataType">string</property>
+                </structure>
+                <structure>
+                    <property name="name">SHIP_NAME</property>
+                    <text-property name="displayName">SHIP_NAME</text-property>
+                    <expression name="expression" type="javascript">dataSetRow["SHIP_NAME"]</expression>
+                    <property name="dataType">string</property>
+                </structure>
+                <structure>
+                    <property name="name">WAITING_REASON_CD</property>
+                    <text-property name="displayName">WAITING_REASON_CD</text-property>
+                    <expression name="expression" type="javascript">dataSetRow["WAITING_REASON_CD"]</expression>
+                    <property name="dataType">string</property>
+                </structure>
+                <structure>
+                    <property name="name">TNEB_NO_SHIP_UNLOAD_MONTH</property>
+                    <text-property name="displayName">TNEB_NO_SHIP_UNLOAD_MONTH</text-property>
+                    <expression name="expression" type="javascript">dataSetRow["TNEB_NO_SHIP_UNLOAD_MONTH"]</expression>
+                    <property name="dataType">decimal</property>
+                </structure>
+                <structure>
+                    <property name="name">INDUS_NO_SHIP_UNLOAD_MONTH</property>
+                    <text-property name="displayName">INDUS_NO_SHIP_UNLOAD_MONTH</text-property>
+                    <expression name="expression" type="javascript">dataSetRow["INDUS_NO_SHIP_UNLOAD_MONTH"]</expression>
+                    <property name="dataType">decimal</property>
+                </structure>
+                <structure>
+                    <property name="name">SRLY_NO_SHIP_UNLOAD_MONTH</property>
+                    <text-property name="displayName">SRLY_NO_SHIP_UNLOAD_MONTH</text-property>
+                    <expression name="expression" type="javascript">dataSetRow["SRLY_NO_SHIP_UNLOAD_MONTH"]</expression>
+                    <property name="dataType">decimal</property>
+                </structure>
+                <structure>
+                    <property name="name">OTHERS_NO_SHIP_UNLOAD_MONTH</property>
+                    <text-property name="displayName">OTHERS_NO_SHIP_UNLOAD_MONTH</text-property>
+                    <expression name="expression" type="javascript">dataSetRow["OTHERS_NO_SHIP_UNLOAD_MONTH"]</expression>
+                    <property name="dataType">decimal</property>
+                </structure>
+                <structure>
+                    <property name="name">TNEB_NO_SHIP_UNLOAD_YEAR</property>
+                    <text-property name="displayName">TNEB_NO_SHIP_UNLOAD_YEAR</text-property>
+                    <expression name="expression" type="javascript">dataSetRow["TNEB_NO_SHIP_UNLOAD_YEAR"]</expression>
+                    <property name="dataType">decimal</property>
+                </structure>
+                <structure>
+                    <property name="name">INDUS_NO_SHIP_UNLOAD_YEAR</property>
+                    <text-property name="displayName">INDUS_NO_SHIP_UNLOAD_YEAR</text-property>
+                    <expression name="expression" type="javascript">dataSetRow["INDUS_NO_SHIP_UNLOAD_YEAR"]</expression>
+                    <property name="dataType">decimal</property>
+                </structure>
+                <structure>
+                    <property name="name">SRLY_NO_SHIP_UNLOAD_YEAR</property>
+                    <text-property name="displayName">SRLY_NO_SHIP_UNLOAD_YEAR</text-property>
+                    <expression name="expression" type="javascript">dataSetRow["SRLY_NO_SHIP_UNLOAD_YEAR"]</expression>
+                    <property name="dataType">decimal</property>
+                </structure>
+                <structure>
+                    <property name="name">OTHERS_NO_SHIP_UNLOAD_YEAR</property>
+                    <text-property name="displayName">OTHERS_NO_SHIP_UNLOAD_YEAR</text-property>
+                    <expression name="expression" type="javascript">dataSetRow["OTHERS_NO_SHIP_UNLOAD_YEAR"]</expression>
+                    <property name="dataType">decimal</property>
+                </structure>
+                <structure>
+                    <property name="name">TNEB_COAL_UNLOAD_YEAR</property>
+                    <text-property name="displayName">TNEB_COAL_UNLOAD_YEAR</text-property>
+                    <expression name="expression" type="javascript">dataSetRow["TNEB_COAL_UNLOAD_YEAR"]</expression>
+                    <property name="dataType">decimal</property>
+                </structure>
+                <structure>
+                    <property name="name">INDUS_COAL_UNLOAD_YEAR</property>
+                    <text-property name="displayName">INDUS_COAL_UNLOAD_YEAR</text-property>
+                    <expression name="expression" type="javascript">dataSetRow["INDUS_COAL_UNLOAD_YEAR"]</expression>
+                    <property name="dataType">decimal</property>
+                </structure>
+                <structure>
+                    <property name="name">SRLY_COAL_UNLOAD_YEAR</property>
+                    <text-property name="displayName">SRLY_COAL_UNLOAD_YEAR</text-property>
+                    <expression name="expression" type="javascript">dataSetRow["SRLY_COAL_UNLOAD_YEAR"]</expression>
+                    <property name="dataType">decimal</property>
+                </structure>
+                <structure>
+                    <property name="name">OTHERS_COAL_UNLOAD_YEAR</property>
+                    <text-property name="displayName">OTHERS_COAL_UNLOAD_YEAR</text-property>
+                    <expression name="expression" type="javascript">dataSetRow["OTHERS_COAL_UNLOAD_YEAR"]</expression>
+                    <property name="dataType">decimal</property>
+                </structure>
+                <structure>
+                    <property name="name">TNEB_COAL_UNLOAD_MONTH</property>
+                    <text-property name="displayName">TNEB_COAL_UNLOAD_MONTH</text-property>
+                    <expression name="expression" type="javascript">dataSetRow["TNEB_COAL_UNLOAD_MONTH"]</expression>
+                    <property name="dataType">decimal</property>
+                </structure>
+                <structure>
+                    <property name="name">INDUS_COAL_UNLOAD_MONTH</property>
+                    <text-property name="displayName">INDUS_COAL_UNLOAD_MONTH</text-property>
+                    <expression name="expression" type="javascript">dataSetRow["INDUS_COAL_UNLOAD_MONTH"]</expression>
+                    <property name="dataType">decimal</property>
+                </structure>
+                <structure>
+                    <property name="name">SRLY_COAL_UNLOAD_MONTH</property>
+                    <text-property name="displayName">SRLY_COAL_UNLOAD_MONTH</text-property>
+                    <expression name="expression" type="javascript">dataSetRow["SRLY_COAL_UNLOAD_MONTH"]</expression>
+                    <property name="dataType">decimal</property>
+                </structure>
+                <structure>
+                    <property name="name">OTHERS_COAL_UNLOAD_MONTH</property>
+                    <text-property name="displayName">OTHERS_COAL_UNLOAD_MONTH</text-property>
+                    <expression name="expression" type="javascript">dataSetRow["OTHERS_COAL_UNLOAD_MONTH"]</expression>
+                    <property name="dataType">decimal</property>
+                </structure>
+                <structure>
+                    <property name="name">TNEB_COAL_PROJECTION_MONTH</property>
+                    <text-property name="displayName">TNEB_COAL_PROJECTION_MONTH</text-property>
+                    <expression name="expression" type="javascript">dataSetRow["TNEB_COAL_PROJECTION_MONTH"]</expression>
+                    <property name="dataType">decimal</property>
+                </structure>
+                <structure>
+                    <property name="name">INDUS_COAL_PROJECTION_MONTH</property>
+                    <text-property name="displayName">INDUS_COAL_PROJECTION_MONTH</text-property>
+                    <expression name="expression" type="javascript">dataSetRow["INDUS_COAL_PROJECTION_MONTH"]</expression>
+                    <property name="dataType">decimal</property>
+                </structure>
+                <structure>
+                    <property name="name">SRLY_COAL_PROJECTION_MONTH</property>
+                    <text-property name="displayName">SRLY_COAL_PROJECTION_MONTH</text-property>
+                    <expression name="expression" type="javascript">dataSetRow["SRLY_COAL_PROJECTION_MONTH"]</expression>
+                    <property name="dataType">decimal</property>
+                </structure>
+                <structure>
+                    <property name="name">OTHERS_COAL_PROJECTION_MONTH</property>
+                    <text-property name="displayName">OTHERS_COAL_PROJECTION_MONTH</text-property>
+                    <expression name="expression" type="javascript">dataSetRow["OTHERS_COAL_PROJECTION_MONTH"]</expression>
+                    <property name="dataType">decimal</property>
+                </structure>
+                <structure>
+                    <property name="name">TNEB_COAL_UNLD_HAULAGE_DATE</property>
+                    <text-property name="displayName">TNEB_COAL_UNLD_HAULAGE_DATE</text-property>
+                    <expression name="expression" type="javascript">dataSetRow["TNEB_COAL_UNLD_HAULAGE_DATE"]</expression>
+                    <property name="dataType">decimal</property>
+                </structure>
+                <structure>
+                    <property name="name">INDUS_COAL_UNLD_HAULAGE_DATE</property>
+                    <text-property name="displayName">INDUS_COAL_UNLD_HAULAGE_DATE</text-property>
+                    <expression name="expression" type="javascript">dataSetRow["INDUS_COAL_UNLD_HAULAGE_DATE"]</expression>
+                    <property name="dataType">decimal</property>
+                </structure>
+                <structure>
+                    <property name="name">SRLY_COAL_UNLD_HAULAGE_DATE</property>
+                    <text-property name="displayName">SRLY_COAL_UNLD_HAULAGE_DATE</text-property>
+                    <expression name="expression" type="javascript">dataSetRow["SRLY_COAL_UNLD_HAULAGE_DATE"]</expression>
+                    <property name="dataType">decimal</property>
+                </structure>
+                <structure>
+                    <property name="name">OTHERS_COAL_UNLD_HAULAGE_DATE</property>
+                    <text-property name="displayName">OTHERS_COAL_UNLD_HAULAGE_DATE</text-property>
+                    <expression name="expression" type="javascript">dataSetRow["OTHERS_COAL_UNLD_HAULAGE_DATE"]</expression>
+                    <property name="dataType">decimal</property>
+                </structure>
+                <structure>
+                    <property name="name">TRANS_YEAR</property>
+                    <text-property name="displayName">TRANS_YEAR</text-property>
+                    <expression name="expression" type="javascript">dataSetRow["TRANS_YEAR"]</expression>
+                    <property name="dataType">string</property>
+                </structure>
+            </list-property>
+            <column id="2261">
+                <property name="width">0.5416666666666666in</property>
+            </column>
+            <column id="2262">
+                <property name="width">1.9270833333333333in</property>
+            </column>
+            <column id="2263">
+                <property name="width">0.010416666666666666in</property>
+            </column>
+            <column id="2264">
+                <property name="width">0.7708333333333334in</property>
+            </column>
+            <column id="2265">
+                <property name="width">0.7708333333333334in</property>
+            </column>
+            <column id="2266">
+                <property name="width">0.6041666666666666in</property>
+            </column>
+            <column id="2267">
+                <property name="width">0.8541666666666666in</property>
+            </column>
+            <column id="2268">
+                <property name="width">0.7916666666666666in</property>
+            </column>
+            <column id="2269">
+                <property name="width">0.7083333333333334in</property>
+            </column>
+            <column id="2270">
+                <property name="width">0.4375in</property>
+                <property name="textAlign">center</property>
+            </column>
+            <header>
+                <row id="3472">
+                    <cell id="3473">
+                        <label id="3377">
+                            <property name="fontFamily">"Verdana"</property>
+                            <property name="fontSize">10pt</property>
+                            <property name="fontWeight">bold</property>
+                            <property name="textAlign">left</property>
+                            <text-property name="text">Code:</text-property>
+                        </label>
+                    </cell>
+                    <cell id="3474">
+                        <label id="3806"/>
+                    </cell>
+                    <cell id="3475"/>
+                    <cell id="3476"/>
+                    <cell id="3477"/>
+                    <cell id="3478"/>
+                    <cell id="3479">
+                        <property name="colSpan">2</property>
+                        <property name="rowSpan">1</property>
+                    </cell>
+                    <cell id="3481"/>
+                    <cell id="3482"/>
+                </row>
+                <row id="3323">
+                    <cell id="3324">
+                        <label id="3386">
+                            <property name="backgroundAttachment">scroll</property>
+                            <property name="backgroundPositionX">0%</property>
+                            <property name="backgroundPositionY">0%</property>
+                            <property name="backgroundRepeat">repeat</property>
+                            <property name="fontFamily">"Verdana"</property>
+                            <property name="fontSize">10pt</property>
+                            <property name="fontWeight">bold</property>
+                            <property name="fontStyle">normal</property>
+                            <property name="fontVariant">normal</property>
+                            <property name="color">black</property>
+                            <property name="textLineThrough">none</property>
+                            <property name="textOverline">none</property>
+                            <property name="textUnderline">none</property>
+                            <property name="borderBottomColor">black</property>
+                            <property name="borderBottomStyle">none</property>
+                            <property name="borderBottomWidth">medium</property>
+                            <property name="borderLeftColor">black</property>
+                            <property name="borderLeftStyle">none</property>
+                            <property name="borderLeftWidth">medium</property>
+                            <property name="borderRightColor">black</property>
+                            <property name="borderRightStyle">none</property>
+                            <property name="borderRightWidth">medium</property>
+                            <property name="borderTopColor">black</property>
+                            <property name="borderTopStyle">none</property>
+                            <property name="borderTopWidth">medium</property>
+                            <property name="marginTop">0pt</property>
+                            <property name="marginLeft">0pt</property>
+                            <property name="marginBottom">0pt</property>
+                            <property name="marginRight">0pt</property>
+                            <property name="paddingTop">1pt</property>
+                            <property name="paddingLeft">1pt</property>
+                            <property name="paddingBottom">1pt</property>
+                            <property name="paddingRight">1pt</property>
+                            <property name="textAlign">left</property>
+                            <property name="letterSpacing">normal</property>
+                            <property name="lineHeight">normal</property>
+                            <property name="orphans">2</property>
+                            <property name="textTransform">none</property>
+                            <property name="whiteSpace">normal</property>
+                            <property name="widows">2</property>
+                            <property name="wordSpacing">normal</property>
+                            <property name="display">block</property>
+                            <property name="pageBreakAfter">auto</property>
+                            <property name="pageBreakBefore">auto</property>
+                            <property name="pageBreakInside">auto</property>
+                            <property name="showIfBlank">false</property>
+                            <property name="canShrink">false</property>
+                            <property name="overflow">hidden</property>
+                            <text-property name="text">For:</text-property>
+                        </label>
+                    </cell>
+                    <cell id="3325">
+                        <property name="colSpan">4</property>
+                        <property name="rowSpan">1</property>
+                        <label id="3807"/>
+                    </cell>
+                    <cell id="3329"/>
+                    <cell id="3330">
+                        <property name="colSpan">3</property>
+                        <property name="rowSpan">1</property>
+                        <label id="3391">
+                            <property name="backgroundAttachment">scroll</property>
+                            <property name="backgroundPositionX">0%</property>
+                            <property name="backgroundPositionY">0%</property>
+                            <property name="backgroundRepeat">repeat</property>
+                            <property name="fontFamily">"Verdana"</property>
+                            <property name="fontSize">10pt</property>
+                            <property name="fontWeight">bold</property>
+                            <property name="fontStyle">normal</property>
+                            <property name="fontVariant">normal</property>
+                            <property name="color">black</property>
+                            <property name="textLineThrough">none</property>
+                            <property name="textOverline">none</property>
+                            <property name="textUnderline">none</property>
+                            <property name="borderBottomColor">black</property>
+                            <property name="borderBottomStyle">none</property>
+                            <property name="borderBottomWidth">medium</property>
+                            <property name="borderLeftColor">black</property>
+                            <property name="borderLeftStyle">none</property>
+                            <property name="borderLeftWidth">medium</property>
+                            <property name="borderRightColor">black</property>
+                            <property name="borderRightStyle">none</property>
+                            <property name="borderRightWidth">medium</property>
+                            <property name="borderTopColor">black</property>
+                            <property name="borderTopStyle">none</property>
+                            <property name="borderTopWidth">medium</property>
+                            <property name="marginTop">0pt</property>
+                            <property name="marginLeft">0pt</property>
+                            <property name="marginBottom">0pt</property>
+                            <property name="marginRight">0pt</property>
+                            <property name="paddingTop">1pt</property>
+                            <property name="paddingLeft">1pt</property>
+                            <property name="paddingBottom">1pt</property>
+                            <property name="paddingRight">1pt</property>
+                            <property name="textAlign">left</property>
+                            <property name="letterSpacing">normal</property>
+                            <property name="lineHeight">normal</property>
+                            <property name="orphans">2</property>
+                            <property name="textTransform">none</property>
+                            <property name="whiteSpace">normal</property>
+                            <property name="widows">2</property>
+                            <property name="wordSpacing">normal</property>
+                            <property name="display">block</property>
+                            <property name="pageBreakAfter">auto</property>
+                            <property name="pageBreakBefore">auto</property>
+                            <property name="pageBreakInside">auto</property>
+                            <property name="showIfBlank">false</property>
+                            <property name="canShrink">false</property>
+                            <property name="overflow">hidden</property>
+                            <text-property name="text">Revision:</text-property>
+                        </label>
+                    </cell>
+                    <cell id="3333">
+                        <label id="3810"/>
+                    </cell>
+                </row>
+                <row id="3312">
+                    <cell id="3313"/>
+                    <cell id="3314">
+                        <property name="colSpan">4</property>
+                        <property name="rowSpan">1</property>
+                        <label id="3808"/>
+                    </cell>
+                    <cell id="3318"/>
+                    <cell id="3319">
+                        <property name="colSpan">3</property>
+                        <property name="rowSpan">1</property>
+                        <property name="paddingLeft">1pt</property>
+                        <label id="3399">
+                            <property name="backgroundAttachment">scroll</property>
+                            <property name="backgroundPositionX">0%</property>
+                            <property name="backgroundPositionY">0%</property>
+                            <property name="backgroundRepeat">repeat</property>
+                            <property name="fontFamily">"Verdana"</property>
+                            <property name="fontSize">10pt</property>
+                            <property name="fontWeight">bold</property>
+                            <property name="fontStyle">normal</property>
+                            <property name="fontVariant">normal</property>
+                            <property name="color">black</property>
+                            <property name="textLineThrough">none</property>
+                            <property name="textOverline">none</property>
+                            <property name="textUnderline">none</property>
+                            <property name="borderBottomColor">black</property>
+                            <property name="borderBottomStyle">none</property>
+                            <property name="borderBottomWidth">medium</property>
+                            <property name="borderLeftColor">black</property>
+                            <property name="borderLeftStyle">none</property>
+                            <property name="borderLeftWidth">medium</property>
+                            <property name="borderRightColor">black</property>
+                            <property name="borderRightStyle">none</property>
+                            <property name="borderRightWidth">medium</property>
+                            <property name="borderTopColor">black</property>
+                            <property name="borderTopStyle">none</property>
+                            <property name="borderTopWidth">medium</property>
+                            <property name="marginTop">0pt</property>
+                            <property name="marginLeft">0pt</property>
+                            <property name="marginBottom">0pt</property>
+                            <property name="marginRight">0pt</property>
+                            <property name="paddingTop">1pt</property>
+                            <property name="paddingLeft">1pt</property>
+                            <property name="paddingBottom">1pt</property>
+                            <property name="paddingRight">1pt</property>
+                            <property name="textAlign">left</property>
+                            <property name="letterSpacing">normal</property>
+                            <property name="lineHeight">normal</property>
+                            <property name="orphans">2</property>
+                            <property name="textTransform">none</property>
+                            <property name="whiteSpace">normal</property>
+                            <property name="widows">2</property>
+                            <property name="wordSpacing">normal</property>
+                            <property name="display">block</property>
+                            <property name="pageBreakAfter">auto</property>
+                            <property name="pageBreakBefore">auto</property>
+                            <property name="pageBreakInside">auto</property>
+                            <property name="showIfBlank">false</property>
+                            <property name="canShrink">false</property>
+                            <property name="overflow">hidden</property>
+                            <text-property name="text">Format No:</text-property>
+                        </label>
+                    </cell>
+                    <cell id="3322">
+                        <label id="3811"/>
+                    </cell>
+                </row>
+                <row id="3461">
+                    <cell id="3462">
+                        <label id="3404">
+                            <property name="backgroundAttachment">scroll</property>
+                            <property name="backgroundPositionX">0%</property>
+                            <property name="backgroundPositionY">0%</property>
+                            <property name="backgroundRepeat">repeat</property>
+                            <property name="fontFamily">"Verdana"</property>
+                            <property name="fontSize">10pt</property>
+                            <property name="fontWeight">bold</property>
+                            <property name="fontStyle">normal</property>
+                            <property name="fontVariant">normal</property>
+                            <property name="color">black</property>
+                            <property name="textLineThrough">none</property>
+                            <property name="textOverline">none</property>
+                            <property name="textUnderline">none</property>
+                            <property name="borderBottomColor">black</property>
+                            <property name="borderBottomStyle">none</property>
+                            <property name="borderBottomWidth">medium</property>
+                            <property name="borderLeftColor">black</property>
+                            <property name="borderLeftStyle">none</property>
+                            <property name="borderLeftWidth">medium</property>
+                            <property name="borderRightColor">black</property>
+                            <property name="borderRightStyle">none</property>
+                            <property name="borderRightWidth">medium</property>
+                            <property name="borderTopColor">black</property>
+                            <property name="borderTopStyle">none</property>
+                            <property name="borderTopWidth">medium</property>
+                            <property name="marginTop">0pt</property>
+                            <property name="marginLeft">0pt</property>
+                            <property name="marginBottom">0pt</property>
+                            <property name="marginRight">0pt</property>
+                            <property name="paddingTop">1pt</property>
+                            <property name="paddingLeft">1pt</property>
+                            <property name="paddingBottom">1pt</property>
+                            <property name="paddingRight">1pt</property>
+                            <property name="textAlign">left</property>
+                            <property name="letterSpacing">normal</property>
+                            <property name="lineHeight">normal</property>
+                            <property name="orphans">2</property>
+                            <property name="textTransform">none</property>
+                            <property name="whiteSpace">normal</property>
+                            <property name="widows">2</property>
+                            <property name="wordSpacing">normal</property>
+                            <property name="display">block</property>
+                            <property name="pageBreakAfter">auto</property>
+                            <property name="pageBreakBefore">auto</property>
+                            <property name="pageBreakInside">auto</property>
+                            <property name="showIfBlank">false</property>
+                            <property name="canShrink">false</property>
+                            <property name="overflow">hidden</property>
+                            <text-property name="text">From:</text-property>
+                        </label>
+                    </cell>
+                    <cell id="3463">
+                        <property name="colSpan">7</property>
+                        <property name="rowSpan">1</property>
+                        <label id="3809"/>
+                    </cell>
+                    <cell id="3470"/>
+                    <cell id="3471"/>
+                </row>
+                <row id="3828">
+                    <cell id="3829">
+                        <label id="3839"/>
+                    </cell>
+                    <cell id="3830"/>
+                    <cell id="3831"/>
+                    <cell id="3832"/>
+                    <cell id="3833"/>
+                    <cell id="3834"/>
+                    <cell id="3835"/>
+                    <cell id="3836"/>
+                    <cell id="3837"/>
+                    <cell id="3838"/>
+                </row>
+                <row id="3450">
+                    <property name="pageBreakAfter">avoid</property>
+                    <cell id="3451"/>
+                    <cell id="3452">
+                        <property name="colSpan">1</property>
+                        <property name="rowSpan">1</property>
+                        <data id="3414">
+                            <property name="backgroundAttachment">scroll</property>
+                            <property name="backgroundPositionX">0%</property>
+                            <property name="backgroundPositionY">0%</property>
+                            <property name="backgroundRepeat">repeat</property>
+                            <property name="fontFamily">"Verdana"</property>
+                            <property name="fontSize">10pt</property>
+                            <property name="fontWeight">normal</property>
+                            <property name="fontStyle">normal</property>
+                            <property name="fontVariant">normal</property>
+                            <property name="color">black</property>
+                            <property name="textLineThrough">none</property>
+                            <property name="textOverline">none</property>
+                            <property name="textUnderline">none</property>
+                            <property name="borderBottomColor">black</property>
+                            <property name="borderBottomStyle">none</property>
+                            <property name="borderBottomWidth">medium</property>
+                            <property name="borderLeftColor">black</property>
+                            <property name="borderLeftStyle">none</property>
+                            <property name="borderLeftWidth">medium</property>
+                            <property name="borderRightColor">black</property>
+                            <property name="borderRightStyle">none</property>
+                            <property name="borderRightWidth">medium</property>
+                            <property name="borderTopColor">black</property>
+                            <property name="borderTopStyle">none</property>
+                            <property name="borderTopWidth">medium</property>
+                            <property name="marginTop">0pt</property>
+                            <property name="marginLeft">0pt</property>
+                            <property name="marginBottom">0pt</property>
+                            <property name="marginRight">0pt</property>
+                            <property name="paddingTop">1pt</property>
+                            <property name="paddingLeft">1pt</property>
+                            <property name="paddingBottom">1pt</property>
+                            <property name="paddingRight">1pt</property>
+                            <property name="textAlign">right</property>
+                            <property name="letterSpacing">normal</property>
+                            <property name="lineHeight">normal</property>
+                            <property name="orphans">2</property>
+                            <property name="textTransform">none</property>
+                            <property name="whiteSpace">normal</property>
+                            <property name="widows">2</property>
+                            <property name="wordSpacing">normal</property>
+                            <property name="display">block</property>
+                            <property name="pageBreakAfter">auto</property>
+                            <property name="pageBreakBefore">auto</property>
+                            <property name="pageBreakInside">auto</property>
+                            <property name="showIfBlank">false</property>
+                            <property name="canShrink">false</property>
+                            <property name="overflow">hidden</property>
+                            <property name="dataSet">Header Data Set</property>
+                            <list-property name="boundDataColumns">
+                                <structure>
+                                    <property name="name">REP_DESC</property>
+                                    <text-property name="displayName">REP_DESC</text-property>
+                                    <expression name="expression" type="javascript">dataSetRow["REP_DESC"]</expression>
+                                    <property name="dataType">string</property>
+                                </structure>
+                            </list-property>
+                            <property name="resultSetColumn">REP_DESC</property>
+                        </data>
+                    </cell>
+                    <cell id="3840"/>
+                    <cell id="3841">
+                        <property name="colSpan">3</property>
+                        <property name="rowSpan">1</property>
+                        <data id="3416">
+                            <property name="fontWeight">normal</property>
+                            <property name="paddingLeft">2pt</property>
+                            <structure name="dateTimeFormat">
+                                <property name="category">Custom</property>
+                                <property name="pattern">dd.MM.yyyy HH:mm</property>
+                            </structure>
+                            <property name="textAlign">left</property>
+                            <list-property name="boundDataColumns">
+                                <structure>
+                                    <property name="name">FROM_YR</property>
+                                    <expression name="expression" type="javascript">"For "+params["FROM_YR"]</expression>
+                                    <property name="dataType">string</property>
+                                </structure>
+                            </list-property>
+                            <property name="resultSetColumn">FROM_YR</property>
+                        </data>
+                    </cell>
+                    <cell id="3846"/>
+                    <cell id="3847"/>
+                    <cell id="3827"/>
+                    <cell id="3460"/>
+                </row>
+                <row id="3815">
+                    <property name="pageBreakAfter">avoid</property>
+                    <cell id="3816"/>
+                    <cell id="3817">
+                        <property name="colSpan">1</property>
+                        <property name="rowSpan">1</property>
+                        <label id="3826">
+                            <property name="fontWeight">normal</property>
+                            <property name="textAlign">right</property>
+                            <text-property name="text">At 06:00 Hrs. on</text-property>
+                        </label>
+                    </cell>
+                    <cell id="3843"/>
+                    <cell id="3844">
+                        <property name="colSpan">3</property>
+                        <property name="rowSpan">1</property>
+                        <data id="3419">
+                            <property name="fontWeight">normal</property>
+                            <property name="paddingLeft">2pt</property>
+                            <structure name="dateTimeFormat">
+                                <property name="category">Custom</property>
+                                <property name="pattern">'AT 06.00dd.MM.yyyy HH:mm</property>
+                            </structure>
+                            <property name="textAlign">left</property>
+                            <list-property name="boundDataColumns">
+                                <structure>
+                                    <property name="name">TO_YR</property>
+                                    <expression name="expression" type="javascript">params["TO_YR"]</expression>
+                                    <property name="dataType">string</property>
+                                </structure>
+                            </list-property>
+                            <property name="resultSetColumn">TO_YR</property>
+                        </data>
+                    </cell>
+                    <cell id="3848"/>
+                    <cell id="3849"/>
+                    <cell id="3824"/>
+                    <cell id="3825"/>
+                </row>
+                <row id="2013">
+                    <property name="height">0.34375in</property>
+                    <cell id="2014">
+                        <property name="borderTopColor">#000000</property>
+                        <property name="borderTopStyle">solid</property>
+                        <property name="borderTopWidth">thin</property>
+                    </cell>
+                    <cell id="2016">
+                        <property name="borderTopColor">#000000</property>
+                        <property name="borderTopStyle">solid</property>
+                        <property name="borderTopWidth">thin</property>
+                        <label id="3789"/>
+                    </cell>
+                    <cell id="2018">
+                        <property name="borderTopColor">#000000</property>
+                        <property name="borderTopStyle">solid</property>
+                        <property name="borderTopWidth">thin</property>
+                    </cell>
+                    <cell id="2020">
+                        <property name="borderTopColor">#000000</property>
+                        <property name="borderTopStyle">solid</property>
+                        <property name="borderTopWidth">thin</property>
+                    </cell>
+                    <cell id="2022">
+                        <property name="borderTopColor">#000000</property>
+                        <property name="borderTopStyle">solid</property>
+                        <property name="borderTopWidth">thin</property>
+                    </cell>
+                    <cell id="2024">
+                        <property name="borderTopColor">#000000</property>
+                        <property name="borderTopStyle">solid</property>
+                        <property name="borderTopWidth">thin</property>
+                    </cell>
+                    <cell id="2026">
+                        <property name="borderTopColor">#000000</property>
+                        <property name="borderTopStyle">solid</property>
+                        <property name="borderTopWidth">thin</property>
+                    </cell>
+                    <cell id="2028">
+                        <property name="borderTopColor">#000000</property>
+                        <property name="borderTopStyle">solid</property>
+                        <property name="borderTopWidth">thin</property>
+                    </cell>
+                    <cell id="2030">
+                        <property name="borderTopColor">#000000</property>
+                        <property name="borderTopStyle">solid</property>
+                        <property name="borderTopWidth">thin</property>
+                    </cell>
+                    <cell id="2032">
+                        <property name="borderTopColor">#000000</property>
+                        <property name="borderTopStyle">solid</property>
+                        <property name="borderTopWidth">thin</property>
+                    </cell>
+                </row>
+            </header>
+            <detail>
+                <row id="2112">
+                    <property name="height">0.3229166666666667in</property>
+                    <property name="pageBreakBefore">auto</property>
+                    <cell id="2113">
+                        <label id="3250">
+                            <text-property name="text">1.</text-property>
+                        </label>
+                    </cell>
+                    <cell id="2115">
+                        <label id="3170">
+                            <text-property name="text">NAME  OF VESSEL</text-property>
+                        </label>
+                    </cell>
+                    <cell id="2117">
+                        <property name="colSpan">4</property>
+                        <property name="rowSpan">1</property>
+                        <data id="3311">
+                            <property name="borderBottomColor">#000000</property>
+                            <property name="borderBottomStyle">solid</property>
+                            <property name="borderBottomWidth">thin</property>
+                            <property name="borderLeftColor">#000000</property>
+                            <property name="borderLeftStyle">solid</property>
+                            <property name="borderLeftWidth">thin</property>
+                            <property name="borderRightColor">#000000</property>
+                            <property name="borderRightStyle">solid</property>
+                            <property name="borderRightWidth">thin</property>
+                            <property name="borderTopColor">#000000</property>
+                            <property name="borderTopStyle">solid</property>
+                            <property name="borderTopWidth">thin</property>
+                            <property name="paddingLeft">10pt</property>
+                            <property name="resultSetColumn">NAME_OF_VESSEL</property>
+                        </data>
+                    </cell>
+                    <cell id="2125">
+                        <label id="3249">
+                            <text-property name="text">VSL NO.</text-property>
+                        </label>
+                    </cell>
+                    <cell id="2127">
+                        <property name="colSpan">3</property>
+                        <property name="rowSpan">1</property>
+                        <data id="3027">
+                            <property name="borderBottomColor">#000000</property>
+                            <property name="borderBottomStyle">solid</property>
+                            <property name="borderBottomWidth">thin</property>
+                            <property name="borderLeftColor">#000000</property>
+                            <property name="borderLeftStyle">solid</property>
+                            <property name="borderLeftWidth">thin</property>
+                            <property name="borderRightColor">#000000</property>
+                            <property name="borderRightStyle">solid</property>
+                            <property name="borderRightWidth">thin</property>
+                            <property name="borderTopColor">#000000</property>
+                            <property name="borderTopStyle">solid</property>
+                            <property name="borderTopWidth">thin</property>
+                            <property name="textAlign">center</property>
+                            <property name="resultSetColumn">VESSEL_NO</property>
+                        </data>
+                    </cell>
+                </row>
+                <row id="2310">
+                    <property name="height">0.3229166666666667in</property>
+                    <cell id="2311">
+                        <label id="3252">
+                            <text-property name="text">2.</text-property>
+                        </label>
+                    </cell>
+                    <cell id="2312">
+                        <label id="3172">
+                            <text-property name="text">TYPE OF COAL</text-property>
+                        </label>
+                    </cell>
+                    <cell id="2313"/>
+                    <cell id="2314">
+                        <data id="3013">
+                            <property name="borderBottomColor">#000000</property>
+                            <property name="borderBottomStyle">solid</property>
+                            <property name="borderBottomWidth">thin</property>
+                            <property name="borderLeftColor">#000000</property>
+                            <property name="borderLeftStyle">solid</property>
+                            <property name="borderLeftWidth">thin</property>
+                            <property name="borderRightColor">#000000</property>
+                            <property name="borderRightStyle">solid</property>
+                            <property name="borderRightWidth">thin</property>
+                            <property name="borderTopColor">#000000</property>
+                            <property name="borderTopStyle">solid</property>
+                            <property name="borderTopWidth">thin</property>
+                            <property name="textAlign">center</property>
+                            <property name="resultSetColumn">TYPE_OF_COAL</property>
+                        </data>
+                    </cell>
+                    <cell id="2315"/>
+                    <cell id="2316">
+                        <property name="colSpan">5</property>
+                        <property name="rowSpan">1</property>
+                        <label id="3028">
+                            <text-property name="text">T.TNEB  I-INDUS  R-RLY  O.OTHERS</text-property>
+                        </label>
+                    </cell>
+                </row>
+                <row id="2410">
+                    <cell id="2411">
+                        <label id="3253">
+                            <text-property name="text">3.</text-property>
+                        </label>
+                    </cell>
+                    <cell id="2412">
+                        <label id="3444">
+                            <text-property name="text">CATEGORY OF COAL</text-property>
+                        </label>
+                    </cell>
+                    <cell id="2413"/>
+                    <cell id="2414">
+                        <data id="3015">
+                            <property name="borderBottomColor">#000000</property>
+                            <property name="borderBottomStyle">solid</property>
+                            <property name="borderBottomWidth">thin</property>
+                            <property name="borderLeftColor">#000000</property>
+                            <property name="borderLeftStyle">solid</property>
+                            <property name="borderLeftWidth">thin</property>
+                            <property name="borderRightColor">#000000</property>
+                            <property name="borderRightStyle">solid</property>
+                            <property name="borderRightWidth">thin</property>
+                            <property name="borderTopColor">#000000</property>
+                            <property name="borderTopStyle">solid</property>
+                            <property name="borderTopWidth">thin</property>
+                            <property name="textAlign">center</property>
+                            <property name="resultSetColumn">CATEGORY_OF_COAL</property>
+                        </data>
+                    </cell>
+                    <cell id="2415"/>
+                    <cell id="2416">
+                        <property name="colSpan">5</property>
+                        <property name="rowSpan">1</property>
+                        <label id="3029">
+                            <text-property name="text">C-COASTAL  F-FOREIGN</text-property>
+                        </label>
+                    </cell>
+                </row>
+                <row id="3030">
+                    <property name="height">0.21875in</property>
+                    <cell id="3031"/>
+                    <cell id="3032"/>
+                    <cell id="3033"/>
+                    <cell id="3034"/>
+                    <cell id="3035"/>
+                    <cell id="3036"/>
+                    <cell id="3037">
+                        <property name="colSpan">2</property>
+                        <property name="rowSpan">1</property>
+                    </cell>
+                    <cell id="3039">
+                        <property name="colSpan">2</property>
+                        <property name="rowSpan">1</property>
+                        <label id="3041">
+                            <property name="textAlign">center</property>
+                            <text-property name="text">Hrs    Mts</text-property>
+                        </label>
+                    </cell>
+                </row>
+                <row id="2360">
+                    <property name="height">0.3229166666666667in</property>
+                    <cell id="2361">
+                        <label id="3254">
+                            <text-property name="text">4.</text-property>
+                        </label>
+                    </cell>
+                    <cell id="2362">
+                        <label id="3169">
+                            <text-property name="text">ARRIVAL TIME</text-property>
+                        </label>
+                    </cell>
+                    <cell id="2363"/>
+                    <cell id="2364"/>
+                    <cell id="2365"/>
+                    <cell id="2366"/>
+                    <cell id="2367">
+                        <property name="colSpan">1</property>
+                        <property name="rowSpan">1</property>
+                    </cell>
+                    <cell id="3767">
+                        <property name="colSpan">3</property>
+                        <property name="rowSpan">1</property>
+                        <data id="3016">
+                            <property name="borderBottomColor">#000000</property>
+                            <property name="borderBottomStyle">solid</property>
+                            <property name="borderBottomWidth">thin</property>
+                            <property name="borderLeftColor">#000000</property>
+                            <property name="borderLeftStyle">solid</property>
+                            <property name="borderLeftWidth">thin</property>
+                            <property name="borderRightColor">#000000</property>
+                            <property name="borderRightStyle">solid</property>
+                            <property name="borderRightWidth">thin</property>
+                            <property name="borderTopColor">#000000</property>
+                            <property name="borderTopStyle">solid</property>
+                            <property name="borderTopWidth">thin</property>
+                            <property name="textAlign">center</property>
+                            <property name="resultSetColumn">ARRIVAL_TIME</property>
+                        </data>
+                    </cell>
+                </row>
+                <row id="2510">
+                    <property name="height">0.34375in</property>
+                    <cell id="2511">
+                        <label id="3255">
+                            <text-property name="text">5.</text-property>
+                        </label>
+                    </cell>
+                    <cell id="2512">
+                        <property name="colSpan">4</property>
+                        <property name="rowSpan">1</property>
+                        <label id="3239">
+                            <text-property name="text">VESSEL ARRIVED WITH TONNES OF COAL</text-property>
+                        </label>
+                    </cell>
+                    <cell id="2516"/>
+                    <cell id="2517">
+                        <property name="colSpan">1</property>
+                        <property name="rowSpan">1</property>
+                    </cell>
+                    <cell id="3769">
+                        <property name="colSpan">3</property>
+                        <property name="rowSpan">1</property>
+                        <data id="3017">
+                            <property name="borderBottomColor">#000000</property>
+                            <property name="borderBottomStyle">solid</property>
+                            <property name="borderBottomWidth">thin</property>
+                            <property name="borderLeftColor">#000000</property>
+                            <property name="borderLeftStyle">solid</property>
+                            <property name="borderLeftWidth">thin</property>
+                            <property name="borderRightColor">#000000</property>
+                            <property name="borderRightStyle">solid</property>
+                            <property name="borderRightWidth">thin</property>
+                            <property name="borderTopColor">#000000</property>
+                            <property name="borderTopStyle">solid</property>
+                            <property name="borderTopWidth">thin</property>
+                            <property name="textAlign">center</property>
+                            <property name="resultSetColumn">VESSEL_ARRIVED_WITH_COAL</property>
+                        </data>
+                    </cell>
+                </row>
+                <row id="3054">
+                    <property name="height">0.23958333333333334in</property>
+                    <cell id="3055"/>
+                    <cell id="3056"/>
+                    <cell id="3057"/>
+                    <cell id="3058"/>
+                    <cell id="3059"/>
+                    <cell id="3060"/>
+                    <cell id="3061">
+                        <property name="colSpan">2</property>
+                        <property name="rowSpan">1</property>
+                    </cell>
+                    <cell id="3063">
+                        <property name="colSpan">2</property>
+                        <property name="rowSpan">1</property>
+                        <label id="3065">
+                            <property name="paddingTop">2pt</property>
+                            <property name="textAlign">center</property>
+                            <text-property name="text">6 (C)</text-property>
+                        </label>
+                    </cell>
+                </row>
+                <row id="2660">
+                    <property name="height">0.3333333333333333in</property>
+                    <cell id="2661">
+                        <label id="3256">
+                            <text-property name="text">6.</text-property>
+                        </label>
+                    </cell>
+                    <cell id="2662">
+                        <label id="3240">
+                            <text-property name="text">BERTHED AT</text-property>
+                        </label>
+                    </cell>
+                    <cell id="2663"/>
+                    <cell id="2664"/>
+                    <cell id="2665"/>
+                    <cell id="2666"/>
+                    <cell id="2667">
+                        <property name="colSpan">1</property>
+                        <property name="rowSpan">1</property>
+                    </cell>
+                    <cell id="3771">
+                        <property name="colSpan">3</property>
+                        <property name="rowSpan">1</property>
+                        <data id="3018">
+                            <property name="borderBottomColor">#000000</property>
+                            <property name="borderBottomStyle">solid</property>
+                            <property name="borderBottomWidth">thin</property>
+                            <property name="borderLeftColor">#000000</property>
+                            <property name="borderLeftStyle">solid</property>
+                            <property name="borderLeftWidth">thin</property>
+                            <property name="borderRightColor">#000000</property>
+                            <property name="borderRightStyle">solid</property>
+                            <property name="borderRightWidth">thin</property>
+                            <property name="borderTopColor">#000000</property>
+                            <property name="borderTopStyle">solid</property>
+                            <property name="borderTopWidth">thin</property>
+                            <property name="textAlign">center</property>
+                            <property name="resultSetColumn">BERTHED_AT</property>
+                        </data>
+                    </cell>
+                </row>
+                <row id="3043">
+                    <property name="height">0.22916666666666666in</property>
+                    <cell id="3044"/>
+                    <cell id="3045"/>
+                    <cell id="3046"/>
+                    <cell id="3047"/>
+                    <cell id="3048"/>
+                    <cell id="3049"/>
+                    <cell id="3050">
+                        <property name="colSpan">2</property>
+                        <property name="rowSpan">1</property>
+                    </cell>
+                    <cell id="3052">
+                        <property name="colSpan">2</property>
+                        <property name="rowSpan">1</property>
+                        <label id="3068">
+                            <property name="paddingTop">2pt</property>
+                            <property name="textAlign">center</property>
+                            <text-property name="text">Hrs  6(C)  Mts</text-property>
+                        </label>
+                    </cell>
+                </row>
+                <row id="2610">
+                    <property name="height">0.3333333333333333in</property>
+                    <cell id="2611">
+                        <label id="3257">
+                            <text-property name="text">7.</text-property>
+                        </label>
+                    </cell>
+                    <cell id="2612">
+                        <label id="3241">
+                            <text-property name="text">BERTHING TIME</text-property>
+                        </label>
+                    </cell>
+                    <cell id="2613"/>
+                    <cell id="2614"/>
+                    <cell id="2615"/>
+                    <cell id="2616"/>
+                    <cell id="2617">
+                        <property name="colSpan">1</property>
+                        <property name="rowSpan">1</property>
+                    </cell>
+                    <cell id="3773">
+                        <property name="colSpan">3</property>
+                        <property name="rowSpan">1</property>
+                        <data id="3019">
+                            <property name="borderBottomColor">#000000</property>
+                            <property name="borderBottomStyle">solid</property>
+                            <property name="borderBottomWidth">thin</property>
+                            <property name="borderLeftColor">#000000</property>
+                            <property name="borderLeftStyle">solid</property>
+                            <property name="borderLeftWidth">thin</property>
+                            <property name="borderRightColor">#000000</property>
+                            <property name="borderRightStyle">solid</property>
+                            <property name="borderRightWidth">thin</property>
+                            <property name="borderTopColor">#000000</property>
+                            <property name="borderTopStyle">solid</property>
+                            <property name="borderTopWidth">thin</property>
+                            <property name="textAlign">center</property>
+                            <property name="resultSetColumn">BERTHING_TIME</property>
+                        </data>
+                    </cell>
+                </row>
+                <row id="2560">
+                    <property name="height">0.22916666666666666in</property>
+                    <cell id="2561"/>
+                    <cell id="2562"/>
+                    <cell id="2563"/>
+                    <cell id="2564"/>
+                    <cell id="2565"/>
+                    <cell id="2566"/>
+                    <cell id="2567">
+                        <property name="colSpan">2</property>
+                        <property name="rowSpan">1</property>
+                    </cell>
+                    <cell id="2569">
+                        <property name="colSpan">2</property>
+                        <property name="rowSpan">1</property>
+                        <label id="3445">
+                            <property name="paddingTop">2pt</property>
+                            <property name="textAlign">center</property>
+                            <text-property name="text">Hrs  4(C)  Mts</text-property>
+                        </label>
+                    </cell>
+                </row>
+                <row id="3074">
+                    <cell id="3075">
+                        <label id="3258">
+                            <text-property name="text">8.</text-property>
+                        </label>
+                    </cell>
+                    <cell id="3076">
+                        <property name="colSpan">3</property>
+                        <property name="rowSpan">1</property>
+                        <label id="3242">
+                            <text-property name="text">PRE-BERTHING DELAY TIME</text-property>
+                        </label>
+                    </cell>
+                    <cell id="3079"/>
+                    <cell id="3080"/>
+                    <cell id="3081">
+                        <property name="colSpan">1</property>
+                        <property name="rowSpan">1</property>
+                    </cell>
+                    <cell id="3775">
+                        <property name="colSpan">3</property>
+                        <property name="rowSpan">1</property>
+                        <property name="borderBottomColor">#000000</property>
+                        <property name="borderBottomStyle">solid</property>
+                        <property name="borderBottomWidth">thin</property>
+                        <property name="borderLeftColor">#000000</property>
+                        <property name="borderLeftStyle">solid</property>
+                        <property name="borderLeftWidth">thin</property>
+                        <property name="borderRightColor">#000000</property>
+                        <property name="borderRightStyle">solid</property>
+                        <property name="borderRightWidth">thin</property>
+                        <property name="borderTopColor">#000000</property>
+                        <property name="borderTopStyle">solid</property>
+                        <property name="borderTopWidth">thin</property>
+                        <table id="4118">
+                            <property name="dataSet">detention</property>
+                            <list-property name="paramBindings">
+                                <structure>
+                                    <property name="paramName">vessel_no</property>
+                                    <simple-property-list name="expression">
+                                        <value type="javascript">row["VESSEL_NO"]</value>
+                                    </simple-property-list>
+                                </structure>
+                            </list-property>
+                            <list-property name="boundDataColumns">
+                                <structure>
+                                    <property name="name">VESSEL_NO</property>
+                                    <text-property name="displayName">VESSEL_NO</text-property>
+                                    <expression name="expression" type="javascript">dataSetRow["VESSEL_NO"]</expression>
+                                    <property name="dataType">string</property>
+                                </structure>
+                                <structure>
+                                    <property name="name">DTN_DETAIL</property>
+                                    <text-property name="displayName">DTN_DETAIL</text-property>
+                                    <expression name="expression" type="javascript">dataSetRow["DTN_DETAIL"]</expression>
+                                    <property name="dataType">string</property>
+                                </structure>
+                                <structure>
+                                    <property name="name">PREBERTHING_DELAYTIME</property>
+                                    <text-property name="displayName">PREBERTHING_DELAYTIME</text-property>
+                                    <expression name="expression" type="javascript">dataSetRow["PREBERTHING_DELAYTIME"]</expression>
+                                    <property name="dataType">decimal</property>
+                                </structure>
+                            </list-property>
+                            <column id="4125"/>
+                            <detail>
+                                <row id="4121">
+                                    <cell id="4122">
+                                        <data id="4126">
+                                            <property name="textAlign">center</property>
+                                            <property name="resultSetColumn">PREBERTHING_DELAYTIME</property>
+                                        </data>
+                                    </cell>
+                                </row>
+                            </detail>
+                        </table>
+                    </cell>
+                </row>
+                <row id="3085">
+                    <property name="height">0.22916666666666666in</property>
+                    <cell id="3086"/>
+                    <cell id="3087"/>
+                    <cell id="3088"/>
+                    <cell id="3089"/>
+                    <cell id="3090"/>
+                    <cell id="3091"/>
+                    <cell id="3092">
+                        <property name="colSpan">1</property>
+                        <property name="rowSpan">1</property>
+                    </cell>
+                    <cell id="4138">
+                        <property name="borderTopColor">#000000</property>
+                        <property name="borderTopStyle">solid</property>
+                        <property name="borderTopWidth">thin</property>
+                    </cell>
+                    <cell id="3094">
+                        <property name="colSpan">2</property>
+                        <property name="rowSpan">1</property>
+                        <property name="borderTopColor">#000000</property>
+                        <property name="borderTopStyle">solid</property>
+                        <property name="borderTopWidth">thin</property>
+                        <label id="3096">
+                            <property name="paddingTop">2pt</property>
+                            <property name="textAlign">center</property>
+                            <text-property name="text">CODE</text-property>
+                        </label>
+                    </cell>
+                </row>
+                <row id="2460">
+                    <cell id="2461">
+                        <label id="3259">
+                            <text-property name="text">9.</text-property>
+                        </label>
+                    </cell>
+                    <cell id="2462">
+                        <property name="colSpan">3</property>
+                        <property name="rowSpan">1</property>
+                        <label id="3243">
+                            <text-property name="text">PRE-BERTHING DELAY REASON</text-property>
+                        </label>
+                    </cell>
+                    <cell id="2465"/>
+                    <cell id="2466"/>
+                    <cell id="2467">
+                        <property name="colSpan">1</property>
+                        <property name="rowSpan">1</property>
+                    </cell>
+                    <cell id="3777">
+                        <property name="colSpan">3</property>
+                        <property name="rowSpan">1</property>
+                        <property name="borderBottomColor">#000000</property>
+                        <property name="borderBottomStyle">solid</property>
+                        <property name="borderBottomWidth">thin</property>
+                        <property name="borderLeftColor">#000000</property>
+                        <property name="borderLeftStyle">solid</property>
+                        <property name="borderLeftWidth">thin</property>
+                        <property name="borderRightColor">#000000</property>
+                        <property name="borderRightStyle">solid</property>
+                        <property name="borderRightWidth">thin</property>
+                        <property name="borderTopColor">#000000</property>
+                        <property name="borderTopStyle">solid</property>
+                        <property name="borderTopWidth">thin</property>
+                        <table id="4127">
+                            <property name="canShrink">true</property>
+                            <property name="dataSet">detention</property>
+                            <list-property name="paramBindings">
+                                <structure>
+                                    <property name="paramName">vessel_no</property>
+                                    <simple-property-list name="expression">
+                                        <value type="javascript">row["VESSEL_NO"]</value>
+                                    </simple-property-list>
+                                </structure>
+                            </list-property>
+                            <list-property name="boundDataColumns">
+                                <structure>
+                                    <property name="name">DTN_DETAIL</property>
+                                    <text-property name="displayName">DTN_DETAIL</text-property>
+                                    <expression name="expression" type="javascript">dataSetRow["DTN_DETAIL"]</expression>
+                                    <property name="dataType">string</property>
+                                </structure>
+                                <structure>
+                                    <property name="name">VESSEL_NO</property>
+                                    <text-property name="displayName">VESSEL_NO</text-property>
+                                    <expression name="expression" type="javascript">dataSetRow["VESSEL_NO"]</expression>
+                                    <property name="dataType">string</property>
+                                </structure>
+                                <structure>
+                                    <property name="name">PREBERTHING_DELAYTIME</property>
+                                    <text-property name="displayName">PREBERTHING_DELAYTIME</text-property>
+                                    <expression name="expression" type="javascript">dataSetRow["PREBERTHING_DELAYTIME"]</expression>
+                                    <property name="dataType">decimal</property>
+                                </structure>
+                            </list-property>
+                            <column id="4134"/>
+                            <detail>
+                                <row id="4130">
+                                    <cell id="4131">
+                                        <data id="4135">
+                                            <property name="resultSetColumn">DTN_DETAIL</property>
+                                        </data>
+                                    </cell>
+                                </row>
+                            </detail>
+                        </table>
+                    </cell>
+                </row>
+                <row id="2810">
+                    <property name="height">0.2604166666666667in</property>
+                    <cell id="2811"/>
+                    <cell id="2812"/>
+                    <cell id="2813"/>
+                    <cell id="2814"/>
+                    <cell id="2815"/>
+                    <cell id="2816"/>
+                    <cell id="2817">
+                        <property name="colSpan">1</property>
+                        <property name="rowSpan">1</property>
+                    </cell>
+                    <cell id="4139">
+                        <property name="borderTopColor">#000000</property>
+                        <property name="borderTopStyle">solid</property>
+                        <property name="borderTopWidth">thin</property>
+                    </cell>
+                    <cell id="2819">
+                        <property name="colSpan">2</property>
+                        <property name="rowSpan">1</property>
+                        <property name="borderTopColor">#000000</property>
+                        <property name="borderTopStyle">solid</property>
+                        <property name="borderTopWidth">thin</property>
+                        <label id="3098">
+                            <property name="paddingTop">2pt</property>
+                            <property name="textAlign">center</property>
+                            <text-property name="text">30 (C)</text-property>
+                        </label>
+                    </cell>
+                </row>
+                <row id="3099">
+                    <property name="height">0.3854166666666667in</property>
+                    <cell id="3100">
+                        <label id="3260">
+                            <text-property name="text">10.</text-property>
+                        </label>
+                    </cell>
+                    <cell id="3101">
+                        <property name="colSpan">3</property>
+                        <property name="rowSpan">1</property>
+                        <label id="3244">
+                            <text-property name="text">WORK COMMENCEMENT TIME</text-property>
+                        </label>
+                    </cell>
+                    <cell id="3104"/>
+                    <cell id="3105"/>
+                    <cell id="3106">
+                        <property name="colSpan">1</property>
+                        <property name="rowSpan">1</property>
+                    </cell>
+                    <cell id="3779">
+                        <property name="colSpan">3</property>
+                        <property name="rowSpan">1</property>
+                        <data id="3022">
+                            <property name="borderBottomColor">#000000</property>
+                            <property name="borderBottomStyle">solid</property>
+                            <property name="borderBottomWidth">thin</property>
+                            <property name="borderLeftColor">#000000</property>
+                            <property name="borderLeftStyle">solid</property>
+                            <property name="borderLeftWidth">thin</property>
+                            <property name="borderRightColor">#000000</property>
+                            <property name="borderRightStyle">solid</property>
+                            <property name="borderRightWidth">thin</property>
+                            <property name="borderTopColor">#000000</property>
+                            <property name="borderTopStyle">solid</property>
+                            <property name="borderTopWidth">thin</property>
+                            <property name="textAlign">center</property>
+                            <property name="resultSetColumn">WORK_COMMENCEMENT_TIME</property>
+                        </data>
+                    </cell>
+                </row>
+                <row id="3111">
+                    <property name="height">0.23958333333333334in</property>
+                    <cell id="3112"/>
+                    <cell id="3113"/>
+                    <cell id="3114"/>
+                    <cell id="3115"/>
+                    <cell id="3116"/>
+                    <cell id="3117"/>
+                    <cell id="3118">
+                        <property name="colSpan">2</property>
+                        <property name="rowSpan">1</property>
+                    </cell>
+                    <cell id="3120">
+                        <property name="colSpan">2</property>
+                        <property name="rowSpan">1</property>
+                        <label id="3449">
+                            <property name="paddingTop">2pt</property>
+                            <property name="textAlign">center</property>
+                            <text-property name="text">4 (C)</text-property>
+                        </label>
+                    </cell>
+                </row>
+                <row id="2760">
+                    <property name="height">0.3229166666666667in</property>
+                    <cell id="2761">
+                        <label id="3261">
+                            <text-property name="text">11.</text-property>
+                        </label>
+                    </cell>
+                    <cell id="2762">
+                        <label id="3245">
+                            <text-property name="text">WORK COMPLETION TIME</text-property>
+                        </label>
+                    </cell>
+                    <cell id="2763"/>
+                    <cell id="2764"/>
+                    <cell id="2765"/>
+                    <cell id="2766"/>
+                    <cell id="2767">
+                        <property name="colSpan">1</property>
+                        <property name="rowSpan">1</property>
+                    </cell>
+                    <cell id="3781">
+                        <property name="colSpan">3</property>
+                        <property name="rowSpan">1</property>
+                        <data id="3023">
+                            <property name="borderBottomColor">#000000</property>
+                            <property name="borderBottomStyle">solid</property>
+                            <property name="borderBottomWidth">thin</property>
+                            <property name="borderLeftColor">#000000</property>
+                            <property name="borderLeftStyle">solid</property>
+                            <property name="borderLeftWidth">thin</property>
+                            <property name="borderRightColor">#000000</property>
+                            <property name="borderRightStyle">solid</property>
+                            <property name="borderRightWidth">thin</property>
+                            <property name="borderTopColor">#000000</property>
+                            <property name="borderTopStyle">solid</property>
+                            <property name="borderTopWidth">thin</property>
+                            <property name="textAlign">center</property>
+                            <property name="resultSetColumn">WORK_COMPLETION_TIME</property>
+                        </data>
+                    </cell>
+                </row>
+                <row id="3122">
+                    <property name="height">0.23958333333333334in</property>
+                    <cell id="3123"/>
+                    <cell id="3124"/>
+                    <cell id="3125"/>
+                    <cell id="3126"/>
+                    <cell id="3127"/>
+                    <cell id="3128"/>
+                    <cell id="3129">
+                        <property name="colSpan">2</property>
+                        <property name="rowSpan">1</property>
+                    </cell>
+                    <cell id="3131">
+                        <property name="colSpan">2</property>
+                        <property name="rowSpan">1</property>
+                        <label id="3447">
+                            <property name="paddingTop">2pt</property>
+                            <property name="textAlign">center</property>
+                            <text-property name="text">4 (C)</text-property>
+                        </label>
+                    </cell>
+                </row>
+                <row id="2710">
+                    <property name="height">0.34375in</property>
+                    <cell id="2711">
+                        <label id="3262">
+                            <text-property name="text">12.</text-property>
+                        </label>
+                    </cell>
+                    <cell id="2712">
+                        <label id="3246">
+                            <text-property name="text">UNBERTHING TIME</text-property>
+                        </label>
+                    </cell>
+                    <cell id="2713"/>
+                    <cell id="2714"/>
+                    <cell id="2715"/>
+                    <cell id="2716"/>
+                    <cell id="2717">
+                        <property name="colSpan">1</property>
+                        <property name="rowSpan">1</property>
+                    </cell>
+                    <cell id="3783">
+                        <property name="colSpan">3</property>
+                        <property name="rowSpan">1</property>
+                        <data id="3024">
+                            <property name="borderBottomColor">#000000</property>
+                            <property name="borderBottomStyle">solid</property>
+                            <property name="borderBottomWidth">thin</property>
+                            <property name="borderLeftColor">#000000</property>
+                            <property name="borderLeftStyle">solid</property>
+                            <property name="borderLeftWidth">thin</property>
+                            <property name="borderRightColor">#000000</property>
+                            <property name="borderRightStyle">solid</property>
+                            <property name="borderRightWidth">thin</property>
+                            <property name="borderTopColor">#000000</property>
+                            <property name="borderTopStyle">solid</property>
+                            <property name="borderTopWidth">thin</property>
+                            <property name="textAlign">center</property>
+                            <property name="resultSetColumn">UNBERTHING_TIME</property>
+                        </data>
+                    </cell>
+                </row>
+                <row id="3134">
+                    <property name="height">0.23958333333333334in</property>
+                    <cell id="3135"/>
+                    <cell id="3136"/>
+                    <cell id="3137"/>
+                    <cell id="3138"/>
+                    <cell id="3139"/>
+                    <cell id="3140"/>
+                    <cell id="3141">
+                        <property name="colSpan">2</property>
+                        <property name="rowSpan">1</property>
+                    </cell>
+                    <cell id="3143">
+                        <property name="colSpan">2</property>
+                        <property name="rowSpan">1</property>
+                        <label id="3446">
+                            <property name="paddingTop">2pt</property>
+                            <property name="textAlign">center</property>
+                            <text-property name="text">4 (C)</text-property>
+                        </label>
+                    </cell>
+                </row>
+                <row id="2910">
+                    <property name="height">0.34375in</property>
+                    <cell id="2911">
+                        <label id="3263">
+                            <text-property name="text">13.</text-property>
+                        </label>
+                    </cell>
+                    <cell id="2912">
+                        <label id="3247">
+                            <text-property name="text">SAILING TIME</text-property>
+                        </label>
+                    </cell>
+                    <cell id="2913"/>
+                    <cell id="2914"/>
+                    <cell id="2915"/>
+                    <cell id="2916"/>
+                    <cell id="2917">
+                        <property name="colSpan">1</property>
+                        <property name="rowSpan">1</property>
+                    </cell>
+                    <cell id="3785">
+                        <property name="colSpan">3</property>
+                        <property name="rowSpan">1</property>
+                        <data id="3025">
+                            <property name="borderBottomColor">#000000</property>
+                            <property name="borderBottomStyle">solid</property>
+                            <property name="borderBottomWidth">thin</property>
+                            <property name="borderLeftColor">#000000</property>
+                            <property name="borderLeftStyle">solid</property>
+                            <property name="borderLeftWidth">thin</property>
+                            <property name="borderRightColor">#000000</property>
+                            <property name="borderRightStyle">solid</property>
+                            <property name="borderRightWidth">thin</property>
+                            <property name="borderTopColor">#000000</property>
+                            <property name="borderTopStyle">solid</property>
+                            <property name="borderTopWidth">thin</property>
+                            <property name="textAlign">center</property>
+                            <property name="resultSetColumn">SAILING_TIME</property>
+                        </data>
+                    </cell>
+                </row>
+                <row id="3158">
+                    <property name="height">0.23958333333333334in</property>
+                    <cell id="3159"/>
+                    <cell id="3160"/>
+                    <cell id="3161"/>
+                    <cell id="3162"/>
+                    <cell id="3163"/>
+                    <cell id="3164"/>
+                    <cell id="3165">
+                        <property name="colSpan">2</property>
+                        <property name="rowSpan">1</property>
+                    </cell>
+                    <cell id="3167">
+                        <property name="colSpan">2</property>
+                        <property name="rowSpan">1</property>
+                        <label id="3146">
+                            <property name="paddingTop">2pt</property>
+                            <property name="textAlign">center</property>
+                            <text-property name="text">4 (C)</text-property>
+                        </label>
+                    </cell>
+                </row>
+                <row id="2860">
+                    <property name="height">0.3541666666666667in</property>
+                    <property name="pageBreakAfter">auto</property>
+                    <property name="pageBreakBefore">auto</property>
+                    <cell id="2861">
+                        <label id="3264">
+                            <text-property name="text">14.</text-property>
+                        </label>
+                    </cell>
+                    <cell id="2862">
+                        <property name="colSpan">3</property>
+                        <property name="rowSpan">1</property>
+                        <label id="3248">
+                            <text-property name="text">QUANTITY UNLOADED DURING DAY IN</text-property>
+                        </label>
+                    </cell>
+                    <cell id="2865"/>
+                    <cell id="2866"/>
+                    <cell id="2867">
+                        <property name="colSpan">1</property>
+                        <property name="rowSpan">1</property>
+                    </cell>
+                    <cell id="3787">
+                        <property name="colSpan">3</property>
+                        <property name="rowSpan">1</property>
+                        <data id="3026">
+                            <property name="borderBottomColor">#000000</property>
+                            <property name="borderBottomStyle">solid</property>
+                            <property name="borderBottomWidth">thin</property>
+                            <property name="borderLeftColor">#000000</property>
+                            <property name="borderLeftStyle">solid</property>
+                            <property name="borderLeftWidth">thin</property>
+                            <property name="borderRightColor">#000000</property>
+                            <property name="borderRightStyle">solid</property>
+                            <property name="borderRightWidth">thin</property>
+                            <property name="borderTopColor">#000000</property>
+                            <property name="borderTopStyle">solid</property>
+                            <property name="borderTopWidth">thin</property>
+                            <property name="textAlign">center</property>
+                            <property name="resultSetColumn">QUANTITY_UNLOADED_DURING_DAYIN</property>
+                        </data>
+                    </cell>
+                </row>
+                <row id="3851">
+                    <property name="height">0.19791666666666666in</property>
+                    <property name="pageBreakAfter">always</property>
+                    <property name="pageBreakBefore">auto</property>
+                    <cell id="3852">
+                        <label id="3862"/>
+                    </cell>
+                    <cell id="3853"/>
+                    <cell id="3854"/>
+                    <cell id="3855"/>
+                    <cell id="3856"/>
+                    <cell id="3857"/>
+                    <cell id="3858"/>
+                    <cell id="3859"/>
+                    <cell id="3860"/>
+                    <cell id="3861"/>
+                </row>
+                <row id="3863">
+                    <property name="height">0.3541666666666667in</property>
+                    <property name="pageBreakAfter">auto</property>
+                    <property name="pageBreakBefore">auto</property>
+                    <cell id="3864">
+                        <label id="3691">
+                            <text-property name="text">B.</text-property>
+                        </label>
+                    </cell>
+                    <cell id="3865">
+                        <property name="colSpan">3</property>
+                        <property name="rowSpan">1</property>
+                        <label id="3495">
+                            <text-property name="text">REASONS FOR POOR UNLOADING</text-property>
+                        </label>
+                    </cell>
+                    <cell id="3868"/>
+                    <cell id="3869"/>
+                    <cell id="3870"/>
+                    <cell id="3871">
+                        <property name="colSpan">3</property>
+                        <property name="rowSpan">1</property>
+                    </cell>
+                </row>
+                <row id="3874">
+                    <property name="height">0.3541666666666667in</property>
+                    <property name="pageBreakAfter">auto</property>
+                    <property name="pageBreakBefore">auto</property>
+                    <cell id="3875"/>
+                    <cell id="3876">
+                        <property name="colSpan">3</property>
+                        <property name="rowSpan">1</property>
+                        <label id="3496">
+                            <text-property name="text">REASONS DESCRIPTION</text-property>
+                        </label>
+                    </cell>
+                    <cell id="3879"/>
+                    <cell id="3880"/>
+                    <cell id="3881"/>
+                    <cell id="3882">
+                        <property name="colSpan">3</property>
+                        <property name="rowSpan">1</property>
+                        <label id="3559">
+                            <property name="textAlign">center</property>
+                            <text-property name="text">CODE</text-property>
+                        </label>
+                    </cell>
+                </row>
+                <row id="3885">
+                    <property name="height">0.3541666666666667in</property>
+                    <property name="pageBreakAfter">auto</property>
+                    <property name="pageBreakBefore">auto</property>
+                    <cell id="3886">
+                        <label id="3692">
+                            <text-property name="text">1</text-property>
+                        </label>
+                    </cell>
+                    <cell id="3887">
+                        <property name="colSpan">5</property>
+                        <property name="rowSpan">1</property>
+                        <data id="3705">
+                            <property name="resultSetColumn">REASON_FOR_POOR_UNLOADING_DESC</property>
+                        </data>
+                    </cell>
+                    <cell id="3892"/>
+                    <cell id="3893">
+                        <property name="colSpan">3</property>
+                        <property name="rowSpan">1</property>
+                        <data id="3706">
+                            <property name="textAlign">center</property>
+                            <property name="resultSetColumn">REASON_FOR_POOR_UNLOADING_CD</property>
+                        </data>
+                    </cell>
+                </row>
+                <row id="3896">
+                    <property name="height">0.3541666666666667in</property>
+                    <property name="pageBreakAfter">auto</property>
+                    <property name="pageBreakBefore">auto</property>
+                    <cell id="3897">
+                        <label id="3704">
+                            <text-property name="text">2</text-property>
+                        </label>
+                    </cell>
+                    <cell id="3898"/>
+                    <cell id="3899"/>
+                    <cell id="3900"/>
+                    <cell id="3901"/>
+                    <cell id="3902"/>
+                    <cell id="3903"/>
+                    <cell id="3904"/>
+                    <cell id="3905"/>
+                    <cell id="3906"/>
+                </row>
+                <row id="3907">
+                    <property name="height">0.3541666666666667in</property>
+                    <property name="pageBreakAfter">auto</property>
+                    <property name="pageBreakBefore">auto</property>
+                    <cell id="3908">
+                        <label id="3707">
+                            <text-property name="text">C.</text-property>
+                        </label>
+                    </cell>
+                    <cell id="3909">
+                        <label id="3498">
+                            <text-property name="text">STOCK (IN TONNES)</text-property>
+                        </label>
+                    </cell>
+                    <cell id="3910"/>
+                    <cell id="3911"/>
+                    <cell id="3912">
+                        <label id="3708">
+                            <property name="textAlign">center</property>
+                            <text-property name="text">TNEB</text-property>
+                        </label>
+                    </cell>
+                    <cell id="3913"/>
+                    <cell id="3914"/>
+                    <cell id="3915">
+                        <property name="colSpan">3</property>
+                        <property name="rowSpan">1</property>
+                        <label id="3560">
+                            <property name="textAlign">center</property>
+                            <text-property name="text">INDUS</text-property>
+                        </label>
+                    </cell>
+                </row>
+                <row id="3918">
+                    <property name="height">0.3541666666666667in</property>
+                    <property name="pageBreakAfter">auto</property>
+                    <property name="pageBreakBefore">auto</property>
+                    <cell id="3919"/>
+                    <cell id="3920">
+                        <label id="3499">
+                            <text-property name="text">OPENING BALANCE</text-property>
+                        </label>
+                    </cell>
+                    <cell id="3921"/>
+                    <cell id="3922"/>
+                    <cell id="3923">
+                        <data id="3709">
+                            <property name="resultSetColumn">TNEB_STOCK_OPN_BAL</property>
+                        </data>
+                    </cell>
+                    <cell id="3924"/>
+                    <cell id="3925"/>
+                    <cell id="3926"/>
+                    <cell id="3927"/>
+                    <cell id="3928"/>
+                </row>
+                <row id="3929">
+                    <property name="height">0.3541666666666667in</property>
+                    <property name="pageBreakAfter">auto</property>
+                    <property name="pageBreakBefore">auto</property>
+                    <cell id="3930"/>
+                    <cell id="3931">
+                        <label id="3500">
+                            <text-property name="text">CLOSING BALANCE</text-property>
+                        </label>
+                    </cell>
+                    <cell id="3932"/>
+                    <cell id="3933"/>
+                    <cell id="3934">
+                        <data id="3710">
+                            <property name="resultSetColumn">TNEB_STOCK_CLOSE_BAL</property>
+                        </data>
+                    </cell>
+                    <cell id="3935"/>
+                    <cell id="3936"/>
+                    <cell id="3937"/>
+                    <cell id="3938"/>
+                    <cell id="3939"/>
+                </row>
+                <row id="3940">
+                    <property name="height">0.3541666666666667in</property>
+                    <property name="pageBreakAfter">auto</property>
+                    <property name="pageBreakBefore">auto</property>
+                    <cell id="3941"/>
+                    <cell id="3942">
+                        <label id="3545">
+                            <text-property name="text">DATE FROM</text-property>
+                        </label>
+                    </cell>
+                    <cell id="3943"/>
+                    <cell id="3944"/>
+                    <cell id="3945"/>
+                    <cell id="3946"/>
+                    <cell id="3947"/>
+                    <cell id="3948"/>
+                    <cell id="3949"/>
+                    <cell id="3950"/>
+                </row>
+                <row id="3951">
+                    <property name="height">0.3541666666666667in</property>
+                    <property name="pageBreakAfter">auto</property>
+                    <property name="pageBreakBefore">auto</property>
+                    <cell id="3952">
+                        <label id="3711">
+                            <text-property name="text">D.</text-property>
+                        </label>
+                    </cell>
+                    <cell id="3953">
+                        <label id="3546">
+                            <text-property name="text">SHIPS WAITING</text-property>
+                        </label>
+                    </cell>
+                    <cell id="3954"/>
+                    <cell id="3955"/>
+                    <cell id="3956"/>
+                    <cell id="3957"/>
+                    <cell id="3958"/>
+                    <cell id="3959"/>
+                    <cell id="3960"/>
+                    <cell id="3961"/>
+                </row>
+                <row id="3962">
+                    <property name="height">0.3541666666666667in</property>
+                    <property name="pageBreakAfter">auto</property>
+                    <property name="pageBreakBefore">auto</property>
+                    <cell id="3963"/>
+                    <cell id="3964">
+                        <label id="3547">
+                            <text-property name="text">NAME</text-property>
+                        </label>
+                    </cell>
+                    <cell id="3965"/>
+                    <cell id="3966"/>
+                    <cell id="3967"/>
+                    <cell id="3968"/>
+                    <cell id="3969"/>
+                    <cell id="3970">
+                        <property name="colSpan">3</property>
+                        <property name="rowSpan">1</property>
+                        <label id="3561">
+                            <property name="textAlign">center</property>
+                            <text-property name="text">REASON CODE</text-property>
+                        </label>
+                    </cell>
+                </row>
+                <row id="3973">
+                    <property name="height">0.3541666666666667in</property>
+                    <property name="pageBreakAfter">auto</property>
+                    <property name="pageBreakBefore">auto</property>
+                    <cell id="3974"/>
+                    <cell id="3975">
+                        <data id="3712">
+                            <property name="resultSetColumn">SHIP_NAME</property>
+                        </data>
+                    </cell>
+                    <cell id="3976"/>
+                    <cell id="3977"/>
+                    <cell id="3978"/>
+                    <cell id="3979"/>
+                    <cell id="3980"/>
+                    <cell id="3981"/>
+                    <cell id="3982"/>
+                    <cell id="3983"/>
+                </row>
+                <row id="3984">
+                    <property name="height">0.3541666666666667in</property>
+                    <property name="pageBreakAfter">auto</property>
+                    <property name="pageBreakBefore">auto</property>
+                    <cell id="3985">
+                        <label id="3714">
+                            <text-property name="text">E.</text-property>
+                        </label>
+                    </cell>
+                    <cell id="3986">
+                        <label id="3630">
+                            <text-property name="text">SUMMARY</text-property>
+                        </label>
+                    </cell>
+                    <cell id="3987"/>
+                    <cell id="3988"/>
+                    <cell id="3989"/>
+                    <cell id="3990"/>
+                    <cell id="3991"/>
+                    <cell id="3992">
+                        <property name="colSpan">3</property>
+                        <property name="rowSpan">1</property>
+                        <data id="3713">
+                            <property name="resultSetColumn">WAITING_REASON_CD</property>
+                        </data>
+                    </cell>
+                </row>
+                <row id="3995">
+                    <property name="height">0.3541666666666667in</property>
+                    <property name="pageBreakAfter">auto</property>
+                    <property name="pageBreakBefore">auto</property>
+                    <cell id="3996"/>
+                    <cell id="3997"/>
+                    <cell id="3998"/>
+                    <cell id="3999"/>
+                    <cell id="4000"/>
+                    <cell id="4001"/>
+                    <cell id="4002">
+                        <label id="3726">
+                            <property name="textAlign">right</property>
+                            <text-property name="text">TNEB</text-property>
+                        </label>
+                    </cell>
+                    <cell id="4003">
+                        <label id="3727">
+                            <property name="textAlign">right</property>
+                            <text-property name="text">INDUS</text-property>
+                        </label>
+                    </cell>
+                    <cell id="4004">
+                        <label id="3728">
+                            <property name="paddingRight">10pt</property>
+                            <property name="textAlign">right</property>
+                            <text-property name="text">SRLY</text-property>
+                        </label>
+                    </cell>
+                    <cell id="4005">
+                        <label id="3729">
+                            <property name="textAlign">right</property>
+                            <text-property name="text">OTHERS</text-property>
+                        </label>
+                    </cell>
+                </row>
+                <row id="4006">
+                    <property name="height">0.3541666666666667in</property>
+                    <property name="pageBreakAfter">auto</property>
+                    <property name="pageBreakBefore">auto</property>
+                    <cell id="4007">
+                        <label id="3651">
+                            <text-property name="text">1</text-property>
+                        </label>
+                    </cell>
+                    <cell id="4008">
+                        <property name="colSpan">5</property>
+                        <property name="rowSpan">1</property>
+                        <label id="3650">
+                            <text-property name="text">No. of ships unloaded upto date during the month</text-property>
+                        </label>
+                    </cell>
+                    <cell id="4013">
+                        <data id="3747">
+                            <property name="textAlign">right</property>
+                            <property name="resultSetColumn">TNEB_NO_SHIP_UNLOAD_MONTH</property>
+                        </data>
+                    </cell>
+                    <cell id="4014">
+                        <data id="3748">
+                            <property name="textAlign">right</property>
+                            <property name="resultSetColumn">INDUS_NO_SHIP_UNLOAD_MONTH</property>
+                        </data>
+                    </cell>
+                    <cell id="4015">
+                        <data id="3749">
+                            <property name="textAlign">right</property>
+                            <property name="resultSetColumn">SRLY_NO_SHIP_UNLOAD_MONTH</property>
+                        </data>
+                    </cell>
+                    <cell id="4016">
+                        <data id="3750">
+                            <property name="textAlign">right</property>
+                            <property name="resultSetColumn">OTHERS_NO_SHIP_UNLOAD_MONTH</property>
+                        </data>
+                    </cell>
+                </row>
+                <row id="4017">
+                    <property name="height">0.3541666666666667in</property>
+                    <property name="pageBreakAfter">auto</property>
+                    <property name="pageBreakBefore">auto</property>
+                    <cell id="4018">
+                        <label id="3631">
+                            <text-property name="text">2</text-property>
+                        </label>
+                    </cell>
+                    <cell id="4019">
+                        <property name="colSpan">5</property>
+                        <property name="rowSpan">1</property>
+                        <label id="3632">
+                            <text-property name="text">No. of ships unloaded upto date during the year</text-property>
+                        </label>
+                    </cell>
+                    <cell id="4024">
+                        <data id="3743">
+                            <property name="textAlign">right</property>
+                            <property name="resultSetColumn">TNEB_NO_SHIP_UNLOAD_YEAR</property>
+                        </data>
+                    </cell>
+                    <cell id="4025">
+                        <data id="3744">
+                            <property name="textAlign">right</property>
+                            <property name="resultSetColumn">INDUS_NO_SHIP_UNLOAD_YEAR</property>
+                        </data>
+                    </cell>
+                    <cell id="4026">
+                        <data id="3745">
+                            <property name="textAlign">right</property>
+                            <property name="resultSetColumn">SRLY_NO_SHIP_UNLOAD_YEAR</property>
+                        </data>
+                    </cell>
+                    <cell id="4027">
+                        <data id="3746">
+                            <property name="textAlign">right</property>
+                            <property name="resultSetColumn">OTHERS_NO_SHIP_UNLOAD_YEAR</property>
+                        </data>
+                    </cell>
+                </row>
+                <row id="4028">
+                    <property name="height">0.3541666666666667in</property>
+                    <property name="pageBreakAfter">auto</property>
+                    <property name="pageBreakBefore">auto</property>
+                    <cell id="4029">
+                        <label id="3637">
+                            <text-property name="text">3</text-property>
+                        </label>
+                    </cell>
+                    <cell id="4030">
+                        <property name="colSpan">5</property>
+                        <property name="rowSpan">1</property>
+                        <label id="3635">
+                            <text-property name="text">Coal unloaded upto date during the month (in tonnes)</text-property>
+                        </label>
+                    </cell>
+                    <cell id="4035">
+                        <data id="3751">
+                            <property name="textAlign">right</property>
+                            <property name="resultSetColumn">TNEB_COAL_UNLOAD_MONTH</property>
+                        </data>
+                    </cell>
+                    <cell id="4036">
+                        <data id="3752">
+                            <property name="textAlign">right</property>
+                            <property name="resultSetColumn">INDUS_COAL_UNLOAD_MONTH</property>
+                        </data>
+                    </cell>
+                    <cell id="4037">
+                        <data id="3753">
+                            <property name="textAlign">right</property>
+                            <property name="resultSetColumn">SRLY_COAL_UNLOAD_MONTH</property>
+                        </data>
+                    </cell>
+                    <cell id="4038">
+                        <data id="3754">
+                            <property name="textAlign">right</property>
+                            <property name="resultSetColumn">OTHERS_COAL_UNLOAD_MONTH</property>
+                        </data>
+                    </cell>
+                </row>
+                <row id="4039">
+                    <property name="height">0.3541666666666667in</property>
+                    <property name="pageBreakAfter">auto</property>
+                    <property name="pageBreakBefore">auto</property>
+                    <cell id="4040">
+                        <label id="3664">
+                            <text-property name="text">4</text-property>
+                        </label>
+                    </cell>
+                    <cell id="4041">
+                        <property name="colSpan">5</property>
+                        <property name="rowSpan">1</property>
+                        <label id="3663">
+                            <text-property name="text">Coal unloaded upto date during the year (in tonnes)</text-property>
+                        </label>
+                    </cell>
+                    <cell id="4046">
+                        <data id="3755">
+                            <property name="textAlign">right</property>
+                            <property name="resultSetColumn">TNEB_COAL_UNLOAD_YEAR</property>
+                        </data>
+                    </cell>
+                    <cell id="4047">
+                        <data id="3756">
+                            <property name="textAlign">right</property>
+                            <property name="resultSetColumn">INDUS_COAL_UNLOAD_YEAR</property>
+                        </data>
+                    </cell>
+                    <cell id="4048">
+                        <data id="3757">
+                            <property name="textAlign">right</property>
+                            <property name="resultSetColumn">SRLY_COAL_UNLOAD_YEAR</property>
+                        </data>
+                    </cell>
+                    <cell id="4049">
+                        <data id="3758">
+                            <property name="textAlign">right</property>
+                            <property name="resultSetColumn">OTHERS_COAL_UNLOAD_YEAR</property>
+                        </data>
+                    </cell>
+                </row>
+                <row id="4061">
+                    <property name="height">0.3541666666666667in</property>
+                    <property name="pageBreakAfter">auto</property>
+                    <property name="pageBreakBefore">auto</property>
+                    <cell id="4062">
+                        <label id="3638">
+                            <text-property name="text">5</text-property>
+                        </label>
+                    </cell>
+                    <cell id="4063">
+                        <property name="colSpan">5</property>
+                        <property name="rowSpan">1</property>
+                        <label id="3636">
+                            <text-property name="text">Coal projection offered for the month (in tonnes)</text-property>
+                        </label>
+                    </cell>
+                    <cell id="4068">
+                        <data id="3759">
+                            <property name="textAlign">right</property>
+                            <property name="resultSetColumn">TNEB_COAL_PROJECTION_MONTH</property>
+                        </data>
+                    </cell>
+                    <cell id="4069">
+                        <data id="3760">
+                            <property name="textAlign">right</property>
+                            <property name="resultSetColumn">INDUS_COAL_PROJECTION_MONTH</property>
+                        </data>
+                    </cell>
+                    <cell id="4070">
+                        <data id="3761">
+                            <property name="textAlign">right</property>
+                            <property name="resultSetColumn">SRLY_COAL_PROJECTION_MONTH</property>
+                        </data>
+                    </cell>
+                    <cell id="4071">
+                        <data id="3762">
+                            <property name="textAlign">right</property>
+                            <property name="resultSetColumn">OTHERS_COAL_PROJECTION_MONTH</property>
+                        </data>
+                    </cell>
+                </row>
+                <row id="4050">
+                    <property name="height">0.3541666666666667in</property>
+                    <property name="pageBreakAfter">auto</property>
+                    <property name="pageBreakBefore">auto</property>
+                    <cell id="4051">
+                        <label id="3665">
+                            <text-property name="text">6</text-property>
+                        </label>
+                    </cell>
+                    <cell id="4052">
+                        <property name="colSpan">5</property>
+                        <property name="rowSpan">1</property>
+                        <label id="3666">
+                            <text-property name="text">Coal unloaded for onward haulage on date</text-property>
+                        </label>
+                    </cell>
+                    <cell id="4057">
+                        <data id="3763">
+                            <property name="textAlign">right</property>
+                            <property name="resultSetColumn">TNEB_COAL_UNLD_HAULAGE_DATE</property>
+                        </data>
+                    </cell>
+                    <cell id="4058">
+                        <data id="3764">
+                            <property name="textAlign">right</property>
+                            <property name="resultSetColumn">INDUS_COAL_UNLD_HAULAGE_DATE</property>
+                        </data>
+                    </cell>
+                    <cell id="4059">
+                        <data id="3765">
+                            <property name="textAlign">right</property>
+                            <property name="resultSetColumn">SRLY_COAL_UNLD_HAULAGE_DATE</property>
+                        </data>
+                    </cell>
+                    <cell id="4060">
+                        <data id="3766">
+                            <property name="textAlign">right</property>
+                            <property name="resultSetColumn">OTHERS_COAL_UNLD_HAULAGE_DATE</property>
+                        </data>
+                    </cell>
+                </row>
+                <row id="4083">
+                    <property name="height">0.3541666666666667in</property>
+                    <property name="pageBreakAfter">auto</property>
+                    <property name="pageBreakBefore">auto</property>
+                    <cell id="4084"/>
+                    <cell id="4085">
+                        <label id="4137"/>
+                    </cell>
+                    <cell id="4086"/>
+                    <cell id="4087"/>
+                    <cell id="4088"/>
+                    <cell id="4089"/>
+                    <cell id="4090"/>
+                    <cell id="4091"/>
+                    <cell id="4092"/>
+                    <cell id="4093"/>
+                </row>
+                <row id="4094">
+                    <property name="height">0.3541666666666667in</property>
+                    <property name="pageBreakAfter">auto</property>
+                    <property name="pageBreakBefore">auto</property>
+                    <cell id="4095"/>
+                    <cell id="4096"/>
+                    <cell id="4097"/>
+                    <cell id="4098"/>
+                    <cell id="4099"/>
+                    <cell id="4100"/>
+                    <cell id="4101"/>
+                    <cell id="4102"/>
+                    <cell id="4103"/>
+                    <cell id="4104">
+                        <label id="3690">
+                            <property name="textAlign">right</property>
+                            <text-property name="text">sd/-</text-property>
+                        </label>
+                    </cell>
+                </row>
+                <row id="4072">
+                    <property name="height">0.3229166666666667in</property>
+                    <property name="pageBreakAfter">always</property>
+                    <property name="pageBreakBefore">auto</property>
+                    <cell id="4073"/>
+                    <cell id="4074"/>
+                    <cell id="4075"/>
+                    <cell id="4076"/>
+                    <cell id="4077"/>
+                    <cell id="4078"/>
+                    <cell id="4079"/>
+                    <cell id="4080">
+                        <property name="colSpan">3</property>
+                        <property name="rowSpan">1</property>
+                        <label id="3689">
+                            <property name="textAlign">right</property>
+                            <text-property name="text">TRAFFIC MANAGER</text-property>
+                        </label>
+                    </cell>
+                </row>
+            </detail>
+        </table>
+    </body>
+</report>

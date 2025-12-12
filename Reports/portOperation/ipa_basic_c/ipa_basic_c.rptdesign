@@ -1,0 +1,1030 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<report xmlns="http://www.eclipse.org/birt/2005/design" version="3.2.22" id="1">
+    <property name="createdBy">Eclipse BIRT Designer Version 3.7.0.v20110602 Build &lt;3.7.0.v20110607-1526></property>
+    <property name="units">in</property>
+    <property name="iconFile">/templates/blank_report.gif</property>
+    <property name="layoutPreference">auto layout</property>
+    <property name="bidiLayoutOrientation">ltr</property>
+    <property name="imageDPI">96</property>
+    <parameters>
+        <scalar-parameter name="p_from_date" id="9">
+            <property name="valueType">static</property>
+            <property name="isRequired">false</property>
+            <property name="dataType">string</property>
+            <property name="distinct">true</property>
+            <list-property name="selectionList"/>
+            <property name="paramType">simple</property>
+            <property name="concealValue">false</property>
+            <property name="controlType">text-box</property>
+            <structure name="format">
+                <property name="category">Unformatted</property>
+            </structure>
+        </scalar-parameter>
+        <scalar-parameter name="p_to_date" id="10">
+            <property name="valueType">static</property>
+            <property name="isRequired">false</property>
+            <property name="dataType">string</property>
+            <property name="distinct">true</property>
+            <list-property name="selectionList"/>
+            <property name="paramType">simple</property>
+            <property name="concealValue">false</property>
+            <property name="controlType">text-box</property>
+            <structure name="format">
+                <property name="category">Unformatted</property>
+            </structure>
+        </scalar-parameter>
+    </parameters>
+    <data-sources>
+        <oda-data-source extensionID="org.eclipse.birt.report.data.oda.jdbc" name="OracleDSVOC" id="7">
+            <text-property name="displayName">Oracle DataSource Connection Profiler</text-property>
+            <list-property name="privateDriverProperties">
+                <ex-property>
+                    <name>metadataBidiFormatStr</name>
+                    <value>ILYNN</value>
+                </ex-property>
+                <ex-property>
+                    <name>disabledMetadataBidiFormatStr</name>
+                </ex-property>
+                <ex-property>
+                    <name>contentBidiFormatStr</name>
+                    <value>ILYNN</value>
+                </ex-property>
+                <ex-property>
+                    <name>disabledContentBidiFormatStr</name>
+                </ex-property>
+            </list-property>
+            <property name="odaDriverClass">oracle.jdbc.OracleDriver</property>
+            <property name="odaURL">jdbc:oracle:thin:@10.1.11.185:1521:orcl</property>
+            <property name="odaUser">episvoc</property>
+            <encrypted-property name="odaPassword" encryptionID="base64">ZXBpc3ZvYw==</encrypted-property>
+            <property name="odaJndiName">java:/OracleDSVOC</property>
+        </oda-data-source>
+    </data-sources>
+    <data-sets>
+        <oda-data-set extensionID="org.eclipse.birt.report.data.oda.jdbc.SPSelectDataSet" name="Detail Data Set" id="8">
+            <list-property name="parameters">
+                <structure>
+                    <property name="name">P_RECORDSET</property>
+                    <property name="nativeName">P_RECORDSET</property>
+                    <property name="dataType">string</property>
+                    <property name="nativeDataType">-10</property>
+                    <property name="position">1</property>
+                    <property name="allowNull">true</property>
+                    <property name="isOutput">true</property>
+                </structure>
+                <structure>
+                    <property name="name">P_FROM_DATE</property>
+                    <property name="paramName">p_from_date</property>
+                    <property name="nativeName">P_FROM_DATE</property>
+                    <property name="dataType">string</property>
+                    <property name="nativeDataType">12</property>
+                    <property name="position">2</property>
+                    <property name="isOptional">true</property>
+                    <property name="allowNull">true</property>
+                    <property name="isInput">true</property>
+                    <property name="isOutput">false</property>
+                </structure>
+                <structure>
+                    <property name="name">P_TO_DATE</property>
+                    <property name="paramName">p_to_date</property>
+                    <property name="nativeName">P_TO_DATE</property>
+                    <property name="dataType">string</property>
+                    <property name="nativeDataType">12</property>
+                    <property name="position">3</property>
+                    <property name="isOptional">true</property>
+                    <property name="allowNull">true</property>
+                    <property name="isInput">true</property>
+                    <property name="isOutput">false</property>
+                </structure>
+            </list-property>
+            <structure name="cachedMetaData">
+                <list-property name="resultSet">
+                    <structure>
+                        <property name="position">1</property>
+                        <property name="name">TODATE</property>
+                        <property name="dataType">string</property>
+                    </structure>
+                    <structure>
+                        <property name="position">2</property>
+                        <property name="name">PORT_CODE</property>
+                        <property name="dataType">decimal</property>
+                    </structure>
+                    <structure>
+                        <property name="position">3</property>
+                        <property name="name">SHIP_NO</property>
+                        <property name="dataType">string</property>
+                    </structure>
+                    <structure>
+                        <property name="position">4</property>
+                        <property name="name">L_C_T</property>
+                        <property name="dataType">string</property>
+                    </structure>
+                    <structure>
+                        <property name="position">5</property>
+                        <property name="name">NATION</property>
+                        <property name="dataType">string</property>
+                    </structure>
+                    <structure>
+                        <property name="position">6</property>
+                        <property name="name">IND_FOR</property>
+                        <property name="dataType">string</property>
+                    </structure>
+                    <structure>
+                        <property name="position">7</property>
+                        <property name="name">CHARTERER</property>
+                        <property name="dataType">string</property>
+                    </structure>
+                    <structure>
+                        <property name="position">8</property>
+                        <property name="name">VOYAGE</property>
+                        <property name="dataType">string</property>
+                    </structure>
+                    <structure>
+                        <property name="position">9</property>
+                        <property name="name">PURP_CODE</property>
+                        <property name="dataType">decimal</property>
+                    </structure>
+                    <structure>
+                        <property name="position">10</property>
+                        <property name="name">SHIP_TYPE</property>
+                        <property name="dataType">string</property>
+                    </structure>
+                    <structure>
+                        <property name="position">11</property>
+                        <property name="name">SHIP_NATUR</property>
+                        <property name="dataType">string</property>
+                    </structure>
+                    <structure>
+                        <property name="position">12</property>
+                        <property name="name">LOA</property>
+                        <property name="dataType">decimal</property>
+                    </structure>
+                    <structure>
+                        <property name="position">13</property>
+                        <property name="name">BEAM</property>
+                        <property name="dataType">decimal</property>
+                    </structure>
+                    <structure>
+                        <property name="position">14</property>
+                        <property name="name">NRT</property>
+                        <property name="dataType">decimal</property>
+                    </structure>
+                    <structure>
+                        <property name="position">15</property>
+                        <property name="name">GRT</property>
+                        <property name="dataType">decimal</property>
+                    </structure>
+                    <structure>
+                        <property name="position">16</property>
+                        <property name="name">DWT</property>
+                        <property name="dataType">decimal</property>
+                    </structure>
+                    <structure>
+                        <property name="position">17</property>
+                        <property name="name">ORIG_PORT</property>
+                        <property name="dataType">string</property>
+                    </structure>
+                    <structure>
+                        <property name="position">18</property>
+                        <property name="name">PREV_PORT</property>
+                        <property name="dataType">string</property>
+                    </structure>
+                    <structure>
+                        <property name="position">19</property>
+                        <property name="name">NEXT_PORT</property>
+                        <property name="dataType">string</property>
+                    </structure>
+                    <structure>
+                        <property name="position">20</property>
+                        <property name="name">DEST_PORT</property>
+                        <property name="dataType">string</property>
+                    </structure>
+                    <structure>
+                        <property name="position">21</property>
+                        <property name="name">STOCK_STAK</property>
+                        <property name="dataType">string</property>
+                    </structure>
+                    <structure>
+                        <property name="position">22</property>
+                        <property name="name">QUANTITY</property>
+                        <property name="dataType">decimal</property>
+                    </structure>
+                    <structure>
+                        <property name="position">23</property>
+                        <property name="name">NAME_SHIP</property>
+                        <property name="dataType">string</property>
+                    </structure>
+                    <structure>
+                        <property name="position">24</property>
+                        <property name="name">DELETEDD</property>
+                        <property name="dataType">string</property>
+                    </structure>
+                </list-property>
+            </structure>
+            <property name="dataSource">OracleDSVOC</property>
+            <list-property name="resultSet">
+                <structure>
+                    <property name="position">1</property>
+                    <property name="name">TODATE</property>
+                    <property name="nativeName">TODATE</property>
+                    <property name="dataType">string</property>
+                </structure>
+                <structure>
+                    <property name="position">2</property>
+                    <property name="name">PORT_CODE</property>
+                    <property name="nativeName">PORT_CODE</property>
+                    <property name="dataType">decimal</property>
+                </structure>
+                <structure>
+                    <property name="position">3</property>
+                    <property name="name">SHIP_NO</property>
+                    <property name="nativeName">SHIP_NO</property>
+                    <property name="dataType">string</property>
+                </structure>
+                <structure>
+                    <property name="position">4</property>
+                    <property name="name">L_C_T</property>
+                    <property name="nativeName">L_C_T</property>
+                    <property name="dataType">string</property>
+                </structure>
+                <structure>
+                    <property name="position">5</property>
+                    <property name="name">NATION</property>
+                    <property name="nativeName">NATION</property>
+                    <property name="dataType">string</property>
+                </structure>
+                <structure>
+                    <property name="position">6</property>
+                    <property name="name">IND_FOR</property>
+                    <property name="nativeName">IND_FOR</property>
+                    <property name="dataType">string</property>
+                </structure>
+                <structure>
+                    <property name="position">7</property>
+                    <property name="name">CHARTERER</property>
+                    <property name="nativeName">CHARTERER</property>
+                    <property name="dataType">string</property>
+                </structure>
+                <structure>
+                    <property name="position">8</property>
+                    <property name="name">VOYAGE</property>
+                    <property name="nativeName">VOYAGE</property>
+                    <property name="dataType">string</property>
+                </structure>
+                <structure>
+                    <property name="position">9</property>
+                    <property name="name">PURP_CODE</property>
+                    <property name="nativeName">PURP_CODE</property>
+                    <property name="dataType">decimal</property>
+                </structure>
+                <structure>
+                    <property name="position">10</property>
+                    <property name="name">SHIP_TYPE</property>
+                    <property name="nativeName">SHIP_TYPE</property>
+                    <property name="dataType">string</property>
+                </structure>
+                <structure>
+                    <property name="position">11</property>
+                    <property name="name">SHIP_NATUR</property>
+                    <property name="nativeName">SHIP_NATUR</property>
+                    <property name="dataType">string</property>
+                </structure>
+                <structure>
+                    <property name="position">12</property>
+                    <property name="name">LOA</property>
+                    <property name="nativeName">LOA</property>
+                    <property name="dataType">decimal</property>
+                </structure>
+                <structure>
+                    <property name="position">13</property>
+                    <property name="name">BEAM</property>
+                    <property name="nativeName">BEAM</property>
+                    <property name="dataType">decimal</property>
+                </structure>
+                <structure>
+                    <property name="position">14</property>
+                    <property name="name">NRT</property>
+                    <property name="nativeName">NRT</property>
+                    <property name="dataType">decimal</property>
+                </structure>
+                <structure>
+                    <property name="position">15</property>
+                    <property name="name">GRT</property>
+                    <property name="nativeName">GRT</property>
+                    <property name="dataType">decimal</property>
+                </structure>
+                <structure>
+                    <property name="position">16</property>
+                    <property name="name">DWT</property>
+                    <property name="nativeName">DWT</property>
+                    <property name="dataType">decimal</property>
+                </structure>
+                <structure>
+                    <property name="position">17</property>
+                    <property name="name">ORIG_PORT</property>
+                    <property name="nativeName">ORIG_PORT</property>
+                    <property name="dataType">string</property>
+                </structure>
+                <structure>
+                    <property name="position">18</property>
+                    <property name="name">PREV_PORT</property>
+                    <property name="nativeName">PREV_PORT</property>
+                    <property name="dataType">string</property>
+                </structure>
+                <structure>
+                    <property name="position">19</property>
+                    <property name="name">NEXT_PORT</property>
+                    <property name="nativeName">NEXT_PORT</property>
+                    <property name="dataType">string</property>
+                </structure>
+                <structure>
+                    <property name="position">20</property>
+                    <property name="name">DEST_PORT</property>
+                    <property name="nativeName">DEST_PORT</property>
+                    <property name="dataType">string</property>
+                </structure>
+                <structure>
+                    <property name="position">21</property>
+                    <property name="name">STOCK_STAK</property>
+                    <property name="nativeName">STOCK_STAK</property>
+                    <property name="dataType">string</property>
+                </structure>
+                <structure>
+                    <property name="position">22</property>
+                    <property name="name">QUANTITY</property>
+                    <property name="nativeName">QUANTITY</property>
+                    <property name="dataType">decimal</property>
+                </structure>
+                <structure>
+                    <property name="position">23</property>
+                    <property name="name">NAME_SHIP</property>
+                    <property name="nativeName">NAME_SHIP</property>
+                    <property name="dataType">string</property>
+                </structure>
+                <structure>
+                    <property name="position">24</property>
+                    <property name="name">DELETEDD</property>
+                    <property name="nativeName">DELETEDD</property>
+                    <property name="dataType">string</property>
+                </structure>
+            </list-property>
+            <xml-property name="queryText"><![CDATA[{call RPT_IPA001_PROC(?,?p,?p)}]]></xml-property>
+            <xml-property name="designerValues"><![CDATA[<?xml version="1.0" encoding="UTF-8"?>
+<model:DesignValues xmlns:design="http://www.eclipse.org/datatools/connectivity/oda/design" xmlns:model="http://www.eclipse.org/birt/report/model/adapter/odaModel">
+  <Version>2.0</Version>
+  <DataSetParameters>
+    <parameter>
+      <design:ParameterDefinition>
+        <design:inOutMode>Out</design:inOutMode>
+        <design:attributes>
+          <design:identifier>
+            <design:name>P_RECORDSET</design:name>
+            <design:position>1</design:position>
+          </design:identifier>
+          <design:nativeDataTypeCode>-10</design:nativeDataTypeCode>
+          <design:precision>0</design:precision>
+          <design:scale>0</design:scale>
+          <design:nullability>Nullable</design:nullability>
+        </design:attributes>
+      </design:ParameterDefinition>
+    </parameter>
+    <parameter>
+      <design:ParameterDefinition>
+        <design:inOutMode>In</design:inOutMode>
+        <design:attributes>
+          <design:identifier>
+            <design:name>P_FROM_DATE</design:name>
+            <design:position>2</design:position>
+          </design:identifier>
+          <design:nativeDataTypeCode>12</design:nativeDataTypeCode>
+          <design:precision>0</design:precision>
+          <design:scale>0</design:scale>
+          <design:nullability>Nullable</design:nullability>
+        </design:attributes>
+        <design:inputAttributes>
+          <design:elementAttributes>
+            <design:optional>true</design:optional>
+          </design:elementAttributes>
+        </design:inputAttributes>
+      </design:ParameterDefinition>
+    </parameter>
+    <parameter>
+      <design:ParameterDefinition>
+        <design:inOutMode>In</design:inOutMode>
+        <design:attributes>
+          <design:identifier>
+            <design:name>P_TO_DATE</design:name>
+            <design:position>3</design:position>
+          </design:identifier>
+          <design:nativeDataTypeCode>12</design:nativeDataTypeCode>
+          <design:precision>0</design:precision>
+          <design:scale>0</design:scale>
+          <design:nullability>Nullable</design:nullability>
+        </design:attributes>
+        <design:inputAttributes>
+          <design:elementAttributes>
+            <design:optional>true</design:optional>
+          </design:elementAttributes>
+        </design:inputAttributes>
+      </design:ParameterDefinition>
+    </parameter>
+  </DataSetParameters>
+</model:DesignValues>]]></xml-property>
+        </oda-data-set>
+    </data-sets>
+    <styles>
+        <style name="report" id="4">
+            <property name="fontFamily">sans-serif</property>
+            <property name="fontSize">10pt</property>
+        </style>
+        <style name="crosstab-cell" id="5">
+            <property name="borderBottomColor">#CCCCCC</property>
+            <property name="borderBottomStyle">solid</property>
+            <property name="borderBottomWidth">1pt</property>
+            <property name="borderLeftColor">#CCCCCC</property>
+            <property name="borderLeftStyle">solid</property>
+            <property name="borderLeftWidth">1pt</property>
+            <property name="borderRightColor">#CCCCCC</property>
+            <property name="borderRightStyle">solid</property>
+            <property name="borderRightWidth">1pt</property>
+            <property name="borderTopColor">#CCCCCC</property>
+            <property name="borderTopStyle">solid</property>
+            <property name="borderTopWidth">1pt</property>
+        </style>
+        <style name="crosstab" id="6">
+            <property name="borderBottomColor">#CCCCCC</property>
+            <property name="borderBottomStyle">solid</property>
+            <property name="borderBottomWidth">1pt</property>
+            <property name="borderLeftColor">#CCCCCC</property>
+            <property name="borderLeftStyle">solid</property>
+            <property name="borderLeftWidth">1pt</property>
+            <property name="borderRightColor">#CCCCCC</property>
+            <property name="borderRightStyle">solid</property>
+            <property name="borderRightWidth">1pt</property>
+            <property name="borderTopColor">#CCCCCC</property>
+            <property name="borderTopStyle">solid</property>
+            <property name="borderTopWidth">1pt</property>
+        </style>
+    </styles>
+    <page-setup>
+        <simple-master-page name="Simple MasterPage" id="2">
+            <property name="type">custom</property>
+            <property name="height">12in</property>
+            <property name="width">15in</property>
+            <property name="headerHeight">15in</property>
+            <page-footer>
+                <text id="3">
+                    <property name="contentType">html</property>
+                    <text-property name="content"><![CDATA[<value-of>new Date()</value-of>]]></text-property>
+                </text>
+            </page-footer>
+        </simple-master-page>
+    </page-setup>
+    <body>
+        <table id="455">
+            <property name="dataSet">Detail Data Set</property>
+            <list-property name="boundDataColumns">
+                <structure>
+                    <property name="name">TODATE</property>
+                    <text-property name="displayName">TODATE</text-property>
+                    <expression name="expression" type="javascript">dataSetRow["TODATE"]</expression>
+                    <property name="dataType">string</property>
+                </structure>
+                <structure>
+                    <property name="name">PORT_CODE</property>
+                    <text-property name="displayName">PORT_CODE</text-property>
+                    <expression name="expression" type="javascript">dataSetRow["PORT_CODE"]</expression>
+                    <property name="dataType">decimal</property>
+                </structure>
+                <structure>
+                    <property name="name">SHIP_NO</property>
+                    <text-property name="displayName">SHIP_NO</text-property>
+                    <expression name="expression" type="javascript">dataSetRow["SHIP_NO"]</expression>
+                    <property name="dataType">string</property>
+                </structure>
+                <structure>
+                    <property name="name">L_C_T</property>
+                    <text-property name="displayName">L_C_T</text-property>
+                    <expression name="expression" type="javascript">dataSetRow["L_C_T"]</expression>
+                    <property name="dataType">string</property>
+                </structure>
+                <structure>
+                    <property name="name">NATION</property>
+                    <text-property name="displayName">NATION</text-property>
+                    <expression name="expression" type="javascript">dataSetRow["NATION"]</expression>
+                    <property name="dataType">string</property>
+                </structure>
+                <structure>
+                    <property name="name">IND_FOR</property>
+                    <text-property name="displayName">IND_FOR</text-property>
+                    <expression name="expression" type="javascript">dataSetRow["IND_FOR"]</expression>
+                    <property name="dataType">string</property>
+                </structure>
+                <structure>
+                    <property name="name">CHARTERER</property>
+                    <text-property name="displayName">CHARTERER</text-property>
+                    <expression name="expression" type="javascript">dataSetRow["CHARTERER"]</expression>
+                    <property name="dataType">string</property>
+                </structure>
+                <structure>
+                    <property name="name">VOYAGE</property>
+                    <text-property name="displayName">VOYAGE</text-property>
+                    <expression name="expression" type="javascript">dataSetRow["VOYAGE"]</expression>
+                    <property name="dataType">string</property>
+                </structure>
+                <structure>
+                    <property name="name">PURP_CODE</property>
+                    <text-property name="displayName">PURP_CODE</text-property>
+                    <expression name="expression" type="javascript">dataSetRow["PURP_CODE"]</expression>
+                    <property name="dataType">decimal</property>
+                </structure>
+                <structure>
+                    <property name="name">SHIP_TYPE</property>
+                    <text-property name="displayName">SHIP_TYPE</text-property>
+                    <expression name="expression" type="javascript">dataSetRow["SHIP_TYPE"]</expression>
+                    <property name="dataType">string</property>
+                </structure>
+                <structure>
+                    <property name="name">SHIP_NATUR</property>
+                    <text-property name="displayName">SHIP_NATUR</text-property>
+                    <expression name="expression" type="javascript">dataSetRow["SHIP_NATUR"]</expression>
+                    <property name="dataType">string</property>
+                </structure>
+                <structure>
+                    <property name="name">LOA</property>
+                    <text-property name="displayName">LOA</text-property>
+                    <expression name="expression" type="javascript">dataSetRow["LOA"]</expression>
+                    <property name="dataType">decimal</property>
+                </structure>
+                <structure>
+                    <property name="name">BEAM</property>
+                    <text-property name="displayName">BEAM</text-property>
+                    <expression name="expression" type="javascript">dataSetRow["BEAM"]</expression>
+                    <property name="dataType">decimal</property>
+                </structure>
+                <structure>
+                    <property name="name">NRT</property>
+                    <text-property name="displayName">NRT</text-property>
+                    <expression name="expression" type="javascript">dataSetRow["NRT"]</expression>
+                    <property name="dataType">decimal</property>
+                </structure>
+                <structure>
+                    <property name="name">GRT</property>
+                    <text-property name="displayName">GRT</text-property>
+                    <expression name="expression" type="javascript">dataSetRow["GRT"]</expression>
+                    <property name="dataType">decimal</property>
+                </structure>
+                <structure>
+                    <property name="name">DWT</property>
+                    <text-property name="displayName">DWT</text-property>
+                    <expression name="expression" type="javascript">dataSetRow["DWT"]</expression>
+                    <property name="dataType">decimal</property>
+                </structure>
+                <structure>
+                    <property name="name">ORIG_PORT</property>
+                    <text-property name="displayName">ORIG_PORT</text-property>
+                    <expression name="expression" type="javascript">dataSetRow["ORIG_PORT"]</expression>
+                    <property name="dataType">string</property>
+                </structure>
+                <structure>
+                    <property name="name">PREV_PORT</property>
+                    <text-property name="displayName">PREV_PORT</text-property>
+                    <expression name="expression" type="javascript">dataSetRow["PREV_PORT"]</expression>
+                    <property name="dataType">string</property>
+                </structure>
+                <structure>
+                    <property name="name">NEXT_PORT</property>
+                    <text-property name="displayName">NEXT_PORT</text-property>
+                    <expression name="expression" type="javascript">dataSetRow["NEXT_PORT"]</expression>
+                    <property name="dataType">string</property>
+                </structure>
+                <structure>
+                    <property name="name">DEST_PORT</property>
+                    <text-property name="displayName">DEST_PORT</text-property>
+                    <expression name="expression" type="javascript">dataSetRow["DEST_PORT"]</expression>
+                    <property name="dataType">string</property>
+                </structure>
+                <structure>
+                    <property name="name">STOCK_STAK</property>
+                    <text-property name="displayName">STOCK_STAK</text-property>
+                    <expression name="expression" type="javascript">dataSetRow["STOCK_STAK"]</expression>
+                    <property name="dataType">string</property>
+                </structure>
+                <structure>
+                    <property name="name">QUANTITY</property>
+                    <text-property name="displayName">QUANTITY</text-property>
+                    <expression name="expression" type="javascript">dataSetRow["QUANTITY"]</expression>
+                    <property name="dataType">decimal</property>
+                </structure>
+                <structure>
+                    <property name="name">NAME_SHIP</property>
+                    <text-property name="displayName">NAME_SHIP</text-property>
+                    <expression name="expression" type="javascript">dataSetRow["NAME_SHIP"]</expression>
+                    <property name="dataType">string</property>
+                </structure>
+                <structure>
+                    <property name="name">DELETEDD</property>
+                    <text-property name="displayName">DELETEDD</text-property>
+                    <expression name="expression" type="javascript">dataSetRow["DELETEDD"]</expression>
+                    <property name="dataType">string</property>
+                </structure>
+            </list-property>
+            <column id="579"/>
+            <column id="580"/>
+            <column id="581"/>
+            <column id="582"/>
+            <column id="583"/>
+            <column id="584"/>
+            <column id="585"/>
+            <column id="586"/>
+            <column id="587"/>
+            <column id="588"/>
+            <column id="589"/>
+            <column id="590"/>
+            <column id="591"/>
+            <column id="592"/>
+            <column id="593"/>
+            <column id="594"/>
+            <column id="595"/>
+            <column id="596"/>
+            <column id="597"/>
+            <column id="598"/>
+            <column id="599"/>
+            <column id="600"/>
+            <column id="601"/>
+            <column id="602"/>
+            <header>
+                <row id="456">
+                    <cell id="457">
+                        <property name="textAlign">center</property>
+                        <label id="458">
+                            <text-property name="text">TODATE</text-property>
+                        </label>
+                    </cell>
+                    <cell id="459">
+                        <property name="textAlign">center</property>
+                        <label id="460">
+                            <text-property name="text">PORT_CODE</text-property>
+                        </label>
+                    </cell>
+                    <cell id="461">
+                        <property name="textAlign">center</property>
+                        <label id="462">
+                            <text-property name="text">SHIP_NO</text-property>
+                        </label>
+                    </cell>
+                    <cell id="463">
+                        <property name="textAlign">center</property>
+                        <label id="464">
+                            <text-property name="text">L_C_T</text-property>
+                        </label>
+                    </cell>
+                    <cell id="465">
+                        <property name="textAlign">center</property>
+                        <label id="466">
+                            <text-property name="text">NATION</text-property>
+                        </label>
+                    </cell>
+                    <cell id="467">
+                        <property name="textAlign">center</property>
+                        <label id="468">
+                            <text-property name="text">IND_FOR</text-property>
+                        </label>
+                    </cell>
+                    <cell id="469">
+                        <property name="textAlign">center</property>
+                        <label id="470">
+                            <text-property name="text">CHARTERER</text-property>
+                        </label>
+                    </cell>
+                    <cell id="471">
+                        <property name="textAlign">center</property>
+                        <label id="472">
+                            <text-property name="text">VOYAGE</text-property>
+                        </label>
+                    </cell>
+                    <cell id="473">
+                        <property name="textAlign">center</property>
+                        <label id="474">
+                            <text-property name="text">PURP_CODE</text-property>
+                        </label>
+                    </cell>
+                    <cell id="475">
+                        <property name="textAlign">center</property>
+                        <label id="476">
+                            <text-property name="text">SHIP_TYPE</text-property>
+                        </label>
+                    </cell>
+                    <cell id="477">
+                        <property name="textAlign">center</property>
+                        <label id="478">
+                            <text-property name="text">SHIP_NATUR</text-property>
+                        </label>
+                    </cell>
+                    <cell id="479">
+                        <property name="textAlign">center</property>
+                        <label id="480">
+                            <text-property name="text">LOA</text-property>
+                        </label>
+                    </cell>
+                    <cell id="481">
+                        <property name="textAlign">center</property>
+                        <label id="482">
+                            <text-property name="text">BEAM</text-property>
+                        </label>
+                    </cell>
+                    <cell id="483">
+                        <property name="textAlign">center</property>
+                        <label id="484">
+                            <text-property name="text">NRT</text-property>
+                        </label>
+                    </cell>
+                    <cell id="485">
+                        <property name="textAlign">center</property>
+                        <label id="486">
+                            <text-property name="text">GRT</text-property>
+                        </label>
+                    </cell>
+                    <cell id="487">
+                        <property name="textAlign">center</property>
+                        <label id="488">
+                            <text-property name="text">DWT</text-property>
+                        </label>
+                    </cell>
+                    <cell id="489">
+                        <property name="textAlign">center</property>
+                        <label id="490">
+                            <text-property name="text">ORIG_PORT</text-property>
+                        </label>
+                    </cell>
+                    <cell id="491">
+                        <property name="textAlign">center</property>
+                        <label id="492">
+                            <text-property name="text">PREV_PORT</text-property>
+                        </label>
+                    </cell>
+                    <cell id="493">
+                        <property name="textAlign">center</property>
+                        <label id="494">
+                            <text-property name="text">NEXT_PORT</text-property>
+                        </label>
+                    </cell>
+                    <cell id="495">
+                        <property name="textAlign">center</property>
+                        <label id="496">
+                            <text-property name="text">DEST_PORT</text-property>
+                        </label>
+                    </cell>
+                    <cell id="497">
+                        <property name="textAlign">center</property>
+                        <label id="498">
+                            <text-property name="text">STOCK_STAK</text-property>
+                        </label>
+                    </cell>
+                    <cell id="499">
+                        <property name="textAlign">center</property>
+                        <label id="500">
+                            <text-property name="text">QUANTITY</text-property>
+                        </label>
+                    </cell>
+                    <cell id="501">
+                        <property name="textAlign">center</property>
+                        <label id="502">
+                            <text-property name="text">NAME_SHIP</text-property>
+                        </label>
+                    </cell>
+                    <cell id="503">
+                        <property name="textAlign">center</property>
+                        <label id="504">
+                            <text-property name="text">DELETEDD</text-property>
+                        </label>
+                    </cell>
+                </row>
+            </header>
+            <detail>
+                <row id="505">
+                    <cell id="506">
+                        <property name="textAlign">center</property>
+                        <data id="507">
+                            <property name="resultSetColumn">TODATE</property>
+                        </data>
+                    </cell>
+                    <cell id="508">
+                        <property name="textAlign">center</property>
+                        <data id="509">
+                            <property name="resultSetColumn">PORT_CODE</property>
+                        </data>
+                    </cell>
+                    <cell id="510">
+                        <property name="textAlign">center</property>
+                        <data id="511">
+                            <property name="resultSetColumn">SHIP_NO</property>
+                        </data>
+                    </cell>
+                    <cell id="512">
+                        <property name="textAlign">center</property>
+                        <data id="513">
+                            <property name="resultSetColumn">L_C_T</property>
+                        </data>
+                    </cell>
+                    <cell id="514">
+                        <property name="textAlign">center</property>
+                        <data id="515">
+                            <property name="resultSetColumn">NATION</property>
+                        </data>
+                    </cell>
+                    <cell id="516">
+                        <property name="textAlign">center</property>
+                        <data id="517">
+                            <property name="resultSetColumn">IND_FOR</property>
+                        </data>
+                    </cell>
+                    <cell id="518">
+                        <property name="textAlign">center</property>
+                        <data id="519">
+                            <property name="resultSetColumn">CHARTERER</property>
+                        </data>
+                    </cell>
+                    <cell id="520">
+                        <property name="textAlign">center</property>
+                        <data id="521">
+                            <property name="resultSetColumn">VOYAGE</property>
+                        </data>
+                    </cell>
+                    <cell id="522">
+                        <property name="textAlign">center</property>
+                        <data id="523">
+                            <property name="resultSetColumn">PURP_CODE</property>
+                        </data>
+                    </cell>
+                    <cell id="524">
+                        <property name="textAlign">center</property>
+                        <data id="525">
+                            <property name="resultSetColumn">SHIP_TYPE</property>
+                        </data>
+                    </cell>
+                    <cell id="526">
+                        <property name="textAlign">center</property>
+                        <data id="527">
+                            <property name="resultSetColumn">SHIP_NATUR</property>
+                        </data>
+                    </cell>
+                    <cell id="528">
+                        <property name="textAlign">center</property>
+                        <data id="529">
+                            <property name="resultSetColumn">LOA</property>
+                        </data>
+                    </cell>
+                    <cell id="530">
+                        <property name="textAlign">center</property>
+                        <data id="531">
+                            <property name="resultSetColumn">BEAM</property>
+                        </data>
+                    </cell>
+                    <cell id="532">
+                        <property name="textAlign">center</property>
+                        <data id="533">
+                            <property name="resultSetColumn">NRT</property>
+                        </data>
+                    </cell>
+                    <cell id="534">
+                        <property name="textAlign">center</property>
+                        <data id="535">
+                            <property name="resultSetColumn">GRT</property>
+                        </data>
+                    </cell>
+                    <cell id="536">
+                        <property name="textAlign">center</property>
+                        <data id="537">
+                            <property name="resultSetColumn">DWT</property>
+                        </data>
+                    </cell>
+                    <cell id="538">
+                        <property name="textAlign">center</property>
+                        <data id="539">
+                            <property name="resultSetColumn">ORIG_PORT</property>
+                        </data>
+                    </cell>
+                    <cell id="540">
+                        <property name="textAlign">center</property>
+                        <data id="541">
+                            <property name="resultSetColumn">PREV_PORT</property>
+                        </data>
+                    </cell>
+                    <cell id="542">
+                        <property name="textAlign">center</property>
+                        <data id="543">
+                            <property name="resultSetColumn">NEXT_PORT</property>
+                        </data>
+                    </cell>
+                    <cell id="544">
+                        <property name="textAlign">center</property>
+                        <data id="545">
+                            <property name="resultSetColumn">DEST_PORT</property>
+                        </data>
+                    </cell>
+                    <cell id="546">
+                        <property name="textAlign">center</property>
+                        <data id="547">
+                            <property name="resultSetColumn">STOCK_STAK</property>
+                        </data>
+                    </cell>
+                    <cell id="548">
+                        <property name="textAlign">center</property>
+                        <data id="549">
+                            <property name="resultSetColumn">QUANTITY</property>
+                        </data>
+                    </cell>
+                    <cell id="550">
+                        <property name="textAlign">center</property>
+                        <data id="551">
+                            <property name="resultSetColumn">NAME_SHIP</property>
+                        </data>
+                    </cell>
+                    <cell id="552">
+                        <property name="textAlign">center</property>
+                        <data id="553">
+                            <property name="resultSetColumn">DELETEDD</property>
+                        </data>
+                    </cell>
+                </row>
+            </detail>
+            <footer>
+                <row id="554">
+                    <cell id="555">
+                        <property name="textAlign">center</property>
+                    </cell>
+                    <cell id="556">
+                        <property name="textAlign">center</property>
+                    </cell>
+                    <cell id="557">
+                        <property name="textAlign">center</property>
+                    </cell>
+                    <cell id="558">
+                        <property name="textAlign">center</property>
+                    </cell>
+                    <cell id="559">
+                        <property name="textAlign">center</property>
+                    </cell>
+                    <cell id="560">
+                        <property name="textAlign">center</property>
+                    </cell>
+                    <cell id="561">
+                        <property name="textAlign">center</property>
+                    </cell>
+                    <cell id="562">
+                        <property name="textAlign">center</property>
+                    </cell>
+                    <cell id="563">
+                        <property name="textAlign">center</property>
+                    </cell>
+                    <cell id="564">
+                        <property name="textAlign">center</property>
+                    </cell>
+                    <cell id="565">
+                        <property name="textAlign">center</property>
+                    </cell>
+                    <cell id="566">
+                        <property name="textAlign">center</property>
+                    </cell>
+                    <cell id="567">
+                        <property name="textAlign">center</property>
+                    </cell>
+                    <cell id="568">
+                        <property name="textAlign">center</property>
+                    </cell>
+                    <cell id="569">
+                        <property name="textAlign">center</property>
+                    </cell>
+                    <cell id="570">
+                        <property name="textAlign">center</property>
+                    </cell>
+                    <cell id="571">
+                        <property name="textAlign">center</property>
+                    </cell>
+                    <cell id="572">
+                        <property name="textAlign">center</property>
+                    </cell>
+                    <cell id="573">
+                        <property name="textAlign">center</property>
+                    </cell>
+                    <cell id="574">
+                        <property name="textAlign">center</property>
+                    </cell>
+                    <cell id="575">
+                        <property name="textAlign">center</property>
+                    </cell>
+                    <cell id="576">
+                        <property name="textAlign">center</property>
+                    </cell>
+                    <cell id="577">
+                        <property name="textAlign">center</property>
+                    </cell>
+                    <cell id="578">
+                        <property name="textAlign">center</property>
+                    </cell>
+                </row>
+            </footer>
+        </table>
+    </body>
+</report>

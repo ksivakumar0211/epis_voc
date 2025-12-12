@@ -1,0 +1,14 @@
+CREATE OR REPLACE FORCE VIEW EPISVOC.AGENT_EDI_ACCOUNT_UNLOCK_VW
+(AGENT_BANK_CODE, PARTY_CD, AGENT_NM, BANK_NAME, BRANCH_NAME, 
+ ACCOUNT_NUMBER, AGENT_CATEGORY, ACCOUNT_LOCK)
+AS 
+select AGENT_BANK_CODE,PARTY_CD,(select b.AGENT_NM from po_mh_agent b where b.party_cd=a.party_cd ) agent_nm, 
+BANK_NAME,BRANCH_NAME,ACCOUNT_NUMBER, 
+(select descript from po_m_tabdet_pcs where tabtype='AC' and short_name=AGENT_CATEGORY) AGENT_CATEGORY, 
+DECODE(ACCOUNT_LOCK,'L','Locked','U','Unlocked') ACCOUNT_LOCK 
+from PO_MD_AGENT_BANK a 
+where ACCOUNT_LOCK='L'
+/
+
+
+

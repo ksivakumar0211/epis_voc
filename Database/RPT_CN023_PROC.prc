@@ -1,0 +1,16 @@
+CREATE OR REPLACE PROCEDURE "RPT_CN023_PROC" (
+           P_RECORDSET OUT SYS_REFCURSOR,
+           P_FROM_DATE IN VARCHAR2,
+           P_TO_DATE IN VARCHAR2
+                           )
+IS
+BEGIN
+     OPEN P_RECORDSET FOR
+          SELECT * 
+          FROM RPT_CN023_TEMP
+          where to_DATE(CONT_DATE,'DD/MM/RRRR') BETWEEN to_DATE(P_FROM_DATE,'DD/MM/RRRR')
+          AND to_DATE(P_TO_DATE,'DD/MM/RRRR')
+          ;
+END; 
+/
+

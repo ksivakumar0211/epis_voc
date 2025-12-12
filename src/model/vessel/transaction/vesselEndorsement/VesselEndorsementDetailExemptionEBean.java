@@ -1,0 +1,141 @@
+package model.vessel.transaction.vesselEndorsement;
+
+import java.io.Serializable;
+import java.util.Date;
+
+import javax.persistence.Entity;
+import javax.persistence.Id;
+import javax.persistence.IdClass;
+import javax.persistence.JoinColumn;
+import javax.persistence.JoinColumns;
+import javax.persistence.ManyToOne;
+import javax.persistence.Table;
+import javax.persistence.Temporal;
+import javax.persistence.TemporalType;
+
+import model.util.IAuditEBean;
+
+
+@Entity
+@IdClass(VesselEndoresmentDetailExemptionPK.class)
+@Table(name="VS_TDOFD_ENDR_EXEMPTION")
+public class VesselEndorsementDetailExemptionEBean implements IAuditEBean, Serializable{
+	
+	
+	/**
+	 * 
+	 */
+	private static final long serialVersionUID = 1L;
+	@Id private String bill_endr_no; 
+	@Id private String endr_sl_no; 
+	@Id private String exmp_sl_no;
+	private String rate_cd; 
+	private String  exem_rate_cd;
+	private String  exmp_amt;
+	private String  terms_condt_cd; 
+	private String  exmp_remarks;
+	private String created_by; 
+	@Temporal(TemporalType.TIMESTAMP)
+	private Date created_on; 
+	private String modified_by;
+	@Temporal(TemporalType.TIMESTAMP)
+	private Date modified_on; 
+	private String actual_serv_id;
+	
+	
+	@ManyToOne
+	@JoinColumns({  
+		@JoinColumn(name="bill_endr_no", referencedColumnName="bill_endr_no" ,insertable = false, updatable = false ),  
+		@JoinColumn(name="endr_sl_no", referencedColumnName="endr_sl_no",insertable = false, updatable = false)  
+			})  
+	private VesselEndorsementDetailEBean vesselEndorsementDetailEBean;
+	
+	
+	public VesselEndorsementDetailEBean getVesselEndorsementDetailEBean() {
+		return vesselEndorsementDetailEBean;
+	}
+	public void setVesselEndorsementDetailEBean(
+			VesselEndorsementDetailEBean vesselEndorsementDetailEBean) {
+		this.vesselEndorsementDetailEBean = vesselEndorsementDetailEBean;
+	}
+	public String getActual_serv_id() {
+		return actual_serv_id;
+	}
+	public void setActual_serv_id(String actual_serv_id) {
+		this.actual_serv_id = actual_serv_id;
+	}
+	public String getBill_endr_no() {
+		return bill_endr_no;
+	}
+	public void setBill_endr_no(String bill_endr_no) {
+		this.bill_endr_no = bill_endr_no;
+	}
+	public String getEndr_sl_no() {
+		return endr_sl_no;
+	}
+	public void setEndr_sl_no(String endr_sl_no) {
+		this.endr_sl_no = endr_sl_no;
+	}
+	public String getExmp_sl_no() {
+		return exmp_sl_no;
+	}
+	public void setExmp_sl_no(String exmp_sl_no) {
+		this.exmp_sl_no = exmp_sl_no;
+	}
+	public String getRate_cd() {
+		return rate_cd;
+	}
+	public void setRate_cd(String rate_cd) {
+		this.rate_cd = rate_cd;
+	}
+	public String getExem_rate_cd() {
+		return exem_rate_cd;
+	}
+	public void setExem_rate_cd(String exem_rate_cd) {
+		this.exem_rate_cd = exem_rate_cd;
+	}
+	public String getExmp_amt() {
+		return exmp_amt;
+	}
+	public void setExmp_amt(String exmp_amt) {
+		this.exmp_amt = exmp_amt;
+	}
+	public String getTerms_condt_cd() {
+		return terms_condt_cd;
+	}
+	public void setTerms_condt_cd(String terms_condt_cd) {
+		this.terms_condt_cd = terms_condt_cd;
+	}
+	public String getExmp_remarks() {
+		return exmp_remarks;
+	}
+	public void setExmp_remarks(String exmp_remarks) {
+		this.exmp_remarks = exmp_remarks;
+	}
+	public String getCreated_by() {
+		return created_by;
+	}
+	public void setCreated_by(String created_by) {
+		this.created_by = created_by;
+	}
+	public Date getCreated_on() {
+		return created_on;
+	}
+	public void setCreated_on(Date created_on) {
+		this.created_on = created_on;
+	}
+	public String getModified_by() {
+		return modified_by;
+	}
+	public void setModified_by(String modified_by) {
+		this.modified_by = modified_by;
+	}
+	public Date getModified_on() {
+		return modified_on;
+	}
+	public void setModified_on(Date modified_on) {
+		this.modified_on = modified_on;
+	}
+
+
+}

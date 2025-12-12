@@ -1,0 +1,14 @@
+CREATE OR REPLACE FORCE VIEW EPISVOC.PO_REQVAC_BERMAN_IGM_VW
+(IGM_NO, IGM_DT, ROT_NO, ROT_DT, SHIP_AGENT_CD, 
+ AGENT_NAME, PCS_AGENT_NAME)
+AS 
+select a.IGM_NO,a.IGM_DT,a.ROT_NO,a.ROT_DT,a.SHIP_AGENT_CD,  
+(select AGENT_NM from po_mh_agent where PARTY_CD=a.SHIP_AGENT_CD) agent_name,  
+(select PCS_PARTY_CD from po_mh_agent where PARTY_CD=a.SHIP_AGENT_CD) pcs_agent_name  
+from  
+VS_TH_BERMAN_VOYAGE_PCS a  
+where STATUS_FLAG='A'
+/
+
+
+

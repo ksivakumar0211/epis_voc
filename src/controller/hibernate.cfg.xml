@@ -1,0 +1,45 @@
+<?xml version='1.0' encoding='utf-8'?>
+<!DOCTYPE hibernate-configuration PUBLIC
+    "-//Hibernate/Hibernate Configuration DTD 3.0//EN"
+    "http://www.hibernate.org/dtd/hibernate-configuration-3.0.dtd">
+
+
+<hibernate-configuration>
+
+    <session-factory>
+    
+        <property name="connection.datasource">java:/OracleDSVOC</property>
+	
+		
+		<property name="connection.driver_class">oracle.jdbc.driver.OracleDriver</property>
+		<property name="dialect">org.hibernate.dialect.Oracle10gDialect</property>
+		
+		
+		<property name="current_session_context_class">thread</property>
+		<property name="hibernate.show_sql">true</property>
+		<property name="autoReconnect">true</property>
+		<property name="hbm2ddl.auto">none</property>
+		
+		<property name="hibernate.query.factory_class">org.hibernate.hql.classic.ClassicQueryTranslatorFactory</property>
+      
+		
+		<mapping class="controller.model.vessel.master.port.PortBean" />
+
+		<mapping class="controller.model.agent.master.registration.AgentRegistrationBean" />
+		<mapping class="controller.model.agent.master.registration.AgentBankDetailsBean" />
+		
+		<mapping class="controller.model.cargoOperation.transaction.gatepassLicense.GatepassRateViewBean" />
+		<mapping class="controller.model.cargoOperation.transaction.gatepassLicense.GatepassLicenseBean" />
+		<mapping class="controller.model.cargoOperation.transaction.gatepassLicense.AgentGatepassLicenseBean" /><!-- Prosenjit=>23-08-2013 -->
+		<mapping class="controller.model.cargoOperation.transaction.gatepassLicense.DepositAccountPassCollectionBean" /><!-- Prosenjit=>23-08-2013 -->
+		<mapping class="controller.model.cargoOperation.transaction.gatepassLicense.AgentGatepassRateViewBean" /><!-- Prosenjit=>25-09-2014 -->
+		
+		<!-- <mapping class="model.portOperation.transaction.cargoChargeAssessmentEntry.CargoChargeAssessmentEntryDetailEBean"/> -->
+		<mapping class="controller.model.containerOperations.transaction.containerGateIn.ContainerGateInBean" />
+		
+		
+		
+  	    
+    </session-factory>
+
+</hibernate-configuration>

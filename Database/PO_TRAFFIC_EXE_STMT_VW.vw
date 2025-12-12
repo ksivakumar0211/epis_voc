@@ -1,0 +1,12 @@
+CREATE OR REPLACE FORCE VIEW EPISVOC.PO_TRAFFIC_EXE_STMT_VW
+(LOGSHEET_DATE, QTY, MONTH_CUM_QTY, YEAR_CUM_QTY)
+AS 
+(select B.LOGSHEET_DATE,A.QTY,sum(A.QTY) over (order by 
+to_char(B.LOGSHEET_DATE,'mm'), B.LOGSHEET_DATE) as month_cum_qty, 
+sum(A.QTY) over (order by B.LOGSHEET_DATE) as year_cum_qty from 
+PO_TD_LOGSHEET_CAR_TR a, PO_TH_LOGSHEET_TR b 
+where A.LOG_SHEET_NO(+)=B.LOG_SHEET_NO)
+/
+
+
+

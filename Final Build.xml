@@ -1,0 +1,98 @@
+<?xml version="1.0"?>
+<!-- THIS IS THE .class BUILD FILE FOR ePIS_ps *************************************** 
+	source codes are put inside web-inf/lib as .jar JAR OK TESTED -->
+<project name="Full Build ePIS-VOC FOR Single EAR Deployement" basedir="." default="Build Single EAR">
+
+	<property name="src" value="src" />
+	<property name="output" value="build\classes" />
+	<property name="model_src" value="src\model" />
+	<property name="model_output" value="build\classes\model" />
+	<property environment="env"/>		
+	<property name="quick_deploy" value="${env.JBOSS_HOME}\server\default\deploy" />
+	<property name="war_name" value="epis_voc.war" />
+	<property name="ear_name" value="epis_voc_ee.ear" />
+	
+	<!-- ****************************************************************************** -->
+	<target name="Create WAR" depends="">
+
+		<mkdir dir="tmp_dist" />
+
+		<copy todir="tmp_dist">
+			<fileset dir="WebContent" />
+		</copy>
+
+		<copy todir="tmp_dist\WEB-INF\classes">
+			<fileset dir="resource" />
+		</copy>
+		
+		<copy todir="tmp_dist\WEB-INF\lib">
+			<fileset dir="lib" />
+		</copy>
+
+		<jar destfile="controller.jar">
+			<fileset dir="${output}" excludes="**/model/**" />
+		</jar>
+		<copy file="controller.jar" todir="tmp_dist\WEB-INF\lib" />
+
+		<jar destfile="model.jar">
+			<fileset dir="${output}" excludes="**/controller/**" />
+		</jar>
+		<copy file="model.jar" todir="tmp_dist\WEB-INF\lib" />
+
+
+		<jar destfile="${war_name}">
+			<fileset dir="tmp_dist" />
+		</jar>
+
+		<copy file="${war_name}" todir="dist" />
+
+		<delete file="controller.jar" quiet="true" />
+		<delete file="model.jar" quiet="true" />
+	   <delete file="${war_name}" quiet="true" /> 
+		<delete dir="tmp_dist" quiet="true" />
+	</target>
+	<!-- ****************************************************************************** -->
+	<target name="Build Single EAR" depends="Create WAR">
+		<mkdir dir="dist" />
+		<delete file="dist\${ear_name}" quiet="true" />
+		<copy todir="${output}">
+			<fileset dir="ejb-property" />
+		</copy>
+		<jar destfile="model.jar">
+			<metainf dir="ejb-resource" />
+			<fileset dir="${output}" excludes="**/controller/**" />
+		</jar>	
+		<!--  Deployement AKD:START -->
+		<!--  EXISTING -->
+		<!-- 
+		<copy file="model.jar" todir="dist" />
+
+		<jar destfile="${ear_name}">
+			<fileset dir="ejb-lib" />
+			<fileset dir="dist" />
+		</jar>
+		 -->
+		 <!--  NEW -->
+		 <delete dir="dist\lib" quiet="true" />
+		 <copy file="model.jar" todir="dist" /> 
+		 <mkdir dir="dist\lib" />
+		 <copy todir="dist\lib">
+			<fileset dir="ejb-lib" />
+		</copy>
+		<jar destfile="${ear_name}">
+			<fileset dir="dist" />
+		</jar>
+		<delete dir="dist\lib" quiet="true" />
+		 
+		<!--  Deployement AKD:END -->
+		<copy file="${ear_name}" todir="dist" />
+		
+		<delete>
+		  <fileset dir="${output}" includes="**/*.properties"/>
+		</delete>
+		<delete file="${ear_name}" quiet="true" />
+		<delete file="model.jar" quiet="true" />
+		<delete file="dist\model.jar" quiet="true" />
+		<delete file="dist\${war_name}" quiet="true" />
+	</target>
+</project>

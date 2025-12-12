@@ -1,0 +1,3013 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<report xmlns="http://www.eclipse.org/birt/2005/design" version="3.2.22" id="1">
+    <property name="createdBy">Eclipse BIRT Designer Version 3.7.0.v20110602 Build &lt;3.7.0.v20110607-1526></property>
+    <property name="units">in</property>
+    <property name="iconFile">/templates/blank_report.gif</property>
+    <property name="layoutPreference">auto layout</property>
+    <property name="bidiLayoutOrientation">ltr</property>
+    <property name="imageDPI">96</property>
+    <parameters>
+        <scalar-parameter name="p_from_date" id="10">
+            <property name="valueType">static</property>
+            <property name="dataType">string</property>
+            <property name="distinct">true</property>
+            <list-property name="selectionList"/>
+            <property name="paramType">simple</property>
+            <property name="controlType">text-box</property>
+            <structure name="format">
+                <property name="category">Unformatted</property>
+            </structure>
+        </scalar-parameter>
+        <scalar-parameter name="p_to_date" id="11">
+            <property name="valueType">static</property>
+            <property name="dataType">string</property>
+            <property name="distinct">true</property>
+            <list-property name="selectionList"/>
+            <property name="paramType">simple</property>
+            <property name="controlType">text-box</property>
+            <structure name="format">
+                <property name="category">Unformatted</property>
+            </structure>
+        </scalar-parameter>
+    </parameters>
+    <data-sources>
+        <oda-data-source extensionID="org.eclipse.birt.report.data.oda.jdbc" name="OracleDSVOC" id="7">
+            <list-property name="privateDriverProperties">
+                <ex-property>
+                    <name>metadataBidiFormatStr</name>
+                    <value>ILYNN</value>
+                </ex-property>
+                <ex-property>
+                    <name>disabledMetadataBidiFormatStr</name>
+                </ex-property>
+                <ex-property>
+                    <name>contentBidiFormatStr</name>
+                    <value>ILYNN</value>
+                </ex-property>
+                <ex-property>
+                    <name>disabledContentBidiFormatStr</name>
+                </ex-property>
+            </list-property>
+            <property name="odaDriverClass">oracle.jdbc.OracleDriver</property>
+            <property name="odaURL">jdbc:oracle:thin:@10.1.11.190:1521:epis</property>
+            <property name="odaUser">episvoc</property>
+            <encrypted-property name="odaPassword" encryptionID="base64">ZXBpc3ZvYw==</encrypted-property>
+            <property name="odaJndiName">java:/OracleDSVOC</property>
+        </oda-data-source>
+    </data-sources>
+    <data-sets>
+        <oda-data-set extensionID="org.eclipse.birt.report.data.oda.jdbc.JdbcSelectDataSet" name="Header Data Set" id="8">
+            <list-property name="columnHints">
+                <structure>
+                    <property name="columnName">REP_ID</property>
+                    <property name="analysis">dimension</property>
+                    <text-property name="displayName">REP_ID</text-property>
+                    <text-property name="heading">REP_ID</text-property>
+                </structure>
+                <structure>
+                    <property name="columnName">REP_DESC</property>
+                    <property name="analysis">attribute</property>
+                    <text-property name="displayName">REP_DESC</text-property>
+                    <text-property name="heading">REP_DESC</text-property>
+                </structure>
+                <structure>
+                    <property name="columnName">COMPANY_NAME</property>
+                    <property name="analysis">attribute</property>
+                    <text-property name="displayName">COMPANY_NAME</text-property>
+                    <text-property name="heading">COMPANY_NAME</text-property>
+                </structure>
+            </list-property>
+            <list-property name="parameters"/>
+            <structure name="cachedMetaData">
+                <list-property name="resultSet">
+                    <structure>
+                        <property name="position">1</property>
+                        <property name="name">REP_ID</property>
+                        <property name="dataType">string</property>
+                    </structure>
+                    <structure>
+                        <property name="position">2</property>
+                        <property name="name">REP_DESC</property>
+                        <property name="dataType">string</property>
+                    </structure>
+                    <structure>
+                        <property name="position">3</property>
+                        <property name="name">COMPANY_NAME</property>
+                        <property name="dataType">string</property>
+                    </structure>
+                </list-property>
+            </structure>
+            <property name="dataSource">OracleDSVOC</property>
+            <list-property name="resultSet">
+                <structure>
+                    <property name="position">1</property>
+                    <property name="name">REP_ID</property>
+                    <property name="nativeName">REP_ID</property>
+                    <property name="dataType">string</property>
+                    <property name="nativeDataType">12</property>
+                </structure>
+                <structure>
+                    <property name="position">2</property>
+                    <property name="name">REP_DESC</property>
+                    <property name="nativeName">REP_DESC</property>
+                    <property name="dataType">string</property>
+                    <property name="nativeDataType">12</property>
+                </structure>
+                <structure>
+                    <property name="position">3</property>
+                    <property name="name">COMPANY_NAME</property>
+                    <property name="nativeName">COMPANY_NAME</property>
+                    <property name="dataType">string</property>
+                    <property name="nativeDataType">12</property>
+                </structure>
+            </list-property>
+            <xml-property name="queryText"><![CDATA[select REP_ID,REP_DESC,(select a.company_name
+from GN_SW_DEV_COMPANY a
+where DEL_FLAG='N'
+and COMPANY_ID='C/2') company_name
+from GN_M_RPT_NO_DESC_MAPPING
+where REP_ID='PO328']]></xml-property>
+            <xml-property name="designerValues"><![CDATA[<?xml version="1.0" encoding="UTF-8"?>
+<model:DesignValues xmlns:design="http://www.eclipse.org/datatools/connectivity/oda/design" xmlns:model="http://www.eclipse.org/birt/report/model/adapter/odaModel">
+  <Version>2.0</Version>
+  <design:ResultSets derivedMetaData="true">
+    <design:resultSetDefinitions>
+      <design:resultSetColumns>
+        <design:resultColumnDefinitions>
+          <design:attributes>
+            <design:identifier>
+              <design:name>REP_ID</design:name>
+              <design:position>1</design:position>
+            </design:identifier>
+            <design:nativeDataTypeCode>12</design:nativeDataTypeCode>
+            <design:precision>5</design:precision>
+            <design:scale>0</design:scale>
+            <design:nullability>NotNullable</design:nullability>
+            <design:uiHints>
+              <design:displayName>REP_ID</design:displayName>
+            </design:uiHints>
+          </design:attributes>
+          <design:usageHints>
+            <design:label>REP_ID</design:label>
+            <design:formattingHints>
+              <design:displaySize>5</design:displaySize>
+            </design:formattingHints>
+          </design:usageHints>
+        </design:resultColumnDefinitions>
+        <design:resultColumnDefinitions>
+          <design:attributes>
+            <design:identifier>
+              <design:name>REP_DESC</design:name>
+              <design:position>2</design:position>
+            </design:identifier>
+            <design:nativeDataTypeCode>12</design:nativeDataTypeCode>
+            <design:precision>200</design:precision>
+            <design:scale>0</design:scale>
+            <design:nullability>Nullable</design:nullability>
+            <design:uiHints>
+              <design:displayName>REP_DESC</design:displayName>
+            </design:uiHints>
+          </design:attributes>
+          <design:usageHints>
+            <design:label>REP_DESC</design:label>
+            <design:formattingHints>
+              <design:displaySize>200</design:displaySize>
+            </design:formattingHints>
+          </design:usageHints>
+        </design:resultColumnDefinitions>
+        <design:resultColumnDefinitions>
+          <design:attributes>
+            <design:identifier>
+              <design:name>COMPANY_NAME</design:name>
+              <design:position>3</design:position>
+            </design:identifier>
+            <design:nativeDataTypeCode>12</design:nativeDataTypeCode>
+            <design:precision>100</design:precision>
+            <design:scale>0</design:scale>
+            <design:nullability>Nullable</design:nullability>
+            <design:uiHints>
+              <design:displayName>COMPANY_NAME</design:displayName>
+            </design:uiHints>
+          </design:attributes>
+          <design:usageHints>
+            <design:label>COMPANY_NAME</design:label>
+            <design:formattingHints>
+              <design:displaySize>100</design:displaySize>
+            </design:formattingHints>
+          </design:usageHints>
+        </design:resultColumnDefinitions>
+      </design:resultSetColumns>
+      <design:criteria/>
+    </design:resultSetDefinitions>
+  </design:ResultSets>
+</model:DesignValues>]]></xml-property>
+        </oda-data-set>
+        <oda-data-set extensionID="org.eclipse.birt.report.data.oda.jdbc.JdbcSelectDataSet" name="DS1 Data Set" id="9">
+            <list-property name="parameters">
+                <structure>
+                    <property name="name">p_from_date</property>
+                    <property name="paramName">p_from_date</property>
+                    <property name="dataType">string</property>
+                    <property name="position">1</property>
+                    <property name="isInput">true</property>
+                    <property name="isOutput">false</property>
+                </structure>
+                <structure>
+                    <property name="name">p_to_date</property>
+                    <property name="paramName">p_to_date</property>
+                    <property name="dataType">string</property>
+                    <property name="position">2</property>
+                    <property name="isInput">true</property>
+                    <property name="isOutput">false</property>
+                </structure>
+            </list-property>
+            <structure name="cachedMetaData">
+                <list-property name="resultSet">
+                    <structure>
+                        <property name="position">1</property>
+                        <property name="name">BL_NO</property>
+                        <property name="dataType">string</property>
+                    </structure>
+                    <structure>
+                        <property name="position">2</property>
+                        <property name="name">BL_DATE</property>
+                        <property name="dataType">date-time</property>
+                    </structure>
+                    <structure>
+                        <property name="position">3</property>
+                        <property name="name">IMPORTER_NAME</property>
+                        <property name="dataType">string</property>
+                    </structure>
+                    <structure>
+                        <property name="position">4</property>
+                        <property name="name">IMPORTER_ADDRESS</property>
+                        <property name="dataType">string</property>
+                    </structure>
+                    <structure>
+                        <property name="position">5</property>
+                        <property name="name">IMPORTER_CITY</property>
+                        <property name="dataType">string</property>
+                    </structure>
+                    <structure>
+                        <property name="position">6</property>
+                        <property name="name">CHA_CODE</property>
+                        <property name="dataType">string</property>
+                    </structure>
+                    <structure>
+                        <property name="position">7</property>
+                        <property name="name">NATURE_OF_CARGO</property>
+                        <property name="dataType">string</property>
+                    </structure>
+                    <structure>
+                        <property name="position">8</property>
+                        <property name="name">GROSS_WEIGHT</property>
+                        <property name="dataType">decimal</property>
+                    </structure>
+                </list-property>
+            </structure>
+            <property name="dataSource">OracleDSVOC</property>
+            <list-property name="resultSet">
+                <structure>
+                    <property name="position">1</property>
+                    <property name="name">BL_NO</property>
+                    <property name="nativeName">BL_NO</property>
+                    <property name="dataType">string</property>
+                </structure>
+                <structure>
+                    <property name="position">2</property>
+                    <property name="name">BL_DATE</property>
+                    <property name="nativeName">BL_DATE</property>
+                    <property name="dataType">date-time</property>
+                </structure>
+                <structure>
+                    <property name="position">3</property>
+                    <property name="name">IMPORTER_NAME</property>
+                    <property name="nativeName">IMPORTER_NAME</property>
+                    <property name="dataType">string</property>
+                </structure>
+                <structure>
+                    <property name="position">4</property>
+                    <property name="name">IMPORTER_ADDRESS</property>
+                    <property name="nativeName">IMPORTER_ADDRESS</property>
+                    <property name="dataType">string</property>
+                </structure>
+                <structure>
+                    <property name="position">5</property>
+                    <property name="name">IMPORTER_CITY</property>
+                    <property name="nativeName">IMPORTER_CITY</property>
+                    <property name="dataType">string</property>
+                </structure>
+                <structure>
+                    <property name="position">6</property>
+                    <property name="name">CHA_CODE</property>
+                    <property name="nativeName">CHA_CODE</property>
+                    <property name="dataType">string</property>
+                </structure>
+                <structure>
+                    <property name="position">7</property>
+                    <property name="name">NATURE_OF_CARGO</property>
+                    <property name="nativeName">NATURE_OF_CARGO</property>
+                    <property name="dataType">string</property>
+                </structure>
+                <structure>
+                    <property name="position">8</property>
+                    <property name="name">GROSS_WEIGHT</property>
+                    <property name="nativeName">GROSS_WEIGHT</property>
+                    <property name="dataType">decimal</property>
+                </structure>
+            </list-property>
+            <xml-property name="queryText"><![CDATA[select BL_NO,BL_DATE,
+IMPORTER_NAME,IMPORTER_ADDRESS,IMPORTER_CITY,CHA_CODE,
+NATURE_OF_CARGO,GROSS_WEIGHT
+from PO_TH_CHPOI09_BE_SUB_PCS
+where to_date(BL_DATE,'dd/mm/rrrr')  between to_date(:p_from_date,'dd/mm/rrrr') and to_date(:p_to_date,'dd/mm/rrrr')]]></xml-property>
+        </oda-data-set>
+        <oda-data-set extensionID="org.eclipse.birt.report.data.oda.jdbc.JdbcSelectDataSet" name="DS2 Data Set" id="12">
+            <list-property name="parameters">
+                <structure>
+                    <property name="name">p_from_date</property>
+                    <property name="paramName">p_from_date</property>
+                    <property name="dataType">string</property>
+                    <property name="position">1</property>
+                    <property name="isInput">true</property>
+                    <property name="isOutput">false</property>
+                </structure>
+                <structure>
+                    <property name="name">p_to_date</property>
+                    <property name="paramName">p_to_date</property>
+                    <property name="dataType">string</property>
+                    <property name="position">2</property>
+                    <property name="isInput">true</property>
+                    <property name="isOutput">false</property>
+                </structure>
+            </list-property>
+            <structure name="cachedMetaData">
+                <list-property name="resultSet">
+                    <structure>
+                        <property name="position">1</property>
+                        <property name="name">BL_NO</property>
+                        <property name="dataType">string</property>
+                    </structure>
+                    <structure>
+                        <property name="position">2</property>
+                        <property name="name">BL_DATE</property>
+                        <property name="dataType">date-time</property>
+                    </structure>
+                    <structure>
+                        <property name="position">3</property>
+                        <property name="name">IGM_NO</property>
+                        <property name="dataType">decimal</property>
+                    </structure>
+                    <structure>
+                        <property name="position">4</property>
+                        <property name="name">IGM_DATE</property>
+                        <property name="dataType">date-time</property>
+                    </structure>
+                    <structure>
+                        <property name="position">5</property>
+                        <property name="name">LINE_NO</property>
+                        <property name="dataType">decimal</property>
+                    </structure>
+                    <structure>
+                        <property name="position">6</property>
+                        <property name="name">SUB_LINE_NO</property>
+                        <property name="dataType">decimal</property>
+                    </structure>
+                    <structure>
+                        <property name="position">7</property>
+                        <property name="name">ITEM_SR_NO_IN_INVOICE</property>
+                        <property name="dataType">decimal</property>
+                    </structure>
+                    <structure>
+                        <property name="position">8</property>
+                        <property name="name">ITEM_DESC_AS_DECL</property>
+                        <property name="dataType">string</property>
+                    </structure>
+                    <structure>
+                        <property name="position">9</property>
+                        <property name="name">CIF_VALUE</property>
+                        <property name="dataType">decimal</property>
+                    </structure>
+                    <structure>
+                        <property name="position">10</property>
+                        <property name="name">HS_CLASSIFICATION</property>
+                        <property name="dataType">decimal</property>
+                    </structure>
+                    <structure>
+                        <property name="position">11</property>
+                        <property name="name">ASSESSABLE_VALUE_DEC</property>
+                        <property name="dataType">decimal</property>
+                    </structure>
+                </list-property>
+            </structure>
+            <property name="dataSource">OracleDSVOC</property>
+            <list-property name="resultSet">
+                <structure>
+                    <property name="position">1</property>
+                    <property name="name">BL_NO</property>
+                    <property name="nativeName">BL_NO</property>
+                    <property name="dataType">string</property>
+                </structure>
+                <structure>
+                    <property name="position">2</property>
+                    <property name="name">BL_DATE</property>
+                    <property name="nativeName">BL_DATE</property>
+                    <property name="dataType">date-time</property>
+                </structure>
+                <structure>
+                    <property name="position">3</property>
+                    <property name="name">IGM_NO</property>
+                    <property name="nativeName">IGM_NO</property>
+                    <property name="dataType">decimal</property>
+                </structure>
+                <structure>
+                    <property name="position">4</property>
+                    <property name="name">IGM_DATE</property>
+                    <property name="nativeName">IGM_DATE</property>
+                    <property name="dataType">date-time</property>
+                </structure>
+                <structure>
+                    <property name="position">5</property>
+                    <property name="name">LINE_NO</property>
+                    <property name="nativeName">LINE_NO</property>
+                    <property name="dataType">decimal</property>
+                </structure>
+                <structure>
+                    <property name="position">6</property>
+                    <property name="name">SUB_LINE_NO</property>
+                    <property name="nativeName">SUB_LINE_NO</property>
+                    <property name="dataType">decimal</property>
+                </structure>
+                <structure>
+                    <property name="position">7</property>
+                    <property name="name">ITEM_SR_NO_IN_INVOICE</property>
+                    <property name="nativeName">ITEM_SR_NO_IN_INVOICE</property>
+                    <property name="dataType">decimal</property>
+                </structure>
+                <structure>
+                    <property name="position">8</property>
+                    <property name="name">ITEM_DESC_AS_DECL</property>
+                    <property name="nativeName">ITEM_DESC_AS_DECL</property>
+                    <property name="dataType">string</property>
+                </structure>
+                <structure>
+                    <property name="position">9</property>
+                    <property name="name">CIF_VALUE</property>
+                    <property name="nativeName">CIF_VALUE</property>
+                    <property name="dataType">decimal</property>
+                </structure>
+                <structure>
+                    <property name="position">10</property>
+                    <property name="name">HS_CLASSIFICATION</property>
+                    <property name="nativeName">HS_CLASSIFICATION</property>
+                    <property name="dataType">decimal</property>
+                </structure>
+                <structure>
+                    <property name="position">11</property>
+                    <property name="name">ASSESSABLE_VALUE_DEC</property>
+                    <property name="nativeName">ASSESSABLE_VALUE_DEC</property>
+                    <property name="dataType">decimal</property>
+                </structure>
+            </list-property>
+            <xml-property name="queryText"><![CDATA[select BL_NO,BL_DATE,IGM_NO,IGM_DATE,LINE_NO,SUB_LINE_NO,ITEM_SR_NO_IN_INVOICE,
+ITEM_DESC_AS_DECL,CIF_VALUE,HS_CLASSIFICATION,ASSESSABLE_VALUE_DEC
+from PO_TD_CHPOI09_BE_ITEM_PCS
+where to_date(BL_DATE,'dd/mm/rrrr') 
+between to_date(:p_from_date,'dd/mm/rrrr') 
+and to_date(:p_to_date,'dd/mm/rrrr')]]></xml-property>
+        </oda-data-set>
+        <oda-data-set extensionID="org.eclipse.birt.report.data.oda.jdbc.JdbcSelectDataSet" name="DS3 Data Set" id="13">
+            <list-property name="parameters">
+                <structure>
+                    <property name="name">p_from_date</property>
+                    <property name="paramName">p_from_date</property>
+                    <property name="dataType">string</property>
+                    <property name="position">1</property>
+                    <property name="isInput">true</property>
+                    <property name="isOutput">false</property>
+                </structure>
+                <structure>
+                    <property name="name">p_to_date</property>
+                    <property name="paramName">p_to_date</property>
+                    <property name="dataType">string</property>
+                    <property name="position">2</property>
+                    <property name="isInput">true</property>
+                    <property name="isOutput">false</property>
+                </structure>
+            </list-property>
+            <structure name="cachedMetaData">
+                <list-property name="resultSet">
+                    <structure>
+                        <property name="position">1</property>
+                        <property name="name">BL_NO</property>
+                        <property name="dataType">string</property>
+                    </structure>
+                    <structure>
+                        <property name="position">2</property>
+                        <property name="name">BL_DATE</property>
+                        <property name="dataType">date-time</property>
+                    </structure>
+                    <structure>
+                        <property name="position">3</property>
+                        <property name="name">IGM_NO</property>
+                        <property name="dataType">decimal</property>
+                    </structure>
+                    <structure>
+                        <property name="position">4</property>
+                        <property name="name">IGM_DATE</property>
+                        <property name="dataType">date-time</property>
+                    </structure>
+                    <structure>
+                        <property name="position">5</property>
+                        <property name="name">LINE_NO</property>
+                        <property name="dataType">decimal</property>
+                    </structure>
+                    <structure>
+                        <property name="position">6</property>
+                        <property name="name">SUB_LINE_NO</property>
+                        <property name="dataType">decimal</property>
+                    </structure>
+                    <structure>
+                        <property name="position">7</property>
+                        <property name="name">CONTAINER_NO</property>
+                        <property name="dataType">string</property>
+                    </structure>
+                </list-property>
+            </structure>
+            <property name="dataSource">OracleDSVOC</property>
+            <list-property name="resultSet">
+                <structure>
+                    <property name="position">1</property>
+                    <property name="name">BL_NO</property>
+                    <property name="nativeName">BL_NO</property>
+                    <property name="dataType">string</property>
+                </structure>
+                <structure>
+                    <property name="position">2</property>
+                    <property name="name">BL_DATE</property>
+                    <property name="nativeName">BL_DATE</property>
+                    <property name="dataType">date-time</property>
+                </structure>
+                <structure>
+                    <property name="position">3</property>
+                    <property name="name">IGM_NO</property>
+                    <property name="nativeName">IGM_NO</property>
+                    <property name="dataType">decimal</property>
+                </structure>
+                <structure>
+                    <property name="position">4</property>
+                    <property name="name">IGM_DATE</property>
+                    <property name="nativeName">IGM_DATE</property>
+                    <property name="dataType">date-time</property>
+                </structure>
+                <structure>
+                    <property name="position">5</property>
+                    <property name="name">LINE_NO</property>
+                    <property name="nativeName">LINE_NO</property>
+                    <property name="dataType">decimal</property>
+                </structure>
+                <structure>
+                    <property name="position">6</property>
+                    <property name="name">SUB_LINE_NO</property>
+                    <property name="nativeName">SUB_LINE_NO</property>
+                    <property name="dataType">decimal</property>
+                </structure>
+                <structure>
+                    <property name="position">7</property>
+                    <property name="name">CONTAINER_NO</property>
+                    <property name="nativeName">CONTAINER_NO</property>
+                    <property name="dataType">string</property>
+                </structure>
+            </list-property>
+            <xml-property name="queryText"><![CDATA[select BL_NO,BL_DATE,IGM_NO,IGM_DATE,LINE_NO,SUB_LINE_NO,CONTAINER_NO
+from PO_TD_CHPOI09_BE_CONT_PCS
+where to_date(BL_DATE,'dd/mm/rrrr') 
+between to_date(:p_from_date,'dd/mm/rrrr') 
+and to_date(:p_to_date,'dd/mm/rrrr')]]></xml-property>
+        </oda-data-set>
+        <joint-data-set name="DS1_DS2 Data Set" id="14">
+            <list-property name="columnHints">
+                <structure>
+                    <property name="columnName">DS1 Data Set::IMPORTER_NAME</property>
+                    <property name="alias">IMPORTER_NAME</property>
+                    <property name="analysis">attribute</property>
+                    <text-property name="displayName">DS1 Data Set::IMPORTER_NAME</text-property>
+                </structure>
+                <structure>
+                    <property name="columnName">DS2 Data Set::BL_NO</property>
+                    <property name="alias">DS2 Data Set::BL_NO</property>
+                    <property name="analysis">attribute</property>
+                    <text-property name="displayName">DS2 Data Set::BL_NO</text-property>
+                </structure>
+                <structure>
+                    <property name="columnName">DS1 Data Set::NATURE_OF_CARGO</property>
+                    <property name="alias">NATURE_OF_CARGO</property>
+                    <property name="analysis">attribute</property>
+                    <text-property name="displayName">DS1 Data Set::NATURE_OF_CARGO</text-property>
+                </structure>
+                <structure>
+                    <property name="columnName">DS2 Data Set::ASSESSABLE_VALUE_DEC</property>
+                    <property name="alias">ASSESSABLE_VALUE_DEC</property>
+                    <property name="analysis">measure</property>
+                    <text-property name="displayName">DS2 Data Set::ASSESSABLE_VALUE_DEC</text-property>
+                </structure>
+                <structure>
+                    <property name="columnName">DS2 Data Set::IGM_DATE</property>
+                    <property name="alias">IGM_DATE</property>
+                    <property name="analysis">dimension</property>
+                    <text-property name="displayName">DS2 Data Set::IGM_DATE</text-property>
+                </structure>
+                <structure>
+                    <property name="columnName">DS2 Data Set::ITEM_SR_NO_IN_INVOICE</property>
+                    <property name="alias">ITEM_SR_NO_IN_INVOICE</property>
+                    <property name="analysis">measure</property>
+                    <text-property name="displayName">DS2 Data Set::ITEM_SR_NO_IN_INVOICE</text-property>
+                </structure>
+                <structure>
+                    <property name="columnName">DS1 Data Set::IMPORTER_CITY</property>
+                    <property name="alias">IMPORTER_CITY</property>
+                    <property name="analysis">attribute</property>
+                    <text-property name="displayName">DS1 Data Set::IMPORTER_CITY</text-property>
+                </structure>
+                <structure>
+                    <property name="columnName">DS2 Data Set::CIF_VALUE</property>
+                    <property name="alias">CIF_VALUE</property>
+                    <property name="analysis">measure</property>
+                    <text-property name="displayName">DS2 Data Set::CIF_VALUE</text-property>
+                </structure>
+                <structure>
+                    <property name="columnName">DS1 Data Set::BL_NO</property>
+                    <property name="alias">DS1 Data Set::BL_NO</property>
+                    <property name="analysis">attribute</property>
+                    <text-property name="displayName">DS1 Data Set::BL_NO</text-property>
+                </structure>
+                <structure>
+                    <property name="columnName">DS2 Data Set::IGM_NO</property>
+                    <property name="alias">IGM_NO</property>
+                    <property name="analysis">measure</property>
+                    <text-property name="displayName">DS2 Data Set::IGM_NO</text-property>
+                </structure>
+                <structure>
+                    <property name="columnName">DS2 Data Set::ITEM_DESC_AS_DECL</property>
+                    <property name="alias">ITEM_DESC_AS_DECL</property>
+                    <property name="analysis">attribute</property>
+                    <text-property name="displayName">DS2 Data Set::ITEM_DESC_AS_DECL</text-property>
+                </structure>
+                <structure>
+                    <property name="columnName">DS1 Data Set::GROSS_WEIGHT</property>
+                    <property name="alias">GROSS_WEIGHT</property>
+                    <property name="analysis">measure</property>
+                    <text-property name="displayName">DS1 Data Set::GROSS_WEIGHT</text-property>
+                </structure>
+                <structure>
+                    <property name="columnName">DS1 Data Set::BL_DATE</property>
+                    <property name="alias">DS1 Data Set::BL_DATE</property>
+                    <property name="analysis">dimension</property>
+                    <text-property name="displayName">DS1 Data Set::BL_DATE</text-property>
+                </structure>
+                <structure>
+                    <property name="columnName">DS2 Data Set::BL_DATE</property>
+                    <property name="alias">DS2 Data Set::BL_DATE</property>
+                    <property name="analysis">dimension</property>
+                    <text-property name="displayName">DS2 Data Set::BL_DATE</text-property>
+                </structure>
+                <structure>
+                    <property name="columnName">DS2 Data Set::SUB_LINE_NO</property>
+                    <property name="alias">SUB_LINE_NO</property>
+                    <property name="analysis">measure</property>
+                    <text-property name="displayName">DS2 Data Set::SUB_LINE_NO</text-property>
+                </structure>
+                <structure>
+                    <property name="columnName">DS2 Data Set::HS_CLASSIFICATION</property>
+                    <property name="alias">HS_CLASSIFICATION</property>
+                    <property name="analysis">measure</property>
+                    <text-property name="displayName">DS2 Data Set::HS_CLASSIFICATION</text-property>
+                </structure>
+                <structure>
+                    <property name="columnName">DS2 Data Set::LINE_NO</property>
+                    <property name="alias">LINE_NO</property>
+                    <property name="analysis">measure</property>
+                    <text-property name="displayName">DS2 Data Set::LINE_NO</text-property>
+                </structure>
+                <structure>
+                    <property name="columnName">DS1 Data Set::IMPORTER_ADDRESS</property>
+                    <property name="alias">IMPORTER_ADDRESS</property>
+                    <property name="analysis">attribute</property>
+                    <text-property name="displayName">DS1 Data Set::IMPORTER_ADDRESS</text-property>
+                </structure>
+                <structure>
+                    <property name="columnName">DS1 Data Set::CHA_CODE</property>
+                    <property name="alias">CHA_CODE</property>
+                    <property name="analysis">attribute</property>
+                    <text-property name="displayName">DS1 Data Set::CHA_CODE</text-property>
+                </structure>
+            </list-property>
+            <list-property name="parameters">
+                <structure>
+                    <property name="name">DS1 Data Set::p_from_date</property>
+                    <property name="dataType">string</property>
+                    <property name="position">1</property>
+                    <property name="isOptional">false</property>
+                    <property name="allowNull">false</property>
+                    <property name="isInput">true</property>
+                    <property name="isOutput">false</property>
+                </structure>
+                <structure>
+                    <property name="name">DS1 Data Set::p_to_date</property>
+                    <property name="dataType">string</property>
+                    <property name="position">2</property>
+                    <property name="isOptional">false</property>
+                    <property name="allowNull">false</property>
+                    <property name="isInput">true</property>
+                    <property name="isOutput">false</property>
+                </structure>
+                <structure>
+                    <property name="name">DS2 Data Set::p_from_date</property>
+                    <property name="dataType">string</property>
+                    <property name="position">3</property>
+                    <property name="isOptional">false</property>
+                    <property name="allowNull">false</property>
+                    <property name="isInput">true</property>
+                    <property name="isOutput">false</property>
+                </structure>
+                <structure>
+                    <property name="name">DS2 Data Set::p_to_date</property>
+                    <property name="dataType">string</property>
+                    <property name="position">4</property>
+                    <property name="isOptional">false</property>
+                    <property name="allowNull">false</property>
+                    <property name="isInput">true</property>
+                    <property name="isOutput">false</property>
+                </structure>
+            </list-property>
+            <structure name="cachedMetaData">
+                <list-property name="resultSet">
+                    <structure>
+                        <property name="position">1</property>
+                        <property name="name">DS1 Data Set::BL_NO</property>
+                        <property name="dataType">string</property>
+                    </structure>
+                    <structure>
+                        <property name="position">2</property>
+                        <property name="name">DS1 Data Set::BL_DATE</property>
+                        <property name="dataType">date-time</property>
+                    </structure>
+                    <structure>
+                        <property name="position">3</property>
+                        <property name="name">DS1 Data Set::IMPORTER_NAME</property>
+                        <property name="dataType">string</property>
+                    </structure>
+                    <structure>
+                        <property name="position">4</property>
+                        <property name="name">DS1 Data Set::IMPORTER_ADDRESS</property>
+                        <property name="dataType">string</property>
+                    </structure>
+                    <structure>
+                        <property name="position">5</property>
+                        <property name="name">DS1 Data Set::IMPORTER_CITY</property>
+                        <property name="dataType">string</property>
+                    </structure>
+                    <structure>
+                        <property name="position">6</property>
+                        <property name="name">DS1 Data Set::CHA_CODE</property>
+                        <property name="dataType">string</property>
+                    </structure>
+                    <structure>
+                        <property name="position">7</property>
+                        <property name="name">DS1 Data Set::NATURE_OF_CARGO</property>
+                        <property name="dataType">string</property>
+                    </structure>
+                    <structure>
+                        <property name="position">8</property>
+                        <property name="name">DS1 Data Set::GROSS_WEIGHT</property>
+                        <property name="dataType">decimal</property>
+                    </structure>
+                    <structure>
+                        <property name="position">9</property>
+                        <property name="name">DS2 Data Set::BL_NO</property>
+                        <property name="dataType">string</property>
+                    </structure>
+                    <structure>
+                        <property name="position">10</property>
+                        <property name="name">DS2 Data Set::BL_DATE</property>
+                        <property name="dataType">date-time</property>
+                    </structure>
+                    <structure>
+                        <property name="position">11</property>
+                        <property name="name">DS2 Data Set::IGM_NO</property>
+                        <property name="dataType">decimal</property>
+                    </structure>
+                    <structure>
+                        <property name="position">12</property>
+                        <property name="name">DS2 Data Set::IGM_DATE</property>
+                        <property name="dataType">date-time</property>
+                    </structure>
+                    <structure>
+                        <property name="position">13</property>
+                        <property name="name">DS2 Data Set::LINE_NO</property>
+                        <property name="dataType">decimal</property>
+                    </structure>
+                    <structure>
+                        <property name="position">14</property>
+                        <property name="name">DS2 Data Set::SUB_LINE_NO</property>
+                        <property name="dataType">decimal</property>
+                    </structure>
+                    <structure>
+                        <property name="position">15</property>
+                        <property name="name">DS2 Data Set::ITEM_SR_NO_IN_INVOICE</property>
+                        <property name="dataType">decimal</property>
+                    </structure>
+                    <structure>
+                        <property name="position">16</property>
+                        <property name="name">DS2 Data Set::ITEM_DESC_AS_DECL</property>
+                        <property name="dataType">string</property>
+                    </structure>
+                    <structure>
+                        <property name="position">17</property>
+                        <property name="name">DS2 Data Set::CIF_VALUE</property>
+                        <property name="dataType">decimal</property>
+                    </structure>
+                    <structure>
+                        <property name="position">18</property>
+                        <property name="name">DS2 Data Set::HS_CLASSIFICATION</property>
+                        <property name="dataType">decimal</property>
+                    </structure>
+                    <structure>
+                        <property name="position">19</property>
+                        <property name="name">DS2 Data Set::ASSESSABLE_VALUE_DEC</property>
+                        <property name="dataType">decimal</property>
+                    </structure>
+                </list-property>
+            </structure>
+            <simple-property-list name="dataSets">
+                <value>DS1 Data Set</value>
+                <value>DS2 Data Set</value>
+            </simple-property-list>
+            <list-property name="joinConditions">
+                <structure>
+                    <property name="joinType">inner</property>
+                    <property name="joinOperator">eq</property>
+                    <property name="leftDataSet">DS1 Data Set</property>
+                    <property name="rightDataSet">DS2 Data Set</property>
+                    <expression name="leftExpression">dataSetRow["BL_NO"]</expression>
+                    <expression name="rightExpression">dataSetRow["BL_NO"]</expression>
+                </structure>
+            </list-property>
+        </joint-data-set>
+        <joint-data-set name="DS1_DS3_Data Set" id="15">
+            <list-property name="columnHints">
+                <structure>
+                    <property name="columnName">DS1 Data Set::IMPORTER_NAME</property>
+                    <property name="alias">IMPORTER_NAME</property>
+                    <property name="analysis">attribute</property>
+                    <text-property name="displayName">DS1 Data Set::IMPORTER_NAME</text-property>
+                </structure>
+                <structure>
+                    <property name="columnName">DS1 Data Set::NATURE_OF_CARGO</property>
+                    <property name="alias">NATURE_OF_CARGO</property>
+                    <property name="analysis">attribute</property>
+                    <text-property name="displayName">DS1 Data Set::NATURE_OF_CARGO</text-property>
+                </structure>
+                <structure>
+                    <property name="columnName">DS3 Data Set::BL_DATE</property>
+                    <property name="alias">DS3 Data Set::BL_DATE</property>
+                    <property name="analysis">dimension</property>
+                    <text-property name="displayName">DS3 Data Set::BL_DATE</text-property>
+                </structure>
+                <structure>
+                    <property name="columnName">DS3 Data Set::IGM_DATE</property>
+                    <property name="alias">IGM_DATE</property>
+                    <property name="analysis">dimension</property>
+                    <text-property name="displayName">DS3 Data Set::IGM_DATE</text-property>
+                </structure>
+                <structure>
+                    <property name="columnName">DS1 Data Set::IMPORTER_CITY</property>
+                    <property name="alias">IMPORTER_CITY</property>
+                    <property name="analysis">attribute</property>
+                    <text-property name="displayName">DS1 Data Set::IMPORTER_CITY</text-property>
+                </structure>
+                <structure>
+                    <property name="columnName">DS3 Data Set::BL_NO</property>
+                    <property name="alias">DS3 Data Set::BL_NO</property>
+                    <property name="analysis">attribute</property>
+                    <text-property name="displayName">DS3 Data Set::BL_NO</text-property>
+                </structure>
+                <structure>
+                    <property name="columnName">DS1 Data Set::BL_NO</property>
+                    <property name="alias">DS1 Data Set::BL_NO</property>
+                    <property name="analysis">attribute</property>
+                    <text-property name="displayName">DS1 Data Set::BL_NO</text-property>
+                </structure>
+                <structure>
+                    <property name="columnName">DS3 Data Set::IGM_NO</property>
+                    <property name="alias">IGM_NO</property>
+                    <property name="analysis">measure</property>
+                    <text-property name="displayName">DS3 Data Set::IGM_NO</text-property>
+                </structure>
+                <structure>
+                    <property name="columnName">DS3 Data Set::CONTAINER_NO</property>
+                    <property name="alias">CONTAINER_NO</property>
+                    <property name="analysis">attribute</property>
+                    <text-property name="displayName">DS3 Data Set::CONTAINER_NO</text-property>
+                </structure>
+                <structure>
+                    <property name="columnName">DS1 Data Set::GROSS_WEIGHT</property>
+                    <property name="alias">GROSS_WEIGHT</property>
+                    <property name="analysis">measure</property>
+                    <text-property name="displayName">DS1 Data Set::GROSS_WEIGHT</text-property>
+                </structure>
+                <structure>
+                    <property name="columnName">DS1 Data Set::BL_DATE</property>
+                    <property name="alias">DS1 Data Set::BL_DATE</property>
+                    <property name="analysis">dimension</property>
+                    <text-property name="displayName">DS1 Data Set::BL_DATE</text-property>
+                </structure>
+                <structure>
+                    <property name="columnName">DS3 Data Set::SUB_LINE_NO</property>
+                    <property name="alias">SUB_LINE_NO</property>
+                    <property name="analysis">measure</property>
+                    <text-property name="displayName">DS3 Data Set::SUB_LINE_NO</text-property>
+                </structure>
+                <structure>
+                    <property name="columnName">DS3 Data Set::LINE_NO</property>
+                    <property name="alias">LINE_NO</property>
+                    <property name="analysis">measure</property>
+                    <text-property name="displayName">DS3 Data Set::LINE_NO</text-property>
+                </structure>
+                <structure>
+                    <property name="columnName">DS1 Data Set::IMPORTER_ADDRESS</property>
+                    <property name="alias">IMPORTER_ADDRESS</property>
+                    <property name="analysis">attribute</property>
+                    <text-property name="displayName">DS1 Data Set::IMPORTER_ADDRESS</text-property>
+                </structure>
+                <structure>
+                    <property name="columnName">DS1 Data Set::CHA_CODE</property>
+                    <property name="alias">CHA_CODE</property>
+                    <property name="analysis">attribute</property>
+                    <text-property name="displayName">DS1 Data Set::CHA_CODE</text-property>
+                </structure>
+            </list-property>
+            <list-property name="parameters">
+                <structure>
+                    <property name="name">DS1 Data Set::p_from_date</property>
+                    <property name="dataType">string</property>
+                    <property name="position">1</property>
+                    <property name="isOptional">false</property>
+                    <property name="allowNull">false</property>
+                    <property name="isInput">true</property>
+                    <property name="isOutput">false</property>
+                </structure>
+                <structure>
+                    <property name="name">DS1 Data Set::p_to_date</property>
+                    <property name="dataType">string</property>
+                    <property name="position">2</property>
+                    <property name="isOptional">false</property>
+                    <property name="allowNull">false</property>
+                    <property name="isInput">true</property>
+                    <property name="isOutput">false</property>
+                </structure>
+                <structure>
+                    <property name="name">DS3 Data Set::p_from_date</property>
+                    <property name="dataType">string</property>
+                    <property name="position">3</property>
+                    <property name="isOptional">false</property>
+                    <property name="allowNull">false</property>
+                    <property name="isInput">true</property>
+                    <property name="isOutput">false</property>
+                </structure>
+                <structure>
+                    <property name="name">DS3 Data Set::p_to_date</property>
+                    <property name="dataType">string</property>
+                    <property name="position">4</property>
+                    <property name="isOptional">false</property>
+                    <property name="allowNull">false</property>
+                    <property name="isInput">true</property>
+                    <property name="isOutput">false</property>
+                </structure>
+            </list-property>
+            <structure name="cachedMetaData">
+                <list-property name="resultSet">
+                    <structure>
+                        <property name="position">1</property>
+                        <property name="name">DS1 Data Set::BL_NO</property>
+                        <property name="dataType">string</property>
+                    </structure>
+                    <structure>
+                        <property name="position">2</property>
+                        <property name="name">DS1 Data Set::BL_DATE</property>
+                        <property name="dataType">date-time</property>
+                    </structure>
+                    <structure>
+                        <property name="position">3</property>
+                        <property name="name">DS1 Data Set::IMPORTER_NAME</property>
+                        <property name="dataType">string</property>
+                    </structure>
+                    <structure>
+                        <property name="position">4</property>
+                        <property name="name">DS1 Data Set::IMPORTER_ADDRESS</property>
+                        <property name="dataType">string</property>
+                    </structure>
+                    <structure>
+                        <property name="position">5</property>
+                        <property name="name">DS1 Data Set::IMPORTER_CITY</property>
+                        <property name="dataType">string</property>
+                    </structure>
+                    <structure>
+                        <property name="position">6</property>
+                        <property name="name">DS1 Data Set::CHA_CODE</property>
+                        <property name="dataType">string</property>
+                    </structure>
+                    <structure>
+                        <property name="position">7</property>
+                        <property name="name">DS1 Data Set::NATURE_OF_CARGO</property>
+                        <property name="dataType">string</property>
+                    </structure>
+                    <structure>
+                        <property name="position">8</property>
+                        <property name="name">DS1 Data Set::GROSS_WEIGHT</property>
+                        <property name="dataType">decimal</property>
+                    </structure>
+                    <structure>
+                        <property name="position">9</property>
+                        <property name="name">DS3 Data Set::BL_NO</property>
+                        <property name="dataType">string</property>
+                    </structure>
+                    <structure>
+                        <property name="position">10</property>
+                        <property name="name">DS3 Data Set::BL_DATE</property>
+                        <property name="dataType">date-time</property>
+                    </structure>
+                    <structure>
+                        <property name="position">11</property>
+                        <property name="name">DS3 Data Set::IGM_NO</property>
+                        <property name="dataType">decimal</property>
+                    </structure>
+                    <structure>
+                        <property name="position">12</property>
+                        <property name="name">DS3 Data Set::IGM_DATE</property>
+                        <property name="dataType">date-time</property>
+                    </structure>
+                    <structure>
+                        <property name="position">13</property>
+                        <property name="name">DS3 Data Set::LINE_NO</property>
+                        <property name="dataType">decimal</property>
+                    </structure>
+                    <structure>
+                        <property name="position">14</property>
+                        <property name="name">DS3 Data Set::SUB_LINE_NO</property>
+                        <property name="dataType">decimal</property>
+                    </structure>
+                    <structure>
+                        <property name="position">15</property>
+                        <property name="name">DS3 Data Set::CONTAINER_NO</property>
+                        <property name="dataType">string</property>
+                    </structure>
+                </list-property>
+            </structure>
+            <simple-property-list name="dataSets">
+                <value>DS1 Data Set</value>
+                <value>DS3 Data Set</value>
+            </simple-property-list>
+            <list-property name="joinConditions">
+                <structure>
+                    <property name="joinType">inner</property>
+                    <property name="joinOperator">eq</property>
+                    <property name="leftDataSet">DS1 Data Set</property>
+                    <property name="rightDataSet">DS3 Data Set</property>
+                    <expression name="leftExpression">dataSetRow["BL_NO"]</expression>
+                    <expression name="rightExpression">dataSetRow["BL_NO"]</expression>
+                </structure>
+            </list-property>
+        </joint-data-set>
+        <joint-data-set name="JDS Data Set" id="16">
+            <list-property name="columnHints">
+                <structure>
+                    <property name="columnName">DS1_DS2 Data Set::DS2 Data Set::ASSESSABLE_VALUE_DEC</property>
+                    <property name="alias">DS2 Data Set::ASSESSABLE_VALUE_DEC</property>
+                    <property name="analysis">measure</property>
+                    <text-property name="displayName">DS1_DS2 Data Set::DS2 Data Set::ASSESSABLE_VALUE_DEC</text-property>
+                </structure>
+                <structure>
+                    <property name="columnName">DS1_DS3_Data Set::DS1 Data Set::IMPORTER_NAME</property>
+                    <property name="alias">DS1_DS3_Data Set::DS1 Data Set::IMPORTER_NAME</property>
+                    <property name="analysis">attribute</property>
+                    <text-property name="displayName">DS1_DS3_Data Set::DS1 Data Set::IMPORTER_NAME</text-property>
+                </structure>
+                <structure>
+                    <property name="columnName">DS1_DS2 Data Set::DS2 Data Set::BL_NO</property>
+                    <property name="alias">DS2 Data Set::BL_NO</property>
+                    <property name="analysis">attribute</property>
+                    <text-property name="displayName">DS1_DS2 Data Set::DS2 Data Set::BL_NO</text-property>
+                </structure>
+                <structure>
+                    <property name="columnName">DS1_DS3_Data Set::DS1 Data Set::CHA_CODE</property>
+                    <property name="alias">DS1_DS3_Data Set::DS1 Data Set::CHA_CODE</property>
+                    <property name="analysis">attribute</property>
+                    <text-property name="displayName">DS1_DS3_Data Set::DS1 Data Set::CHA_CODE</text-property>
+                </structure>
+                <structure>
+                    <property name="columnName">DS1_DS3_Data Set::DS3 Data Set::BL_DATE</property>
+                    <property name="alias">DS3 Data Set::BL_DATE</property>
+                    <property name="analysis">dimension</property>
+                    <text-property name="displayName">DS1_DS3_Data Set::DS3 Data Set::BL_DATE</text-property>
+                </structure>
+                <structure>
+                    <property name="columnName">DS1_DS2 Data Set::DS2 Data Set::HS_CLASSIFICATION</property>
+                    <property name="alias">DS2 Data Set::HS_CLASSIFICATION</property>
+                    <property name="analysis">measure</property>
+                    <text-property name="displayName">DS1_DS2 Data Set::DS2 Data Set::HS_CLASSIFICATION</text-property>
+                </structure>
+                <structure>
+                    <property name="columnName">DS1_DS2 Data Set::DS2 Data Set::SUB_LINE_NO</property>
+                    <property name="alias">DS2 Data Set::SUB_LINE_NO</property>
+                    <property name="analysis">measure</property>
+                    <text-property name="displayName">DS1_DS2 Data Set::DS2 Data Set::SUB_LINE_NO</text-property>
+                </structure>
+                <structure>
+                    <property name="columnName">DS1_DS2 Data Set::DS2 Data Set::ITEM_DESC_AS_DECL</property>
+                    <property name="alias">DS2 Data Set::ITEM_DESC_AS_DECL</property>
+                    <property name="analysis">attribute</property>
+                    <text-property name="displayName">DS1_DS2 Data Set::DS2 Data Set::ITEM_DESC_AS_DECL</text-property>
+                </structure>
+                <structure>
+                    <property name="columnName">DS1_DS2 Data Set::DS1 Data Set::IMPORTER_NAME</property>
+                    <property name="alias">DS1_DS2 Data Set::DS1 Data Set::IMPORTER_NAME</property>
+                    <property name="analysis">attribute</property>
+                    <text-property name="displayName">DS1_DS2 Data Set::DS1 Data Set::IMPORTER_NAME</text-property>
+                </structure>
+                <structure>
+                    <property name="columnName">DS1_DS2 Data Set::DS1 Data Set::NATURE_OF_CARGO</property>
+                    <property name="alias">DS1_DS2 Data Set::DS1 Data Set::NATURE_OF_CARGO</property>
+                    <property name="analysis">attribute</property>
+                    <text-property name="displayName">DS1_DS2 Data Set::DS1 Data Set::NATURE_OF_CARGO</text-property>
+                </structure>
+                <structure>
+                    <property name="columnName">DS1_DS3_Data Set::DS1 Data Set::GROSS_WEIGHT</property>
+                    <property name="alias">DS1_DS3_Data Set::DS1 Data Set::GROSS_WEIGHT</property>
+                    <property name="analysis">measure</property>
+                    <text-property name="displayName">DS1_DS3_Data Set::DS1 Data Set::GROSS_WEIGHT</text-property>
+                </structure>
+                <structure>
+                    <property name="columnName">DS1_DS2 Data Set::DS2 Data Set::IGM_NO</property>
+                    <property name="alias">DS2 Data Set::IGM_NO</property>
+                    <property name="analysis">measure</property>
+                    <text-property name="displayName">DS1_DS2 Data Set::DS2 Data Set::IGM_NO</text-property>
+                </structure>
+                <structure>
+                    <property name="columnName">DS1_DS2 Data Set::DS2 Data Set::LINE_NO</property>
+                    <property name="alias">DS2 Data Set::LINE_NO</property>
+                    <property name="analysis">measure</property>
+                    <text-property name="displayName">DS1_DS2 Data Set::DS2 Data Set::LINE_NO</text-property>
+                </structure>
+                <structure>
+                    <property name="columnName">DS1_DS2 Data Set::DS2 Data Set::CIF_VALUE</property>
+                    <property name="alias">DS2 Data Set::CIF_VALUE</property>
+                    <property name="analysis">measure</property>
+                    <text-property name="displayName">DS1_DS2 Data Set::DS2 Data Set::CIF_VALUE</text-property>
+                </structure>
+                <structure>
+                    <property name="columnName">DS1_DS3_Data Set::DS1 Data Set::BL_NO</property>
+                    <property name="alias">DS1_DS3_Data Set::DS1 Data Set::BL_NO</property>
+                    <property name="analysis">attribute</property>
+                    <text-property name="displayName">DS1_DS3_Data Set::DS1 Data Set::BL_NO</text-property>
+                </structure>
+                <structure>
+                    <property name="columnName">DS1_DS3_Data Set::DS3 Data Set::LINE_NO</property>
+                    <property name="alias">DS3 Data Set::LINE_NO</property>
+                    <property name="analysis">measure</property>
+                    <text-property name="displayName">DS1_DS3_Data Set::DS3 Data Set::LINE_NO</text-property>
+                </structure>
+                <structure>
+                    <property name="columnName">DS1_DS3_Data Set::DS3 Data Set::IGM_NO</property>
+                    <property name="alias">DS3 Data Set::IGM_NO</property>
+                    <property name="analysis">measure</property>
+                    <text-property name="displayName">DS1_DS3_Data Set::DS3 Data Set::IGM_NO</text-property>
+                </structure>
+                <structure>
+                    <property name="columnName">DS1_DS2 Data Set::DS1 Data Set::IMPORTER_CITY</property>
+                    <property name="alias">DS1_DS2 Data Set::DS1 Data Set::IMPORTER_CITY</property>
+                    <property name="analysis">attribute</property>
+                    <text-property name="displayName">DS1_DS2 Data Set::DS1 Data Set::IMPORTER_CITY</text-property>
+                </structure>
+                <structure>
+                    <property name="columnName">DS1_DS3_Data Set::DS3 Data Set::CONTAINER_NO</property>
+                    <property name="alias">DS3 Data Set::CONTAINER_NO</property>
+                    <property name="analysis">attribute</property>
+                    <text-property name="displayName">DS1_DS3_Data Set::DS3 Data Set::CONTAINER_NO</text-property>
+                </structure>
+                <structure>
+                    <property name="columnName">DS1_DS3_Data Set::DS1 Data Set::IMPORTER_ADDRESS</property>
+                    <property name="alias">DS1_DS3_Data Set::DS1 Data Set::IMPORTER_ADDRESS</property>
+                    <property name="analysis">attribute</property>
+                    <text-property name="displayName">DS1_DS3_Data Set::DS1 Data Set::IMPORTER_ADDRESS</text-property>
+                </structure>
+                <structure>
+                    <property name="columnName">DS1_DS2 Data Set::DS1 Data Set::BL_DATE</property>
+                    <property name="alias">DS1_DS2 Data Set::DS1 Data Set::BL_DATE</property>
+                    <property name="analysis">dimension</property>
+                    <text-property name="displayName">DS1_DS2 Data Set::DS1 Data Set::BL_DATE</text-property>
+                </structure>
+                <structure>
+                    <property name="columnName">DS1_DS3_Data Set::DS3 Data Set::IGM_DATE</property>
+                    <property name="alias">DS3 Data Set::IGM_DATE</property>
+                    <property name="analysis">dimension</property>
+                    <text-property name="displayName">DS1_DS3_Data Set::DS3 Data Set::IGM_DATE</text-property>
+                </structure>
+                <structure>
+                    <property name="columnName">DS1_DS3_Data Set::DS3 Data Set::BL_NO</property>
+                    <property name="alias">DS3 Data Set::BL_NO</property>
+                    <property name="analysis">attribute</property>
+                    <text-property name="displayName">DS1_DS3_Data Set::DS3 Data Set::BL_NO</text-property>
+                </structure>
+                <structure>
+                    <property name="columnName">DS1_DS2 Data Set::DS1 Data Set::GROSS_WEIGHT</property>
+                    <property name="alias">DS1_DS2 Data Set::DS1 Data Set::GROSS_WEIGHT</property>
+                    <property name="analysis">measure</property>
+                    <text-property name="displayName">DS1_DS2 Data Set::DS1 Data Set::GROSS_WEIGHT</text-property>
+                </structure>
+                <structure>
+                    <property name="columnName">DS1_DS2 Data Set::DS2 Data Set::BL_DATE</property>
+                    <property name="alias">DS2 Data Set::BL_DATE</property>
+                    <property name="analysis">dimension</property>
+                    <text-property name="displayName">DS1_DS2 Data Set::DS2 Data Set::BL_DATE</text-property>
+                </structure>
+                <structure>
+                    <property name="columnName">DS1_DS3_Data Set::DS1 Data Set::BL_DATE</property>
+                    <property name="alias">DS1_DS3_Data Set::DS1 Data Set::BL_DATE</property>
+                    <property name="analysis">dimension</property>
+                    <text-property name="displayName">DS1_DS3_Data Set::DS1 Data Set::BL_DATE</text-property>
+                </structure>
+                <structure>
+                    <property name="columnName">DS1_DS3_Data Set::DS3 Data Set::SUB_LINE_NO</property>
+                    <property name="alias">DS3 Data Set::SUB_LINE_NO</property>
+                    <property name="analysis">measure</property>
+                    <text-property name="displayName">DS1_DS3_Data Set::DS3 Data Set::SUB_LINE_NO</text-property>
+                </structure>
+                <structure>
+                    <property name="columnName">DS1_DS3_Data Set::DS1 Data Set::NATURE_OF_CARGO</property>
+                    <property name="alias">DS1_DS3_Data Set::DS1 Data Set::NATURE_OF_CARGO</property>
+                    <property name="analysis">attribute</property>
+                    <text-property name="displayName">DS1_DS3_Data Set::DS1 Data Set::NATURE_OF_CARGO</text-property>
+                </structure>
+                <structure>
+                    <property name="columnName">DS1_DS3_Data Set::DS1 Data Set::IMPORTER_CITY</property>
+                    <property name="alias">DS1_DS3_Data Set::DS1 Data Set::IMPORTER_CITY</property>
+                    <property name="analysis">attribute</property>
+                    <text-property name="displayName">DS1_DS3_Data Set::DS1 Data Set::IMPORTER_CITY</text-property>
+                </structure>
+                <structure>
+                    <property name="columnName">DS1_DS2 Data Set::DS1 Data Set::IMPORTER_ADDRESS</property>
+                    <property name="alias">DS1_DS2 Data Set::DS1 Data Set::IMPORTER_ADDRESS</property>
+                    <property name="analysis">attribute</property>
+                    <text-property name="displayName">DS1_DS2 Data Set::DS1 Data Set::IMPORTER_ADDRESS</text-property>
+                </structure>
+                <structure>
+                    <property name="columnName">DS1_DS2 Data Set::DS2 Data Set::IGM_DATE</property>
+                    <property name="alias">DS2 Data Set::IGM_DATE</property>
+                    <property name="analysis">dimension</property>
+                    <text-property name="displayName">DS1_DS2 Data Set::DS2 Data Set::IGM_DATE</text-property>
+                </structure>
+                <structure>
+                    <property name="columnName">DS1_DS2 Data Set::DS1 Data Set::CHA_CODE</property>
+                    <property name="alias">DS1_DS2 Data Set::DS1 Data Set::CHA_CODE</property>
+                    <property name="analysis">attribute</property>
+                    <text-property name="displayName">DS1_DS2 Data Set::DS1 Data Set::CHA_CODE</text-property>
+                </structure>
+                <structure>
+                    <property name="columnName">DS1_DS2 Data Set::DS2 Data Set::ITEM_SR_NO_IN_INVOICE</property>
+                    <property name="alias">DS2 Data Set::ITEM_SR_NO_IN_INVOICE</property>
+                    <property name="analysis">measure</property>
+                    <text-property name="displayName">DS1_DS2 Data Set::DS2 Data Set::ITEM_SR_NO_IN_INVOICE</text-property>
+                </structure>
+                <structure>
+                    <property name="columnName">DS1_DS2 Data Set::DS1 Data Set::BL_NO</property>
+                    <property name="alias">DS1_DS2 Data Set::DS1 Data Set::BL_NO</property>
+                    <property name="analysis">attribute</property>
+                    <text-property name="displayName">DS1_DS2 Data Set::DS1 Data Set::BL_NO</text-property>
+                </structure>
+            </list-property>
+            <list-property name="parameters">
+                <structure>
+                    <property name="name">DS1_DS2 Data Set::DS1 Data Set::p_from_date</property>
+                    <property name="dataType">string</property>
+                    <property name="position">1</property>
+                    <property name="isOptional">false</property>
+                    <property name="allowNull">false</property>
+                    <property name="isInput">true</property>
+                    <property name="isOutput">false</property>
+                </structure>
+                <structure>
+                    <property name="name">DS1_DS2 Data Set::DS1 Data Set::p_to_date</property>
+                    <property name="dataType">string</property>
+                    <property name="position">2</property>
+                    <property name="isOptional">false</property>
+                    <property name="allowNull">false</property>
+                    <property name="isInput">true</property>
+                    <property name="isOutput">false</property>
+                </structure>
+                <structure>
+                    <property name="name">DS1_DS2 Data Set::DS2 Data Set::p_from_date</property>
+                    <property name="dataType">string</property>
+                    <property name="position">3</property>
+                    <property name="isOptional">false</property>
+                    <property name="allowNull">false</property>
+                    <property name="isInput">true</property>
+                    <property name="isOutput">false</property>
+                </structure>
+                <structure>
+                    <property name="name">DS1_DS2 Data Set::DS2 Data Set::p_to_date</property>
+                    <property name="dataType">string</property>
+                    <property name="position">4</property>
+                    <property name="isOptional">false</property>
+                    <property name="allowNull">false</property>
+                    <property name="isInput">true</property>
+                    <property name="isOutput">false</property>
+                </structure>
+                <structure>
+                    <property name="name">DS1_DS3_Data Set::DS1 Data Set::p_from_date</property>
+                    <property name="dataType">string</property>
+                    <property name="position">5</property>
+                    <property name="isOptional">false</property>
+                    <property name="allowNull">false</property>
+                    <property name="isInput">true</property>
+                    <property name="isOutput">false</property>
+                </structure>
+                <structure>
+                    <property name="name">DS1_DS3_Data Set::DS1 Data Set::p_to_date</property>
+                    <property name="dataType">string</property>
+                    <property name="position">6</property>
+                    <property name="isOptional">false</property>
+                    <property name="allowNull">false</property>
+                    <property name="isInput">true</property>
+                    <property name="isOutput">false</property>
+                </structure>
+                <structure>
+                    <property name="name">DS1_DS3_Data Set::DS3 Data Set::p_from_date</property>
+                    <property name="dataType">string</property>
+                    <property name="position">7</property>
+                    <property name="isOptional">false</property>
+                    <property name="allowNull">false</property>
+                    <property name="isInput">true</property>
+                    <property name="isOutput">false</property>
+                </structure>
+                <structure>
+                    <property name="name">DS1_DS3_Data Set::DS3 Data Set::p_to_date</property>
+                    <property name="dataType">string</property>
+                    <property name="position">8</property>
+                    <property name="isOptional">false</property>
+                    <property name="allowNull">false</property>
+                    <property name="isInput">true</property>
+                    <property name="isOutput">false</property>
+                </structure>
+            </list-property>
+            <structure name="cachedMetaData">
+                <list-property name="resultSet">
+                    <structure>
+                        <property name="position">1</property>
+                        <property name="name">DS1_DS2 Data Set::DS1 Data Set::BL_NO</property>
+                        <property name="dataType">string</property>
+                    </structure>
+                    <structure>
+                        <property name="position">2</property>
+                        <property name="name">DS1_DS2 Data Set::DS1 Data Set::BL_DATE</property>
+                        <property name="dataType">date-time</property>
+                    </structure>
+                    <structure>
+                        <property name="position">3</property>
+                        <property name="name">DS1_DS2 Data Set::DS1 Data Set::IMPORTER_NAME</property>
+                        <property name="dataType">string</property>
+                    </structure>
+                    <structure>
+                        <property name="position">4</property>
+                        <property name="name">DS1_DS2 Data Set::DS1 Data Set::IMPORTER_ADDRESS</property>
+                        <property name="dataType">string</property>
+                    </structure>
+                    <structure>
+                        <property name="position">5</property>
+                        <property name="name">DS1_DS2 Data Set::DS1 Data Set::IMPORTER_CITY</property>
+                        <property name="dataType">string</property>
+                    </structure>
+                    <structure>
+                        <property name="position">6</property>
+                        <property name="name">DS1_DS2 Data Set::DS1 Data Set::CHA_CODE</property>
+                        <property name="dataType">string</property>
+                    </structure>
+                    <structure>
+                        <property name="position">7</property>
+                        <property name="name">DS1_DS2 Data Set::DS1 Data Set::NATURE_OF_CARGO</property>
+                        <property name="dataType">string</property>
+                    </structure>
+                    <structure>
+                        <property name="position">8</property>
+                        <property name="name">DS1_DS2 Data Set::DS1 Data Set::GROSS_WEIGHT</property>
+                        <property name="dataType">decimal</property>
+                    </structure>
+                    <structure>
+                        <property name="position">9</property>
+                        <property name="name">DS1_DS2 Data Set::DS2 Data Set::BL_NO</property>
+                        <property name="dataType">string</property>
+                    </structure>
+                    <structure>
+                        <property name="position">10</property>
+                        <property name="name">DS1_DS2 Data Set::DS2 Data Set::BL_DATE</property>
+                        <property name="dataType">date-time</property>
+                    </structure>
+                    <structure>
+                        <property name="position">11</property>
+                        <property name="name">DS1_DS2 Data Set::DS2 Data Set::IGM_NO</property>
+                        <property name="dataType">decimal</property>
+                    </structure>
+                    <structure>
+                        <property name="position">12</property>
+                        <property name="name">DS1_DS2 Data Set::DS2 Data Set::IGM_DATE</property>
+                        <property name="dataType">date-time</property>
+                    </structure>
+                    <structure>
+                        <property name="position">13</property>
+                        <property name="name">DS1_DS2 Data Set::DS2 Data Set::LINE_NO</property>
+                        <property name="dataType">decimal</property>
+                    </structure>
+                    <structure>
+                        <property name="position">14</property>
+                        <property name="name">DS1_DS2 Data Set::DS2 Data Set::SUB_LINE_NO</property>
+                        <property name="dataType">decimal</property>
+                    </structure>
+                    <structure>
+                        <property name="position">15</property>
+                        <property name="name">DS1_DS2 Data Set::DS2 Data Set::ITEM_SR_NO_IN_INVOICE</property>
+                        <property name="dataType">decimal</property>
+                    </structure>
+                    <structure>
+                        <property name="position">16</property>
+                        <property name="name">DS1_DS2 Data Set::DS2 Data Set::ITEM_DESC_AS_DECL</property>
+                        <property name="dataType">string</property>
+                    </structure>
+                    <structure>
+                        <property name="position">17</property>
+                        <property name="name">DS1_DS2 Data Set::DS2 Data Set::CIF_VALUE</property>
+                        <property name="dataType">decimal</property>
+                    </structure>
+                    <structure>
+                        <property name="position">18</property>
+                        <property name="name">DS1_DS2 Data Set::DS2 Data Set::HS_CLASSIFICATION</property>
+                        <property name="dataType">decimal</property>
+                    </structure>
+                    <structure>
+                        <property name="position">19</property>
+                        <property name="name">DS1_DS2 Data Set::DS2 Data Set::ASSESSABLE_VALUE_DEC</property>
+                        <property name="dataType">decimal</property>
+                    </structure>
+                    <structure>
+                        <property name="position">20</property>
+                        <property name="name">DS1_DS3_Data Set::DS1 Data Set::BL_NO</property>
+                        <property name="dataType">string</property>
+                    </structure>
+                    <structure>
+                        <property name="position">21</property>
+                        <property name="name">DS1_DS3_Data Set::DS1 Data Set::BL_DATE</property>
+                        <property name="dataType">date-time</property>
+                    </structure>
+                    <structure>
+                        <property name="position">22</property>
+                        <property name="name">DS1_DS3_Data Set::DS1 Data Set::IMPORTER_NAME</property>
+                        <property name="dataType">string</property>
+                    </structure>
+                    <structure>
+                        <property name="position">23</property>
+                        <property name="name">DS1_DS3_Data Set::DS1 Data Set::IMPORTER_ADDRESS</property>
+                        <property name="dataType">string</property>
+                    </structure>
+                    <structure>
+                        <property name="position">24</property>
+                        <property name="name">DS1_DS3_Data Set::DS1 Data Set::IMPORTER_CITY</property>
+                        <property name="dataType">string</property>
+                    </structure>
+                    <structure>
+                        <property name="position">25</property>
+                        <property name="name">DS1_DS3_Data Set::DS1 Data Set::CHA_CODE</property>
+                        <property name="dataType">string</property>
+                    </structure>
+                    <structure>
+                        <property name="position">26</property>
+                        <property name="name">DS1_DS3_Data Set::DS1 Data Set::NATURE_OF_CARGO</property>
+                        <property name="dataType">string</property>
+                    </structure>
+                    <structure>
+                        <property name="position">27</property>
+                        <property name="name">DS1_DS3_Data Set::DS1 Data Set::GROSS_WEIGHT</property>
+                        <property name="dataType">decimal</property>
+                    </structure>
+                    <structure>
+                        <property name="position">28</property>
+                        <property name="name">DS1_DS3_Data Set::DS3 Data Set::BL_NO</property>
+                        <property name="dataType">string</property>
+                    </structure>
+                    <structure>
+                        <property name="position">29</property>
+                        <property name="name">DS1_DS3_Data Set::DS3 Data Set::BL_DATE</property>
+                        <property name="dataType">date-time</property>
+                    </structure>
+                    <structure>
+                        <property name="position">30</property>
+                        <property name="name">DS1_DS3_Data Set::DS3 Data Set::IGM_NO</property>
+                        <property name="dataType">decimal</property>
+                    </structure>
+                    <structure>
+                        <property name="position">31</property>
+                        <property name="name">DS1_DS3_Data Set::DS3 Data Set::IGM_DATE</property>
+                        <property name="dataType">date-time</property>
+                    </structure>
+                    <structure>
+                        <property name="position">32</property>
+                        <property name="name">DS1_DS3_Data Set::DS3 Data Set::LINE_NO</property>
+                        <property name="dataType">decimal</property>
+                    </structure>
+                    <structure>
+                        <property name="position">33</property>
+                        <property name="name">DS1_DS3_Data Set::DS3 Data Set::SUB_LINE_NO</property>
+                        <property name="dataType">decimal</property>
+                    </structure>
+                    <structure>
+                        <property name="position">34</property>
+                        <property name="name">DS1_DS3_Data Set::DS3 Data Set::CONTAINER_NO</property>
+                        <property name="dataType">string</property>
+                    </structure>
+                </list-property>
+            </structure>
+            <simple-property-list name="dataSets">
+                <value>DS1_DS2 Data Set</value>
+                <value>DS1_DS3_Data Set</value>
+            </simple-property-list>
+            <list-property name="joinConditions">
+                <structure>
+                    <property name="joinType">inner</property>
+                    <property name="joinOperator">eq</property>
+                    <property name="leftDataSet">DS1_DS2 Data Set</property>
+                    <property name="rightDataSet">DS1_DS3_Data Set</property>
+                    <expression name="leftExpression">dataSetRow["DS1 Data Set::BL_NO"]</expression>
+                    <expression name="rightExpression">dataSetRow["DS1 Data Set::BL_NO"]</expression>
+                </structure>
+            </list-property>
+        </joint-data-set>
+    </data-sets>
+    <styles>
+        <style name="report" id="4">
+            <property name="fontFamily">sans-serif</property>
+            <property name="fontSize">10pt</property>
+        </style>
+        <style name="crosstab-cell" id="5">
+            <property name="borderBottomColor">#CCCCCC</property>
+            <property name="borderBottomStyle">solid</property>
+            <property name="borderBottomWidth">1pt</property>
+            <property name="borderLeftColor">#CCCCCC</property>
+            <property name="borderLeftStyle">solid</property>
+            <property name="borderLeftWidth">1pt</property>
+            <property name="borderRightColor">#CCCCCC</property>
+            <property name="borderRightStyle">solid</property>
+            <property name="borderRightWidth">1pt</property>
+            <property name="borderTopColor">#CCCCCC</property>
+            <property name="borderTopStyle">solid</property>
+            <property name="borderTopWidth">1pt</property>
+        </style>
+        <style name="crosstab" id="6">
+            <property name="borderBottomColor">#CCCCCC</property>
+            <property name="borderBottomStyle">solid</property>
+            <property name="borderBottomWidth">1pt</property>
+            <property name="borderLeftColor">#CCCCCC</property>
+            <property name="borderLeftStyle">solid</property>
+            <property name="borderLeftWidth">1pt</property>
+            <property name="borderRightColor">#CCCCCC</property>
+            <property name="borderRightStyle">solid</property>
+            <property name="borderRightWidth">1pt</property>
+            <property name="borderTopColor">#CCCCCC</property>
+            <property name="borderTopStyle">solid</property>
+            <property name="borderTopWidth">1pt</property>
+        </style>
+    </styles>
+    <page-setup>
+        <simple-master-page name="Simple MasterPage" id="2">
+            <property name="type">custom</property>
+            <property name="height">12in</property>
+            <property name="width">10in</property>
+            <property name="leftMargin">0.5in</property>
+            <property name="rightMargin">0.5in</property>
+            <property name="headerHeight">1in</property>
+            <page-header>
+                <grid id="492">
+                    <property name="fontFamily">"Verdana"</property>
+                    <property name="height">0.5833333333333334in</property>
+                    <property name="width">8.854166666666666in</property>
+                    <column id="1371">
+                        <property name="width">0.53125in</property>
+                    </column>
+                    <column id="495">
+                        <property name="width">7.447916666666667in</property>
+                    </column>
+                    <column id="992">
+                        <property name="width">0.875in</property>
+                    </column>
+                    <row id="815">
+                        <property name="height">0.5833333333333334in</property>
+                        <property name="verticalAlign">top</property>
+                        <cell id="1370">
+                            <property name="verticalAlign">middle</property>
+                        </cell>
+                        <cell id="993">
+                            <property name="colSpan">1</property>
+                            <property name="rowSpan">1</property>
+                            <property name="verticalAlign">middle</property>
+                            <data id="1149">
+                                <property name="fontSize">12pt</property>
+                                <property name="fontWeight">bold</property>
+                                <property name="textAlign">center</property>
+                                <property name="dataSet">Header Data Set</property>
+                                <list-property name="boundDataColumns">
+                                    <structure>
+                                        <property name="name">COMPANY_NAME</property>
+                                        <text-property name="displayName">COMPANY_NAME</text-property>
+                                        <expression name="expression" type="javascript">dataSetRow["COMPANY_NAME"]</expression>
+                                        <property name="dataType">string</property>
+                                    </structure>
+                                </list-property>
+                                <property name="resultSetColumn">COMPANY_NAME</property>
+                            </data>
+                            <data id="511">
+                                <property name="fontFamily">"Verdana"</property>
+                                <property name="fontSize">11pt</property>
+                                <property name="fontWeight">bold</property>
+                                <property name="marginRight">7pt</property>
+                                <property name="textAlign">center</property>
+                                <property name="dataSet">Header Data Set</property>
+                                <list-property name="boundDataColumns">
+                                    <structure>
+                                        <property name="name">REP_DESC</property>
+                                        <text-property name="displayName">REP_DESC</text-property>
+                                        <expression name="expression" type="javascript">dataSetRow["REP_DESC"]+"  "+params["p_from_date"].value+"  "+"To"+"  "+params["p_to_date"].value</expression>
+                                        <property name="dataType">string</property>
+                                    </structure>
+                                </list-property>
+                                <property name="resultSetColumn">REP_DESC</property>
+                            </data>
+                        </cell>
+                        <cell id="1139">
+                            <text id="591">
+                                <property name="fontFamily">"Verdana"</property>
+                                <property name="textAlign">right</property>
+                                <property name="contentType">html</property>
+                                <text-property name="content"><![CDATA[<viewtime-value-of>pageNumber</viewtime-value-of> of <viewtime-value-of>totalPage</viewtime-value-of>]]></text-property>
+                            </text>
+                        </cell>
+                    </row>
+                </grid>
+            </page-header>
+            <page-footer>
+                <text-data id="736">
+                    <property name="fontFamily">"Verdana"</property>
+                    <expression name="valueExpr">Formatter.format(BirtDateTime.now(),'dd-MMM-YYYY kk:mm')</expression>
+                    <property name="contentType">html</property>
+                </text-data>
+            </page-footer>
+        </simple-master-page>
+    </page-setup>
+    <body>
+        <table id="1150">
+            <property name="fontFamily">"Verdana"</property>
+            <property name="fontSize">9pt</property>
+            <property name="canShrink">true</property>
+            <property name="width">8.979166666666666in</property>
+            <property name="dataSet">JDS Data Set</property>
+            <list-property name="boundDataColumns">
+                <structure>
+                    <property name="name">DS1_DS2 Data Set::DS1 Data Set::BL_NO</property>
+                    <text-property name="displayName">BL_NO</text-property>
+                    <expression name="expression" type="javascript">"Bill No:"+dataSetRow["DS1_DS2 Data Set::DS1 Data Set::BL_NO"]</expression>
+                    <property name="dataType">string</property>
+                </structure>
+                <structure>
+                    <property name="name">DS1_DS2 Data Set::DS1 Data Set::BL_DATE</property>
+                    <text-property name="displayName">BL_DATE</text-property>
+                    <expression name="expression" type="javascript">dataSetRow["DS1_DS2 Data Set::DS1 Data Set::BL_DATE"]</expression>
+                    <property name="dataType">date-time</property>
+                </structure>
+                <structure>
+                    <property name="name">DS1_DS2 Data Set::DS1 Data Set::IMPORTER_NAME</property>
+                    <text-property name="displayName">NAME</text-property>
+                    <expression name="expression" type="javascript">"Importer Name:"+dataSetRow["DS1_DS2 Data Set::DS1 Data Set::IMPORTER_NAME"]</expression>
+                    <property name="dataType">string</property>
+                </structure>
+                <structure>
+                    <property name="name">DS1_DS2 Data Set::DS1 Data Set::IMPORTER_ADDRESS</property>
+                    <text-property name="displayName">ADDRESS</text-property>
+                    <expression name="expression" type="javascript">dataSetRow["DS1_DS2 Data Set::DS1 Data Set::IMPORTER_ADDRESS"]</expression>
+                    <property name="dataType">string</property>
+                </structure>
+                <structure>
+                    <property name="name">DS1_DS2 Data Set::DS1 Data Set::IMPORTER_CITY</property>
+                    <text-property name="displayName">CITY</text-property>
+                    <expression name="expression" type="javascript">dataSetRow["DS1_DS2 Data Set::DS1 Data Set::IMPORTER_CITY"]</expression>
+                    <property name="dataType">string</property>
+                </structure>
+                <structure>
+                    <property name="name">DS1_DS2 Data Set::DS1 Data Set::CHA_CODE</property>
+                    <text-property name="displayName">CHA_CODE</text-property>
+                    <expression name="expression" type="javascript">dataSetRow["DS1_DS2 Data Set::DS1 Data Set::CHA_CODE"]</expression>
+                    <property name="dataType">string</property>
+                </structure>
+                <structure>
+                    <property name="name">DS1_DS2 Data Set::DS1 Data Set::NATURE_OF_CARGO</property>
+                    <text-property name="displayName">CARGO</text-property>
+                    <expression name="expression" type="javascript">" Nature Of Cargo:"+dataSetRow["DS1_DS2 Data Set::DS1 Data Set::NATURE_OF_CARGO"]</expression>
+                    <property name="dataType">string</property>
+                </structure>
+                <structure>
+                    <property name="name">DS1_DS2 Data Set::DS1 Data Set::GROSS_WEIGHT</property>
+                    <text-property name="displayName">WEIGHT</text-property>
+                    <expression name="expression" type="javascript">dataSetRow["DS1_DS2 Data Set::DS1 Data Set::GROSS_WEIGHT"]</expression>
+                    <property name="dataType">decimal</property>
+                </structure>
+                <structure>
+                    <property name="name">DS1_DS2 Data Set::DS2 Data Set::IGM_NO</property>
+                    <text-property name="displayName">IGM_NO</text-property>
+                    <expression name="expression" type="javascript">dataSetRow["DS1_DS2 Data Set::DS2 Data Set::IGM_NO"]</expression>
+                    <property name="dataType">decimal</property>
+                </structure>
+                <structure>
+                    <property name="name">DS1_DS2 Data Set::DS2 Data Set::IGM_DATE</property>
+                    <text-property name="displayName">IGM_Dt</text-property>
+                    <expression name="expression" type="javascript">dataSetRow["DS1_DS2 Data Set::DS2 Data Set::IGM_DATE"]</expression>
+                    <property name="dataType">date-time</property>
+                </structure>
+                <structure>
+                    <property name="name">DS1_DS2 Data Set::DS2 Data Set::LINE_NO</property>
+                    <text-property name="displayName">LINE_NO</text-property>
+                    <expression name="expression" type="javascript">dataSetRow["DS1_DS2 Data Set::DS2 Data Set::LINE_NO"]</expression>
+                    <property name="dataType">decimal</property>
+                </structure>
+                <structure>
+                    <property name="name">DS1_DS2 Data Set::DS2 Data Set::SUB_LINE_NO</property>
+                    <text-property name="displayName">SUB_LINE</text-property>
+                    <expression name="expression" type="javascript">dataSetRow["DS1_DS2 Data Set::DS2 Data Set::SUB_LINE_NO"]</expression>
+                    <property name="dataType">decimal</property>
+                </structure>
+                <structure>
+                    <property name="name">DS1_DS2 Data Set::DS2 Data Set::ITEM_SR_NO_IN_INVOICE</property>
+                    <text-property name="displayName">ITEM</text-property>
+                    <expression name="expression" type="javascript">dataSetRow["DS1_DS2 Data Set::DS2 Data Set::ITEM_SR_NO_IN_INVOICE"]</expression>
+                    <property name="dataType">decimal</property>
+                </structure>
+                <structure>
+                    <property name="name">DS1_DS2 Data Set::DS2 Data Set::ITEM_DESC_AS_DECL</property>
+                    <text-property name="displayName">ITEM_DESC</text-property>
+                    <expression name="expression" type="javascript">dataSetRow["DS1_DS2 Data Set::DS2 Data Set::ITEM_DESC_AS_DECL"]</expression>
+                    <property name="dataType">string</property>
+                </structure>
+                <structure>
+                    <property name="name">DS1_DS2 Data Set::DS2 Data Set::CIF_VALUE</property>
+                    <text-property name="displayName">CIF</text-property>
+                    <expression name="expression" type="javascript">dataSetRow["DS1_DS2 Data Set::DS2 Data Set::CIF_VALUE"]</expression>
+                    <property name="dataType">decimal</property>
+                </structure>
+                <structure>
+                    <property name="name">DS1_DS2 Data Set::DS2 Data Set::HS_CLASSIFICATION</property>
+                    <text-property name="displayName">HS_CLASS</text-property>
+                    <expression name="expression" type="javascript">dataSetRow["DS1_DS2 Data Set::DS2 Data Set::HS_CLASSIFICATION"]</expression>
+                    <property name="dataType">decimal</property>
+                </structure>
+                <structure>
+                    <property name="name">DS1_DS2 Data Set::DS2 Data Set::ASSESSABLE_VALUE_DEC</property>
+                    <text-property name="displayName">ASS</text-property>
+                    <expression name="expression" type="javascript">dataSetRow["DS1_DS2 Data Set::DS2 Data Set::ASSESSABLE_VALUE_DEC"]</expression>
+                    <property name="dataType">decimal</property>
+                </structure>
+                <structure>
+                    <property name="name">DS1_DS3_Data Set::DS3 Data Set::CONTAINER_NO</property>
+                    <text-property name="displayName">CON_NO</text-property>
+                    <expression name="expression" type="javascript">dataSetRow["DS1_DS3_Data Set::DS3 Data Set::CONTAINER_NO"]</expression>
+                    <property name="dataType">string</property>
+                </structure>
+            </list-property>
+            <column id="1186">
+                <property name="width">0.9583333333333334in</property>
+            </column>
+            <column id="1187">
+                <property name="width">0.8020833333333334in</property>
+            </column>
+            <column id="1188">
+                <property name="width">0.7916666666666666in</property>
+            </column>
+            <column id="1189">
+                <property name="width">1.0833333333333333in</property>
+            </column>
+            <column id="1190">
+                <property name="width">0.71875in</property>
+            </column>
+            <column id="1191">
+                <property name="width">1.125in</property>
+            </column>
+            <column id="1192">
+                <property name="width">0.5520833333333334in</property>
+            </column>
+            <column id="1193">
+                <property name="width">1.1145833333333333in</property>
+            </column>
+            <column id="1267">
+                <property name="width">0.90625in</property>
+            </column>
+            <column id="1275">
+                <property name="width">0.9270833333333334in</property>
+            </column>
+            <header>
+                <row id="1151">
+                    <property name="height">0.5416666666666666in</property>
+                    <property name="verticalAlign">top</property>
+                    <cell id="1154">
+                        <property name="fontSize">9pt</property>
+                        <label id="1221">
+                            <property name="fontWeight">bold</property>
+                            <property name="textAlign">left</property>
+                            <text-property name="text">IGM No</text-property>
+                        </label>
+                    </cell>
+                    <cell id="1155">
+                        <property name="fontSize">9pt</property>
+                        <label id="1223">
+                            <property name="backgroundAttachment">scroll</property>
+                            <property name="backgroundPositionX">0%</property>
+                            <property name="backgroundPositionY">0%</property>
+                            <property name="backgroundRepeat">repeat</property>
+                            <property name="fontFamily">"Verdana"</property>
+                            <property name="fontSize">9pt</property>
+                            <property name="fontWeight">bold</property>
+                            <property name="fontStyle">normal</property>
+                            <property name="fontVariant">normal</property>
+                            <property name="color">black</property>
+                            <property name="textLineThrough">none</property>
+                            <property name="textOverline">none</property>
+                            <property name="textUnderline">none</property>
+                            <property name="borderBottomColor">black</property>
+                            <property name="borderBottomStyle">none</property>
+                            <property name="borderBottomWidth">medium</property>
+                            <property name="borderLeftColor">black</property>
+                            <property name="borderLeftStyle">none</property>
+                            <property name="borderLeftWidth">medium</property>
+                            <property name="borderRightColor">black</property>
+                            <property name="borderRightStyle">none</property>
+                            <property name="borderRightWidth">medium</property>
+                            <property name="borderTopColor">black</property>
+                            <property name="borderTopStyle">none</property>
+                            <property name="borderTopWidth">medium</property>
+                            <property name="marginTop">0pt</property>
+                            <property name="marginLeft">0pt</property>
+                            <property name="marginBottom">0pt</property>
+                            <property name="marginRight">0pt</property>
+                            <property name="paddingTop">1pt</property>
+                            <property name="paddingLeft">1pt</property>
+                            <property name="paddingBottom">1pt</property>
+                            <property name="paddingRight">1pt</property>
+                            <property name="textAlign">center</property>
+                            <property name="letterSpacing">normal</property>
+                            <property name="lineHeight">normal</property>
+                            <property name="orphans">2</property>
+                            <property name="textTransform">none</property>
+                            <property name="whiteSpace">normal</property>
+                            <property name="widows">2</property>
+                            <property name="wordSpacing">normal</property>
+                            <property name="display">block</property>
+                            <property name="pageBreakAfter">auto</property>
+                            <property name="pageBreakBefore">auto</property>
+                            <property name="pageBreakInside">auto</property>
+                            <property name="showIfBlank">false</property>
+                            <property name="canShrink">false</property>
+                            <property name="overflow">hidden</property>
+                            <text-property name="text">IGM Date</text-property>
+                        </label>
+                    </cell>
+                    <cell id="1156">
+                        <property name="fontSize">9pt</property>
+                        <label id="1225">
+                            <property name="backgroundAttachment">scroll</property>
+                            <property name="backgroundPositionX">0%</property>
+                            <property name="backgroundPositionY">0%</property>
+                            <property name="backgroundRepeat">repeat</property>
+                            <property name="fontFamily">"Verdana"</property>
+                            <property name="fontSize">9pt</property>
+                            <property name="fontWeight">bold</property>
+                            <property name="fontStyle">normal</property>
+                            <property name="fontVariant">normal</property>
+                            <property name="color">black</property>
+                            <property name="textLineThrough">none</property>
+                            <property name="textOverline">none</property>
+                            <property name="textUnderline">none</property>
+                            <property name="borderBottomColor">black</property>
+                            <property name="borderBottomStyle">none</property>
+                            <property name="borderBottomWidth">medium</property>
+                            <property name="borderLeftColor">black</property>
+                            <property name="borderLeftStyle">none</property>
+                            <property name="borderLeftWidth">medium</property>
+                            <property name="borderRightColor">black</property>
+                            <property name="borderRightStyle">none</property>
+                            <property name="borderRightWidth">medium</property>
+                            <property name="borderTopColor">black</property>
+                            <property name="borderTopStyle">none</property>
+                            <property name="borderTopWidth">medium</property>
+                            <property name="marginTop">0pt</property>
+                            <property name="marginLeft">0pt</property>
+                            <property name="marginBottom">0pt</property>
+                            <property name="marginRight">0pt</property>
+                            <property name="paddingTop">1pt</property>
+                            <property name="paddingLeft">1pt</property>
+                            <property name="paddingBottom">1pt</property>
+                            <property name="paddingRight">1pt</property>
+                            <property name="textAlign">center</property>
+                            <property name="letterSpacing">normal</property>
+                            <property name="lineHeight">normal</property>
+                            <property name="orphans">2</property>
+                            <property name="textTransform">none</property>
+                            <property name="whiteSpace">normal</property>
+                            <property name="widows">2</property>
+                            <property name="wordSpacing">normal</property>
+                            <property name="display">block</property>
+                            <property name="pageBreakAfter">auto</property>
+                            <property name="pageBreakBefore">auto</property>
+                            <property name="pageBreakInside">auto</property>
+                            <property name="showIfBlank">false</property>
+                            <property name="canShrink">false</property>
+                            <property name="overflow">hidden</property>
+                            <text-property name="text">Line No</text-property>
+                        </label>
+                    </cell>
+                    <cell id="1157">
+                        <property name="fontSize">9pt</property>
+                        <label id="1340">
+                            <property name="backgroundAttachment">scroll</property>
+                            <property name="backgroundPositionX">0%</property>
+                            <property name="backgroundPositionY">0%</property>
+                            <property name="backgroundRepeat">repeat</property>
+                            <property name="fontFamily">"Verdana"</property>
+                            <property name="fontSize">9pt</property>
+                            <property name="fontWeight">bold</property>
+                            <property name="fontStyle">normal</property>
+                            <property name="fontVariant">normal</property>
+                            <property name="color">black</property>
+                            <property name="textLineThrough">none</property>
+                            <property name="textOverline">none</property>
+                            <property name="textUnderline">none</property>
+                            <property name="borderBottomColor">black</property>
+                            <property name="borderBottomStyle">none</property>
+                            <property name="borderBottomWidth">medium</property>
+                            <property name="borderLeftColor">black</property>
+                            <property name="borderLeftStyle">none</property>
+                            <property name="borderLeftWidth">medium</property>
+                            <property name="borderRightColor">black</property>
+                            <property name="borderRightStyle">none</property>
+                            <property name="borderRightWidth">medium</property>
+                            <property name="borderTopColor">black</property>
+                            <property name="borderTopStyle">none</property>
+                            <property name="borderTopWidth">medium</property>
+                            <property name="marginTop">0pt</property>
+                            <property name="marginLeft">0pt</property>
+                            <property name="marginBottom">0pt</property>
+                            <property name="marginRight">0pt</property>
+                            <property name="paddingTop">1pt</property>
+                            <property name="paddingLeft">1pt</property>
+                            <property name="paddingBottom">1pt</property>
+                            <property name="paddingRight">1pt</property>
+                            <property name="textAlign">center</property>
+                            <property name="letterSpacing">normal</property>
+                            <property name="lineHeight">normal</property>
+                            <property name="orphans">2</property>
+                            <property name="textTransform">none</property>
+                            <property name="whiteSpace">normal</property>
+                            <property name="widows">2</property>
+                            <property name="wordSpacing">normal</property>
+                            <property name="display">block</property>
+                            <property name="pageBreakAfter">auto</property>
+                            <property name="pageBreakBefore">auto</property>
+                            <property name="pageBreakInside">auto</property>
+                            <property name="showIfBlank">false</property>
+                            <property name="canShrink">false</property>
+                            <property name="overflow">hidden</property>
+                            <text-property name="text">Sub Line No</text-property>
+                        </label>
+                    </cell>
+                    <cell id="1158">
+                        <property name="fontSize">9pt</property>
+                        <label id="1254">
+                            <property name="backgroundAttachment">scroll</property>
+                            <property name="backgroundPositionX">0%</property>
+                            <property name="backgroundPositionY">0%</property>
+                            <property name="backgroundRepeat">repeat</property>
+                            <property name="fontFamily">"Verdana"</property>
+                            <property name="fontSize">9pt</property>
+                            <property name="fontWeight">bold</property>
+                            <property name="fontStyle">normal</property>
+                            <property name="fontVariant">normal</property>
+                            <property name="color">black</property>
+                            <property name="textLineThrough">none</property>
+                            <property name="textOverline">none</property>
+                            <property name="textUnderline">none</property>
+                            <property name="borderBottomColor">black</property>
+                            <property name="borderBottomStyle">none</property>
+                            <property name="borderBottomWidth">medium</property>
+                            <property name="borderLeftColor">black</property>
+                            <property name="borderLeftStyle">none</property>
+                            <property name="borderLeftWidth">medium</property>
+                            <property name="borderRightColor">black</property>
+                            <property name="borderRightStyle">none</property>
+                            <property name="borderRightWidth">medium</property>
+                            <property name="borderTopColor">black</property>
+                            <property name="borderTopStyle">none</property>
+                            <property name="borderTopWidth">medium</property>
+                            <property name="marginTop">0pt</property>
+                            <property name="marginLeft">0pt</property>
+                            <property name="marginBottom">0pt</property>
+                            <property name="marginRight">0pt</property>
+                            <property name="paddingTop">1pt</property>
+                            <property name="paddingLeft">1pt</property>
+                            <property name="paddingBottom">1pt</property>
+                            <property name="paddingRight">1pt</property>
+                            <property name="textAlign">center</property>
+                            <property name="letterSpacing">normal</property>
+                            <property name="lineHeight">normal</property>
+                            <property name="orphans">2</property>
+                            <property name="textTransform">none</property>
+                            <property name="whiteSpace">normal</property>
+                            <property name="widows">2</property>
+                            <property name="wordSpacing">normal</property>
+                            <property name="display">block</property>
+                            <property name="pageBreakAfter">auto</property>
+                            <property name="pageBreakBefore">auto</property>
+                            <property name="pageBreakInside">auto</property>
+                            <property name="showIfBlank">false</property>
+                            <property name="canShrink">false</property>
+                            <property name="overflow">hidden</property>
+                            <text-property name="text">Item No</text-property>
+                        </label>
+                    </cell>
+                    <cell id="1159">
+                        <property name="fontSize">9pt</property>
+                        <label id="1341">
+                            <property name="backgroundAttachment">scroll</property>
+                            <property name="backgroundPositionX">0%</property>
+                            <property name="backgroundPositionY">0%</property>
+                            <property name="backgroundRepeat">repeat</property>
+                            <property name="fontFamily">"Verdana"</property>
+                            <property name="fontSize">9pt</property>
+                            <property name="fontWeight">bold</property>
+                            <property name="fontStyle">normal</property>
+                            <property name="fontVariant">normal</property>
+                            <property name="color">black</property>
+                            <property name="textLineThrough">none</property>
+                            <property name="textOverline">none</property>
+                            <property name="textUnderline">none</property>
+                            <property name="borderBottomColor">black</property>
+                            <property name="borderBottomStyle">none</property>
+                            <property name="borderBottomWidth">medium</property>
+                            <property name="borderLeftColor">black</property>
+                            <property name="borderLeftStyle">none</property>
+                            <property name="borderLeftWidth">medium</property>
+                            <property name="borderRightColor">black</property>
+                            <property name="borderRightStyle">none</property>
+                            <property name="borderRightWidth">medium</property>
+                            <property name="borderTopColor">black</property>
+                            <property name="borderTopStyle">none</property>
+                            <property name="borderTopWidth">medium</property>
+                            <property name="marginTop">0pt</property>
+                            <property name="marginLeft">0pt</property>
+                            <property name="marginBottom">0pt</property>
+                            <property name="marginRight">0pt</property>
+                            <property name="paddingTop">1pt</property>
+                            <property name="paddingLeft">1pt</property>
+                            <property name="paddingBottom">1pt</property>
+                            <property name="paddingRight">1pt</property>
+                            <property name="textAlign">center</property>
+                            <property name="letterSpacing">normal</property>
+                            <property name="lineHeight">normal</property>
+                            <property name="orphans">2</property>
+                            <property name="textTransform">none</property>
+                            <property name="whiteSpace">normal</property>
+                            <property name="widows">2</property>
+                            <property name="wordSpacing">normal</property>
+                            <property name="display">block</property>
+                            <property name="pageBreakAfter">auto</property>
+                            <property name="pageBreakBefore">auto</property>
+                            <property name="pageBreakInside">auto</property>
+                            <property name="showIfBlank">false</property>
+                            <property name="canShrink">false</property>
+                            <property name="overflow">hidden</property>
+                            <text-property name="text">Item Description</text-property>
+                        </label>
+                    </cell>
+                    <cell id="1160">
+                        <property name="fontSize">9pt</property>
+                        <label id="1258">
+                            <property name="backgroundAttachment">scroll</property>
+                            <property name="backgroundPositionX">0%</property>
+                            <property name="backgroundPositionY">0%</property>
+                            <property name="backgroundRepeat">repeat</property>
+                            <property name="fontFamily">"Verdana"</property>
+                            <property name="fontSize">9pt</property>
+                            <property name="fontWeight">bold</property>
+                            <property name="fontStyle">normal</property>
+                            <property name="fontVariant">normal</property>
+                            <property name="color">black</property>
+                            <property name="textLineThrough">none</property>
+                            <property name="textOverline">none</property>
+                            <property name="textUnderline">none</property>
+                            <property name="borderBottomColor">black</property>
+                            <property name="borderBottomStyle">none</property>
+                            <property name="borderBottomWidth">medium</property>
+                            <property name="borderLeftColor">black</property>
+                            <property name="borderLeftStyle">none</property>
+                            <property name="borderLeftWidth">medium</property>
+                            <property name="borderRightColor">black</property>
+                            <property name="borderRightStyle">none</property>
+                            <property name="borderRightWidth">medium</property>
+                            <property name="borderTopColor">black</property>
+                            <property name="borderTopStyle">none</property>
+                            <property name="borderTopWidth">medium</property>
+                            <property name="marginTop">0pt</property>
+                            <property name="marginLeft">0pt</property>
+                            <property name="marginBottom">0pt</property>
+                            <property name="marginRight">0pt</property>
+                            <property name="paddingTop">1pt</property>
+                            <property name="paddingLeft">1pt</property>
+                            <property name="paddingBottom">1pt</property>
+                            <property name="paddingRight">1pt</property>
+                            <property name="textAlign">right</property>
+                            <property name="letterSpacing">normal</property>
+                            <property name="lineHeight">normal</property>
+                            <property name="orphans">2</property>
+                            <property name="textTransform">none</property>
+                            <property name="whiteSpace">normal</property>
+                            <property name="widows">2</property>
+                            <property name="wordSpacing">normal</property>
+                            <property name="display">block</property>
+                            <property name="pageBreakAfter">auto</property>
+                            <property name="pageBreakBefore">auto</property>
+                            <property name="pageBreakInside">auto</property>
+                            <property name="showIfBlank">false</property>
+                            <property name="canShrink">false</property>
+                            <property name="overflow">hidden</property>
+                            <text-property name="text">CIF</text-property>
+                        </label>
+                    </cell>
+                    <cell id="1161">
+                        <property name="fontSize">9pt</property>
+                        <label id="1260">
+                            <property name="backgroundAttachment">scroll</property>
+                            <property name="backgroundPositionX">0%</property>
+                            <property name="backgroundPositionY">0%</property>
+                            <property name="backgroundRepeat">repeat</property>
+                            <property name="fontFamily">"Verdana"</property>
+                            <property name="fontSize">9pt</property>
+                            <property name="fontWeight">bold</property>
+                            <property name="fontStyle">normal</property>
+                            <property name="fontVariant">normal</property>
+                            <property name="color">black</property>
+                            <property name="textLineThrough">none</property>
+                            <property name="textOverline">none</property>
+                            <property name="textUnderline">none</property>
+                            <property name="borderBottomColor">black</property>
+                            <property name="borderBottomStyle">none</property>
+                            <property name="borderBottomWidth">medium</property>
+                            <property name="borderLeftColor">black</property>
+                            <property name="borderLeftStyle">none</property>
+                            <property name="borderLeftWidth">medium</property>
+                            <property name="borderRightColor">black</property>
+                            <property name="borderRightStyle">none</property>
+                            <property name="borderRightWidth">medium</property>
+                            <property name="borderTopColor">black</property>
+                            <property name="borderTopStyle">none</property>
+                            <property name="borderTopWidth">medium</property>
+                            <property name="marginTop">0pt</property>
+                            <property name="marginLeft">0pt</property>
+                            <property name="marginBottom">0pt</property>
+                            <property name="marginRight">0pt</property>
+                            <property name="paddingTop">1pt</property>
+                            <property name="paddingLeft">1pt</property>
+                            <property name="paddingBottom">1pt</property>
+                            <property name="paddingRight">1pt</property>
+                            <property name="textAlign">center</property>
+                            <property name="letterSpacing">normal</property>
+                            <property name="lineHeight">normal</property>
+                            <property name="orphans">2</property>
+                            <property name="textTransform">none</property>
+                            <property name="whiteSpace">normal</property>
+                            <property name="widows">2</property>
+                            <property name="wordSpacing">normal</property>
+                            <property name="display">block</property>
+                            <property name="pageBreakAfter">auto</property>
+                            <property name="pageBreakBefore">auto</property>
+                            <property name="pageBreakInside">auto</property>
+                            <property name="showIfBlank">false</property>
+                            <property name="canShrink">false</property>
+                            <property name="overflow">hidden</property>
+                            <text-property name="text">Category</text-property>
+                        </label>
+                    </cell>
+                    <cell id="1262">
+                        <property name="fontSize">9pt</property>
+                        <label id="1268">
+                            <property name="backgroundAttachment">scroll</property>
+                            <property name="backgroundPositionX">0%</property>
+                            <property name="backgroundPositionY">0%</property>
+                            <property name="backgroundRepeat">repeat</property>
+                            <property name="fontFamily">"Verdana"</property>
+                            <property name="fontSize">9pt</property>
+                            <property name="fontWeight">bold</property>
+                            <property name="fontStyle">normal</property>
+                            <property name="fontVariant">normal</property>
+                            <property name="color">black</property>
+                            <property name="textLineThrough">none</property>
+                            <property name="textOverline">none</property>
+                            <property name="textUnderline">none</property>
+                            <property name="borderBottomColor">black</property>
+                            <property name="borderBottomStyle">none</property>
+                            <property name="borderBottomWidth">medium</property>
+                            <property name="borderLeftColor">black</property>
+                            <property name="borderLeftStyle">none</property>
+                            <property name="borderLeftWidth">medium</property>
+                            <property name="borderRightColor">black</property>
+                            <property name="borderRightStyle">none</property>
+                            <property name="borderRightWidth">medium</property>
+                            <property name="borderTopColor">black</property>
+                            <property name="borderTopStyle">none</property>
+                            <property name="borderTopWidth">medium</property>
+                            <property name="marginTop">0pt</property>
+                            <property name="marginLeft">0pt</property>
+                            <property name="marginBottom">0pt</property>
+                            <property name="marginRight">0pt</property>
+                            <property name="paddingTop">1pt</property>
+                            <property name="paddingLeft">1pt</property>
+                            <property name="paddingBottom">1pt</property>
+                            <property name="paddingRight">1pt</property>
+                            <property name="textAlign">center</property>
+                            <property name="letterSpacing">normal</property>
+                            <property name="lineHeight">normal</property>
+                            <property name="orphans">2</property>
+                            <property name="textTransform">none</property>
+                            <property name="whiteSpace">normal</property>
+                            <property name="widows">2</property>
+                            <property name="wordSpacing">normal</property>
+                            <property name="display">block</property>
+                            <property name="pageBreakAfter">auto</property>
+                            <property name="pageBreakBefore">auto</property>
+                            <property name="pageBreakInside">auto</property>
+                            <property name="showIfBlank">false</property>
+                            <property name="canShrink">false</property>
+                            <property name="overflow">hidden</property>
+                            <text-property name="text">Assessable Value</text-property>
+                        </label>
+                    </cell>
+                    <cell id="1270">
+                        <property name="fontSize">9pt</property>
+                        <label id="1276">
+                            <property name="backgroundAttachment">scroll</property>
+                            <property name="backgroundPositionX">0%</property>
+                            <property name="backgroundPositionY">0%</property>
+                            <property name="backgroundRepeat">repeat</property>
+                            <property name="fontFamily">"Verdana"</property>
+                            <property name="fontSize">9pt</property>
+                            <property name="fontWeight">bold</property>
+                            <property name="fontStyle">normal</property>
+                            <property name="fontVariant">normal</property>
+                            <property name="color">black</property>
+                            <property name="textLineThrough">none</property>
+                            <property name="textOverline">none</property>
+                            <property name="textUnderline">none</property>
+                            <property name="borderBottomColor">black</property>
+                            <property name="borderBottomStyle">none</property>
+                            <property name="borderBottomWidth">medium</property>
+                            <property name="borderLeftColor">black</property>
+                            <property name="borderLeftStyle">none</property>
+                            <property name="borderLeftWidth">medium</property>
+                            <property name="borderRightColor">black</property>
+                            <property name="borderRightStyle">none</property>
+                            <property name="borderRightWidth">medium</property>
+                            <property name="borderTopColor">black</property>
+                            <property name="borderTopStyle">none</property>
+                            <property name="borderTopWidth">medium</property>
+                            <property name="marginTop">0pt</property>
+                            <property name="marginLeft">0pt</property>
+                            <property name="marginBottom">0pt</property>
+                            <property name="marginRight">0pt</property>
+                            <property name="paddingTop">1pt</property>
+                            <property name="paddingLeft">1pt</property>
+                            <property name="paddingBottom">1pt</property>
+                            <property name="paddingRight">1pt</property>
+                            <property name="textAlign">center</property>
+                            <property name="letterSpacing">normal</property>
+                            <property name="lineHeight">normal</property>
+                            <property name="orphans">2</property>
+                            <property name="textTransform">none</property>
+                            <property name="whiteSpace">normal</property>
+                            <property name="widows">2</property>
+                            <property name="wordSpacing">normal</property>
+                            <property name="display">block</property>
+                            <property name="pageBreakAfter">auto</property>
+                            <property name="pageBreakBefore">auto</property>
+                            <property name="pageBreakInside">auto</property>
+                            <property name="showIfBlank">false</property>
+                            <property name="canShrink">false</property>
+                            <property name="overflow">hidden</property>
+                            <text-property name="text">Container No</text-property>
+                        </label>
+                    </cell>
+                </row>
+            </header>
+            <group id="1229">
+                <property name="groupName">billNo</property>
+                <expression name="keyExpr" type="javascript">row["DS1_DS2 Data Set::DS1 Data Set::BL_NO"]</expression>
+                <structure name="toc">
+                    <expression name="expressionValue" type="javascript">row["DS1_DS2 Data Set::DS1 Data Set::BL_NO"]</expression>
+                </structure>
+                <property name="hideDetail">false</property>
+                <header>
+                    <row id="1230">
+                        <property name="height">0.2708333333333333in</property>
+                        <property name="verticalAlign">bottom</property>
+                        <cell id="1233">
+                            <property name="colSpan">2</property>
+                            <property name="rowSpan">1</property>
+                            <property name="fontSize">9pt</property>
+                            <data id="1343">
+                                <property name="backgroundAttachment">scroll</property>
+                                <property name="backgroundPositionX">0%</property>
+                                <property name="backgroundPositionY">0%</property>
+                                <property name="backgroundRepeat">repeat</property>
+                                <property name="fontFamily">"Verdana"</property>
+                                <property name="fontSize">9pt</property>
+                                <property name="fontWeight">bold</property>
+                                <property name="fontStyle">normal</property>
+                                <property name="fontVariant">normal</property>
+                                <property name="color">black</property>
+                                <property name="textLineThrough">none</property>
+                                <property name="textOverline">none</property>
+                                <property name="textUnderline">none</property>
+                                <property name="borderBottomColor">black</property>
+                                <property name="borderBottomStyle">none</property>
+                                <property name="borderBottomWidth">medium</property>
+                                <property name="borderLeftColor">black</property>
+                                <property name="borderLeftStyle">none</property>
+                                <property name="borderLeftWidth">medium</property>
+                                <property name="borderRightColor">black</property>
+                                <property name="borderRightStyle">none</property>
+                                <property name="borderRightWidth">medium</property>
+                                <property name="borderTopColor">black</property>
+                                <property name="borderTopStyle">none</property>
+                                <property name="borderTopWidth">medium</property>
+                                <property name="marginTop">0pt</property>
+                                <property name="marginLeft">0pt</property>
+                                <property name="marginBottom">0pt</property>
+                                <property name="marginRight">0pt</property>
+                                <property name="paddingTop">1pt</property>
+                                <property name="paddingLeft">1pt</property>
+                                <property name="paddingBottom">1pt</property>
+                                <property name="paddingRight">1pt</property>
+                                <structure name="dateTimeFormat">
+                                    <property name="category">Custom</property>
+                                    <property name="pattern">dd/MM/yyyy</property>
+                                </structure>
+                                <property name="letterSpacing">normal</property>
+                                <property name="lineHeight">normal</property>
+                                <property name="orphans">2</property>
+                                <property name="textTransform">none</property>
+                                <property name="whiteSpace">normal</property>
+                                <property name="widows">2</property>
+                                <property name="wordSpacing">normal</property>
+                                <property name="display">block</property>
+                                <property name="pageBreakAfter">auto</property>
+                                <property name="pageBreakBefore">auto</property>
+                                <property name="pageBreakInside">auto</property>
+                                <property name="showIfBlank">false</property>
+                                <property name="canShrink">false</property>
+                                <property name="overflow">hidden</property>
+                                <property name="resultSetColumn">DS1_DS2 Data Set::DS1 Data Set::BL_NO</property>
+                            </data>
+                        </cell>
+                        <cell id="1235">
+                            <property name="fontSize">9pt</property>
+                            <label id="1369">
+                                <property name="fontWeight">bold</property>
+                                <text-property name="text">Bill Date:</text-property>
+                            </label>
+                        </cell>
+                        <cell id="1236">
+                            <property name="fontSize">9pt</property>
+                            <data id="1220">
+                                <property name="backgroundAttachment">scroll</property>
+                                <property name="backgroundPositionX">0%</property>
+                                <property name="backgroundPositionY">0%</property>
+                                <property name="backgroundRepeat">repeat</property>
+                                <property name="fontFamily">"Verdana"</property>
+                                <property name="fontSize">9pt</property>
+                                <property name="fontWeight">bold</property>
+                                <property name="fontStyle">normal</property>
+                                <property name="fontVariant">normal</property>
+                                <property name="color">black</property>
+                                <property name="textLineThrough">none</property>
+                                <property name="textOverline">none</property>
+                                <property name="textUnderline">none</property>
+                                <property name="borderBottomColor">black</property>
+                                <property name="borderBottomStyle">none</property>
+                                <property name="borderBottomWidth">medium</property>
+                                <property name="borderLeftColor">black</property>
+                                <property name="borderLeftStyle">none</property>
+                                <property name="borderLeftWidth">medium</property>
+                                <property name="borderRightColor">black</property>
+                                <property name="borderRightStyle">none</property>
+                                <property name="borderRightWidth">medium</property>
+                                <property name="borderTopColor">black</property>
+                                <property name="borderTopStyle">none</property>
+                                <property name="borderTopWidth">medium</property>
+                                <property name="marginTop">0pt</property>
+                                <property name="marginLeft">0pt</property>
+                                <property name="marginBottom">0pt</property>
+                                <property name="marginRight">0pt</property>
+                                <property name="paddingTop">1pt</property>
+                                <property name="paddingLeft">1pt</property>
+                                <property name="paddingBottom">1pt</property>
+                                <property name="paddingRight">1pt</property>
+                                <structure name="dateTimeFormat">
+                                    <property name="category">Custom</property>
+                                    <property name="pattern">dd/MM/yyyy</property>
+                                </structure>
+                                <property name="textAlign">left</property>
+                                <property name="letterSpacing">normal</property>
+                                <property name="lineHeight">normal</property>
+                                <property name="orphans">2</property>
+                                <property name="textTransform">none</property>
+                                <property name="whiteSpace">normal</property>
+                                <property name="widows">2</property>
+                                <property name="wordSpacing">normal</property>
+                                <property name="display">block</property>
+                                <property name="pageBreakAfter">auto</property>
+                                <property name="pageBreakBefore">auto</property>
+                                <property name="pageBreakInside">auto</property>
+                                <property name="showIfBlank">false</property>
+                                <property name="canShrink">false</property>
+                                <property name="overflow">hidden</property>
+                                <property name="resultSetColumn">DS1_DS2 Data Set::DS1 Data Set::BL_DATE</property>
+                            </data>
+                        </cell>
+                        <cell id="1237">
+                            <property name="colSpan">3</property>
+                            <property name="rowSpan">1</property>
+                            <property name="fontSize">9pt</property>
+                            <data id="1255">
+                                <property name="backgroundAttachment">scroll</property>
+                                <property name="backgroundPositionX">0%</property>
+                                <property name="backgroundPositionY">0%</property>
+                                <property name="backgroundRepeat">repeat</property>
+                                <property name="fontFamily">"Verdana"</property>
+                                <property name="fontSize">9pt</property>
+                                <property name="fontWeight">bold</property>
+                                <property name="fontStyle">normal</property>
+                                <property name="fontVariant">normal</property>
+                                <property name="color">black</property>
+                                <property name="textLineThrough">none</property>
+                                <property name="textOverline">none</property>
+                                <property name="textUnderline">none</property>
+                                <property name="borderBottomColor">black</property>
+                                <property name="borderBottomStyle">none</property>
+                                <property name="borderBottomWidth">medium</property>
+                                <property name="borderLeftColor">black</property>
+                                <property name="borderLeftStyle">none</property>
+                                <property name="borderLeftWidth">medium</property>
+                                <property name="borderRightColor">black</property>
+                                <property name="borderRightStyle">none</property>
+                                <property name="borderRightWidth">medium</property>
+                                <property name="borderTopColor">black</property>
+                                <property name="borderTopStyle">none</property>
+                                <property name="borderTopWidth">medium</property>
+                                <property name="marginTop">0pt</property>
+                                <property name="marginLeft">0pt</property>
+                                <property name="marginBottom">0pt</property>
+                                <property name="marginRight">0pt</property>
+                                <property name="paddingTop">1pt</property>
+                                <property name="paddingLeft">1pt</property>
+                                <property name="paddingBottom">1pt</property>
+                                <property name="paddingRight">1pt</property>
+                                <property name="letterSpacing">normal</property>
+                                <property name="lineHeight">normal</property>
+                                <property name="orphans">2</property>
+                                <property name="textTransform">none</property>
+                                <property name="whiteSpace">normal</property>
+                                <property name="widows">2</property>
+                                <property name="wordSpacing">normal</property>
+                                <property name="display">block</property>
+                                <property name="pageBreakAfter">auto</property>
+                                <property name="pageBreakBefore">auto</property>
+                                <property name="pageBreakInside">auto</property>
+                                <property name="showIfBlank">false</property>
+                                <property name="canShrink">false</property>
+                                <property name="overflow">hidden</property>
+                                <property name="resultSetColumn">DS1_DS2 Data Set::DS1 Data Set::NATURE_OF_CARGO</property>
+                            </data>
+                        </cell>
+                        <cell id="1240">
+                            <property name="fontSize">9pt</property>
+                            <label id="1338">
+                                <property name="backgroundAttachment">scroll</property>
+                                <property name="backgroundPositionX">0%</property>
+                                <property name="backgroundPositionY">0%</property>
+                                <property name="backgroundRepeat">repeat</property>
+                                <property name="fontFamily">"Verdana"</property>
+                                <property name="fontSize">9pt</property>
+                                <property name="fontWeight">bold</property>
+                                <property name="fontStyle">normal</property>
+                                <property name="fontVariant">normal</property>
+                                <property name="color">black</property>
+                                <property name="textLineThrough">none</property>
+                                <property name="textOverline">none</property>
+                                <property name="textUnderline">none</property>
+                                <property name="borderBottomColor">black</property>
+                                <property name="borderBottomStyle">none</property>
+                                <property name="borderBottomWidth">medium</property>
+                                <property name="borderLeftColor">black</property>
+                                <property name="borderLeftStyle">none</property>
+                                <property name="borderLeftWidth">medium</property>
+                                <property name="borderRightColor">black</property>
+                                <property name="borderRightStyle">none</property>
+                                <property name="borderRightWidth">medium</property>
+                                <property name="borderTopColor">black</property>
+                                <property name="borderTopStyle">none</property>
+                                <property name="borderTopWidth">medium</property>
+                                <property name="marginTop">0pt</property>
+                                <property name="marginLeft">0pt</property>
+                                <property name="marginBottom">0pt</property>
+                                <property name="marginRight">0pt</property>
+                                <property name="paddingTop">1pt</property>
+                                <property name="paddingLeft">1pt</property>
+                                <property name="paddingBottom">1pt</property>
+                                <property name="paddingRight">1pt</property>
+                                <property name="letterSpacing">normal</property>
+                                <property name="lineHeight">normal</property>
+                                <property name="orphans">2</property>
+                                <property name="textTransform">none</property>
+                                <property name="whiteSpace">normal</property>
+                                <property name="widows">2</property>
+                                <property name="wordSpacing">normal</property>
+                                <property name="display">block</property>
+                                <property name="pageBreakAfter">auto</property>
+                                <property name="pageBreakBefore">auto</property>
+                                <property name="pageBreakInside">auto</property>
+                                <property name="showIfBlank">false</property>
+                                <property name="canShrink">false</property>
+                                <property name="overflow">hidden</property>
+                                <text-property name="text">Gross Weight:</text-property>
+                            </label>
+                        </cell>
+                        <cell id="1263">
+                            <property name="fontSize">9pt</property>
+                            <data id="1257">
+                                <property name="backgroundAttachment">scroll</property>
+                                <property name="backgroundPositionX">0%</property>
+                                <property name="backgroundPositionY">0%</property>
+                                <property name="backgroundRepeat">repeat</property>
+                                <property name="fontFamily">"Verdana"</property>
+                                <property name="fontSize">9pt</property>
+                                <property name="fontWeight">bold</property>
+                                <property name="fontStyle">normal</property>
+                                <property name="fontVariant">normal</property>
+                                <property name="color">black</property>
+                                <property name="textLineThrough">none</property>
+                                <property name="textOverline">none</property>
+                                <property name="textUnderline">none</property>
+                                <property name="borderBottomColor">black</property>
+                                <property name="borderBottomStyle">none</property>
+                                <property name="borderBottomWidth">medium</property>
+                                <property name="borderLeftColor">black</property>
+                                <property name="borderLeftStyle">none</property>
+                                <property name="borderLeftWidth">medium</property>
+                                <property name="borderRightColor">black</property>
+                                <property name="borderRightStyle">none</property>
+                                <property name="borderRightWidth">medium</property>
+                                <property name="borderTopColor">black</property>
+                                <property name="borderTopStyle">none</property>
+                                <property name="borderTopWidth">medium</property>
+                                <property name="marginTop">0pt</property>
+                                <property name="marginLeft">0pt</property>
+                                <property name="marginBottom">0pt</property>
+                                <property name="marginRight">0pt</property>
+                                <property name="paddingTop">1pt</property>
+                                <property name="paddingLeft">1pt</property>
+                                <property name="paddingBottom">1pt</property>
+                                <property name="paddingRight">1pt</property>
+                                <structure name="numberFormat">
+                                    <property name="category">Custom</property>
+                                    <property name="pattern">###,##,##0.000</property>
+                                </structure>
+                                <property name="textAlign">center</property>
+                                <property name="letterSpacing">normal</property>
+                                <property name="lineHeight">normal</property>
+                                <property name="orphans">2</property>
+                                <property name="textTransform">none</property>
+                                <property name="whiteSpace">normal</property>
+                                <property name="widows">2</property>
+                                <property name="wordSpacing">normal</property>
+                                <property name="display">block</property>
+                                <property name="pageBreakAfter">auto</property>
+                                <property name="pageBreakBefore">auto</property>
+                                <property name="pageBreakInside">auto</property>
+                                <property name="showIfBlank">false</property>
+                                <property name="canShrink">false</property>
+                                <property name="overflow">hidden</property>
+                                <property name="resultSetColumn">DS1_DS2 Data Set::DS1 Data Set::GROSS_WEIGHT</property>
+                            </data>
+                        </cell>
+                        <cell id="1271">
+                            <property name="fontSize">9pt</property>
+                        </cell>
+                    </row>
+                    <row id="1318">
+                        <property name="height">0.2708333333333333in</property>
+                        <property name="verticalAlign">top</property>
+                        <cell id="1319">
+                            <property name="colSpan">3</property>
+                            <property name="rowSpan">1</property>
+                            <property name="fontSize">9pt</property>
+                            <data id="1222">
+                                <property name="backgroundAttachment">scroll</property>
+                                <property name="backgroundPositionX">0%</property>
+                                <property name="backgroundPositionY">0%</property>
+                                <property name="backgroundRepeat">repeat</property>
+                                <property name="fontFamily">"Verdana"</property>
+                                <property name="fontSize">9pt</property>
+                                <property name="fontWeight">bold</property>
+                                <property name="fontStyle">normal</property>
+                                <property name="fontVariant">normal</property>
+                                <property name="color">black</property>
+                                <property name="textLineThrough">none</property>
+                                <property name="textOverline">none</property>
+                                <property name="textUnderline">none</property>
+                                <property name="borderBottomColor">black</property>
+                                <property name="borderBottomStyle">none</property>
+                                <property name="borderBottomWidth">medium</property>
+                                <property name="borderLeftColor">black</property>
+                                <property name="borderLeftStyle">none</property>
+                                <property name="borderLeftWidth">medium</property>
+                                <property name="borderRightColor">black</property>
+                                <property name="borderRightStyle">none</property>
+                                <property name="borderRightWidth">medium</property>
+                                <property name="borderTopColor">black</property>
+                                <property name="borderTopStyle">none</property>
+                                <property name="borderTopWidth">medium</property>
+                                <property name="marginTop">0pt</property>
+                                <property name="marginLeft">0pt</property>
+                                <property name="marginBottom">0pt</property>
+                                <property name="marginRight">0pt</property>
+                                <property name="paddingTop">1pt</property>
+                                <property name="paddingLeft">1pt</property>
+                                <property name="paddingBottom">1pt</property>
+                                <property name="paddingRight">1pt</property>
+                                <property name="letterSpacing">normal</property>
+                                <property name="lineHeight">normal</property>
+                                <property name="orphans">2</property>
+                                <property name="textTransform">none</property>
+                                <property name="whiteSpace">normal</property>
+                                <property name="widows">2</property>
+                                <property name="wordSpacing">normal</property>
+                                <property name="display">block</property>
+                                <property name="pageBreakAfter">auto</property>
+                                <property name="pageBreakBefore">auto</property>
+                                <property name="pageBreakInside">auto</property>
+                                <property name="showIfBlank">false</property>
+                                <property name="canShrink">false</property>
+                                <property name="overflow">hidden</property>
+                                <property name="resultSetColumn">DS1_DS2 Data Set::DS1 Data Set::IMPORTER_NAME</property>
+                            </data>
+                        </cell>
+                        <cell id="1322">
+                            <property name="colSpan">1</property>
+                            <property name="rowSpan">1</property>
+                            <property name="fontSize">9pt</property>
+                            <label id="1335">
+                                <property name="backgroundAttachment">scroll</property>
+                                <property name="backgroundPositionX">0%</property>
+                                <property name="backgroundPositionY">0%</property>
+                                <property name="backgroundRepeat">repeat</property>
+                                <property name="fontFamily">"Verdana"</property>
+                                <property name="fontSize">9pt</property>
+                                <property name="fontWeight">bold</property>
+                                <property name="fontStyle">normal</property>
+                                <property name="fontVariant">normal</property>
+                                <property name="color">black</property>
+                                <property name="textLineThrough">none</property>
+                                <property name="textOverline">none</property>
+                                <property name="textUnderline">none</property>
+                                <property name="borderBottomColor">black</property>
+                                <property name="borderBottomStyle">none</property>
+                                <property name="borderBottomWidth">medium</property>
+                                <property name="borderLeftColor">black</property>
+                                <property name="borderLeftStyle">none</property>
+                                <property name="borderLeftWidth">medium</property>
+                                <property name="borderRightColor">black</property>
+                                <property name="borderRightStyle">none</property>
+                                <property name="borderRightWidth">medium</property>
+                                <property name="borderTopColor">black</property>
+                                <property name="borderTopStyle">none</property>
+                                <property name="borderTopWidth">medium</property>
+                                <property name="marginTop">0pt</property>
+                                <property name="marginLeft">0pt</property>
+                                <property name="marginBottom">0pt</property>
+                                <property name="marginRight">0pt</property>
+                                <property name="paddingTop">1pt</property>
+                                <property name="paddingLeft">1pt</property>
+                                <property name="paddingBottom">1pt</property>
+                                <property name="paddingRight">1pt</property>
+                                <property name="textAlign">right</property>
+                                <property name="letterSpacing">normal</property>
+                                <property name="lineHeight">normal</property>
+                                <property name="orphans">2</property>
+                                <property name="textTransform">none</property>
+                                <property name="whiteSpace">normal</property>
+                                <property name="widows">2</property>
+                                <property name="wordSpacing">normal</property>
+                                <property name="display">block</property>
+                                <property name="pageBreakAfter">auto</property>
+                                <property name="pageBreakBefore">auto</property>
+                                <property name="pageBreakInside">auto</property>
+                                <property name="showIfBlank">false</property>
+                                <property name="canShrink">false</property>
+                                <property name="overflow">hidden</property>
+                                <text-property name="text">Address:</text-property>
+                            </label>
+                        </cell>
+                        <cell id="1342">
+                            <property name="colSpan">2</property>
+                            <property name="rowSpan">1</property>
+                            <property name="fontSize">9pt</property>
+                            <data id="1224">
+                                <property name="backgroundAttachment">scroll</property>
+                                <property name="backgroundPositionX">0%</property>
+                                <property name="backgroundPositionY">0%</property>
+                                <property name="backgroundRepeat">repeat</property>
+                                <property name="fontFamily">"Verdana"</property>
+                                <property name="fontSize">9pt</property>
+                                <property name="fontWeight">bold</property>
+                                <property name="fontStyle">normal</property>
+                                <property name="fontVariant">normal</property>
+                                <property name="color">black</property>
+                                <property name="textLineThrough">none</property>
+                                <property name="textOverline">none</property>
+                                <property name="textUnderline">none</property>
+                                <property name="borderBottomColor">black</property>
+                                <property name="borderBottomStyle">none</property>
+                                <property name="borderBottomWidth">medium</property>
+                                <property name="borderLeftColor">black</property>
+                                <property name="borderLeftStyle">none</property>
+                                <property name="borderLeftWidth">medium</property>
+                                <property name="borderRightColor">black</property>
+                                <property name="borderRightStyle">none</property>
+                                <property name="borderRightWidth">medium</property>
+                                <property name="borderTopColor">black</property>
+                                <property name="borderTopStyle">none</property>
+                                <property name="borderTopWidth">medium</property>
+                                <property name="marginTop">0pt</property>
+                                <property name="marginLeft">0pt</property>
+                                <property name="marginBottom">0pt</property>
+                                <property name="marginRight">0pt</property>
+                                <property name="paddingTop">1pt</property>
+                                <property name="paddingLeft">1pt</property>
+                                <property name="paddingBottom">1pt</property>
+                                <property name="paddingRight">1pt</property>
+                                <property name="letterSpacing">normal</property>
+                                <property name="lineHeight">normal</property>
+                                <property name="orphans">2</property>
+                                <property name="textTransform">none</property>
+                                <property name="whiteSpace">normal</property>
+                                <property name="widows">2</property>
+                                <property name="wordSpacing">normal</property>
+                                <property name="display">block</property>
+                                <property name="pageBreakAfter">auto</property>
+                                <property name="pageBreakBefore">auto</property>
+                                <property name="pageBreakInside">auto</property>
+                                <property name="showIfBlank">false</property>
+                                <property name="canShrink">false</property>
+                                <property name="overflow">hidden</property>
+                                <property name="resultSetColumn">DS1_DS2 Data Set::DS1 Data Set::IMPORTER_ADDRESS</property>
+                            </data>
+                        </cell>
+                        <cell id="1325">
+                            <property name="fontSize">9pt</property>
+                            <label id="1336">
+                                <property name="backgroundAttachment">scroll</property>
+                                <property name="backgroundPositionX">0%</property>
+                                <property name="backgroundPositionY">0%</property>
+                                <property name="backgroundRepeat">repeat</property>
+                                <property name="fontFamily">"Verdana"</property>
+                                <property name="fontSize">9pt</property>
+                                <property name="fontWeight">bold</property>
+                                <property name="fontStyle">normal</property>
+                                <property name="fontVariant">normal</property>
+                                <property name="color">black</property>
+                                <property name="textLineThrough">none</property>
+                                <property name="textOverline">none</property>
+                                <property name="textUnderline">none</property>
+                                <property name="borderBottomColor">black</property>
+                                <property name="borderBottomStyle">none</property>
+                                <property name="borderBottomWidth">medium</property>
+                                <property name="borderLeftColor">black</property>
+                                <property name="borderLeftStyle">none</property>
+                                <property name="borderLeftWidth">medium</property>
+                                <property name="borderRightColor">black</property>
+                                <property name="borderRightStyle">none</property>
+                                <property name="borderRightWidth">medium</property>
+                                <property name="borderTopColor">black</property>
+                                <property name="borderTopStyle">none</property>
+                                <property name="borderTopWidth">medium</property>
+                                <property name="marginTop">0pt</property>
+                                <property name="marginLeft">0pt</property>
+                                <property name="marginBottom">0pt</property>
+                                <property name="marginRight">0pt</property>
+                                <property name="paddingTop">1pt</property>
+                                <property name="paddingLeft">1pt</property>
+                                <property name="paddingBottom">1pt</property>
+                                <property name="paddingRight">1pt</property>
+                                <property name="textAlign">right</property>
+                                <property name="letterSpacing">normal</property>
+                                <property name="lineHeight">normal</property>
+                                <property name="orphans">2</property>
+                                <property name="textTransform">none</property>
+                                <property name="whiteSpace">normal</property>
+                                <property name="widows">2</property>
+                                <property name="wordSpacing">normal</property>
+                                <property name="display">block</property>
+                                <property name="pageBreakAfter">auto</property>
+                                <property name="pageBreakBefore">auto</property>
+                                <property name="pageBreakInside">auto</property>
+                                <property name="showIfBlank">false</property>
+                                <property name="canShrink">false</property>
+                                <property name="overflow">hidden</property>
+                                <text-property name="text">City:</text-property>
+                            </label>
+                        </cell>
+                        <cell id="1326">
+                            <property name="fontSize">9pt</property>
+                            <data id="1226">
+                                <property name="backgroundAttachment">scroll</property>
+                                <property name="backgroundPositionX">0%</property>
+                                <property name="backgroundPositionY">0%</property>
+                                <property name="backgroundRepeat">repeat</property>
+                                <property name="fontFamily">"Verdana"</property>
+                                <property name="fontSize">9pt</property>
+                                <property name="fontWeight">bold</property>
+                                <property name="fontStyle">normal</property>
+                                <property name="fontVariant">normal</property>
+                                <property name="color">black</property>
+                                <property name="textLineThrough">none</property>
+                                <property name="textOverline">none</property>
+                                <property name="textUnderline">none</property>
+                                <property name="borderBottomColor">black</property>
+                                <property name="borderBottomStyle">none</property>
+                                <property name="borderBottomWidth">medium</property>
+                                <property name="borderLeftColor">black</property>
+                                <property name="borderLeftStyle">none</property>
+                                <property name="borderLeftWidth">medium</property>
+                                <property name="borderRightColor">black</property>
+                                <property name="borderRightStyle">none</property>
+                                <property name="borderRightWidth">medium</property>
+                                <property name="borderTopColor">black</property>
+                                <property name="borderTopStyle">none</property>
+                                <property name="borderTopWidth">medium</property>
+                                <property name="marginTop">0pt</property>
+                                <property name="marginLeft">0pt</property>
+                                <property name="marginBottom">0pt</property>
+                                <property name="marginRight">0pt</property>
+                                <property name="paddingTop">1pt</property>
+                                <property name="paddingLeft">1pt</property>
+                                <property name="paddingBottom">1pt</property>
+                                <property name="paddingRight">1pt</property>
+                                <property name="letterSpacing">normal</property>
+                                <property name="lineHeight">normal</property>
+                                <property name="orphans">2</property>
+                                <property name="textTransform">none</property>
+                                <property name="whiteSpace">normal</property>
+                                <property name="widows">2</property>
+                                <property name="wordSpacing">normal</property>
+                                <property name="display">block</property>
+                                <property name="pageBreakAfter">auto</property>
+                                <property name="pageBreakBefore">auto</property>
+                                <property name="pageBreakInside">auto</property>
+                                <property name="showIfBlank">false</property>
+                                <property name="canShrink">false</property>
+                                <property name="overflow">hidden</property>
+                                <property name="resultSetColumn">DS1_DS2 Data Set::DS1 Data Set::IMPORTER_CITY</property>
+                            </data>
+                        </cell>
+                        <cell id="1327">
+                            <property name="fontSize">9pt</property>
+                        </cell>
+                        <cell id="1328">
+                            <property name="fontSize">9pt</property>
+                        </cell>
+                    </row>
+                </header>
+            </group>
+            <group id="1344">
+                <property name="groupName">igm</property>
+                <expression name="keyExpr" type="javascript">row["DS1_DS2 Data Set::DS2 Data Set::IGM_NO"]</expression>
+                <structure name="toc">
+                    <expression name="expressionValue" type="javascript">row["DS1_DS2 Data Set::DS2 Data Set::IGM_NO"]</expression>
+                </structure>
+                <property name="hideDetail">false</property>
+                <header>
+                    <row id="1345">
+                        <property name="height">0.2708333333333333in</property>
+                        <property name="fontSize">9pt</property>
+                        <property name="verticalAlign">middle</property>
+                        <cell id="1346">
+                            <property name="fontSize">9pt</property>
+                            <data id="1259">
+                                <property name="resultSetColumn">DS1_DS2 Data Set::DS2 Data Set::IGM_NO</property>
+                            </data>
+                        </cell>
+                        <cell id="1347">
+                            <property name="fontSize">9pt</property>
+                            <data id="1261">
+                                <structure name="dateTimeFormat">
+                                    <property name="category">Custom</property>
+                                    <property name="pattern">dd/MM/yyyy</property>
+                                </structure>
+                                <property name="textAlign">center</property>
+                                <property name="resultSetColumn">DS1_DS2 Data Set::DS2 Data Set::IGM_DATE</property>
+                            </data>
+                        </cell>
+                        <cell id="1348">
+                            <property name="fontSize">9pt</property>
+                            <data id="1269">
+                                <structure name="numberFormat">
+                                    <property name="category">Custom</property>
+                                    <property name="pattern">###,##,##0</property>
+                                </structure>
+                                <property name="textAlign">center</property>
+                                <property name="resultSetColumn">DS1_DS2 Data Set::DS2 Data Set::LINE_NO</property>
+                            </data>
+                        </cell>
+                        <cell id="1349">
+                            <property name="fontSize">9pt</property>
+                            <data id="1277">
+                                <structure name="numberFormat">
+                                    <property name="category">Custom</property>
+                                    <property name="pattern">###,##,##0</property>
+                                </structure>
+                                <property name="textAlign">center</property>
+                                <property name="resultSetColumn">DS1_DS2 Data Set::DS2 Data Set::SUB_LINE_NO</property>
+                            </data>
+                        </cell>
+                        <cell id="1350">
+                            <property name="fontSize">9pt</property>
+                            <data id="1285">
+                                <property name="textAlign">center</property>
+                                <property name="resultSetColumn">DS1_DS2 Data Set::DS2 Data Set::ITEM_SR_NO_IN_INVOICE</property>
+                            </data>
+                        </cell>
+                        <cell id="1351">
+                            <property name="fontSize">9pt</property>
+                            <data id="1293">
+                                <property name="resultSetColumn">DS1_DS2 Data Set::DS2 Data Set::ITEM_DESC_AS_DECL</property>
+                            </data>
+                        </cell>
+                        <cell id="1352">
+                            <property name="fontSize">9pt</property>
+                            <data id="1301">
+                                <structure name="numberFormat">
+                                    <property name="category">Unformatted</property>
+                                </structure>
+                                <property name="textAlign">right</property>
+                                <property name="resultSetColumn">DS1_DS2 Data Set::DS2 Data Set::CIF_VALUE</property>
+                            </data>
+                        </cell>
+                        <cell id="1353">
+                            <property name="fontSize">9pt</property>
+                            <data id="1309">
+                                <property name="textAlign">center</property>
+                                <property name="resultSetColumn">DS1_DS2 Data Set::DS2 Data Set::HS_CLASSIFICATION</property>
+                            </data>
+                        </cell>
+                        <cell id="1354">
+                            <property name="fontSize">9pt</property>
+                            <data id="1316">
+                                <structure name="numberFormat">
+                                    <property name="category">Custom</property>
+                                    <property name="pattern">###,##,##0.000</property>
+                                </structure>
+                                <property name="textAlign">right</property>
+                                <property name="resultSetColumn">DS1_DS2 Data Set::DS2 Data Set::ASSESSABLE_VALUE_DEC</property>
+                            </data>
+                        </cell>
+                        <cell id="1355">
+                            <property name="fontSize">9pt</property>
+                            <data id="1339">
+                                <property name="textAlign">right</property>
+                                <property name="resultSetColumn">DS1_DS3_Data Set::DS3 Data Set::CONTAINER_NO</property>
+                            </data>
+                        </cell>
+                    </row>
+                </header>
+            </group>
+        </table>
+    </body>
+</report>
