@@ -20,11 +20,11 @@
 	
 	<!--Header starts-->
 	<div class="tabbertab" style="color:#0000FF;border-width: 1px; border-style: solid; border-color: #33CCFF;">
-	<H2>Request For Rail Assessment Charges</H2>
+	<H2>Gate Pass Requisition</H2>
 	<table>
 	<s:hidden name="bean.gate_pass_no"></s:hidden>
 	<tr>
-	<td width="150"><g:Fieldlabel text="PRO NO" isRequired="true"/></td>
+	<td width="150"><g:Fieldlabel text="Agent" isRequired="true"/></td>
 	<td width="280">
 	<s:fielderror fieldName="bean.agent" /> 
 	<s:textfield name="bean.agent" size="30" readonly="true" cssClass="readOnlyTextBox"/> 
@@ -41,7 +41,7 @@
 				width="450"
 			/>
 	</td>
-	<td width="180"><g:Fieldlabel text="RRQ Date" isRequired="true"/></td>
+	<td width="180"><g:Fieldlabel text="IA/EA Number" isRequired="true"/></td>
 	<td width="280">
 		<s:fielderror fieldName="bean.ia_ea_no"/>
 		<s:textfield name="bean.ia_ea_no" size="25" readonly="true" cssClass="readOnlyTextBox"/>					 
@@ -49,14 +49,14 @@
 	</tr>
 	
 	<tr>
-		<td width="150"><g:Fieldlabel text="Sys Date" isRequired="true"/></td>
+		<td width="150"><g:Fieldlabel text="Gate Pass Submission Date" isRequired="true"/></td>
 	<td width="280">
 		<s:fielderror fieldName="bean.gate_pass_sub_date_s"/>
 		<s:textfield name="bean.gate_pass_sub_date_s" size="18" readonly="true" cssClass="readOnlyTextBox"/>					 
 		<input type=button class=calB 
 		onclick="g_Calendar.show(event,'bean.gate_pass_sub_date_s',true,'dd-mm-yyyy')">
 	</td>
-	<td width="150"><g:Fieldlabel text="Vessel Number" isRequired="true"/></td>
+	<td width="150"><g:Fieldlabel text="Gate Pass Acceptance Date" isRequired="true"/></td>
 	<td width="280">
 		<s:fielderror fieldName="bean.gate_pass_accp_date_s"/>
 		<s:textfield name="bean.gate_pass_accp_date_s" size="18" readonly="true" cssClass="readOnlyTextBox"/>					 
@@ -66,12 +66,12 @@
 
 	</tr>
 	<tr>
-		<td width="150"><g:Fieldlabel text="Agent" /></td>
+		<td width="150"><g:Fieldlabel text="No of Wagon" /></td>
 	<td width="280">
 	<s:textfield name="bean.no_of_wagon" size="5" maxlength="3" cssClass="rightToLeft"/>
 	</td>
 	
-	   <td width="150"><g:Fieldlabel text="Operation Type" /></td>
+	   <td width="150"><g:Fieldlabel text="Gate IN/Gate Out" /></td>
 	   <td width="250">
 		  <s:fielderror fieldName="bean.gate_in_gate_out_pass_flag" /> 
 		  <s:select name="bean.gate_in_gate_out_pass_flag" label="Gate IN/Gate Out"
@@ -87,7 +87,7 @@
 	</table>
 	<!-- Detail starts -->
 	<div class="tabbertab" style="color:#0000FF;border-width: 1px; border-style: solid; border-color: #33CCFF;" id="detailTab" >
-	<H2>Request For Rail Assessment Charges Detail</H2>
+	<H2>Gate Pass Requisition Detail</H2>
 	<div style='border-width: 1px; border-style: solid; border-color: #33CCFF;'>
 	<table>
 	<s:hidden name="detailBean.gate_pass_no"></s:hidden>
@@ -184,7 +184,7 @@
 		</tr>
 	</table>
 	
-	<g:Grid tableLabel="Request For Rail Assessment Charges detail:"
+	<g:Grid tableLabel="Gate Pass Requisition detail:"
 					detailLinkAccessID="railwayOperation.transaction.gatePassRequisition.detail.Grid"
 	        		fieldNames="rake_no,destination_stn,from_or,to_or"
 					columnNames="Rake Number,Destination Station,From Owning Railway Code,To Owning Railway Code"
@@ -222,7 +222,7 @@
 <table width="100%">
 	<tr>
 		<td align="right">
-			<g:QuickLink linkAccessId="railwayOperation.transaction.gatePassRequisition.show" text="Back to Request For Rail Assessment Charges Show" task="show" />
+			<g:QuickLink linkAccessId="railwayOperation.transaction.gatePassRequisition.show" text="Back to Gate Pass Requisition Show" task="show" />
 		</td>
 	</tr>
 </table> 

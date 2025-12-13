@@ -75,6 +75,7 @@
 								      height="200"
 								      width="350"
 							/>
+							
 						</td>
 						
 						<td><g:Fieldlabel text="PCS&nbsp;Code&nbsp;of&nbsp;Vessel&nbsp;Type" isRequired="false" /></td>

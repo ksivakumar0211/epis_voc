@@ -1905,6 +1905,17 @@ public class ImportExportApplicationAction extends CommonActionHandler
 	@SuppressWarnings("unchecked")
 	public String lookUpVesselNumber(HttpServletRequest request, HttpServletResponse response, Object actn) throws Exception
 	{
+//		String params=request.getParameter("paramLists");
+//		ArrayList<Hashtable<String, String>> ret = (ArrayList<Hashtable<String, String>>) objLocalRemote.lookUpVesselNumber(params);
+//		if (ret != null)
+//		try {
+//			ControllerUtil.setLookupResult(request, response, ret, VesselNoEBean.class.getName());
+//		} catch (Exception e) {
+//			e.printStackTrace();
+//		}
+//		return "lookup"; // Forward name
+		
+		
 		String params=request.getParameter("paramLists");
 		ArrayList<Hashtable<String, String>> ret = (ArrayList<Hashtable<String, String>>) objLocalRemote.lookUpVesselNumber(params);
 		if (ret != null)

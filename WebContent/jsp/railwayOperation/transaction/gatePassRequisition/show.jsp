@@ -24,13 +24,13 @@
 						<s:hidden name="lpk" value="" />
 					</s:form>
 			
-				    <g:QuickLink linkAccessId="railwayOperation.transaction.gatePassRequisition.add" text="Click here to add new Request For Rail Assessment Charges" 
+				    <g:QuickLink linkAccessId="railwayOperation.transaction.gatePassRequisition.add" text="Click here to add new Gate Pass Requisition" 
 					     task="add" />		 
 			    </td>
 		    </tr>
 	    </table>
 	    
-		<g:Grid tableLabel="Request For Rail Assessment Charges:"
+		<g:Grid tableLabel="Gate Pass Requisition:"
 				detailLinkAccessID="railwayOperation.transaction.gatePassRequisition.show.grid.hyperlink"
 		        fieldNames="gate_pass_no,agent,gate_pass_sub_date_s,gate_pass_accp_date_s"
 				columnNames="Gate pass no,Agent,Submission date,Acceptance date"
@@ -42,7 +42,7 @@
 				deleteLinkAccessID="railwayOperation.transaction.gatePassRequisition.delete"
 				deleteLink="GatePassRequisitionAction.action"
 				deleteLinkTask="delete"
-				deleteLinkToolTip="Click to delete this Request For Rail Assessment Charges"
+				deleteLinkToolTip="Click to delete this Gate Pass Requisition"
 				deleteLinkConfirmationMsg="Sure To Delete?"
 			
 				conditionalFormatting="delFlagDesc:SEE,Yes,,Green@SEE,No,,Red"
