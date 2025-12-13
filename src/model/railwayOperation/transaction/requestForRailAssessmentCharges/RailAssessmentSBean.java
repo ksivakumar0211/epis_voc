@@ -1,10 +1,6 @@
 package model.railwayOperation.transaction.requestForRailAssessmentCharges;
 
 
-import java.io.BufferedWriter;
-import java.io.File;
-import java.io.FileWriter;
-import java.io.IOException;
 import java.sql.CallableStatement;
 import java.sql.Connection;
 import java.sql.PreparedStatement;
@@ -23,18 +19,12 @@ import javax.persistence.EntityManager;
 import javax.persistence.PersistenceContext;
 import javax.persistence.PersistenceException;
 import javax.persistence.Query;
-import javax.transaction.HeuristicMixedException;
-import javax.transaction.HeuristicRollbackException;
 import javax.transaction.NotSupportedException;
-import javax.transaction.RollbackException;
 import javax.transaction.SystemException;
 import javax.transaction.UserTransaction;
 
-import com.thoughtworks.xstream.XStream;
-
 import model.agent.master.registration.AgentRegistrationEBean;
 import model.railwayOperation.transaction.counterPayment.CounterPaymentEBean;
-import model.util.EjbProperties;
 import model.util.ModelUtil;
 
 /**
@@ -407,7 +397,7 @@ public class RailAssessmentSBean implements RailAssessmentSBeanRemote, RailAsses
 				else
 					{
 						userTransaction.commit();
-						return new String[] { "err", "Assessment is not Done. Agent Account Number Or Agent Bank Name is Not present. Please contact Admin People for information updation for this Agent..." };
+						return new String[] { "err", "Rail Assessment is not Done. Agent Account Number Or Agent Bank Name is Not present. Please contact Admin People for information updation for this Agent..." };
 					}
 				
 				/*if (bean.getPayment_mode().equals("E")) {

@@ -12,10 +12,10 @@ import javax.servlet.http.HttpServletResponse;
 
 import model.agent.master.registration.AgentRegistrationEBean;
 import model.portOperation.master.cargo.CargoEBean;
-import model.railwayOperation.transaction.assesment.AssesmentHdrEBean;
-import model.railwayOperation.transaction.assesment.IAssesmentSBeanGeneric;
 import model.railwayOperation.transaction.counterPayment.ICounterPaymentSBeanGeneric;
 import model.railwayOperation.transaction.locoRequisition.LocoRequisitionEBean;
+import model.railwayOperation.transaction.requestForRailAssessmentCharges.IRailAssessmentSBeanGeneric;
+import model.railwayOperation.transaction.requestForRailAssessmentCharges.RailAssessmentHdrEBean;
 import model.util.ModelUtil;
 import model.util.SessionInfo;
 import model.vessel.common.VesselInfoViewEBean;
@@ -30,10 +30,10 @@ public class RailAssessmentAction extends CommonActionHandler{
 
 	@PersistenceContext(unitName = "epis_per2")
 	EntityManager em;
-
-	IAssesmentSBeanGeneric objLocalRemote = null;
+	
+	IRailAssessmentSBeanGeneric objLocalRemote = null;
 	ICounterPaymentSBeanGeneric objLocalRemote1 = null;
-	private AssesmentHdrEBean bean;
+	private RailAssessmentHdrEBean bean;
 
 	private ArrayList<CntCombo> privateFlagDesc;     
 	private ArrayList<CntCombo> locoFlagDesc;  
@@ -46,7 +46,6 @@ public class RailAssessmentAction extends CommonActionHandler{
 	private final String ADD_PAGE = "Railway Operation.Transaction.Request For Rail Assessment Charges.Add";
 	private final String VIEW_PAGE = "Railway Operation.Transaction.Request For Rail Assessment Charges.View";
 	private static final String EDIT_PAGE_NAME="Railway Operation.Transaction.Request For Rail Assessment Charges.Edit";
-//	private String sysdate = ModelUtil.dateTimeYYYYToString(new Date());
 	private String sysdate = ModelUtil.dateYYYYToString(new Date());
 
 	
@@ -103,14 +102,14 @@ public class RailAssessmentAction extends CommonActionHandler{
 	 *
 	 ********************************************************************/
 
-	private IAssesmentSBeanGeneric getSBean() {
+	private IRailAssessmentSBeanGeneric getSBean() {
 		Object obj = null;
 		try {
-			obj = ControllerUtil.getGenericSessionBean("AssesmentSBean");
+			obj = ControllerUtil.getGenericSessionBean("RailAssessmentSBean");
 		} catch (Exception e) {
 			e.printStackTrace();
 		}
-		return (IAssesmentSBeanGeneric)obj;
+		return (IRailAssessmentSBeanGeneric)obj;
 	}
 	private ICounterPaymentSBeanGeneric getS1Bean() {
 		Object obj = null;
@@ -212,7 +211,7 @@ public class RailAssessmentAction extends CommonActionHandler{
 		ArrayList ret = (ArrayList) objLocalRemote.filteredShow(obArry);
 
 		if (ret != null) {
-			ControllerUtil.setShowPageGridData(request,null,ret,AssesmentHdrEBean.class.getName());
+			ControllerUtil.setShowPageGridData(request,null,ret,RailAssessmentHdrEBean.class.getName());
 		}
 		ControllerUtil.setPageName(request, SHOW_PAGE);
 		return "show"; // Forward name
@@ -652,7 +651,7 @@ public class RailAssessmentAction extends CommonActionHandler{
 
 		String strPK = (String) request.getParameter("pk");
 
-		AssesmentHdrEBean ret = (AssesmentHdrEBean) objLocalRemote.getByPK(strPK);
+		RailAssessmentHdrEBean ret = (RailAssessmentHdrEBean) objLocalRemote.getByPK(strPK);
 
 		if (actn != null)
 		{
@@ -665,19 +664,19 @@ public class RailAssessmentAction extends CommonActionHandler{
 	}
 
 	//Getter & Setter Methods (starts)
-	public IAssesmentSBeanGeneric getObjLocalRemote() {
+	public IRailAssessmentSBeanGeneric getObjLocalRemote() {
 		return objLocalRemote;
 	}
 
-	public void setObjLocalRemote(IAssesmentSBeanGeneric objLocalRemote) {
+	public void setObjLocalRemote(IRailAssessmentSBeanGeneric objLocalRemote) {
 		this.objLocalRemote = objLocalRemote;
 	}
 
-	public AssesmentHdrEBean getBean() {
+	public RailAssessmentHdrEBean getBean() {
 		return bean;
 	}
 
-	public void setBean(AssesmentHdrEBean bean) {
+	public void setBean(RailAssessmentHdrEBean bean) {
 		this.bean = bean;
 	}
 

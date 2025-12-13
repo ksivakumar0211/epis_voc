@@ -86,7 +86,7 @@
 				</td>
 				<td width="300"><s:select name="bean.private_flag"
 						label="Private Flag" list="privateFlagDesc" listKey="key"
-						listValue="value" headerKey="S" onchange="onPivateFlgChng();"/></td>
+						listValue="value" headerKey="S"/></td>
 
 				<td width="180">
 					<div id='magicDiv_privateFlag_div_N1' style='display: none'>
@@ -138,9 +138,9 @@
 				</td>
 			</tr>
 			<tr>
-				<td width="180"><g:Fieldlabel text="No Wagons" isRequired="true" /></td>
+				<td width="180"><g:Fieldlabel text="No Wagons" isRequired="false" /></td>
 				<td width="300">
-					<s:textfield name="bean.cargo_qty" size="12" maxlength="11" cssClass="rightToLeft" onblur="callAjax(this)" />
+					<s:textfield name="bean.cargo_qty" size="12" maxlength="11" cssClass="rightToLeft"/>
 				</td>
 				<td width="180"><g:Fieldlabel text="Railway Document Upload" /></td>
 

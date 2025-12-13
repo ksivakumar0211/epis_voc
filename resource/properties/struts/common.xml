@@ -5,44 +5,37 @@
 
 <struts>
 
- <!-- <package name="CommonAction" namespace="/" extends="struts-default">  -->
- <package name="CommonAction" namespace="/" extends="default">
- 
+    <package name="CommonAction" namespace="/" extends="struts-default">
 
-   
-   <global-results>
-     <result name="sessionOut">/jsp/common/login.jsp</result>
-     <result name="lookup">/jsp/common/lookup.jsp</result>
-     <result name="mlookup">/jsp/common/mlookup.jsp</result>
-     <result name="ajaxReturn">/jsp/common/ajaxReturn.jsp</result>     
-     <result name="logout_voc_global">/jsp/common/logout_voc_intermidiate.jsp</result>
-     <result name="download_file">/jsp/common/download_file.jsp</result>
-   </global-results>
+        <global-results>
+            <result name="sessionOut">/jsp/common/login.jsp</result>
+            <result name="lookup">/jsp/common/lookup.jsp</result>
+            <result name="mlookup">/jsp/common/mlookup.jsp</result>
+            <result name="ajaxReturn">/jsp/common/ajaxReturn.jsp</result>
+            <result name="logout_voc_global">/jsp/common/logout_voc_intermidiate.jsp</result>
+            <result name="download_file">/jsp/common/download_file.jsp</result>
+        </global-results>
 
- </package>
+    </package>
 
-<package name="loginAction" namespace="/" extends="CommonAction"> 
-    <action name="LoginAction" class="controller.util.LoginAction">   
-       <result name="success">/jsp/common/empty.jsp</result>
-       <result name="login">/jsp/common/login.jsp</result>   
-       <result name="input">/</result>  
-       <result type="redirect" name="home">/index.jsp</result>  
-       <result name="logout_voc">/jsp/common/logout_voc_intermidiate.jsp</result>
-    </action>
- </package>
+    <package name="loginAction" namespace="/" extends="CommonAction">
+        <action name="LoginAction" class="controller.util.LoginAction">
+            <result name="success">/jsp/common/empty.jsp</result>
+            <result name="login">/jsp/common/login.jsp</result>
+            <result name="input">/</result>
+            <result type="redirect" name="home">/index.jsp</result>
+            <result name="logout_voc">/jsp/common/logout_voc_intermidiate.jsp</result>
+        </action>
+    </package>
 
+    <package name="homeAction" namespace="/" extends="CommonAction">
+        <action name="HomeAction" class="controller.util.HomeAction">
+            <result name="home_page">/jsp/common/link.jsp</result>
+        </action>
+    </package>
 
- <package name="homeAction" namespace="/" extends="CommonAction"> 
-    <action name="HomeAction" class="controller.util.HomeAction">
-        <result name="home_page">/jsp/common/link.jsp</result>
-    </action>
- </package>
-
- <package name="dataServiceAction" namespace="/" extends="CommonAction"> 
-    <action name="DataServiceAction" class="controller.util.DataServiceAction" />
- </package>
-
-
-       
+    <package name="dataServiceAction" namespace="/" extends="CommonAction">
+        <action name="DataServiceAction" class="controller.util.DataServiceAction"/>
+    </package>
 
 </struts>

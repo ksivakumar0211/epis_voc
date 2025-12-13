@@ -1,7 +1,5 @@
 package model.railwayOperation.transaction.assesment;
 
-import java.util.ArrayList;
-
 import model.util.IGenericSBean;
 
 public interface IAssesmentSBeanGeneric extends IGenericSBean{
