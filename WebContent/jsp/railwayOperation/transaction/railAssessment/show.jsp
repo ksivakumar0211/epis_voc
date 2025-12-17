@@ -32,10 +32,10 @@
 	    
 		<g:Grid tableLabel="railAssessment:"
 				detailLinkAccessID="railwayOperation.transaction.railAssessment.show.grid.hyperlink"
-		        fieldNames="asst_bill_no,cfs_date_s,vessel_no,vessel_name,agent_cd,agent"
-				columnNames="RRQ Number,RRQ Date,Vessel Number,Vessel Name,Agent Code,Agent"
-				columnLengths="20,10,10,15,10,25"
-				hyperLinkdField="asst_bill_no" primaryKeys="asst_bill_no"
+		        fieldNames="asst_bill_no,cfs_date_s,vessel_no,vessel_name,agent_cd,agent,grand_amt"
+				columnNames="RRQ Number,RRQ Date,Vessel Number,Vessel Name,Agent Code,Agent, CFS Number"
+				columnLengths="20,10,10,15,10,25,10"
+				hyperLinkdField="NONE" primaryKeys="asst_bill_no"
 				actionName="RailAssessmentAction.action" task="edit" 
 				tableHeightInPx="300" 		
 				

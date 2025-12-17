@@ -204,15 +204,29 @@
 	</td>
 	</tr>
 	<tr>
-				<td width="180"><g:Fieldlabel text="Grand Amount" />
-				</td>
-				<td width="300">
-				<s:hidden name="bean.grand_amt"  />
-				<s:hidden name="bean.payment_mode"/>
-				<s:textfield name="bean.grand_amt_with_penalty_amt" size="20"
-						readonly="true" cssClass="rightToLeftReadOnlyTextBox"  /></td>
-            </tr>
-       <!--  <tr>   
+		<td width="180"><g:Fieldlabel text="Grand Amount" />
+		</td>
+		<td width="300">
+		<s:hidden name="bean.grand_amt"  />
+		<s:hidden name="bean.payment_mode"/>
+		<s:textfield name="bean.grand_amt_with_penalty_amt" size="20" readonly="true" cssClass="rightToLeftReadOnlyTextBox"  /></td>
+     </tr>
+     <tr>
+			<td>
+				<g:Fieldlabel text="Railway Document Upload" isRequired="false" />
+			</td>
+			<td>
+				<a href="#"
+				   onclick="postForm('<%=request.getContextPath()%>/jsp/common/downloadFile.jsp',
+				   [['downloadFileId',
+				     '<s:property value="cleanCfsNo" escapeJavaScript="true"/>#<s:property value="bean.upload" escapeJavaScript="true"/>'
+				   ]])">
+				    <s:property value="bean.upload"/>
+				    <s:property value="bean.uploadDoc_msg"/>
+				</a>
+			</td>
+		</tr> 
+      <!--  <tr>   
             	<td><g:Fieldlabel text="Payment Mode" /></td>
 				<td >
 					<s:fielderror fieldName="bean.payment_mode" /> 
@@ -239,7 +253,7 @@
   	
 	<table width=100% >
 		<tr>
-			<td align="center"><g:SubmitButton buttonId="railwayOperation.transaction.assesment.edit.save" classStyle ="button_example" buttonLabel="Save"/></td>
+			<td align="center"><g:SubmitButton buttonId="railwayOperation.transaction.assesment.edit.save" classStyle ="button_example" buttonLabel="Approve"/></td>
 		</tr>
 	</table>
   <g:PopupMessage height="100" width="40" top="70" left="140"/>  

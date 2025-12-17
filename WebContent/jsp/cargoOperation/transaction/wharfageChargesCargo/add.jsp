@@ -201,7 +201,7 @@
 						<td width="250"><g:Fieldlabel text="Consignee" isRequired="true" /></td>
 						<td width="300" nowrap="nowrap">
 							<s:fielderror fieldName="bean.consignee_exporter_name" />
-							<s:textfield name="bean.consignee_exporter_name" size="26" maxlength="30" 
+							<s:textfield name="bean.consignee_exporter_name" size="100" maxlength="30" 
 											readonly="true" cssClass="readOnlyTextBox" onMouseover="showTextToolTip(this.value, 200)" onMouseout="hideTextToolTip()"/> 
 							<s:hidden name="bean.consignee_exporter_code" />
 							
@@ -221,11 +221,11 @@
 						<td width="250"><g:Fieldlabel text="Org/Des Port" isRequired="false" /></td>
 						<td width="300" >
 							<s:fielderror fieldName="bean.org_des_port_name" />
-							<s:textfield name="bean.org_des_port_name" size="30" maxlength="50" 
+							<s:textfield name="bean.org_des_port_name" size="30" maxlength="100" 
 											onMouseover="showTextToolTip(this.value, 200)" onMouseout="hideTextToolTip()"/> 
 							<s:hidden name="bean.org_des_port" />
 							<s:fielderror fieldName="bean.org_des_country_name" />
-							<s:textfield name="bean.org_des_country_name" size="24" maxlength="50" readonly="true" cssClass="readOnlyTextBox" 
+							<s:textfield name="bean.org_des_country_name" size="24" maxlength="100" readonly="true" cssClass="readOnlyTextBox" 
 											onMouseover="showTextToolTip(this.value, 100)" onMouseout="hideTextToolTip()"/> 
 							<s:hidden name="bean.org_des_country" />
 							<s:hidden name="manPortCode" />

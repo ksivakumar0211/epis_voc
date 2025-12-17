@@ -26,8 +26,8 @@
 .ui-autocomplete{overflow-y: auto;overflow-x: hidden;max-height: 250px;height: 250px;}
 </style>
 	
-	<s:form action="AssesmentAction" method="POST">
-		<s:hidden name="task" value="addSave" />
+	<s:form action="AssesmentAction" method="POST" enctype="multipart/form-data">
+		<s:hidden name="task" value="addSave"  />
 		<s:hidden name="pk" value="" />
 		<s:hidden name="lpk" value="" />
   <div style='border-width: 1px; border-style: solid; border-color: #33CCFF;width: 99%'>
@@ -171,7 +171,7 @@
 				</td>
 				<td width="180">
 					<div id='magicDiv_cargoContDivFlag_div_C3' style='display: none'>
-					  <g:Fieldlabel text="Cargo Quantity (in MT)"  isRequired="true" />
+					  <g:Fieldlabel text="No of Wagons / Cargo Qty"  isRequired="true" />
 					</div></td>
 
 				<td width="300">
@@ -296,15 +296,13 @@
 				   <s:textfield name="bean.grand_amt_with_penalty_amt" size="20"
 						readonly="true" cssClass="rightToLeftReadOnlyTextBox"  /></td>
             </tr>
-    <!--    <tr>   
-           	<td><g:Fieldlabel text="Payment Mode" /></td>
-				<td >
-					<s:fielderror fieldName="bean.payment_mode" /> 
-					<s:select name="bean.payment_mode" label="Payment Mode"
-						list="paymentModeDesc" listKey="key" listValue="value" headerKey="P"
-					/>
+			<tr>
+				<td width="180"><g:Fieldlabel text="Railway Document Upload" /></td>
+
+				<td width="300">
+					<s:file name="bean.uploadDoc"  size="50" label="File"/>
 				</td>
- 			</tr> -->
+			</tr>
  	</table>
  	</div>
  	<br><br>

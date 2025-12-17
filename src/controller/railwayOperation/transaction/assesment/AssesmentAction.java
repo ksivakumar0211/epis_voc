@@ -4,6 +4,7 @@ package controller.railwayOperation.transaction.assesment;
 import java.text.DecimalFormat;
 import java.util.ArrayList;
 import java.util.Date;
+import java.util.StringTokenizer;
 
 import javax.persistence.EntityManager;
 import javax.persistence.PersistenceContext;
@@ -44,11 +45,11 @@ public class AssesmentAction extends CommonActionHandler{
 
 	private final String SHOW_PAGE = "Railway Operation.Transaction.Assessment.Show";
 	private final String ADD_PAGE = "Railway Operation.Transaction.Assessment.Add";
-	private final String VIEW_PAGE = "Railway Operation.Transaction.Assessment.View";
+	private final String VIEW_PAGE = "Railway Operation.Transaction.Assessment.Approve";
 //	private String sysdate = ModelUtil.dateTimeYYYYToString(new Date());
 	private String sysdate = ModelUtil.dateYYYYToString(new Date());
 
-	
+	private String cleanCfsNo;
 
 	public AssesmentAction() {
 		super();
@@ -657,6 +658,17 @@ public class AssesmentAction extends CommonActionHandler{
 		{
 			((AssesmentAction) actn).setBean(ret);			
 		}	
+		String key = ret.getAsst_bill_no().replace("-", "").replace("/", "");
+		setCleanCfsNo(key);
+		if(ret.getUploadDoc()!=null){
+			ControllerUtil.setFileToDownload(ret.getUploadDoc(),
+											ret.getUpload(),
+											key,request);
+		}
+		else
+		{
+			ret.setUploadDoc_msg("No File Found");
+		}
 
 		ControllerUtil.setPageName(request, VIEW_PAGE);
 		ControllerUtil.enableViewMode(request);				
@@ -719,5 +731,13 @@ public class AssesmentAction extends CommonActionHandler{
 
 	public void setSysdate(String sysdate) {
 		this.sysdate = sysdate;
+	}
+	
+	public String getCleanCfsNo() {
+	    return cleanCfsNo;
+	}
+
+	public void setCleanCfsNo(String cleanCfsNo) {
+	    this.cleanCfsNo = cleanCfsNo;
 	}
 }

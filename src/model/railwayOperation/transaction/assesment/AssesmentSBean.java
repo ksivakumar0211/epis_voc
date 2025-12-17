@@ -5,6 +5,7 @@ import java.io.BufferedWriter;
 import java.io.File;
 import java.io.FileWriter;
 import java.io.IOException;
+import java.math.BigDecimal;
 import java.sql.CallableStatement;
 import java.sql.Connection;
 import java.sql.PreparedStatement;
@@ -52,6 +53,7 @@ public class AssesmentSBean implements AssesmentSBeanRemote, AssesmentSBeanLocal
 	@Resource private UserTransaction userTransaction;
 	private final DateFormat yyFormat = new SimpleDateFormat("yy");
 	private final SimpleDateFormat sdf = new SimpleDateFormat("MM"); 
+	String uploadAutoGenNo = "";
 	public AssesmentSBean() {
 		// TODO Auto-generated constructor stub
 	}
@@ -384,8 +386,8 @@ public class AssesmentSBean implements AssesmentSBeanRemote, AssesmentSBeanLocal
 		try {
 			userTransaction.begin();
 			try {
-
 				asstBillNo = this.getAutoGenPKForAssBillNo();
+				String key = asstBillNo.replace("-", "").replace("/", "");
 				bean.setAsst_bill_no(asstBillNo);
 				bean.setCfs_no(asstBillNo);
 				if(bean.getLoco_flag() == "" || bean.getLoco_flag() == null){
@@ -396,7 +398,20 @@ public class AssesmentSBean implements AssesmentSBeanRemote, AssesmentSBeanLocal
 				}
 				
 				retStatus = (String)returnAccountNoAndBankNameStatus(bean);
-				
+				if(bean.getUploadDocFileName()!= null)
+				{
+					try
+					{
+						ModelUtil.storeUploadedFile
+						(bean.getUploadDocFileName(),bean.getUploadDoc(),key,"proj.server.fileupload.dir","#");
+					}
+					catch (Exception e) {
+						e.printStackTrace();
+						throw e;
+					}
+					bean.setUpload(bean.getUploadDocFileName());
+				}
+				System.out.println("Testing for completed");
 				if(retStatus.equalsIgnoreCase("Y"))
 					{
 						em.persist(bean);
@@ -580,6 +595,16 @@ public class AssesmentSBean implements AssesmentSBeanRemote, AssesmentSBeanLocal
 		    
 		     if(assEBean.getGrand_amt_with_penalty_amt() !=null)
 		    	 assEBean.setGrand_amt_with_penalty_amt(ModelUtil.AddDecimalAtTheEnd(assEBean.getGrand_amt_with_penalty_amt()));
+		     
+		     String uploaded=assEBean.getUpload();
+		 	 if(uploaded!=null){
+				try {
+					String key = assEBean.getAsst_bill_no().replace("-", "").replace("/", "");
+					assEBean.setUploadDoc(ModelUtil.getUploadFile(uploaded,key,"proj.server.fileupload.dir","#"));
+				} catch (Exception e) {
+						e.printStackTrace();
+				}
+			 }
 			userTransaction.commit();
 		} catch (Exception e) {
 			// TODO Auto-generated catch block

@@ -96,7 +96,7 @@
 					<div id='magicDiv_privateFlag_div_N2' style='display: none'>
 						<s:select name="bean.loco_flag" label="With/Without Loco"
 							list="locoFlagDesc" listKey="key" listValue="value" headerKey="Y"
-							onchange="onLocoFlgChng();" />
+							 />
 					</div></td>
 			</tr>
 
@@ -138,7 +138,7 @@
 				</td>
 			</tr>
 			<tr>
-				<td width="180"><g:Fieldlabel text="No Wagons" isRequired="false" /></td>
+				<td width="180"><g:Fieldlabel text="No Wagons / Cargo Quantity " isRequired="true" /></td>
 				<td width="300">
 					<s:textfield name="bean.cargo_qty" size="12" maxlength="11" cssClass="rightToLeft"/>
 				</td>

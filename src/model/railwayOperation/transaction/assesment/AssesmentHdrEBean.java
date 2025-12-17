@@ -1,5 +1,6 @@
 package model.railwayOperation.transaction.assesment;
 
+import java.io.File;
 import java.io.Serializable;
 import java.util.Date;
 
@@ -115,6 +116,12 @@ private static final long serialVersionUID = 1L;
 	private String payment_mode;
 	
 	@Transient private String grand_amt_with_penalty_amt ; 
+	
+	@Transient private String uploadDoc_msg;
+	@Transient private File uploadDoc;//The actual file:auto populated
+	@Transient private String uploadDocContentType; //The content type of the file:auto populated
+	@Transient private String uploadDocFileName; //The uploaded file name:auto populated	
+	String upload;// to be stored in the table
 	
 	/*@Transient private String paymentModeDesc;
 	
@@ -469,5 +476,44 @@ private static final long serialVersionUID = 1L;
 		this.shipping_agent_name = shipping_agent_name;
 	}
 	
-	
+	public String getUploadDoc_msg() {
+	    return uploadDoc_msg;
+	}
+
+	public void setUploadDoc_msg(String uploadDoc_msg) {
+	    this.uploadDoc_msg = uploadDoc_msg;
+	}
+
+
+	public File getUploadDoc() {
+	    return uploadDoc;
+	}
+
+	public void setUploadDoc(File uploadDoc) {
+	    this.uploadDoc = uploadDoc;
+	}
+
+	public String getUploadDocContentType() {
+	    return uploadDocContentType;
+	}
+
+	public void setUploadDocContentType(String uploadDocContentType) {
+	    this.uploadDocContentType = uploadDocContentType;
+	}
+
+	public String getUploadDocFileName() {
+	    return uploadDocFileName;
+	}
+
+	public void setUploadDocFileName(String uploadDocFileName) {
+	    this.uploadDocFileName = uploadDocFileName;
+	}
+
+	public String getUpload() {
+	    return upload;
+	}
+
+	public void setUpload(String upload) {
+	    this.upload = upload;
+	}
 }

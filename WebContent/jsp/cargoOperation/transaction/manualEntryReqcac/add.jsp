@@ -121,7 +121,7 @@
 			<td><g:Fieldlabel text="Consignee" isRequired="true" /></td>
 			<td>
 				<s:fielderror fieldName="bean.consigneeExporterName" />
-				<s:textfield name="bean.consigneeExporterName" size="22" 
+				<s:textfield name="bean.consigneeExporterName" size="100" 
 								onMouseover="showTextToolTip(this.value, 200)" onMouseout="hideTextToolTip()"/> 
 				<s:hidden name="bean.consignee_exporter_code" />
 				
@@ -142,7 +142,7 @@
 			<td><g:Fieldlabel text="Origin/Destination" isRequired="true" /></td>
 			<td>
 				<s:fielderror fieldName="bean.orgDesPortName" />
-				<s:textfield name="bean.orgDesPortName" size="25" 
+				<s:textfield name="bean.orgDesPortName" size="100" 
 								onMouseover="showTextToolTip(this.value, 200)" onMouseout="hideTextToolTip()"/> 
 				<s:hidden name="bean.org_des_port" />
 				<s:hidden name="bean.org_des_country" />
@@ -395,7 +395,48 @@
 		<%} %>
 		
 		<!-- Header Ends -->
-			
+		<table>
+				<tr>
+					<td>
+						<g:Fieldlabel text="IGM / Shipping Bill Document" isRequired="true" />
+					</td>
+					<td>
+						<s:file  size="50" label="File"/>
+					</td>
+				</tr>
+				<tr>
+					<td>
+						<g:Fieldlabel text="Bill Of Entry / LEO Document" isRequired="false" />
+					</td>
+					<td>
+						<s:file size="50" label="File"/>
+					</td>
+				</tr>
+				<tr>
+					<td>
+						<g:Fieldlabel text="Invoice Document" isRequired="false" />
+					</td>
+					<td>
+						<s:file size="50" label="File"/>
+					</td>
+				</tr>
+				<tr>
+					<td>
+						<g:Fieldlabel text="Packing List Document" isRequired="false" />
+					</td>
+					<td>
+						<s:file size="50" label="File"/>
+					</td>
+				</tr>
+				<tr>
+					<td>
+						<g:Fieldlabel text="Any Other Document" isRequired="false" />
+					</td>
+					<td>
+					<s:file size="50" label="File"/>
+				</td>
+			</tr>
+		</table>	
 		<table width="100%">
 		<tr>			
 			<td align="right">
