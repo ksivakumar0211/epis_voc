@@ -14,7 +14,9 @@
 
 <s:form action="AssesmentAction" enctype="multipart/form-data" method="POST">
 	<s:hidden name="task" value="editSave" />
-	<s:hidden name="pk" value="" />
+
+	<s:hidden name="pk" value="%{bean.asst_bill_no}"/>
+	<s:hidden name="bean.asst_bill_no"/>
 	<s:hidden name="lpk" value="" />
 	 <div style='border-width: 1px; border-style: solid; border-color: #33CCFF;width: 99%'>
 	<table>
@@ -143,7 +145,7 @@
 			/>
 	</td>
 	
-	<td width="180"><g:Fieldlabel text="Cargo Quantity (in MT)" /></td>
+	<td width="180"><g:Fieldlabel text="No of Wagons / Cargo Qty" /></td>
 	<td width="300">
 	<s:textfield name="bean.cargo_qty" size="12" maxlength="11" disabled="true" cssClass="rightToLeft" onblur="callAjax(this)"/>
 	</td>
@@ -213,17 +215,13 @@
      </tr>
      <tr>
 			<td>
-				<g:Fieldlabel text="Railway Document Upload" isRequired="false" />
+				<g:Fieldlabel text="Railway Document" isRequired="false" />
 			</td>
 			<td>
-				<a href="#"
-				   onclick="postForm('<%=request.getContextPath()%>/jsp/common/downloadFile.jsp',
-				   [['downloadFileId',
-				     '<s:property value="cleanCfsNo" escapeJavaScript="true"/>#<s:property value="bean.upload" escapeJavaScript="true"/>'
-				   ]])">
-				    <s:property value="bean.upload"/>
-				    <s:property value="bean.uploadDoc_msg"/>
+				<a href="#" onclick="postForm('<%=request.getContextPath()%>/jsp/common/downloadFile.jsp',[['downloadFileId','<s:property value="cleanCfsNo"/>$<s:property value="bean.upload"/>']])"  >
+				 	<s:property value="bean.upload"/>
 				</a>
+				<s:hidden name="bean.upload"/>
 			</td>
 		</tr> 
       <!--  <tr>   

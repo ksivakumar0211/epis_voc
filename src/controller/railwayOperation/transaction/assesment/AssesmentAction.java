@@ -12,15 +12,20 @@ import javax.servlet.http.HttpServletRequest;
 import javax.servlet.http.HttpServletResponse;
 
 import model.agent.master.registration.AgentRegistrationEBean;
+import model.agent.master.vesselProfile.VesselProfileEBean;
 import model.portOperation.master.cargo.CargoEBean;
 import model.railwayOperation.transaction.assesment.AssesmentHdrEBean;
 import model.railwayOperation.transaction.assesment.IAssesmentSBeanGeneric;
 import model.railwayOperation.transaction.counterPayment.ICounterPaymentSBeanGeneric;
 import model.railwayOperation.transaction.locoRequisition.LocoRequisitionEBean;
+import model.railwayOperation.transaction.rakeDeparture.GatePassRakeEBean;
+import model.railwayOperation.transaction.rakeDeparture.GatePassRakeHdrEBean;
 import model.util.ModelUtil;
 import model.util.SessionInfo;
 import model.vessel.common.VesselInfoViewEBean;
+import controller.agent.master.vesselProfile.VesselProfileAction;
 import controller.common.pageControl.CntCombo;
+import controller.railwayOperation.transaction.gatePassRequisition.GatePassRequisitionAction;
 import controller.util.CommonActionHandler;
 import controller.util.ControllerUtil;
 
@@ -45,7 +50,8 @@ public class AssesmentAction extends CommonActionHandler{
 
 	private final String SHOW_PAGE = "Railway Operation.Transaction.Assessment.Show";
 	private final String ADD_PAGE = "Railway Operation.Transaction.Assessment.Add";
-	private final String VIEW_PAGE = "Railway Operation.Transaction.Assessment.Approve";
+	private final String EDIT_PAGE = "Railway Operation.Transaction.Assessment.Approve";
+	private final String VIEW_PAGE = "Railway Operation.Transaction.Assessment.View";
 //	private String sysdate = ModelUtil.dateTimeYYYYToString(new Date());
 	private String sysdate = ModelUtil.dateYYYYToString(new Date());
 
@@ -304,14 +310,104 @@ public class AssesmentAction extends CommonActionHandler{
 	public Object formValidate(HttpServletRequest request,
 			HttpServletResponse response, Object actn) {
 		// TODO Auto-generated method stub
-
+		
 		String vTask = (String) request.getParameter("task");
+		System.out.println("Testing-2-vTask-"+vTask);
 		if (vTask != null && vTask.length() > 0 && vTask.equals("addSave")) {
 			ControllerUtil.setPageName(request, ADD_PAGE);
 			return validateAddEdit(request, response, actn,"add");
 		}
+		if (vTask != null && vTask.length() > 0 && vTask.equals("editSave")) 
+		{
+			return validateAddEdit(request, response, actn, "edit");
+		}
 		return null;
 	}
+	
+	
+	/*********************************************************************
+	*
+	* Method Name:			editSave
+	* Date of Creation:		05-AUG-2011
+	* Author Name:			Data Core India Pvt. Ltd.
+	* Inputs Params:		javax.servlet.http.HttpServletRequest,javax.servlet.http.HttpServletResponse,Object
+	* Outputs:				Object
+	* Purpose:				To edit a record in DataBase.
+	*
+	********************************************************************/
+	public String editSave(HttpServletRequest request,
+			HttpServletResponse response, Object actn) throws Exception {
+		SessionInfo sesInfo = ControllerUtil.getSessionInfo(request);
+		String userName= sesInfo.getUserInfo().getUser_name();
+		String strPK = (String) request.getParameter("pk");
+		System.out.println("Testing-2-editSave-action1"+strPK);
+		
+		if (actn != null)
+		{
+			bean = ((AssesmentAction) actn).getBean();
+		}	
+		System.out.println("Testing-2-editSave-action2"+bean.getAsst_bill_no());
+		
+		AssesmentHdrEBean ret = (AssesmentHdrEBean) objLocalRemote.getByPK(strPK);
+
+		if (actn != null)
+		{
+			((AssesmentAction) actn).setBean(ret);			
+		}	
+		
+		AssesmentHdrEBean oldBean = (AssesmentHdrEBean) objLocalRemote.getByPK(bean.getAsst_bill_no());
+		ControllerUtil.refheshAuditInfo(request, bean, oldBean);
+		
+		// Cargo Details
+		bean.setModified_by(userName);
+		bean.setModified_on(new Date());
+		
+		Object ret1 = objLocalRemote.edit(bean);
+		
+		if (((String[])ret1)[0].equals("success"))
+		{
+			ControllerUtil.setPageSuccessMessage(request,
+					"Approved Successfully");
+		}
+		else
+		{		
+			ControllerUtil.setPageErrorMessage(request, "Error:"
+					+ ((Object[]) ret1)[1]);
+		}
+		
+		return show(request, response, actn);
+	}
+	
+//	@SuppressWarnings("unchecked")
+//	public String editSave1(HttpServletRequest request, HttpServletResponse response, Object actn) throws Exception
+//	{
+//		SessionInfo sesInfo = ControllerUtil.getSessionInfo(request);
+//		String userName= sesInfo.getUserInfo().getUser_name();
+//		System.out.println("Testing-2-editSave-action");
+//		if (actn != null) {
+//			bean = ((AssesmentAction) actn).getBean();
+//		}
+//		
+//		String[] pk = {bean.getAsst_bill_no()};
+//		AssesmentHdrEBean oldBean = (AssesmentHdrEBean) objLocalRemote.getByPK(pk);
+//		
+//		ControllerUtil.refheshAuditInfo(request, bean, oldBean);
+//		
+//		bean.setModified_by(userName);
+//		bean.setModified_on(new Date());
+//		
+//		Object ret = objLocalRemote.edit(bean);
+//		
+//		if (((String[])ret)[0].equals("success")) {
+//			ControllerUtil.setPageSuccessMessage(request,"Aproved Successfully ");
+//		} else {
+//			ControllerUtil.setPageErrorMessage(request, "Error:"+ ((Object[]) ret)[1]);
+//		}
+//		
+//		ControllerUtil.setPageName(request, SHOW_PAGE);
+//		
+//		return show(request,response,actn);
+//	}
 
 	/*********************************************************************
 	 *
@@ -377,7 +473,18 @@ public class AssesmentAction extends CommonActionHandler{
 		
 		if (found)
 		{
-			ControllerUtil.setPageName(request, ADD_PAGE);
+			System.out.println("Testing-1-pageName-"+pageName);
+			if(pageName.equals("add")) {
+				ControllerUtil.setPageName(request, ADD_PAGE);
+			} else if(pageName.equals("edit")) {
+				ControllerUtil.setPageName(request, EDIT_PAGE);
+				try {
+					this.editSave(request, response, actn);
+				} catch (Exception e) {
+					// TODO Auto-generated catch block
+					e.printStackTrace();
+				}
+			}
 			return (Object) new Object[] { pageName, getFieldErrors() };
 		}
 		else
@@ -649,9 +756,9 @@ public class AssesmentAction extends CommonActionHandler{
 
 	public String edit(HttpServletRequest request, HttpServletResponse response,
 			Object actn) throws Exception {
-
+		
 		String strPK = (String) request.getParameter("pk");
-
+		System.out.println("skrtesting calling--->>>"+strPK);
 		AssesmentHdrEBean ret = (AssesmentHdrEBean) objLocalRemote.getByPK(strPK);
 
 		if (actn != null)
@@ -670,9 +777,8 @@ public class AssesmentAction extends CommonActionHandler{
 			ret.setUploadDoc_msg("No File Found");
 		}
 
-		ControllerUtil.setPageName(request, VIEW_PAGE);
-		ControllerUtil.enableViewMode(request);				
-		return "edit";
+		ControllerUtil.setPageName(request, EDIT_PAGE);
+		return ControllerUtil.multiEntrySetForward(request, "edit");
 	}
 
 	//Getter & Setter Methods (starts)

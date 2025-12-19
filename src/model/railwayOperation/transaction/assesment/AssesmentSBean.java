@@ -34,6 +34,9 @@ import javax.transaction.UserTransaction;
 import com.thoughtworks.xstream.XStream;
 
 import model.agent.master.registration.AgentRegistrationEBean;
+import model.agent.master.vesselProfile.GearEBean;
+import model.agent.master.vesselProfile.InsurenceEBean;
+import model.agent.master.vesselProfile.VesselProfileEBean;
 import model.railwayOperation.transaction.counterPayment.CounterPaymentEBean;
 import model.util.EjbProperties;
 import model.util.ModelUtil;
@@ -614,11 +617,32 @@ public class AssesmentSBean implements AssesmentSBeanRemote, AssesmentSBeanLocal
 		return assEBean;
 	}
 	
+
 	@Override
 	public Object edit(Object obj) {
-		// TODO Auto-generated method stub
-		return null;
+	    AssesmentHdrEBean assesmentHdrEBean = (AssesmentHdrEBean) obj;
+	    try {
+	        System.out.println("SBean action");
+
+	        userTransaction.begin();
+
+	        em.merge(assesmentHdrEBean);
+	        em.flush();
+
+	        userTransaction.commit();
+
+	        return new String[] {"success", assesmentHdrEBean.getAsst_bill_no()};
+	    } catch (Exception e) {
+	        e.printStackTrace();
+	        try {
+	            userTransaction.rollback();
+	        } catch (Exception ex) {
+	            ex.printStackTrace();
+	        }
+	        return new String[] { "err", e.getMessage() };
+	    }
 	}
+
 
 	@Override
 	public Object delete(Object obj) {
