@@ -31,18 +31,15 @@
 	    </table>
 	    
 		<g:Grid tableLabel="Assesment:"
-				detailLinkAccessID="railwayOperation.transaction.assesment.show.grid.hyperlink"
-		        fieldNames="asst_bill_no,cfs_date_s,vessel_no,vessel_name,agent_cd,agent,grand_amt"
-				columnNames="CFS Number,CFS Date,Vessel Number,Vessel Name,Agent Code,Agent,Grand Amount"
-				columnLengths="20,10,10,15,10,25,10"
-				hyperLinkdField="asst_bill_no" primaryKeys="asst_bill_no"
-				actionName="AssesmentAction.action" task="edit" 
-				tableHeightInPx="300" 		
-				
-
-				rootSearchActionName="AssesmentAction.action"
-				rootSearchActionTask="filteredShow" 
-				
+		        detailLinkAccessID="railwayOperation.transaction.assesment.show.grid.hyperlink"
+		        fieldNames="asst_bill_no,cfs_date_s,vessel_no,vessel_name,agent_cd,agent,grand_amt,status"
+		        columnNames="CFS Number,CFS Date,Vessel Number,Vessel Name,Agent Code,Agent,Grand Amount,Status"
+		        columnLengths="20,10,10,15,10,25,10,8"
+		        hyperLinkdField="asst_bill_no" primaryKeys="asst_bill_no"
+		        actionName="AssesmentAction.action" task="edit"
+		        tableHeightInPx="300"
+		        rootSearchActionName="AssesmentAction.action"
+		        rootSearchActionTask="filteredShow"
 		/>
 		<g:PopupMessage height="100" width="40" top="70" left="140"/> 
 		<jsp:include page="/jsp/common/footer.jsp"  />	

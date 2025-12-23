@@ -51,7 +51,7 @@
 						onclick="g_Calendar.show(event,'bean.cfs_date_s',false,'dd-mm-yyyy')">
 				</td>
 				
-				<td width="180"><g:Fieldlabel text="Service Date"  /></td>
+				<td width="180"><g:Fieldlabel text="Service Date" isRequired="true"/></td>
 				<td width="300"><s:fielderror fieldName="bean.service_date" /> 
 				      <s:textfield name="bean.service_date_s" size="12" readonly="true"
 							cssClass="readOnlyTextBox" /> <input type=button class=calB

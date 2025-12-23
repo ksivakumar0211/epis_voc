@@ -88,7 +88,7 @@
 <!-- 						      width="900" -->
 <!-- 							/> -->
 							<input type="button" 
-							 onclick="scrollLoadLookup('WharfageChargesCargoAction.action?task=lookUpRequestNo','bean.reqcoc_document_number,bean.vessel_no_conv,bean.vessel_name_conv,bean.request_date_s,bean.common_ref_number,bean.cha_party_conv_name,bean.igm_no_conv,bean.igm_date_conv_s,bean.line_no_conv,bean.sub_line_no_conv,bean.sb_no_conv,bean.sb_date_conv_s,bean.cargo_description,bean.cargo_code,bean.cha_party_conv_cd,bean.application_type_conv,bean.trade_type_conv_desc,bean.quantity,bean.uom,bean.quantity_in_tons_conv,bean.fob_cif,bean.vcn_conv,bean.trade_type_conv,bean.cargo_category,bean.uom_name,bean.no_of_packages,bean.wharfage_rate,bean.org_des_port,bean.org_des_port_name,bean.org_des_country,bean.org_des_country_name,bean.consignee_exporter_code,bean.consignee_exporter_name,bean.shut_out,bean.shut_out_temp,bean.old_ia_ea_no,bean.ship_store_flg,bean.application_type_desc,bean.consignor,bean.hazardous',null,this)" value="...">
+							 onclick="scrollLoadLookup('WharfageChargesCargoAction.action?task=lookUpRequestNo','bean.reqcoc_document_number,bean.vessel_no_conv,bean.vessel_name_conv,bean.request_date_s,bean.common_ref_number,bean.cha_party_conv_name,bean.igm_no_conv,bean.igm_date_conv_s,bean.line_no_conv,bean.sub_line_no_conv,bean.sb_no_conv,bean.sb_date_conv_s,bean.cargo_description,bean.cargo_code,bean.cha_party_conv_cd,bean.application_type_conv,bean.trade_type_conv_desc,bean.quantity,bean.uom,bean.quantity_in_tons_conv,bean.fob_cif,bean.vcn_conv,bean.trade_type_conv,bean.cargo_category,bean.uom_name,bean.no_of_packages,bean.wharfage_rate,bean.org_des_port,bean.org_des_port_name,bean.org_des_country,bean.org_des_country_name,bean.consignee_exporter_code,bean.consignee_exporter_name,bean.shut_out,bean.shut_out_temp,bean.old_ia_ea_no,bean.ship_store_flg,bean.application_type_desc,bean.consignor,bean.hazardous,bean.igmsbd,bean.boeleod,bean.invod,bean.pld,bean.aod',null,this)" value="...">
 						</td>
 						
 						<td width="250"><g:Fieldlabel text="Vessel No." isRequired="false" /></td>
@@ -201,7 +201,7 @@
 						<td width="250"><g:Fieldlabel text="Consignee" isRequired="true" /></td>
 						<td width="300" nowrap="nowrap">
 							<s:fielderror fieldName="bean.consignee_exporter_name" />
-							<s:textfield name="bean.consignee_exporter_name" size="100" maxlength="30" 
+							<s:textfield name="bean.consignee_exporter_name" size="26" maxlength="30" 
 											readonly="true" cssClass="readOnlyTextBox" onMouseover="showTextToolTip(this.value, 200)" onMouseout="hideTextToolTip()"/> 
 							<s:hidden name="bean.consignee_exporter_code" />
 							
@@ -221,7 +221,7 @@
 						<td width="250"><g:Fieldlabel text="Org/Des Port" isRequired="false" /></td>
 						<td width="300" >
 							<s:fielderror fieldName="bean.org_des_port_name" />
-							<s:textfield name="bean.org_des_port_name" size="30" maxlength="100" 
+							<s:textfield name="bean.org_des_port_name" size="30" maxlength="50" 
 											onMouseover="showTextToolTip(this.value, 200)" onMouseout="hideTextToolTip()"/> 
 							<s:hidden name="bean.org_des_port" />
 							<s:fielderror fieldName="bean.org_des_country_name" />
@@ -258,6 +258,50 @@
 						<s:textarea name="bean.consignor" cols="25" rows="3" onkeypress="imposeTextAreaMaxLength(event, this, 100);" readonly="true" cssClass="readOnlyTextBox" />
 					</td>
 				
+					</tr>
+				</table>
+				<table>
+					<tr>
+						<td>
+							<g:Fieldlabel text="IGM / Shipping Bill Document" isRequired="false" />
+						</td>
+						<td>
+							<a href="#" onclick="downloadIGMSBD()" id="igmsbdLink"></a>
+							<s:hidden name="bean.igmsbd"/>
+							<s:fielderror fieldName="bean.igmsbdDoc_msg" />
+						</td>
+						<td>
+							<g:Fieldlabel text="Bill Of Entry / LEO Document" isRequired="false" />
+						</td>
+						<td>
+							<a href="#" onclick="downloadBOELEOD()" id="boeleodLink"></a>
+							<s:hidden name="bean.boeleod"/>
+							<s:fielderror fieldName="bean.boeleodDoc_msg" />
+						</td>
+						<td>
+							<g:Fieldlabel text="Invoice Document" isRequired="false" />
+						</td>
+						<td>
+							<a href="#" onclick="downloadINVOD()" id="invodLink"></a>
+							<s:hidden name="bean.invod"/>
+							<s:fielderror fieldName="bean.invodDoc_msg" />
+						</td>
+						<td>
+							<g:Fieldlabel text="Packing List Document" isRequired="false" />
+						</td>
+						<td>
+							<a href="#" onclick="downloadPLD()" id="pldLink"></a>
+							<s:hidden name="bean.pld"/>
+							<s:fielderror fieldName="bean.pldDoc_msg" />
+						</td>
+						<td>
+							<g:Fieldlabel text="Any Other Document" isRequired="false" />
+						</td>
+						<td>
+							<a href="#" onclick="downloadAOD()" id="aodLink"></a>
+							<s:hidden name="bean.aod"/>
+							<s:fielderror fieldName="bean.aodDoc_msg" />
+						</td>
 					</tr>
 				</table>
 				<p align="right"><a href="javascript:openReport();">IGM/Shipping Bill Report</a></p>  
@@ -692,8 +736,50 @@ function cargoType()
 	
 	depositAccount();
 }
+function downloadIGMSBD() {
+    let file = document.getElementById('WharfageChargesCargoAction_bean_igmsbd').value;
+    let cleanDoc = document.getElementById('WharfageChargesCargoAction_bean_reqcoc_document_number').value.replace(/\//g, "");
+	
+    let url = '/epis_voc/jsp/common/download.jsp';
+    let downloadParam = cleanDoc + '$' + file;
+    postForm(url, [['downloadFileId', downloadParam]]);
+}
 
+function downloadBOELEOD() {
+    let file = document.getElementById('WharfageChargesCargoAction_bean_boeleod').value;
+    let cleanDoc = document.getElementById('WharfageChargesCargoAction_bean_reqcoc_document_number').value.replace(/\//g, "");
+	
+    let url = '/epis_voc/jsp/common/download.jsp';
+    let downloadParam = cleanDoc + '$' + file;
+    postForm(url, [['downloadFileId', downloadParam]]);
+}
 
+function downloadINVOD() {
+    let file = document.getElementById('WharfageChargesCargoAction_bean_invod').value;
+    let cleanDoc = document.getElementById('WharfageChargesCargoAction_bean_reqcoc_document_number').value.replace(/\//g, "");
+	
+    let url = '/epis_voc/jsp/common/download.jsp';
+    let downloadParam = cleanDoc + '$' + file;
+    postForm(url, [['downloadFileId', downloadParam]]);
+}
+
+function downloadPLD() {
+    let file = document.getElementById('WharfageChargesCargoAction_bean_pld').value;
+    let cleanDoc = document.getElementById('WharfageChargesCargoAction_bean_reqcoc_document_number').value.replace(/\//g, "");
+	
+    let url = '/epis_voc/jsp/common/download.jsp';
+    let downloadParam = cleanDoc + '$' + file;
+    postForm(url, [['downloadFileId', downloadParam]]);
+}
+
+function downloadAOD() {
+    let file = document.getElementById('WharfageChargesCargoAction_bean_aod').value;
+    let cleanDoc = document.getElementById('WharfageChargesCargoAction_bean_reqcoc_document_number').value.replace(/\//g, "");
+	
+    let url = '/epis_voc/jsp/common/download.jsp';
+    let downloadParam = cleanDoc + '$' + file;
+    postForm(url, [['downloadFileId', downloadParam]]);
+}
 
 function openReport(params,task){ 
 	var purpose=document.getElementsByName('bean.application_type_conv')[0].value;
@@ -847,8 +933,6 @@ function changeAppTypeContainer()
 
 function afterLookup(lookupID)
 {
-	//alert(lookupID);
-	
 	if(lookupID=="lookUpREQCACNo" || lookupID=="lookUpRequestNo_bean.reqcoc_document_number" || lookupID=="lookup_bean.reqcoc_document_number")
 	{
 		var tradeType=document.getElementsByName('bean.trade_type_conv')[0].value;
@@ -871,6 +955,21 @@ function afterLookup(lookupID)
 		}
 // 		document.forms[0].elements['task'].value='getConvertedQuantity';
 // 		document.forms[0].submit();
+		var file = document.getElementById('WharfageChargesCargoAction_bean_igmsbd').value;
+		document.getElementById("igmsbdLink").textContent = file ? file : "";
+		
+		var file = document.getElementById('WharfageChargesCargoAction_bean_boeleod').value;
+		document.getElementById("boeleodLink").textContent = file ? file : "";
+		
+		var file = document.getElementById('WharfageChargesCargoAction_bean_invod').value;
+		document.getElementById("invodLink").textContent = file ? file : "";
+		
+		var file = document.getElementById('WharfageChargesCargoAction_bean_pld').value;
+		document.getElementById("pldLink").textContent = file ? file : "";
+		
+		var file = document.getElementById('WharfageChargesCargoAction_bean_aod').value;
+		document.getElementById("aodLink").textContent = file ? file : "";
+		
 		getBerthData();
 	}
 }
@@ -931,7 +1030,21 @@ function depositAccount()
 $(document).ready(function(){
 
 	setAutoComplete('WharfageChargesCargoAction.action','lookupAutoFromPort','bean.org_des_port_name,bean.org_des_country_name,bean.org_des_port,bean.org_des_country',1, 'Port Name,200,Country Name,200', null);
-	setAutoComplete('WharfageChargesCargoAction.action','lookupAutoREQCAC','bean.reqcoc_document_number,bean.vessel_no_conv,bean.vessel_name_conv,bean.request_date_s,bean.common_ref_number,bean.cha_party_conv_name,bean.igm_no_conv,bean.igm_date_conv_s,bean.line_no_conv,bean.sub_line_no_conv,bean.sb_no_conv,bean.sb_date_conv_s,bean.cargo_description,bean.cargo_code,bean.cha_party_conv_cd,bean.application_type_conv,bean.trade_type_conv_desc,bean.quantity,bean.uom,bean.quantity_in_tons_conv,bean.fob_cif,bean.vcn_conv,bean.trade_type_conv,bean.cargo_category,bean.uom_name,bean.no_of_packages,bean.wharfage_rate,bean.org_des_port,bean.org_des_port_name,bean.org_des_country,bean.org_des_country_name,bean.consignee_exporter_code,bean.consignee_exporter_name,bean.shut_out,bean.shut_out_temp,bean.old_ia_ea_no,bean.ship_store_flg,bean.application_type_desc,bean.consignor,bean.hazardous',1, 'Request No,100,Vessel No,100,Vessel Name,200,Request Date,100,Common Reference No,100,Cargo Handling Agent,200', null);
+	setAutoComplete('WharfageChargesCargoAction.action','lookupAutoREQCAC','bean.reqcoc_document_number,bean.vessel_no_conv,bean.vessel_name_conv,bean.request_date_s,bean.common_ref_number,bean.cha_party_conv_name,bean.igm_no_conv,bean.igm_date_conv_s,bean.line_no_conv,bean.sub_line_no_conv,bean.sb_no_conv,bean.sb_date_conv_s,bean.cargo_description,bean.cargo_code,bean.cha_party_conv_cd,bean.application_type_conv,bean.trade_type_conv_desc,bean.quantity,bean.uom,bean.quantity_in_tons_conv,bean.fob_cif,bean.vcn_conv,bean.trade_type_conv,bean.cargo_category,bean.uom_name,bean.no_of_packages,bean.wharfage_rate,bean.org_des_port,bean.org_des_port_name,bean.org_des_country,bean.org_des_country_name,bean.consignee_exporter_code,bean.consignee_exporter_name,bean.shut_out,bean.shut_out_temp,bean.old_ia_ea_no,bean.ship_store_flg,bean.application_type_desc,bean.consignor,bean.hazardous,bean.igmsbd,bean.boeleod,bean.invod,bean.pld,bean.aod',1, 'Request No,100,Vessel No,100,Vessel Name,200,Request Date,100,Common Reference No,100,Cargo Handling Agent,200', null);
+	var file = document.getElementById('WharfageChargesCargoAction_bean_igmsbd').value;
+	document.getElementById("igmsbdLink").textContent = file ? file : "";
+	
+	var file = document.getElementById('WharfageChargesCargoAction_bean_boeleod').value;
+	document.getElementById("boeleodLink").textContent = file ? file : "";
+	
+	var file = document.getElementById('WharfageChargesCargoAction_bean_invod').value;
+	document.getElementById("invodLink").textContent = file ? file : "";
+	
+	var file = document.getElementById('WharfageChargesCargoAction_bean_pld').value;
+	document.getElementById("pldLink").textContent = file ? file : "";
+	
+	var file = document.getElementById('WharfageChargesCargoAction_bean_aod').value;
+	document.getElementById("aodLink").textContent = file ? file : "";
 });
 
 // FOR AUTO COMPLETE LOV:END

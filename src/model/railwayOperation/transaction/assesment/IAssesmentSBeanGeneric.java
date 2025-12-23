@@ -6,7 +6,7 @@ public interface IAssesmentSBeanGeneric extends IGenericSBean{
 
 	Object filteredShow(Object obj);
 
-	Object lookUpAgent();
+	Object lookUpAgent(String id, String userType);
 
 	
 
@@ -23,7 +23,7 @@ public interface IAssesmentSBeanGeneric extends IGenericSBean{
 	Object lookUpIndNo(Object obj);
 	
     String lookUPVessel(String[] params);
-    public String lookUPAgent(String[] params);
+    public String lookUPAgent(String[] params, String userType);
     String lookUPCargo(String[] params);
 	
 	

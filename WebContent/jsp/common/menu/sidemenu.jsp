@@ -33,8 +33,6 @@ if(userNameEqualsPassword.equals("true"))
 }
 
 String v_menu = ModelUtil.getMenu(usrInfo.getUser_id(),moduleID,null);
-
-System.out.println(v_menu);
 %>
 <body
 	style='overflow: scroll;background-color:#153E66'

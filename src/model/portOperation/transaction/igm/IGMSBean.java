@@ -120,10 +120,12 @@ public class IGMSBean implements IGMSBeanRemote, IGMSBeanLocal {
 			}
 			
 			em.persist(header);
-					}
+			em.flush();
+			System.out.println("FLUSHED TO DB");
+		}
 		catch(Exception ex)
 		{
-			
+			System.out.println("Exception Occured"+ex);
 		}
 		
 		return null;

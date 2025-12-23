@@ -59,15 +59,9 @@ public class ManEntryReqcacSBean implements ManEntryReqcacSBeanRemote, ManEntryR
 	********************************************************************/
 	@Override
 	public Object add(Object obj) {
-		// TODO Auto-generated method stub
-		
-		//ManEntryReqcacEBean manReqcacEBean = (ManEntryReqcacEBean) obj;
-				
 		try {
 			userTransaction.begin();
 			ManEntryReqcacEBean manReqcacEBean = (ManEntryReqcacEBean) obj;
-			
-			//String gate_id = ModelUtil.getMaxValPK("PO_T_GATEPASS_LICENSE_CR","GATEPASS_LICENSE_ID","GPL/",10);
 			String reqcac_id = ModelUtil.getKeyGenXML("REQCOC","10","0");
 			
 			manReqcacEBean.setReqcoc_document_number(reqcac_id);
@@ -87,6 +81,86 @@ public class ManEntryReqcacSBean implements ManEntryReqcacSBeanRemote, ManEntryR
 			manReqcacEBean.setIs_charitable("N");
 			manReqcacEBean.setDestination_nepal_bhutan("N");
 			
+			String key = reqcac_id;
+			if(key != null) {
+				key = key.replace("-", "").replace("/", "");
+			} else {
+				key = "";
+			}
+			System.out.println("Testing-1"+key+manReqcacEBean.getIgmsbdDocFileName());
+			if(manReqcacEBean.getIgmsbdDocFileName()!= null)
+			{
+				System.out.println("Testing-1"+key+manReqcacEBean.getIgmsbdDoc());
+				try
+				{
+					ModelUtil.storeUploadedFile
+					(manReqcacEBean.getIgmsbdDocFileName(),manReqcacEBean.getIgmsbdDoc(),key,"proj.server.fileupload.dir","#");
+				}
+				catch (Exception e) {
+					e.printStackTrace();
+					throw e;
+				}
+				manReqcacEBean.setIgmsbd(manReqcacEBean.getIgmsbdDocFileName());
+			}
+			
+			if(manReqcacEBean.getBoeleodDocFileName()!= null)
+			{
+				try
+				{
+					ModelUtil.storeUploadedFile
+					(manReqcacEBean.getBoeleodDocFileName(),manReqcacEBean.getBoeleodDoc(),key,"proj.server.fileupload.dir","#");
+				}
+				catch (Exception e) {
+					e.printStackTrace();
+					throw e;
+				}
+				manReqcacEBean.setBoeleod(manReqcacEBean.getBoeleodDocFileName());
+			}
+			
+			if(manReqcacEBean.getInvodDocFileName()!= null)
+			{
+				try
+				{
+					ModelUtil.storeUploadedFile
+					(manReqcacEBean.getInvodDocFileName(),manReqcacEBean.getInvodDoc(),key,"proj.server.fileupload.dir","#");
+				}
+				catch (Exception e) {
+					e.printStackTrace();
+					throw e;
+				}
+				manReqcacEBean.setInvod(manReqcacEBean.getInvodDocFileName());
+			}
+			
+			if(manReqcacEBean.getPldDocFileName()!= null)
+			{
+				try
+				{
+					ModelUtil.storeUploadedFile
+					(manReqcacEBean.getPldDocFileName(),manReqcacEBean.getPldDoc(),key,"proj.server.fileupload.dir","#");
+				}
+				catch (Exception e) {
+					e.printStackTrace();
+					throw e;
+				}
+				manReqcacEBean.setPld(manReqcacEBean.getPldDocFileName());
+			}
+			
+			if(manReqcacEBean.getAodDocFileName()!= null)
+			{
+				try
+				{
+					ModelUtil.storeUploadedFile
+					(manReqcacEBean.getAodDocFileName(),manReqcacEBean.getAodDoc(),key,"proj.server.fileupload.dir","#");
+				}
+				catch (Exception e) {
+					e.printStackTrace();
+					throw e;
+				}
+				manReqcacEBean.setAod(manReqcacEBean.getAodDocFileName());
+			}
+			
+			
+			System.out.println("Before commit db");
 			em.persist(manReqcacEBean);
 			em.flush();
 			
@@ -94,6 +168,7 @@ public class ManEntryReqcacSBean implements ManEntryReqcacSBeanRemote, ManEntryR
 			String sDtl = oldReqcacTableDtlInsert(manReqcacEBean);
 			String sCommDod = oldReqcacTableDODInsert(manReqcacEBean);
 			
+			System.out.println("After commit code");
 			//-- Transaction commit.
 			userTransaction.commit();
 			
@@ -473,6 +548,7 @@ public class ManEntryReqcacSBean implements ManEntryReqcacSBeanRemote, ManEntryR
 				"WHERE c.calinv_vcn = ?1 AND c.imo_number=v.imo_number " );
 		
 		subQuery1.setParameter(1, reqcacEBean.getVcn());
+		subQuery1.setMaxResults(10);  
 		@SuppressWarnings("unchecked")
 		ArrayList<Object> subQryResultList1 = (ArrayList<Object>) subQuery1.getResultList();
 		if(subQryResultList1.size()>0){
@@ -485,11 +561,63 @@ public class ManEntryReqcacSBean implements ManEntryReqcacSBeanRemote, ManEntryR
 		
 		
 		subQuery2.setParameter(1, reqcacEBean.getVcn());
+		subQuery2.setMaxResults(10);  
 		@SuppressWarnings("unchecked")
 		ArrayList<Object> subQryResultList2 = (ArrayList<Object>) subQuery2.getResultList();
 		if(subQryResultList2.size()>0){
 			reqcacEBean.setVessel_number(subQryResultList2.get(0).toString());
 		}
+		//--------------------------------------------------------------------------------------------------
+		String igmsbd=reqcacEBean.getIgmsbd();
+		String key = reqcacEBean.getReqcoc_document_number();
+		if(key != null) {
+			key = key.replace("-", "").replace("/", "");
+		} else {
+			key = "";
+		}
+	 	 if(igmsbd!=null){
+			try {
+				reqcacEBean.setIgmsbdDoc(ModelUtil.getUploadFile(igmsbd,key,"proj.server.fileupload.dir","#"));
+			} catch (Exception e) {
+					e.printStackTrace();
+			}
+		 }
+		//--------------------------------------------------------------------------------------------------
+	 	String boeleod=reqcacEBean.getBoeleod();
+	 	 if(boeleod!=null){
+			try {
+				reqcacEBean.setBoeleodDoc(ModelUtil.getUploadFile(boeleod,key,"proj.server.fileupload.dir","#"));
+			} catch (Exception e) {
+					e.printStackTrace();
+			}
+		 } 
+	 	 //--------------------------------------------------------------------------------------------------
+	 	 String invod=reqcacEBean.getInvod();
+	 	 if(invod!=null){
+			try {
+				reqcacEBean.setInvodDoc(ModelUtil.getUploadFile(invod,key,"proj.server.fileupload.dir","#"));
+			} catch (Exception e) {
+					e.printStackTrace();
+			}
+		 } 
+	 	 //--------------------------------------------------------------------------------------------------
+	 	 String pld=reqcacEBean.getPld();
+	 	 if(pld!=null){
+			try {
+				reqcacEBean.setPldDoc(ModelUtil.getUploadFile(pld,key,"proj.server.fileupload.dir","#"));
+			} catch (Exception e) {
+					e.printStackTrace();
+			}
+		 } 
+	 	 //--------------------------------------------------------------------------------------------------
+	 	 String aod=reqcacEBean.getAod();
+	 	 if(aod!=null){
+			try {
+				reqcacEBean.setAodDoc(ModelUtil.getUploadFile(pld,key,"proj.server.fileupload.dir","#"));
+			} catch (Exception e) {
+					e.printStackTrace();
+			}
+		 } 
 		//***End of Vessel Name and Vessel No.	modified on 14.03.2013.
 		 
 		/** below code has been commented as requirement is needed for Vessel No. and Vessel Name. **/
@@ -1291,6 +1419,11 @@ public class ManEntryReqcacSBean implements ManEntryReqcacSBeanRemote, ManEntryR
 				 " AND d.line_no=?3 " +
 				 " AND d.sub_line_no=?4 ";
 		/* Adding Ends : Soumita */
+		System.out.println("validateIgm-Query"+q);
+		System.out.println("validateIgm-Data"+obj[1].toString());
+		System.out.println("validateIgm-Data"+obj[2].toString());
+		System.out.println("validateIgm-Data"+obj[3].toString());
+		System.out.println("validateIgm-Data"+obj[4].toString());
 		
 		Query query=em.createNativeQuery(q);
 		query.setParameter("1", obj[1].toString() );
@@ -1345,6 +1478,8 @@ public class ManEntryReqcacSBean implements ManEntryReqcacSBeanRemote, ManEntryR
 		Query query=em.createNativeQuery(q);
 		query.setParameter(1, obj[0].toString());
 
+		System.out.println("validateShippingBill-Query"+q);
+		System.out.println("validateShippingBill-Data"+obj[0].toString());
 		
 		@SuppressWarnings("unchecked")
 		ArrayList<Object> qList= (ArrayList<Object>) query.getResultList();
@@ -1395,11 +1530,12 @@ public class ManEntryReqcacSBean implements ManEntryReqcacSBeanRemote, ManEntryR
 		
 		String q1=" select PO_WHARF_CHG_ASS_SB_CHK_FN(?1 ,to_date(substr(?2,0,10),'DD/MM/RRRR'),'I') from dual" ;
 
-		
+		System.out.println("validateSbNoDtCheck-Query"+q1);
+		System.out.println("validateSbNoDtCheck-Data"+obj[0].toString());
+		System.out.println("validateSbNoDtCheck-Data"+obj[1].toString());
 		Query query1=em.createNativeQuery(q1);
 		query1.setParameter("1", obj[0].toString());
 		query1.setParameter("2", obj[1].toString());
-
 		
 		@SuppressWarnings("unchecked")
 		ArrayList<Object> qList1= (ArrayList<Object>) query1.getResultList();
@@ -1426,11 +1562,15 @@ public class ManEntryReqcacSBean implements ManEntryReqcacSBeanRemote, ManEntryR
 
 	@Override
 	public String isLicenseOrBGDateAvailable(String party_cd,String agentCategory) {
+	
 		String isLicenseOrBGDateAvailable=null;
 		try{
 		Query query = em.createNativeQuery("select GN_AGENT_LICENSE_CHECK_FN (?1, ?2) from dual");
 		query.setParameter(1, party_cd);
 		query.setParameter(2, agentCategory);
+		System.out.println("isLicenseOrBGDateAvailable-Query"+query );
+		System.out.println("isLicenseOrBGDateAvailable-Data"+party_cd );
+		System.out.println("isLicenseOrBGDateAvailable-Data"+agentCategory );
 		ArrayList<Object> resultlst= (ArrayList<Object>)query.getResultList();
 		if(resultlst.size()!=0)
 		{

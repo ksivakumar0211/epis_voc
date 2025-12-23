@@ -36,7 +36,7 @@
 			<input type=button class=calB 
 			onclick="g_Calendar.show(event,'bean.cfs_date_s',true,'dd-mm-yyyy')">
 	  </td>
-	            <td width="180"><g:Fieldlabel text="Service Date"  /></td>
+	            <td width="180"><g:Fieldlabel text="Service Date"  isRequired="true" /></td>
 				<td width="300"><s:fielderror fieldName="bean.service_date" /> <s:textfield
 						name="bean.service_date_s" size="12" readonly="true"
 						cssClass="readOnlyTextBox" /> <input type=button class=calB
@@ -250,6 +250,7 @@
     </div>
   	
 	<table width=100% >
+	
 		<tr>
 			<td align="center"><g:SubmitButton buttonId="railwayOperation.transaction.assesment.edit.save" classStyle ="button_example" buttonLabel="Approve"/></td>
 		</tr>
@@ -292,5 +293,20 @@ stGstToggle();
         	document.getElementById('st').style.display="inline-block";
         	}
 	}
+    
+    window.onload = function() {
+        var modifiedBy = "<s:property value='bean.modified_by'/>";
+        
+        if (modifiedBy && modifiedBy.trim() !== "") {
+            // Get the first submit button rendered by g:SubmitButton
+            var btn = document.querySelector("input[type='submit']");
+            
+            if (btn) {
+                btn.disabled = true;
+                btn.style.background = "#ccc";
+                btn.style.cursor = "not-allowed";
+            }
+        }
+    };
 </script>	
 </html>

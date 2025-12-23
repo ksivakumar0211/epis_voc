@@ -21,6 +21,7 @@ public interface IWharfageChargesCargoSBeanGeneric extends IGenericSBean
 	public String lookupAutoPort(String[] params);//AUTO LOV
 	public String lookupAutoREQCAC(String[] params);//AUTO LOV
 	public String lookupAutoConsignee(String[] params);//AUTO LOV
+	public Object lookupDocReq(String params);
 	public Object calculatePenaltyAmount(Object ob);
 	public String lookUpRequestNo(Map<?,?> params);
 }

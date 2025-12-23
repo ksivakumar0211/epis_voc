@@ -35,6 +35,8 @@
 		<s:hidden name="bean.payment_mode" value="E" /> 
 		<s:hidden name="bean.cargo_cont_type" value="CARGO"/>
 		<s:hidden name = "bean.ref_endorsement_no" />
+		<s:hidden name = "bean.reqcoc_document_number" />
+		
 		<div align="center" >
 		<div align="left" style="width:99%;" id="tabberidx" class="tabber" >
 			
@@ -436,9 +438,63 @@
 				</tr>
 				<!-- 8 -->
 				</table>
-				
+				</br>
+				<table>
+						<tr>
+							<td>
+								<g:Fieldlabel text="IGM / Shipping Bill Document" isRequired="false" />
+							</td>
+							<td>
+								<a href="#" onclick="postForm('<%=request.getContextPath()%>/jsp/common/downloadFile.jsp',[['downloadFileId','<s:property value="cleanDocNo"/>$<s:property value="bean.igmsbd"/>']])"  >
+								 	<s:property value="bean.igmsbd"/>
+								</a>
+								<s:hidden name="bean.igmsbd"/>
+								<s:fielderror fieldName="bean.igmsbdDoc_msg" />
+							</td>
+							<td>
+								<g:Fieldlabel text="Bill Of Entry / LEO Document" isRequired="false" />
+							</td>
+							<td>
+								<a href="#" onclick="postForm('<%=request.getContextPath()%>/jsp/common/downloadFile.jsp',[['downloadFileId','<s:property value="cleanDocNo"/>$<s:property value="bean.boeleod"/>']])"  >
+								 	<s:property value="bean.boeleod"/>
+								</a>
+								<s:hidden name="bean.boeleod"/>
+								<s:fielderror fieldName="bean.boeleodDoc_msg" />    
+							</td>
+							<td>
+								<g:Fieldlabel text="Invoice Document" isRequired="false" />
+							</td>
+							<td>
+								<a href="#" onclick="postForm('<%=request.getContextPath()%>/jsp/common/downloadFile.jsp',[['downloadFileId','<s:property value="cleanDocNo"/>$<s:property value="bean.invod"/>']])"  >
+								 	<s:property value="bean.invod"/>
+								</a>
+								<s:hidden name="bean.invod"/>
+								<s:fielderror fieldName="bean.invodDoc_msg" /> 
+							</td>
+							<td>
+								<g:Fieldlabel text="Packing List Document" isRequired="false" />
+							</td>
+								<td>
+								<a href="#" onclick="postForm('<%=request.getContextPath()%>/jsp/common/downloadFile.jsp',[['downloadFileId','<s:property value="cleanDocNo"/>$<s:property value="bean.pld"/>']])"  >
+								 	<s:property value="bean.pld"/>
+								</a>
+								<s:hidden name="bean.pld"/>
+								<s:fielderror fieldName="bean.pldDoc_msg" />
+							</td>
+							<td>
+								<g:Fieldlabel text="Any Other Document" isRequired="false" />
+							</td>
+							<td>
+								<a href="#" onclick="postForm('<%=request.getContextPath()%>/jsp/common/downloadFile.jsp',[['downloadFileId','<s:property value="cleanDocNo"/>$<s:property value="bean.aod"/>']])"  >
+								 	<s:property value="bean.aod"/>
+								</a>
+								<s:hidden name="bean.aod"/>
+								<s:fielderror fieldName="bean.aodDoc_msg" />
+							</td>
+						</tr>
+				</table>
 				<p align="right"><a href="javascript:openReport();">IGM/Shipping Bill Report</a></p>  
-				
+				</br>
 			<table>
 				<tr>
 				<!-- <td  width="150">Assessed</td> -->

@@ -456,7 +456,7 @@ public class WharfageEndorsementSBean implements WharfageEndorsementSBeanRemote,
 						 "sb_date,"+
 						" DECODE (trade_type, 'F', 'Foreign', 'C', 'Coastal') foreign_costal,"+
 						"(SELECT cargo_cd_desc FROM vs_m_cargomst WHERE cargo_cd = cargo_code) cargo_code,"+
-						" DECODE (ship_store_flg, 'Y', 'Yes', 'N', 'No') ship_store_flg"+
+						" DECODE (ship_store_flg, 'Y', 'Yes', 'N', 'No') ship_store_flg , a.igmsbd, a.boeleod, a.invod, a.pld, a.aod,a.reqcoc_document_number "+
 						" FROM po_t_wharfage_charge_cr a"+
 						" WHERE appl_no = '"+warfEndEBean.getAppl_no()+"'");
 
@@ -489,7 +489,75 @@ public class WharfageEndorsementSBean implements WharfageEndorsementSBeanRemote,
 						warfEndEBean.setCargo(result1[9].toString());
 					if(result1[10]!=null)
 						warfEndEBean.setShip_store_flag(result1[10].toString());
-					
+					if(result1[11]!=null)
+						warfEndEBean.setIgmsbd(result1[11].toString());
+					if(result1[12]!=null)
+						warfEndEBean.setBoeleod(result1[12].toString());
+					if(result1[13]!=null)
+						warfEndEBean.setInvod(result1[13].toString());
+					if(result1[14]!=null)
+						warfEndEBean.setPld(result1[14].toString());
+					if(result1[15]!=null)
+						warfEndEBean.setAod(result1[15].toString());
+					if(result1[16]!=null)
+						warfEndEBean.setReqcoc_document_number(result1[16].toString());
+					//----------------------------------------------------------------------------------------------
+					String igmsbd=warfEndEBean.getIgmsbd();
+					String key = warfEndEBean.getReqcoc_document_number();
+					if(key != null) {
+						key = key.replace("-", "").replace("/", "");
+					} else {
+						key = "";
+					}
+					System.out.println("igmsbd------------------------------------>>"+ igmsbd);
+				 	if(igmsbd!=null){
+						try {
+							System.out.println("key"+ key);
+							warfEndEBean.setIgmsbdDoc(ModelUtil.getUploadFile(igmsbd,key,"proj.server.fileupload.dir","#"));
+						} catch (Exception e) {
+								e.printStackTrace();
+						}
+					 }
+					//--------------------------------------------------------------------------------------------------
+				 	String boeleod=warfEndEBean.getBoeleod();
+				 	System.out.println("boeleod------------------------------------>>"+ boeleod);
+				 	 if(boeleod!=null){
+						try {
+							warfEndEBean.setBoeleodDoc(ModelUtil.getUploadFile(boeleod,key,"proj.server.fileupload.dir","#"));
+						} catch (Exception e) {
+								e.printStackTrace();
+						}
+					 } 
+				 	 //--------------------------------------------------------------------------------------------------
+				 	 String invod=warfEndEBean.getInvod();
+				 	 System.out.println("invod------------------------------------>>"+ invod);
+				 	 if(invod!=null){
+						try {
+							warfEndEBean.setInvodDoc(ModelUtil.getUploadFile(invod,key,"proj.server.fileupload.dir","#"));
+						} catch (Exception e) {
+								e.printStackTrace();
+						}
+					 } 
+				 	 //--------------------------------------------------------------------------------------------------
+				 	 String pld=warfEndEBean.getPld();
+				 	 System.out.println("pld------------------------------------>>"+ pld);
+				 	 if(pld!=null){
+						try {
+							warfEndEBean.setPldDoc(ModelUtil.getUploadFile(pld,key,"proj.server.fileupload.dir","#"));
+						} catch (Exception e) {
+								e.printStackTrace();
+						}
+					 } 
+				 	 //--------------------------------------------------------------------------------------------------
+				 	 String aod=warfEndEBean.getAod();
+				 	 System.out.println("aod------------------------------------>>"+ aod);
+				 	 if(aod!=null){
+						try {
+							warfEndEBean.setAodDoc(ModelUtil.getUploadFile(pld,key,"proj.server.fileupload.dir","#"));
+						} catch (Exception e) {
+								e.printStackTrace();
+						}
+					 } 
 				}
 				
 				
@@ -1105,7 +1173,57 @@ public class WharfageEndorsementSBean implements WharfageEndorsementSBeanRemote,
 			warfEndEBean.setRef_assess_tot_amt(warfEndEBean.getRef_assess_tot_amt());
 			warfEndEBean.setRef_actual_tot_amt(warfEndEBean.getRef_actual_tot_amt());
 			warfEndEBean.setRef_total(Double.toString(ref_total));
-			
+			//----------------------------------------------------------------------------------------------
+			String igmsbd=warfEndEBean.getIgmsbd();
+			String key = warfEndEBean.getReqcoc_document_number();
+			if(key != null) {
+				key = key.replace("-", "").replace("/", "");
+			} else {
+				key = "";
+			}
+		 	if(igmsbd!=null){
+				try {
+					warfEndEBean.setIgmsbdDoc(ModelUtil.getUploadFile(igmsbd,key,"proj.server.fileupload.dir","#"));
+				} catch (Exception e) {
+						e.printStackTrace();
+				}
+			 }
+			//--------------------------------------------------------------------------------------------------
+		 	String boeleod=warfEndEBean.getBoeleod();
+		 	 if(boeleod!=null){
+				try {
+					warfEndEBean.setBoeleodDoc(ModelUtil.getUploadFile(boeleod,key,"proj.server.fileupload.dir","#"));
+				} catch (Exception e) {
+						e.printStackTrace();
+				}
+			 } 
+		 	 //--------------------------------------------------------------------------------------------------
+		 	 String invod=warfEndEBean.getInvod();
+		 	 if(invod!=null){
+				try {
+					warfEndEBean.setInvodDoc(ModelUtil.getUploadFile(invod,key,"proj.server.fileupload.dir","#"));
+				} catch (Exception e) {
+						e.printStackTrace();
+				}
+			 } 
+		 	 //--------------------------------------------------------------------------------------------------
+		 	 String pld=warfEndEBean.getPld();
+		 	 if(pld!=null){
+				try {
+					warfEndEBean.setPldDoc(ModelUtil.getUploadFile(pld,key,"proj.server.fileupload.dir","#"));
+				} catch (Exception e) {
+						e.printStackTrace();
+				}
+			 } 
+		 	 //--------------------------------------------------------------------------------------------------
+		 	 String aod=warfEndEBean.getAod();
+		 	 if(aod!=null){
+				try {
+					warfEndEBean.setAodDoc(ModelUtil.getUploadFile(pld,key,"proj.server.fileupload.dir","#"));
+				} catch (Exception e) {
+						e.printStackTrace();
+				}
+			 }
 			/* Commented by Soumita as instructed by Subhabrata Da via e-mail */
 			/*Query query = em.createNativeQuery("select "+ 
 						"REF_CFS_NO CFS_NO, "+

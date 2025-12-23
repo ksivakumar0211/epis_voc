@@ -89,7 +89,8 @@ public class AssesmentSBean implements AssesmentSBeanRemote, AssesmentSBeanLocal
 
 	
             String s1 = " select a.ASST_BILL_NO,TO_CHAR(a.CFS_DATE,'DD-MM-YYYY') CFS_DATE,a.VESSEL_NO,b.VESSEL_NAME, "+
-                        " a.AGENT_CD,c.AGENT_NM,a.GRAND_AMT from RO_T_RAIL_CHARGE_ASS a,VS_VSINFO_VW b,PO_MH_AGENT c "+
+                        " a.AGENT_CD,c.AGENT_NM,a.GRAND_AMT, CASE WHEN a.MODIFIED_BY IS NULL THEN '' ELSE TRIM(a.MODIFIED_BY) END as MODIFIED_BY "+
+                        " from RO_T_RAIL_CHARGE_ASS a,VS_VSINFO_VW b,PO_MH_AGENT c "+
 						" where a.VESSEL_NO = b.VESSEL_NO (+) and a.AGENT_CD = c.PARTY_CD "+
 						" AND UPPER(NVL(a.ASST_BILL_NO,' ')) LIKE '"+asst_bill_no+"'"+
 						" AND UPPER(NVL(a.CFS_NO,' ')) LIKE '"+cfs_no+"'"+
@@ -100,9 +101,8 @@ public class AssesmentSBean implements AssesmentSBeanRemote, AssesmentSBeanLocal
 						" AND UPPER(NVL(b.VESSEL_NAME,' ')) LIKE '"+vessel_name+"'"+
 						" AND UPPER(NVL(c.AGENT_NM,' ')) LIKE '"+agent+"'"+
 						" ORDER BY a.ASST_BILL_NO DESC ";
-
             Query query = em.createNativeQuery(s1);
-           
+            
             @SuppressWarnings("unchecked")
     		ArrayList<Object> resultList = (ArrayList<Object>) query.getResultList();
             ArrayList<AssesmentHdrEBean> newList = new ArrayList<AssesmentHdrEBean>() ;
@@ -111,14 +111,16 @@ public class AssesmentSBean implements AssesmentSBeanRemote, AssesmentSBeanLocal
     			
             	Object[] result = (Object[])resultList.get(i);
     			AssesmentHdrEBean assesmentHdrEBean=new AssesmentHdrEBean();		
-    			
     			assesmentHdrEBean.setAsst_bill_no(result[0].toString());
     			assesmentHdrEBean.setCfs_date_s(result[1].toString());
     			if(result[2]==null){assesmentHdrEBean.setVessel_no("");}else{assesmentHdrEBean.setVessel_no(result[2].toString());}
     			if(result[3]==null){assesmentHdrEBean.setVessel_name("");}else{assesmentHdrEBean.setVessel_name(result[3].toString());}
     			assesmentHdrEBean.setAgent_cd(result[4].toString());
     			assesmentHdrEBean.setAgent(result[5].toString());
-    			assesmentHdrEBean.setGrand_amt(result[6].toString());
+    			//assesmentHdrEBean.setGrand_amt(result[6].toString());
+    			if(result[6] == null) assesmentHdrEBean.setGrand_amt(""); else assesmentHdrEBean.setGrand_amt(result[6].toString());
+    			String modifiedBy = (result[7] == null ? "" : result[7].toString());
+    			assesmentHdrEBean.setStatus(modifiedBy.trim().isEmpty() ? "No" : "Yes");
     			newList.add(assesmentHdrEBean);			
     		}
 			return newList;
@@ -139,8 +141,7 @@ public class AssesmentSBean implements AssesmentSBeanRemote, AssesmentSBeanLocal
 	 *
 	 ********************************************************************/
 
-	@Override
-	public Object lookUpAgent() {
+	public Object lookUpAgentOld(String userId) {
 	
 		Query query = em.createNativeQuery("select B.AGENT_CATEGORY,A.AGENT_NM,A.PARTY_CD FROM PO_MH_AGENT A,PO_MD_AGENT_BANK B WHERE A.PARTY_CD=B.PARTY_CD AND  A.DEL_FLAG ='N' ORDER BY B.AGENT_CATEGORY,A.AGENT_NM ");
 		
@@ -164,17 +165,87 @@ public class AssesmentSBean implements AssesmentSBeanRemote, AssesmentSBeanLocal
 		return newList;
 	
 	}
+	
+	@Override
+	public Object lookUpAgent(String userId, String userType) {
+	    System.out.println("userId------->>" + userId + ", userType------->>" + userType);
+	    String queryStr = "SELECT B.AGENT_CATEGORY, A.AGENT_NM, A.PARTY_CD " +
+	                      "FROM PO_MH_AGENT A, PO_MD_AGENT_BANK B, TC_GN_M_USER C " +
+	                      "WHERE A.PARTY_CD = B.PARTY_CD " +
+	                      "AND A.PARTY_CD = C.AGENT_CD " +
+	                      "AND C.AGENT_CD IS NOT NULL " +
+	                      "AND A.DEL_FLAG = 'N' ";
+	    
+	    // Add user filter if userId is provided
+	    if (userType != null && "Y".equals(userType)) {  // FIXED: Use .equals() instead of ==
+	        // Use exact match, not wildcard search
+	        queryStr += "AND UPPER(C.LOGIN_ID) = UPPER(:userId) ";
+	    }
+	    
+	    queryStr += "ORDER BY B.AGENT_CATEGORY, A.AGENT_NM";
+	    System.out.println("Query------------->>" + queryStr);
+	    Query query = em.createNativeQuery(queryStr);
+	    
+	    if (userType != null && "Y".equals(userType)) {  // FIXED: Use .equals() instead of ==
+	        query.setParameter("userId", userId.trim());  // NO WILDCARDS!
+	    }
+	    
+	    @SuppressWarnings("unchecked")
+	    ArrayList<Object> resultList = (ArrayList<Object>) query.getResultList();
+	    
+	    ArrayList<AgentRegistrationEBean> newList = new ArrayList<AgentRegistrationEBean>();
+	    System.out.println("resultList.size()" + resultList.size());
+	    for(int i = 0; i < resultList.size(); i++) {
+	        Object[] result = (Object[]) resultList.get(i);
+	        AgentRegistrationEBean agentRegistrationEBean = new AgentRegistrationEBean();		
+	        
+	        // Add null checks to prevent NullPointerException
+	        if (result[0] != null) {
+	            agentRegistrationEBean.setAgent_category(result[0].toString());
+	        } else {
+	            agentRegistrationEBean.setAgent_category("");
+	        }
+	        
+	        if (result[1] != null) {
+	            agentRegistrationEBean.setAgent_nm(result[1].toString());
+	        } else {
+	            agentRegistrationEBean.setAgent_nm("");
+	        }
+	        
+	        if (result[2] != null) {
+	            agentRegistrationEBean.setParty_cd(result[2].toString());
+	        } else {
+	            agentRegistrationEBean.setParty_cd("");
+	        }
+	        
+	        newList.add(agentRegistrationEBean);			
+	    }
+	    return newList;
+	}
 
 	@Override
-	public String lookUPAgent(String[] params) {
-	
-		String s ="select a.agent_nm,a.party_cd,b.agent_category "+
-											" from AgentRegistrationEBean a,AgentBankDetailsEBean b  "+
-											" where a.party_cd=b.party_cd  "+
-											" and  a.del_flag ='N'  "+
-											" and  upper(a.agent_nm) like upper(:agent)  "+
-											" order by b.agent_category,a.agent_nm ";
-	
+	public String lookUPAgent(String[] params, String userType) {
+		String s = "";
+		if(userType == "Y") {
+			s ="select a.agent_nm,a.party_cd,b.agent_category "+
+					" from AgentRegistrationEBean a,AgentBankDetailsEBean b,  UserEBean c"+
+					" where a.party_cd=b.party_cd  "+
+					" and  a.PARTY_CD = c.agent_cd  "+
+					" and  c.agent_cd is not null "+
+					" and  a.del_flag ='N'  "+
+					" and  upper(a.agent_nm) like upper(:agent)  "+
+					" and  upper(a.LOGIN_ID) like upper(:userId)  "+
+					" order by b.agent_category,a.agent_nm ";
+		} else {
+			s ="select a.agent_nm,a.party_cd,b.agent_category "+
+					" from AgentRegistrationEBean a,AgentBankDetailsEBean b"+
+					" where a.party_cd=b.party_cd  "+
+					" and  a.del_flag ='N'  "+
+					" and  upper(a.agent_nm) like upper(:agent)  "+
+					" order by b.agent_category,a.agent_nm ";
+		}
+			
+		System.out.println("Query------------->>"+s);
 		return ModelUtil.getAutoCompleteLOV(em,s,params);
 	
 	}
@@ -390,7 +461,12 @@ public class AssesmentSBean implements AssesmentSBeanRemote, AssesmentSBeanLocal
 			userTransaction.begin();
 			try {
 				asstBillNo = this.getAutoGenPKForAssBillNo();
-				String key = asstBillNo.replace("-", "").replace("/", "");
+				String key = asstBillNo;
+				if(key != null) {
+					key = key.replace("-", "").replace("/", "");
+				} else {
+					key = "";
+				}
 				bean.setAsst_bill_no(asstBillNo);
 				bean.setCfs_no(asstBillNo);
 				if(bean.getLoco_flag() == "" || bean.getLoco_flag() == null){
@@ -414,7 +490,6 @@ public class AssesmentSBean implements AssesmentSBeanRemote, AssesmentSBeanLocal
 					}
 					bean.setUpload(bean.getUploadDocFileName());
 				}
-				System.out.println("Testing for completed");
 				if(retStatus.equalsIgnoreCase("Y"))
 					{
 						em.persist(bean);
@@ -602,7 +677,12 @@ public class AssesmentSBean implements AssesmentSBeanRemote, AssesmentSBeanLocal
 		     String uploaded=assEBean.getUpload();
 		 	 if(uploaded!=null){
 				try {
-					String key = assEBean.getAsst_bill_no().replace("-", "").replace("/", "");
+					String key = assEBean.getAsst_bill_no();
+					if(key != null) {
+						key = key.replace("-", "").replace("/", "");
+					} else {
+						key = "";
+					}
 					assEBean.setUploadDoc(ModelUtil.getUploadFile(uploaded,key,"proj.server.fileupload.dir","#"));
 				} catch (Exception e) {
 						e.printStackTrace();
@@ -622,8 +702,6 @@ public class AssesmentSBean implements AssesmentSBeanRemote, AssesmentSBeanLocal
 	public Object edit(Object obj) {
 	    AssesmentHdrEBean assesmentHdrEBean = (AssesmentHdrEBean) obj;
 	    try {
-	        System.out.println("SBean action");
-
 	        userTransaction.begin();
 
 	        em.merge(assesmentHdrEBean);

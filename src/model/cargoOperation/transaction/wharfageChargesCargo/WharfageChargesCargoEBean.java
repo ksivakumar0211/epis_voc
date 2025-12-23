@@ -1,5 +1,6 @@
 package model.cargoOperation.transaction.wharfageChargesCargo;
 
+import java.io.File;
 import java.io.Serializable;
 import java.util.Date;
 
@@ -301,6 +302,36 @@ public class WharfageChargesCargoEBean implements IAuditEBean, Serializable
 	@JoinColumn(name = "ref_assessment_no", referencedColumnName = "ref_assessment_no",insertable=false, updatable=false)
     @ManyToOne
 	private WharfageEndorsementHeaderEBean endr;
+	
+	@Transient private String igmsbdDoc_msg;
+	@Transient private File igmsbdDoc;//The actual file:auto populated
+	@Transient private String igmsbdDocContentType; //The content type of the file:auto populated
+	@Transient private String igmsbdDocFileName; //The uploaded file name:auto populated	
+	String igmsbd;// to be stored in the table
+	
+	@Transient private String boeleodDoc_msg;
+	@Transient private File boeleodDoc;//The actual file:auto populated
+	@Transient private String boeleodDocContentType; //The content type of the file:auto populated
+	@Transient private String boeleodDocFileName; //The uploaded file name:auto populated	
+	String boeleod;// to be stored in the table
+	
+	@Transient private String invodDoc_msg;
+	@Transient private File invodDoc;//The actual file:auto populated
+	@Transient private String invodDocContentType; //The content type of the file:auto populated
+	@Transient private String invodDocFileName; //The uploaded file name:auto populated	
+	String invod;// to be stored in the table
+	
+	@Transient private String pldDoc_msg;
+	@Transient private File pldDoc;//The actual file:auto populated
+	@Transient private String pldDocContentType; //The content type of the file:auto populated
+	@Transient private String pldDocFileName; //The uploaded file name:auto populated	
+	String pld;// to be stored in the table
+	
+	@Transient private String aodDoc_msg;
+	@Transient private File aodDoc;//The actual file:auto populated
+	@Transient private String aodDocContentType; //The content type of the file:auto populated
+	@Transient private String aodDocFileName; //The uploaded file name:auto populated	
+	String aod;// to be stored in the table
 	
 	public String getRef_assessment_no() {
 		return ref_assessment_no;
@@ -1557,5 +1588,209 @@ public class WharfageChargesCargoEBean implements IAuditEBean, Serializable
 		this.consignor = consignor;
 	}
 	
-	
+	public String getIgmsbdDoc_msg() {
+	    return igmsbdDoc_msg;
+	}
+
+	public void setIgmsbdDoc_msg(String igmsbdDoc_msg) {
+	    this.igmsbdDoc_msg = igmsbdDoc_msg;
+	}
+
+	public File getIgmsbdDoc() {
+	    return igmsbdDoc;
+	}
+
+	public void setIgmsbdDoc(File igmsbdDoc) {
+	    this.igmsbdDoc = igmsbdDoc;
+	}
+
+	public String getIgmsbdDocContentType() {
+	    return igmsbdDocContentType;
+	}
+
+	public void setIgmsbdDocContentType(String igmsbdDocContentType) {
+	    this.igmsbdDocContentType = igmsbdDocContentType;
+	}
+
+	public String getIgmsbdDocFileName() {
+	    return igmsbdDocFileName;
+	}
+
+	public void setIgmsbdDocFileName(String igmsbdDocFileName) {
+	    this.igmsbdDocFileName = igmsbdDocFileName;
+	}
+
+	public String getIgmsbd() {
+	    return igmsbd;
+	}
+
+	public void setIgmsbd(String igmsbd) {
+	    this.igmsbd = igmsbd;
+	}
+
+	// -------------------------------------------------------------
+
+	public String getBoeleodDoc_msg() {
+	    return boeleodDoc_msg;
+	}
+
+	public void setBoeleodDoc_msg(String boeleodDoc_msg) {
+	    this.boeleodDoc_msg = boeleodDoc_msg;
+	}
+
+	public File getBoeleodDoc() {
+	    return boeleodDoc;
+	}
+
+	public void setBoeleodDoc(File boeleodDoc) {
+	    this.boeleodDoc = boeleodDoc;
+	}
+
+	public String getBoeleodDocContentType() {
+	    return boeleodDocContentType;
+	}
+
+	public void setBoeleodDocContentType(String boeleodDocContentType) {
+	    this.boeleodDocContentType = boeleodDocContentType;
+	}
+
+	public String getBoeleodDocFileName() {
+	    return boeleodDocFileName;
+	}
+
+	public void setBoeleodDocFileName(String boeleodDocFileName) {
+	    this.boeleodDocFileName = boeleodDocFileName;
+	}
+
+	public String getBoeleod() {
+	    return boeleod;
+	}
+
+	public void setBoeleod(String boeleod) {
+	    this.boeleod = boeleod;
+	}
+
+	// -------------------------------------------------------------
+
+	public String getInvodDoc_msg() {
+	    return invodDoc_msg;
+	}
+
+	public void setInvodDoc_msg(String invodDoc_msg) {
+	    this.invodDoc_msg = invodDoc_msg;
+	}
+
+	public File getInvodDoc() {
+	    return invodDoc;
+	}
+
+	public void setInvodDoc(File invodDoc) {
+	    this.invodDoc = invodDoc;
+	}
+
+	public String getInvodDocContentType() {
+	    return invodDocContentType;
+	}
+
+	public void setInvodDocContentType(String invodDocContentType) {
+	    this.invodDocContentType = invodDocContentType;
+	}
+
+	public String getInvodDocFileName() {
+	    return invodDocFileName;
+	}
+
+	public void setInvodDocFileName(String invodDocFileName) {
+	    this.invodDocFileName = invodDocFileName;
+	}
+
+	public String getInvod() {
+	    return invod;
+	}
+
+	public void setInvod(String invod) {
+	    this.invod = invod;
+	}
+
+	// -------------------------------------------------------------
+
+	public String getAodDoc_msg() {
+	    return aodDoc_msg;
+	}
+
+	public void setAodDoc_msg(String aodDoc_msg) {
+	    this.aodDoc_msg = aodDoc_msg;
+	}
+
+	public File getAodDoc() {
+	    return aodDoc;
+	}
+
+	public void setAodDoc(File aodDoc) {
+	    this.aodDoc = aodDoc;
+	}
+
+	public String getAodDocContentType() {
+	    return aodDocContentType;
+	}
+
+	public void setAodDocContentType(String aodDocContentType) {
+	    this.aodDocContentType = aodDocContentType;
+	}
+
+	public String getAodDocFileName() {
+	    return aodDocFileName;
+	}
+
+	public void setAodDocFileName(String aodDocFileName) {
+	    this.aodDocFileName = aodDocFileName;
+	}
+
+	public String getAod() {
+	    return aod;
+	}
+
+	public void setAod(String aod) {
+	    this.aod = aod;
+	}
+
+	public String getPldDoc_msg() {
+	    return pldDoc_msg;
+	}
+
+	public void setPldDoc_msg(String pldDoc_msg) {
+	    this.pldDoc_msg = pldDoc_msg;
+	}
+
+	public File getPldDoc() {
+	    return pldDoc;
+	}
+
+	public void setPldDoc(File pldDoc) {
+	    this.pldDoc = pldDoc;
+	}
+
+	public String getPldDocContentType() {
+	    return pldDocContentType;
+	}
+
+	public void setPldDocContentType(String pldDocContentType) {
+	    this.pldDocContentType = pldDocContentType;
+	}
+
+	public String getPldDocFileName() {
+	    return pldDocFileName;
+	}
+
+	public void setPldDocFileName(String pldDocFileName) {
+	    this.pldDocFileName = pldDocFileName;
+	}
+
+	public String getPld() {
+	    return pld;
+	}
+
+	public void setPld(String pld) {
+	    this.pld = pld;
+	}
 }

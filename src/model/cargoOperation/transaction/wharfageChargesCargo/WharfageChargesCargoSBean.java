@@ -21,10 +21,15 @@ import javax.ejb.TransactionManagementType;
 import javax.persistence.EntityManager;
 import javax.persistence.PersistenceContext;
 import javax.persistence.Query;
+import javax.transaction.HeuristicMixedException;
+import javax.transaction.HeuristicRollbackException;
+import javax.transaction.NotSupportedException;
+import javax.transaction.RollbackException;
 import javax.transaction.SystemException;
 import javax.transaction.UserTransaction;
 
 import model.cargoOperation.transaction.depositAccount.DepositAccountEBean;
+import model.cargoOperation.transaction.manualEntryReqcac.ManEntryReqcacEBean;
 import model.portOperation.agent.application.importExportApplication.ImportExportApplicationContainerDetailEBean;
 import model.portOperation.agent.application.importExportApplication.ImportExportApplicationConventionalDetailEBean;
 import model.portOperation.agent.application.importExportApplication.ImportExportApplicationHeaderEBean;
@@ -600,6 +605,58 @@ public class WharfageChargesCargoSBean implements WharfageChargesCargoSBeanRemot
 				PortAssessmentDetailEBean assessDetail=(PortAssessmentDetailEBean) assessDetailList.get(0);
 				wharfage.setWharfage_rate(assessDetail.getAssess_rate());
 			}
+			//----------------------------------------------------------------------------------------------
+			String igmsbd=wharfage.getIgmsbd();
+			String key = wharfage.getReqcoc_document_number();
+			if(key != null) {
+				key = key.replace("-", "").replace("/", "");
+			} else {
+				key = "";
+			}
+		 	if(igmsbd!=null){
+				try {
+					wharfage.setIgmsbdDoc(ModelUtil.getUploadFile(igmsbd,key,"proj.server.fileupload.dir","#"));
+				} catch (Exception e) {
+						e.printStackTrace();
+				}
+			 }
+			//--------------------------------------------------------------------------------------------------
+		 	String boeleod=wharfage.getBoeleod();
+		 	 if(boeleod!=null){
+				try {
+					wharfage.setBoeleodDoc(ModelUtil.getUploadFile(boeleod,key,"proj.server.fileupload.dir","#"));
+				} catch (Exception e) {
+						e.printStackTrace();
+				}
+			 } 
+		 	 //--------------------------------------------------------------------------------------------------
+		 	 String invod=wharfage.getInvod();
+		 	 if(invod!=null){
+				try {
+					wharfage.setInvodDoc(ModelUtil.getUploadFile(invod,key,"proj.server.fileupload.dir","#"));
+				} catch (Exception e) {
+						e.printStackTrace();
+				}
+			 } 
+		 	 //--------------------------------------------------------------------------------------------------
+		 	 String pld=wharfage.getPld();
+		 	 if(pld!=null){
+				try {
+					wharfage.setPldDoc(ModelUtil.getUploadFile(pld,key,"proj.server.fileupload.dir","#"));
+				} catch (Exception e) {
+						e.printStackTrace();
+				}
+			 } 
+		 	 //--------------------------------------------------------------------------------------------------
+		 	 String aod=wharfage.getAod();
+		 	 if(aod!=null){
+				try {
+					wharfage.setAodDoc(ModelUtil.getUploadFile(pld,key,"proj.server.fileupload.dir","#"));
+				} catch (Exception e) {
+						e.printStackTrace();
+				}
+			 } 
+			
 			
 			userTransaction.commit();
 			return wharfage;
@@ -704,67 +761,107 @@ public class WharfageChargesCargoSBean implements WharfageChargesCargoSBeanRemot
 
 	@Override
 	public Object filteredShow(Object ob) {
-		
-// Old Code(Before pagination)
-//		Object[] values=(Object[]) ob;
-//		Object[] obj=(Object[]) values[0];
-//		String zoneId=(String) values[1];
-		
-// New Code		
-		Object[] obj=(Object[]) ob;
-		
-		String q=" SELECT w " +
-				 " FROM WharfageChargesCargoEBean w " +
-				 " LEFT JOIN w.vesselInfo v " +
-				 " LEFT JOIN w.consignee c " +
-				 " LEFT JOIN w.cha cha " +
-				 " LEFT JOIN w.assessment ass " +
-				 " LEFT JOIN w.cargo cargo " +
-				 " LEFT JOIN w.endr endr " +
-				 " WHERE NVL(UPPER(w.ref_cfs_no),' ') LIKE ?1 " +
-				 " AND NVL(UPPER(TO_CHAR(w.ref_assessment_date,'dd-MM-yyyy HH24:mi')),' ') LIKE ?2 " +
-				 " AND NVL(UPPER(w.vessel_no),' ') LIKE ?3 " +
-				 " AND NVL(UPPER(v.vessel_name),' ') LIKE ?4 " +
-				 " AND NVL(UPPER(w.appl_no),' ') LIKE ?5 " +
-				 " AND NVL(UPPER(cha.agent_nm),' ') LIKE ?6 " +
-				 " AND NVL(UPPER(c.consign_name),' ') LIKE ?7 " +
-				 " AND NVL(UPPER(cargo.cargo_cd_desc),' ') LIKE ?8 " +
-				 " AND NVL(UPPER(w.quantity),' ') LIKE ?9 " +
-				 " AND NVL(UPPER(ass.ref_assess_tot_amt),' ') LIKE ?10 " +
-				 " AND w.zone_id LIKE ?11 " +
-				 " AND NVL(UPPER(endr.ref_endorsement_no),' ') LIKE ?12 " +
-				 " ORDER BY w.created_on DESC";
-		
-				 
-		Query query = em.createQuery(q);
-		query.setParameter(1, obj[0]);
-		query.setParameter(2, obj[1]);
-		query.setParameter(3, obj[2]);
-		query.setParameter(4, obj[3]);
-		query.setParameter(5, obj[4]);
-		query.setParameter(6, obj[5]);
-		query.setParameter(7, obj[6]);
-		query.setParameter(8, obj[7]);
-		query.setParameter(9, obj[8]);
-		query.setParameter(10, obj[9]);
-		query.setParameter(11, obj[11]);
-//  	query.setParameter(11, zoneId);  // Old Code (Before Pagination)
-		query.setParameter(12, obj[10]);
-		
-		
-		Object[] ret = ModelUtil.getEQLRangeQuery(em, q, new Object[]{obj[0],obj[1],obj[2],obj[3],obj[4],obj[5],obj[6],obj[7],obj[8],obj[9],obj[11],obj[10],obj[12],obj[13]});
-		@SuppressWarnings("unchecked")
-		ArrayList<Object> resultList = (ArrayList<Object>)ret[0];
-		resultList.add(ret[1]);
-		
-
-// Old Code (Before Pagination) 	
-//		@SuppressWarnings("unchecked")
-//		ArrayList<Object> resultList = (ArrayList<Object>) query.getResultList();
-				
-		return resultList;
+	    Object[] obj = (Object[]) ob;
+	    
+	    // Debug: Print all parameters
+	    System.out.println("=== DEBUG: Parameters received in filteredShow ===");
+	    for (int i = 0; i < obj.length; i++) {
+	        System.out.println("obj[" + i + "] = " + (obj[i] != null ? "'" + obj[i].toString() + "'" : "null"));
+	    }
+	    System.out.println("=== END DEBUG ===");
+	    
+	    // CORRECTED QUERY
+	    String q = " SELECT DISTINCT w " +
+	               " FROM WharfageChargesCargoEBean w " +
+	               " LEFT JOIN w.vesselInfo v " +
+	               " LEFT JOIN w.consignee c " +
+	               " LEFT JOIN w.cha cha " +
+	               " LEFT JOIN w.assessment ass " +
+	               " LEFT JOIN w.cargo cargo " +
+	               " LEFT JOIN w.endr endr " +
+	               " WHERE (w.ref_cfs_no IS NULL OR UPPER(w.ref_cfs_no) LIKE ?1) " +
+	               " AND (w.ref_assessment_date IS NULL OR TO_CHAR(w.ref_assessment_date,'dd-MM-yyyy HH24:mi') LIKE ?2) " +
+	               " AND (w.vessel_no IS NULL OR UPPER(w.vessel_no) LIKE ?3) " +
+	               " AND (v.vessel_name IS NULL OR UPPER(v.vessel_name) LIKE ?4) " +
+	               " AND (w.appl_no IS NULL OR UPPER(w.appl_no) LIKE ?5) " +
+	               " AND (cha.agent_nm IS NULL OR UPPER(cha.agent_nm) LIKE ?6) " +
+	               " AND (c.consign_name IS NULL OR UPPER(c.consign_name) LIKE ?7) " +
+	               " AND (cargo.cargo_cd_desc IS NULL OR UPPER(cargo.cargo_cd_desc) LIKE ?8) " +
+	               " AND (w.quantity IS NULL OR UPPER(w.quantity) LIKE ?9) " +
+	               " AND (ass.ref_assess_tot_amt IS NULL OR UPPER(ass.ref_assess_tot_amt) LIKE ?10) " +
+	               " AND w.zone_id LIKE ?11 " +
+	               " AND (endr.ref_endorsement_no IS NULL OR UPPER(endr.ref_endorsement_no) LIKE ?12) " +
+	               " ORDER BY w.created_on DESC";
+	    
+	    System.out.println("Query---------------------------->" + q);
+	    
+	    Query query = em.createQuery(q);
+	    
+	    // Process parameters correctly
+	    String[] processedParams = new String[12];
+	    
+	    for (int i = 0; i < 12; i++) {
+	        String paramValue = "";
+	        if (i < obj.length && obj[i] != null) {
+	            paramValue = obj[i].toString().trim();
+	        }
+	        
+	        // Special handling for different parameters
+	        if (paramValue.isEmpty()) {
+	            processedParams[i] = "%";  // Match all if empty
+	        } else {
+	            // For zone_id (parameter 11), don't add wildcards if it's a specific value
+	            if (i == 10) { // zone_id is parameter 11 (0-based index 10)
+	                processedParams[i] = paramValue;
+	            } 
+	            // For date field (parameter 2), handle differently
+	            else if (i == 1) { // date field
+	                processedParams[i] = paramValue + "%"; // Match starting with this date
+	            }
+	            // For other fields, add wildcards for partial matching
+	            else {
+	                processedParams[i] = "%" + paramValue.toUpperCase() + "%";
+	            }
+	        }
+	        
+	        System.out.println("Setting parameter " + (i+1) + " to: '" + processedParams[i] + "'");
+	        query.setParameter(i+1, processedParams[i]);
+	    }
+	    
+	    // Prepare parameters for pagination
+	    Object[] paramsForPagination = new Object[14];
+	    
+	    // Copy processed parameters
+	    for (int i = 0; i < 12; i++) {
+	        paramsForPagination[i] = processedParams[i];
+	    }
+	    
+	    // Add pagination parameters - you should get these from request
+	    // For now, use defaults or check if they're in obj array
+	    if (obj.length > 12) {
+	        paramsForPagination[12] = obj[12]; // start index
+	        paramsForPagination[13] = obj[13]; // page size
+	    } else {
+	        paramsForPagination[12] = "1";  // default start index
+	        paramsForPagination[13] = "50"; // default page size
+	    }
+	    
+	    System.out.println("Calling getEQLRangeQuery...");
+	    
+	    Object[] ret = ModelUtil.getEQLRangeQuery(em, q, paramsForPagination);
+	    System.out.println("ret array length: " + ret.length);
+	    
+	    if (ret.length > 0 && ret[0] instanceof List) {
+	        List<?> resultList = (List<?>) ret[0];
+	        System.out.println("Number of records returned: " + resultList.size());
+	    }
+	    
+	    @SuppressWarnings("unchecked")
+	    ArrayList<Object> finalResult = (ArrayList<Object>) ret[0];
+	    finalResult.add(ret[1]);
+	    
+	    return finalResult;
 	}
-
 	@Override
 	public Object lookUpREQCAC(Object ob) {
 		Object[] obj=(Object[]) ob;
@@ -1336,13 +1433,102 @@ public class WharfageChargesCargoSBean implements WharfageChargesCargoSBeanRemot
 				 " w.fob_cif_val,w.vcn,w.cargo_trade as cargoTrade,w.cargo_type,w.uom2_desc,w.no_of_package, "+
 				 " w.rate,w.org_des_port,w.org_des_port_desc,w.org_des_country,w.org_des_country_desc, "+
 				 " w.consignee_exporter_code,w.consignee_exporter,w.shut_out_flg,w.shut_out_flg as shutOut, "+
-				 " w.old_ia_ea_no,w.ship_store,w.appl_type_flag as applType,v.consignor,v.hazardous_flag "+
+				 " w.old_ia_ea_no,w.ship_store,w.appl_type_flag as applType,v.consignor,v.hazardous_flag, v.igmsbd, v.boeleod, v.invod, v.pld, v.aod "+
 				 " FROM WharfageChargesReqcacViewEBean w ,ManEntryReqcacEBean v "+
 				 " WHERE UPPER(w.reqcoc_document_number) like UPPER(:reqcoc_document_number) " +
 				 " AND NVL(DECODE(SUBSTR(w.vessel_no,1,2),'ZB','ZONE/2','ZONE/1'),'ZONE/1') LIKE :zoneId " +
 				 " AND w.reqcoc_document_number NOT IN (SELECT NVL(p.reqcoc_document_number,'0') FROM WharfageChargesCargoEBean p)" +
 				 "  and w.reqcoc_document_number=v.reqcoc_document_number ORDER BY w.request_date DESC"; 
 		return ModelUtil.getAutoCompleteLOV(em,s,params);	
+	}
+	
+
+	
+	@Override
+	public Object lookupDocReq(String reqcoc_document_number) {
+	    try {
+	        userTransaction.begin();
+	        
+	        ManEntryReqcacEBean reqcacEBean = new ManEntryReqcacEBean();
+	        WharfageChargesCargoEBean wharfageChargesCargoEBean = new WharfageChargesCargoEBean();
+	        reqcacEBean = em.find(ManEntryReqcacEBean.class, (String) reqcoc_document_number);
+	        
+	        // Set filenames
+	        wharfageChargesCargoEBean.setIgmsbd(reqcacEBean.getIgmsbd());
+	        wharfageChargesCargoEBean.setBoeleod(reqcacEBean.getBoeleod());
+	        wharfageChargesCargoEBean.setInvod(reqcacEBean.getInvod());
+	        wharfageChargesCargoEBean.setPld(reqcacEBean.getPld());
+	        wharfageChargesCargoEBean.setAod(reqcacEBean.getAod());
+	        
+	        // Load document files - FIXED: Set on wharfageChargesCargoEBean, not reqcacEBean
+	        String key = reqcoc_document_number;
+	        if(key != null) {
+	        	key = key.replace("-", "").replace("/", "");
+	        } else {
+	        	key = "";
+	        }
+	        // Igmsbd
+	        String igmsbd = wharfageChargesCargoEBean.getIgmsbd();
+	        if (igmsbd != null) {
+	            try {
+	                wharfageChargesCargoEBean.setIgmsbdDoc(ModelUtil.getUploadFile(igmsbd, key, "proj.server.fileupload.dir", "#"));
+	            } catch (Exception e) {
+	                e.printStackTrace();
+	            }
+	        }
+	        
+	        // Boeleod
+	        String boeleod = wharfageChargesCargoEBean.getBoeleod();
+	        if (boeleod != null) {
+	            try {
+	                wharfageChargesCargoEBean.setBoeleodDoc(ModelUtil.getUploadFile(boeleod, key, "proj.server.fileupload.dir", "#"));
+	            } catch (Exception e) {
+	                e.printStackTrace();
+	            }
+	        }
+	        
+	        // Invod
+	        String invod = wharfageChargesCargoEBean.getInvod();
+	        if (invod != null) {
+	            try {
+	                wharfageChargesCargoEBean.setInvodDoc(ModelUtil.getUploadFile(invod, key, "proj.server.fileupload.dir", "#"));
+	            } catch (Exception e) {
+	                e.printStackTrace();
+	            }
+	        }
+	        
+	        // Pld
+	        String pld = wharfageChargesCargoEBean.getPld();
+	        if (pld != null) {
+	            try {
+	                wharfageChargesCargoEBean.setPldDoc(ModelUtil.getUploadFile(pld, key, "proj.server.fileupload.dir", "#"));
+	            } catch (Exception e) {
+	                e.printStackTrace();
+	            }
+	        }
+	        
+	        // Aod - FIXED: Was using pld variable instead of aod
+	        String aod = wharfageChargesCargoEBean.getAod();
+	        if (aod != null) {
+	            try {
+	                wharfageChargesCargoEBean.setAodDoc(ModelUtil.getUploadFile(aod, key, "proj.server.fileupload.dir", "#"));
+	            } catch (Exception e) {
+	                e.printStackTrace();
+	            }
+	        }
+	        
+	        userTransaction.commit();
+	        return wharfageChargesCargoEBean;
+	        
+	    } catch (Exception e) {
+	        e.printStackTrace();
+	        try {
+	            userTransaction.rollback();
+	        } catch (Exception ex) {
+	            ex.printStackTrace();
+	        }
+	    }
+	    return null;
 	}
 
 
@@ -1387,13 +1573,13 @@ public class WharfageChargesCargoSBean implements WharfageChargesCargoSBeanRemot
 				 " w.fob_cif_val,w.vcn,w.cargo_trade as cargoTrade,w.cargo_type,w.uom2_desc,w.no_of_package, "+
 				 " w.rate,w.org_des_port,w.org_des_port_desc,w.org_des_country,w.org_des_country_desc, "+
 				 " w.consignee_exporter_code,w.consignee_exporter,w.shut_out_flg,w.shut_out_flg as shutOut, "+
-				 " w.old_ia_ea_no,w.ship_store,w.appl_type_flag as applType,v.consignor,v.hazardous_flag "+
+				 " w.old_ia_ea_no,w.ship_store,w.appl_type_flag as applType,v.consignor,v.hazardous_flag, v.igmsbd, v.boeleod, v.invod, v.pld, v.aod "+
 				 " FROM PO_TH_REQCAC_DATA_VW w ,PO_T_REQCOC_CR v "+
 				 " WHERE UPPER(w.reqcoc_document_number) like UPPER(:sl_txt) " +
 				 " AND NVL(DECODE(SUBSTR(w.vessel_no,1,2),'ZB','ZONE/2','ZONE/1'),'ZONE/1') LIKE :zoneId " +
 				 " AND w.reqcoc_document_number NOT IN (SELECT NVL(p.reqcoc_document_number,'0') FROM PO_T_WHARFAGE_CHARGE_CR p)" +
 				 " and w.reqcoc_document_number=v.reqcoc_document_number ORDER BY w.request_date DESC"; 
-		
+		System.out.println("lookUpRequestNo Query->"+s);
 		return ModelUtil.getLookupDataFromNativeSql(em,s,param,"Request No:100,,Vessel No:100,,Vessel Name:200,,Request Date:100,,Common Reference No:80,,Cargo Handling Agent:150,,a:0,,b:0,,PCD:0,,PCD:0,,PCD:0,,PCD:0,,PCD:0,,PCD:0,,PCD:0,,PCD:0,,PCD:0,,PCD:0,,PCD:0,,PCD:0,,PCD:0,,PCD:0,,PCD:0,,PCD:0,,PCD:0,,PCD:0,,PCD:0,,PCD:0,,PCD:0,,PCD:0,,PCD:0,,PCD:0,,PCD:0,,PCD:0,,PCD:0,,PCD:0,,PCD:0,,PCD:0,,PCD:0,,PCD:0");
 	}
 }

@@ -28,7 +28,7 @@
 		.ui-autocomplete{overflow-y: auto;overflow-x: hidden;max-height: 250px;height: 250px;}
 	</style>
 
-	<s:form action="ManEntryReqcacAction" method="POST">
+	<s:form action="ManEntryReqcacAction" method="POST" enctype="multipart/form-data">
 		<s:hidden name="task" value="addSave" />
 		<s:hidden name="pk" value="" />	
 		<s:hidden name="lpk" value="" />
@@ -121,7 +121,7 @@
 			<td><g:Fieldlabel text="Consignee" isRequired="true" /></td>
 			<td>
 				<s:fielderror fieldName="bean.consigneeExporterName" />
-				<s:textfield name="bean.consigneeExporterName" size="100" 
+				<s:textfield name="bean.consigneeExporterName" size="22" 
 								onMouseover="showTextToolTip(this.value, 200)" onMouseout="hideTextToolTip()"/> 
 				<s:hidden name="bean.consignee_exporter_code" />
 				
@@ -142,7 +142,7 @@
 			<td><g:Fieldlabel text="Origin/Destination" isRequired="true" /></td>
 			<td>
 				<s:fielderror fieldName="bean.orgDesPortName" />
-				<s:textfield name="bean.orgDesPortName" size="100" 
+				<s:textfield name="bean.orgDesPortName" size="25" 
 								onMouseover="showTextToolTip(this.value, 200)" onMouseout="hideTextToolTip()"/> 
 				<s:hidden name="bean.org_des_port" />
 				<s:hidden name="bean.org_des_country" />
@@ -401,7 +401,7 @@
 						<g:Fieldlabel text="IGM / Shipping Bill Document" isRequired="true" />
 					</td>
 					<td>
-						<s:file  size="50" label="File"/>
+						<s:file  size="50" name="bean.igmsbdDoc" label="File"/>
 					</td>
 				</tr>
 				<tr>
@@ -409,7 +409,7 @@
 						<g:Fieldlabel text="Bill Of Entry / LEO Document" isRequired="false" />
 					</td>
 					<td>
-						<s:file size="50" label="File"/>
+						<s:file size="50" name="bean.boeleodDoc" label="File"/>
 					</td>
 				</tr>
 				<tr>
@@ -417,7 +417,7 @@
 						<g:Fieldlabel text="Invoice Document" isRequired="false" />
 					</td>
 					<td>
-						<s:file size="50" label="File"/>
+						<s:file size="50" name="bean.invodDoc" label="File"/>
 					</td>
 				</tr>
 				<tr>
@@ -425,7 +425,7 @@
 						<g:Fieldlabel text="Packing List Document" isRequired="false" />
 					</td>
 					<td>
-						<s:file size="50" label="File"/>
+						<s:file size="50" name="bean.pldDoc" label="File"/>
 					</td>
 				</tr>
 				<tr>
@@ -433,7 +433,7 @@
 						<g:Fieldlabel text="Any Other Document" isRequired="false" />
 					</td>
 					<td>
-					<s:file size="50" label="File"/>
+					<s:file size="50" name="bean.aodDoc" label="File"/>
 				</td>
 			</tr>
 		</table>	

@@ -123,6 +123,8 @@ private static final long serialVersionUID = 1L;
 	@Transient private String uploadDocFileName; //The uploaded file name:auto populated	
 	String upload;// to be stored in the table
 	
+	@Transient private String status;
+	
 	/*@Transient private String paymentModeDesc;
 	
 	public String getPaymentModeDesc() {
@@ -515,5 +517,11 @@ private static final long serialVersionUID = 1L;
 
 	public void setUpload(String upload) {
 	    this.upload = upload;
+	}
+	public String getStatus() {
+		return status;
+	}
+	public void setStatus(String status) {
+		this.status = status;
 	}
 }

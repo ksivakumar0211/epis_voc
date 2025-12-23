@@ -19,6 +19,7 @@ import javax.servlet.http.HttpServletResponse;
 import model.agent.master.registration.AgentRegistrationEBean;
 import model.cargoOperation.master.consigneeExporterMaster.ConsigneeExporterMasterEBean;
 import model.cargoOperation.transaction.depositAccount.DepositAccountEBean;
+import model.cargoOperation.transaction.manualEntryReqcac.ManEntryReqcacEBean;
 import model.cargoOperation.transaction.wharfageChargesCargo.IWharfageChargesCargoSBeanGeneric;
 import model.cargoOperation.transaction.wharfageChargesCargo.WharfageChargesCargoEBean;
 import model.portOperation.master.exemption.ExemptionEBean;
@@ -28,6 +29,7 @@ import model.vessel.master.port.PortEBean;
 import model.view.PortAssessmentLocationTypeViewEBean;
 import model.view.PortVesselInfoViewEBean;
 import model.view.WharfageChargesReqcacViewEBean;
+import controller.cargoOperation.transaction.manualEntryReqcac.ManEntryReqcacAction;
 import controller.common.pageControl.CntCombo;
 import controller.util.CommonActionHandler;
 import controller.util.ControllerUtil;
@@ -52,6 +54,8 @@ public class WharfageChargesCargoAction extends CommonActionHandler {
 	private ArrayList<CntCombo> vesselInDistressList;
 	private ArrayList<CntCombo> tradeTypeDesc;
 	private ArrayList<CntCombo> deliveryOrderList;
+	private String cleanDocNo;
+	private String boeleodValue;
 	
 	public WharfageChargesCargoAction() {
 		super();
@@ -804,12 +808,12 @@ public class WharfageChargesCargoAction extends CommonActionHandler {
 			newValue[i]=((String[]) value)[i];
 		}
 		newValue[newValue.length-1]=zoneId;
-		
+		System.out.println("Total Search Record---------->>>"+newValue.length);
 		// For pagination purpose
 		ArrayList ret = (ArrayList) objLocalRemote.filteredShow( ControllerUtil.getShowPageRangeParam(newValue,request) );
 		ControllerUtil.setPagination(ret, request);
 //		ArrayList ret = (ArrayList) objLocalRemote.filteredShow(newValue);
-		
+		System.out.println("ret---------->>>"+ret.size());
 		
 		if (ret != null)
 			ControllerUtil.setShowPageGridData(request,null,ret,WharfageChargesCargoEBean.class.getName());
@@ -847,6 +851,66 @@ public class WharfageChargesCargoAction extends CommonActionHandler {
 		
 		if (actn != null)
 			((WharfageChargesCargoAction) actn).setBean(ret);
+		
+		//--------------------------------------------------------------------------------------------
+		String key = ret.getReqcoc_document_number();
+		if(key != null) {
+			key = key.replace("-", "").replace("/", "");
+		} else {
+			key = "";
+		}
+		setCleanDocNo(key);
+		if(ret.getIgmsbdDoc()!=null){
+			ControllerUtil.setFileToDownload(ret.getIgmsbdDoc(),
+											ret.getIgmsbd(),
+											key,request);
+		}
+		else
+		{
+			ret.setIgmsbdDoc_msg("No File Found");
+		}
+		//--------------------------------------------------------------------------------------------		
+		if(ret.getBoeleodDoc()!=null){
+			ControllerUtil.setFileToDownload(ret.getBoeleodDoc(),
+											ret.getBoeleod(),
+											key,request);
+		}
+		else
+		{
+			ret.setBoeleodDoc_msg("No File Found");
+		}
+		
+		//--------------------------------------------------------------------------------------------		
+		if(ret.getInvodDoc()!=null){
+			ControllerUtil.setFileToDownload(ret.getInvodDoc(),
+											ret.getInvod(),
+											key,request);
+		}
+		else
+		{
+			ret.setInvodDoc_msg("No File Found");
+		}
+		//--------------------------------------------------------------------------------------------		
+		if(ret.getPldDoc()!=null){
+			ControllerUtil.setFileToDownload(ret.getPldDoc(),
+											ret.getPld(),
+											key,request);
+		}
+		else
+		{
+			ret.setPldDoc_msg("No File Found");
+		}
+		//--------------------------------------------------------------------------------------------		
+		if(ret.getAodDoc()!=null){
+			ControllerUtil.setFileToDownload(ret.getAodDoc(),
+											ret.getAod(),
+											key,request);
+		}
+		else
+		{
+			ret.setAodDoc_msg("No File Found");
+		}
+		
 		
 		ControllerUtil.enableViewMode(request);
 		ControllerUtil.setPageName(request, VIEW_PAGE_NAME);
@@ -1017,9 +1081,257 @@ public class WharfageChargesCargoAction extends CommonActionHandler {
 	{
 		SessionInfo sesInfo = ControllerUtil.getSessionInfo(request);
 		String zoneId=sesInfo.getUserInfo().getSelectedZoneID();
-		ControllerUtil.setAjaxReturnData(request,response,  objLocalRemote.lookupAutoREQCAC(new String[]{"reqcoc_document_number","%"+request.getParameter("term")+"%","zoneId",zoneId}));
+		String result = objLocalRemote.lookupAutoREQCAC(new String[]{"reqcoc_document_number","%"+request.getParameter("term")+"%","zoneId",zoneId});
+		ControllerUtil.setAjaxReturnData(request,response, result);
 		return "ajaxReturn";
 	}
+	
+	public String lookupDocReq(HttpServletRequest request, HttpServletResponse response, Object actn) throws Exception {
+	    try {
+	        String reqcoc_document_number = request.getParameter("reqcoc_document_number");
+	        System.out.println("DEBUG: lookupDocReq called for: " + reqcoc_document_number);
+	        
+	        if (reqcoc_document_number == null || reqcoc_document_number.trim().isEmpty()) {
+	            ControllerUtil.setAjaxReturnData(request, response, "ERROR: Request number is required");
+	            return "ajaxReturn";
+	        }
+	        
+	        // Fetch data from database
+	        WharfageChargesCargoEBean oldBean = (WharfageChargesCargoEBean) objLocalRemote.lookupDocReq(reqcoc_document_number);
+	        
+	        if (oldBean != null) {
+	            System.out.println("DEBUG: Document fields from database:");
+	            System.out.println("  Igmsbd: " + oldBean.getIgmsbd());
+	            System.out.println("  Boeleod: " + oldBean.getBoeleod());
+	            System.out.println("  Invod: " + oldBean.getInvod());
+	            System.out.println("  Pld: " + oldBean.getPld());
+	            System.out.println("  Aod: " + oldBean.getAod());
+	            
+	            // Debug document data
+	            System.out.println("DEBUG: Document data check:");
+	            System.out.println("  IgmsbdDoc: " + (oldBean.getIgmsbdDoc() != null ? "Present (" + oldBean.getIgmsbdDoc().length() + " bytes)" : "NULL"));
+	            System.out.println("  BoeleodDoc: " + (oldBean.getBoeleodDoc() != null ? "Present (" + oldBean.getBoeleodDoc().length() + " bytes)" : "NULL"));
+	            System.out.println("  InvodDoc: " + (oldBean.getInvodDoc() != null ? "Present (" + oldBean.getInvodDoc().length() + " bytes)" : "NULL"));
+	            System.out.println("  PldDoc: " + (oldBean.getPldDoc() != null ? "Present (" + oldBean.getPldDoc().length() + " bytes)" : "NULL"));
+	            System.out.println("  AodDoc: " + (oldBean.getAodDoc() != null ? "Present (" + oldBean.getAodDoc().length() + " bytes)" : "NULL"));
+	            
+	            // IMPORTANT: Always use the bean from the action context
+	            // The JSP will access this bean
+	            if (actn != null) {
+	                // Get the bean that's already in the value stack
+	                bean = ((WharfageChargesCargoAction) actn).getBean();
+	                
+	                // If bean is null (shouldn't happen if add() method initializes it)
+	                if (bean == null) {
+	                    bean = new WharfageChargesCargoEBean();
+	                    ((WharfageChargesCargoAction) actn).setBean(bean);
+	                    System.out.println("DEBUG: Had to create new bean in lookupDocReq");
+	                }
+	                
+	                // Set document fields
+	                bean.setIgmsbd(oldBean.getIgmsbd());
+	                bean.setBoeleod(oldBean.getBoeleod());
+	                bean.setInvod(oldBean.getInvod());
+	                bean.setPld(oldBean.getPld());
+	                bean.setAod(oldBean.getAod());
+	                
+	                bean.setIgmsbdDoc(oldBean.getIgmsbdDoc());
+	                bean.setBoeleodDoc(oldBean.getBoeleodDoc());
+	                bean.setInvodDoc(oldBean.getInvodDoc());
+	                bean.setPldDoc(oldBean.getPldDoc());
+	                bean.setAodDoc(oldBean.getAodDoc());
+	                
+	                System.out.println("DEBUG: After setting bean values:");
+	                System.out.println("  bean.Igmsbd: " + bean.getIgmsbd());
+	                System.out.println("  bean.Boeleod: " + bean.getBoeleod());
+	                System.out.println("  bean.Invod: " + bean.getInvod());
+	                System.out.println("  bean.Pld: " + bean.getPld());
+	                System.out.println("  bean.Aod: " + bean.getAod());
+	                
+	                String cleanDocNo = reqcoc_document_number.replace("/", "").replace("-", "");
+	                setCleanDocNo(cleanDocNo);
+	                
+	                System.out.println("DEBUG: Set cleanDocNo: " + cleanDocNo);
+	                
+	                // Setup file downloads
+	                String key = cleanDocNo;
+	                setupDocumentFiles(bean, key, request);
+	                
+	            } else {
+	                System.out.println("DEBUG: actn is null, cannot update bean");
+	            }
+	            
+	        } else {
+	            System.out.println("DEBUG: No data found for request number");
+	        }
+	        
+	        ControllerUtil.setAjaxReturnData(request, response, "SUCCESS");
+	        return "ajaxReturn";
+	        
+	    } catch (Exception e) {
+	        System.err.println("ERROR in lookupDocReq: " + e.getMessage());
+	        e.printStackTrace();
+	        ControllerUtil.setAjaxReturnData(request, response, "ERROR: " + e.getMessage());
+	        return "ajaxReturn";
+	    }
+	}
+	
+	private void setupDocumentFiles(WharfageChargesCargoEBean bean, String key, HttpServletRequest request) {
+	    System.out.println("DEBUG: Setting up document files with key: " + key);
+	    
+	    // Setup file downloads
+	    if (bean.getIgmsbdDoc() != null && bean.getIgmsbd() != null) {
+	        System.out.println("Setting up Igmsbd file: " + bean.getIgmsbd());
+	        ControllerUtil.setFileToDownload(bean.getIgmsbdDoc(), bean.getIgmsbd(), key, request);
+	    } else {
+	        System.out.println("Igmsbd file not available. Doc: " + (bean.getIgmsbdDoc() != null) + 
+	                          ", Name: " + bean.getIgmsbd());
+	    }
+	    
+	    if (bean.getBoeleodDoc() != null && bean.getBoeleod() != null) {
+	        System.out.println("Setting up Boeleod file: " + bean.getBoeleod());
+	        ControllerUtil.setFileToDownload(bean.getBoeleodDoc(), bean.getBoeleod(), key, request);
+	    } else {
+	        System.out.println("Boeleod file not available. Doc: " + (bean.getBoeleodDoc() != null) + 
+	                          ", Name: " + bean.getBoeleod());
+	    }
+	    
+	    if (bean.getInvodDoc() != null && bean.getInvod() != null) {
+	        System.out.println("Setting up Invod file: " + bean.getInvod());
+	        ControllerUtil.setFileToDownload(bean.getInvodDoc(), bean.getInvod(), key, request);
+	    } else {
+	        System.out.println("Invod file not available. Doc: " + (bean.getInvodDoc() != null) + 
+	                          ", Name: " + bean.getInvod());
+	    }
+	    
+	    if (bean.getPldDoc() != null && bean.getPld() != null) {
+	        System.out.println("Setting up Pld file: " + bean.getPld());
+	        ControllerUtil.setFileToDownload(bean.getPldDoc(), bean.getPld(), key, request);
+	    } else {
+	        System.out.println("Pld file not available. Doc: " + (bean.getPldDoc() != null) + 
+	                          ", Name: " + bean.getPld());
+	    }
+	    
+	    if (bean.getAodDoc() != null && bean.getAod() != null) {
+	        System.out.println("Setting up Aod file: " + bean.getAod());
+	        ControllerUtil.setFileToDownload(bean.getAodDoc(), bean.getAod(), key, request);
+	    } else {
+	        System.out.println("Aod file not available. Doc: " + (bean.getAodDoc() != null) + 
+	                          ", Name: " + bean.getAod());
+	    }
+	}
+	
+//	public String lookupDocReq(HttpServletRequest request, HttpServletResponse response, Object actn) throws Exception
+//	{
+//	    try {
+//	        String reqcoc_document_number = request.getParameter("reqcoc_document_number");
+//	        System.out.println("DEBUG: lookupDocReq called for: " + reqcoc_document_number);
+//	        
+//	        if (reqcoc_document_number == null || reqcoc_document_number.trim().isEmpty()) {
+//	            ControllerUtil.setAjaxReturnData(request, response, "ERROR: Request number is required");
+//	            return "ajaxReturn";
+//	        }
+//	        
+//	        // Fetch data from database
+//	        WharfageChargesCargoEBean oldBean = (WharfageChargesCargoEBean) objLocalRemote.lookupDocReq(reqcoc_document_number);
+//	        
+//	        if (oldBean != null) {
+//	            System.out.println("DEBUG: Document fields from database:");
+//	            System.out.println("  Igmsbd: " + oldBean.getIgmsbd());
+//	            System.out.println("  Boeleod: " + oldBean.getBoeleod());
+//	            System.out.println("  Invod: " + oldBean.getInvod());
+//	            System.out.println("  Pld: " + oldBean.getPld());
+//	            System.out.println("  Aod: " + oldBean.getAod());
+//	            
+//	            // IMPORTANT: Always use the bean from the action context
+//	            // The JSP will access this bean
+//	            if (actn != null) {
+//	                // Get the bean that's already in the value stack
+//	                bean = ((WharfageChargesCargoAction) actn).getBean();
+//	                
+//	                // If bean is null (shouldn't happen if add() method initializes it)
+//	                if (bean == null) {
+//	                    bean = new WharfageChargesCargoEBean();
+//	                    ((WharfageChargesCargoAction) actn).setBean(bean);
+//	                    System.out.println("DEBUG: Had to create new bean in lookupDocReq");
+//	                }
+//	                
+//	                // Set document fields
+//	                bean.setIgmsbd(oldBean.getIgmsbd());
+//	                bean.setBoeleod(oldBean.getBoeleod());
+//	                bean.setInvod(oldBean.getInvod());
+//	                bean.setPld(oldBean.getPld());
+//	                bean.setAod(oldBean.getAod());
+//	                
+//	                bean.setIgmsbdDoc(oldBean.getIgmsbdDoc());
+//	                bean.setBoeleodDoc(oldBean.getBoeleodDoc());
+//	                bean.setInvodDoc(oldBean.getInvodDoc());
+//	                bean.setPldDoc(oldBean.getPldDoc());
+//	                bean.setAodDoc(oldBean.getAodDoc());
+//	                String cleanDocNo = reqcoc_document_number.replace("/", "").replace("-", "");
+//	                setCleanDocNo(cleanDocNo);
+//	                
+//	                System.out.println("DEBUG: Set cleanDocNo: " + cleanDocNo);
+//	                
+//	                // Setup file downloads
+//	                String key = cleanDocNo;
+//	                setupDocumentFiles(bean, key, request);
+//	                
+//	            } else {
+//	                System.out.println("DEBUG: actn is null, cannot update bean");
+//	            }
+//	            
+//	        } else {
+//	            System.out.println("DEBUG: No data found for request number");
+//	        }
+//	        
+//	        ControllerUtil.setAjaxReturnData(request, response, "SUCCESS");
+//	        return "ajaxReturn";
+//	        
+//	    } catch (Exception e) {
+//	        System.err.println("ERROR in lookupDocReq: " + e.getMessage());
+//	        e.printStackTrace();
+//	        ControllerUtil.setAjaxReturnData(request, response, "ERROR: " + e.getMessage());
+//	        return "ajaxReturn";
+//	    }
+//	}
+
+//	private void setupDocumentFiles(WharfageChargesCargoEBean oldBean, String key, HttpServletRequest request) {
+//	    // Setup file downloads
+//		System.out.println("Testing"+oldBean.getIgmsbdDoc() + bean.getIgmsbd());
+//	    if (oldBean.getIgmsbdDoc() != null && bean.getIgmsbd() != null) {
+//	    	System.out.println("Testing-1");
+//	        ControllerUtil.setFileToDownload(oldBean.getIgmsbdDoc(), bean.getIgmsbd(), key, request);
+//	    }
+//	    System.out.println("Testing"+oldBean.getBoeleodDoc() + bean.getBoeleod());
+//	    if (oldBean.getBoeleodDoc() != null && bean.getBoeleod() != null) {
+//	    	System.out.println("Testing-2");
+//	        ControllerUtil.setFileToDownload(oldBean.getBoeleodDoc(), bean.getBoeleod(), key, request);
+//	    }
+//	    System.out.println("Testing"+oldBean.getInvodDoc() + bean.getInvod());
+//	    if (oldBean.getInvodDoc() != null && bean.getInvod() != null) {
+//	    	System.out.println("Testing-3");
+//	        ControllerUtil.setFileToDownload(oldBean.getInvodDoc(), bean.getInvod(), key, request);
+//	    }
+//	    System.out.println("Testing"+oldBean.getPldDoc() + bean.getPld());
+//	    if (oldBean.getPldDoc() != null && bean.getPld() != null) {
+//	    	System.out.println("Testing-4");
+//	        ControllerUtil.setFileToDownload(oldBean.getPldDoc(), bean.getPld(), key, request);
+//	    }
+//	    System.out.println("Testing"+oldBean.getAodDoc() + bean.getAodDoc());
+//	    if (oldBean.getAodDoc() != null && bean.getAod() != null) {
+//	    	System.out.println("Testing-5");
+//	        ControllerUtil.setFileToDownload(oldBean.getAodDoc(), bean.getAod(), key, request);
+//	    }
+//	}
+
+//	private void clearDocumentFields() {
+//	    bean.setIgmsbd(null);
+//	    bean.setBoeleod(null);
+//	    bean.setInvod(null);
+//	    bean.setPld(null);
+//	    bean.setAod(null);
+//	}
 	
 	public String lookupAutoConsignee(HttpServletRequest request, HttpServletResponse response, Object actn) throws Exception
 	{
@@ -1197,5 +1509,22 @@ public class WharfageChargesCargoAction extends CommonActionHandler {
 //		ControllerUtil.setAjaxReturnData(request,response,objLocalRemote.lookupPortNm(null));
 //		return "ajaxReturn";
 	}
+
+	public String getCleanDocNo() {
+		return cleanDocNo;
+	}
+
+	public void setCleanDocNo(String cleanDocNo) {
+		this.cleanDocNo = cleanDocNo;
+	}
+
+	public String getBoeleodValue() {
+		return boeleodValue;
+	}
+
+	public void setBoeleodValue(String boeleodValue) {
+		this.boeleodValue = boeleodValue;
+	}
+
 	
 }

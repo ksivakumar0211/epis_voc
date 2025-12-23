@@ -53,6 +53,7 @@ public class ManEntryReqcacAction  extends CommonActionHandler {
 	private ArrayList<CntCombo> ship_store_flgDesc;
 	
 	private ArrayList<CntCombo> shutOutDesc;	//added on 25.04.2013.
+	private String cleanDocNo;
 	
 	
 	private ManEntryReqcacEBean bean;
@@ -275,7 +276,7 @@ public class ManEntryReqcacAction  extends CommonActionHandler {
 	********************************************************************/
 	public String addSave(HttpServletRequest request,
 			HttpServletResponse response, Object actn) throws Exception {
-
+		System.out.println("addSave Method Start");
 		if (actn != null) {
 			bean = ((ManEntryReqcacAction) actn).getBean();			
 		}
@@ -288,14 +289,14 @@ public class ManEntryReqcacAction  extends CommonActionHandler {
 		 String zoneID = sesInfo.getUserInfo().getSelectedZoneID();
 		 bean.setZone_id(zoneID);
 		 ///End
-        
+		 System.out.println("addSave Method Start-1");
 		 //newly added
 		String val = bean.getTranshp_cargo_value_cif();
 		if(!val.isEmpty()){
 			bean.setCargo_value_fob(bean.getTranshp_cargo_value_cif());
 		}
 		//
-		
+		System.out.println("addSave Method Start-3");
 		Object ret = objLocalRemote.add(bean);
 		
 		if (((String[])ret)[0].equals("success"))
@@ -304,7 +305,7 @@ public class ManEntryReqcacAction  extends CommonActionHandler {
 		} else {
 			ControllerUtil.setPageErrorMessage(request, "Error: " + ((Object[]) ret)[1]);			
 		}
-		
+		System.out.println("addSave Method Start-4");
 		((ManEntryReqcacAction) actn).setBean(null);
 		ControllerUtil.setPageName(request, ADD_PAGE_NAME);
 		
@@ -350,9 +351,71 @@ public class ManEntryReqcacAction  extends CommonActionHandler {
 		{
 			((ManEntryReqcacAction) actn).setBean(ret);			
 		}
-		
+		String key = ret.getReqcoc_document_number();
+		if (key != null) {
+			key = key.replace("-", "").replace("/", "");
+		} else {
+			key = "";
+		}
+		setCleanDocNo(key);
+		System.out.println("key------------>>"+key + ret.getIgmsbdDoc() + ret.getIgmsbd());
+		if(ret.getIgmsbdDoc()!=null){
+			ControllerUtil.setFileToDownload(ret.getIgmsbdDoc(),
+											ret.getIgmsbd(),
+											key,request);
+		}
+		else
+		{
+			ret.setIgmsbdDoc_msg("No File Found");
+		}
+		//-------------------------------------------------------------
+		System.out.println("key------------>>"+key + ret.getBoeleodDoc() + ret.getBoeleod());
+		if(ret.getBoeleodDoc()!=null){
+			ControllerUtil.setFileToDownload(ret.getBoeleodDoc(),
+											ret.getBoeleod(),
+											key,request);
+		}
+		else
+		{
+			ret.setBoeleodDoc_msg("No File Found");
+		}
+		//-------------------------------------------------------------
+		System.out.println("key------------>>"+key + ret.getInvodDoc() + ret.getInvod());
+		if(ret.getInvodDoc()!=null){
+			ControllerUtil.setFileToDownload(ret.getInvodDoc(),
+											ret.getInvod(),
+											key,request);
+		}
+		else
+		{
+			ret.setInvodDoc_msg("No File Found");
+		}
+		//-------------------------------------------------------------
+		System.out.println("key------------>>"+key + ret.getPldDoc() + ret.getPld());
+		if(ret.getPldDoc()!=null){
+			ControllerUtil.setFileToDownload(ret.getPldDoc(),
+											ret.getPld(),
+											key,request);
+		}
+		else
+		{
+			ret.setPldDoc_msg("No File Found");
+		}
+		//-------------------------------------------------------------
+		System.out.println("key------------>>"+key + ret.getAodDoc() + ret.getAod());
+		if(ret.getAodDoc()!=null){
+			ControllerUtil.setFileToDownload(ret.getAodDoc(),
+											ret.getAod(),
+											key,request);
+		}
+		else
+		{
+			ret.setAodDoc_msg("No File Found");
+		}
 		//calculating rate.
 		String s = calculateRateEdit(request,response,actn,"edit");
+		
+		
 		
 		ControllerUtil.setPageName(request, VIEW_PAGE_NAME);
 		ControllerUtil.enableViewMode(request);	
@@ -463,6 +526,8 @@ public class ManEntryReqcacAction  extends CommonActionHandler {
 
 		@SuppressWarnings("rawtypes")
 		ArrayList ret = (ArrayList) objLocalRemote.showForAdd(user);
+		System.out.println("ArrayList Size------>>>"+ret.size());
+		
 		
 		if (ret != null)
 			ControllerUtil.setShowPageGridData(request,null,ret,ManEntryReqcacEBean.class.getName());
@@ -720,7 +785,7 @@ public class ManEntryReqcacAction  extends CommonActionHandler {
 				String val = (String)sbValues[0];
 				
 				if (val.equals("N")) {
-					
+					System.out.println("validateSbNoDtCheck - " + "bean.sb_number - " + "Requested SB/BOE Number Allready exists for SB/BOE Date");
 					addFieldError("bean.sb_number",
 							"Requested SB/BOE Number Allready exists for SB/BOE Date ");
 				
@@ -737,11 +802,13 @@ public class ManEntryReqcacAction  extends CommonActionHandler {
 				if (isPresent != null || isPresent.length()>0 ) {
 					if(!isPresent.equals("Y")){
 						if(isPresent.equals("N")){
+							System.out.println("isLicenseOrBGDateAvailable - " + "bean.agency_code - " + "Licence Date or BG Date or both are expired");
 							addFieldError("bean.agency_code",
 								"Licence Date or BG Date or both are expired");
 							found = true;
 						}
 						else{
+							System.out.println("isLicenseOrBGDateAvailable - " + "bean.agency_code - " + isPresent);
 							addFieldError("bean.agency_code",isPresent);
 							found = true;
 						}
@@ -752,6 +819,7 @@ public class ManEntryReqcacAction  extends CommonActionHandler {
 						
 		}
 		ControllerUtil.setPageName(request, ADD_PAGE_NAME);	
+		System.out.println("validateAddEdit"+found);
 		if (found)
 		{	
 			try {
@@ -807,14 +875,14 @@ public class ManEntryReqcacAction  extends CommonActionHandler {
 					int pkgs = (Integer) igmValues[1];
 					
 					if (requestedQuantity > igmQuantity) {
-						
+							System.out.println("validateIgm - "+"bean.quantity_1 - " + "Requested Quantity is Greater than IGM/Shipping Bill Quantity");
 							addFieldError("bean.quantity_1",
 									"Requested Quantity is Greater than IGM/Shipping Bill Quantity");
 						
 						iflag = true;
 					}
 					if (requestedPkgs > pkgs) {
-						
+							System.out.println("validateIgm - "+"bean.no_of_pkg - " + "Error: Requested No. of Packages is Greater than IGM/Shipping Bill Quantity");
 							addFieldError("bean.no_of_pkg",
 									"Error: Requested No. of Packages is Greater than IGM/Shipping Bill Quantity");
 						
@@ -850,7 +918,7 @@ public class ManEntryReqcacAction  extends CommonActionHandler {
 
 					
 					if (requestedQuantity > sbQuantity) {
-						
+							System.out.println("validateShippingBill - "+"bean.quantity_1 - " + "Requested Quantity is Greater than IGM/Shipping Bill Quantity");
 							addFieldError("bean.quantity_1",
 									"Requested Quantity is Greater than IGM/Shipping Bill Quantity");
 						
@@ -859,7 +927,7 @@ public class ManEntryReqcacAction  extends CommonActionHandler {
 					
 					if (requestedPkgs > pkgs) {
 						
-							addFieldError("bean.no_of_pkg",
+							addFieldError("validateShippingBill - "+"bean.no_of_pkg - ",
 									"Requested No. of Packages is Greater than IGM/Shipping Bill Quantity");
 						
 							sflag = true;
@@ -1655,6 +1723,13 @@ public class ManEntryReqcacAction  extends CommonActionHandler {
 		ControllerUtil.setPageName(request, ADD_PAGE_NAME);	
 		return null;
 
+	}
+	
+	public String getCleanDocNo() {
+		return cleanDocNo;
+	}
+	public void setCleanDocNo(String cleanDocNo) {
+		this.cleanDocNo = cleanDocNo;
 	}
 	
 	/** Solman no is :8000001503. **/

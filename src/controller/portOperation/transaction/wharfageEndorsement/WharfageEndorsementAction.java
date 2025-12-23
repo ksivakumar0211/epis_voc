@@ -50,6 +50,7 @@ public class WharfageEndorsementAction extends CommonActionHandler
 	private ArrayList<CntCombo> tradeTypeDesc;
 	private ArrayList<CntCombo> cargoCatagoryDesc;
 	private ArrayList<CntCombo> hazardoiusDesc;
+	private String cleanDocNo;
 	
 	public WharfageEndorsementAction() {
 		super();
@@ -337,12 +338,69 @@ public class WharfageEndorsementAction extends CommonActionHandler
 		if(strPKs=="") {
 			String pk_endr=bean.getRef_endorsement_no();
 			ret = (WharfageEndorsementHeaderEBean) objLocalRemote.getByPK(pk_endr);
-   }
+		}
 			
 		
 		ret.setService_code("S/26");
 		ret.setService_code_name("WHARFAGE");
+		//--------------------------------------------------------------------------------------------
+		String key = ret.getReqcoc_document_number();
+		if(key != null) {
+			key = key.replace("-", "").replace("/", "");
+		} else {
+			key = "";
+		}
+		setCleanDocNo(key);
+		if(ret.getIgmsbdDoc()!=null){
+			ControllerUtil.setFileToDownload(ret.getIgmsbdDoc(),
+											ret.getIgmsbd(),
+											key,request);
+		}
+		else
+		{
+			ret.setIgmsbdDoc_msg("No File Found");
+		}
+		//--------------------------------------------------------------------------------------------		
+		if(ret.getBoeleodDoc()!=null){
+			ControllerUtil.setFileToDownload(ret.getBoeleodDoc(),
+											ret.getBoeleod(),
+											key,request);
+		}
+		else
+		{
+			ret.setBoeleodDoc_msg("No File Found");
+		}
 		
+		//--------------------------------------------------------------------------------------------		
+		if(ret.getInvodDoc()!=null){
+			ControllerUtil.setFileToDownload(ret.getInvodDoc(),
+											ret.getInvod(),
+											key,request);
+		}
+		else
+		{
+			ret.setInvodDoc_msg("No File Found");
+		}
+		//--------------------------------------------------------------------------------------------		
+		if(ret.getPldDoc()!=null){
+			ControllerUtil.setFileToDownload(ret.getPldDoc(),
+											ret.getPld(),
+											key,request);
+		}
+		else
+		{
+			ret.setPldDoc_msg("No File Found");
+		}
+		//--------------------------------------------------------------------------------------------		
+		if(ret.getAodDoc()!=null){
+			ControllerUtil.setFileToDownload(ret.getAodDoc(),
+											ret.getAod(),
+											key,request);
+		}
+		else
+		{
+			ret.setAodDoc_msg("No File Found");
+		}
 		if (actn != null)
 		{
 			((WharfageEndorsementAction) actn).setBean(ret);
@@ -683,6 +741,89 @@ public class WharfageEndorsementAction extends CommonActionHandler
 			bean.setGl_code(headerlist.get(0).getGl_code().toString());
 		if(headerlist.get(0).getType_of_transaction()!=null)
 			bean.setType_of_transaction(headerlist.get(0).getType_of_transaction().toString());
+		if(headerlist.get(0).getIgmsbd()!=null)
+			bean.setIgmsbd(headerlist.get(0).getIgmsbd().toString());
+		if(headerlist.get(0).getBoeleod()!=null)
+			bean.setBoeleod(headerlist.get(0).getBoeleod().toString());
+		if(headerlist.get(0).getInvod()!=null)
+			bean.setInvod(headerlist.get(0).getInvod().toString());
+		if(headerlist.get(0).getPld()!=null)
+			bean.setPld(headerlist.get(0).getPld().toString());
+		if(headerlist.get(0).getAod()!=null)
+			bean.setAod(headerlist.get(0).getAod().toString());
+		if(headerlist.get(0).getReqcoc_document_number()!=null)
+			bean.setReqcoc_document_number(headerlist.get(0).getReqcoc_document_number().toString());
+		if(headerlist.get(0).getIgmsbdDoc()!=null)
+			bean.setIgmsbdDoc(headerlist.get(0).getIgmsbdDoc());
+		if(headerlist.get(0).getBoeleodDoc()!=null)
+			bean.setBoeleodDoc(headerlist.get(0).getBoeleodDoc());
+		if(headerlist.get(0).getInvodDoc()!=null)
+			bean.setInvodDoc(headerlist.get(0).getInvodDoc());
+		if(headerlist.get(0).getPldDoc()!=null)
+			bean.setPldDoc(headerlist.get(0).getPldDoc());
+		if(headerlist.get(0).getAodDoc()!=null)
+			bean.setPldDoc(headerlist.get(0).getAodDoc());
+		if(headerlist.get(0).getAodDoc()!=null)
+			bean.setAodDoc(headerlist.get(0).getAodDoc());
+		
+		String key = bean.getReqcoc_document_number();
+		if(key != null) {
+			key = key.replace("-", "").replace("/", "");
+		} else {
+			key = "";
+		}
+		setCleanDocNo(key);
+		System.out.println("key"+key+"getIgmsbdDoc"+bean.getIgmsbdDoc()+"bean.getIgmsbd"+bean.getIgmsbd());
+		if(bean.getIgmsbdDoc()!=null){
+			ControllerUtil.setFileToDownload(bean.getIgmsbdDoc(),
+					bean.getIgmsbd(),
+											key,request);
+		}
+		else
+		{
+			bean.setIgmsbdDoc_msg("No File Found");
+		}
+		//--------------------------------------------------------------------------------------------		
+		if(bean.getBoeleodDoc()!=null){
+			ControllerUtil.setFileToDownload(bean.getBoeleodDoc(),
+					bean.getBoeleod(),
+											key,request);
+		}
+		else
+		{
+			bean.setBoeleodDoc_msg("No File Found");
+		}
+		
+		//--------------------------------------------------------------------------------------------		
+		if(bean.getInvodDoc()!=null){
+			ControllerUtil.setFileToDownload(bean.getInvodDoc(),
+					bean.getInvod(),
+											key,request);
+		}
+		else
+		{
+			bean.setInvodDoc_msg("No File Found");
+		}
+		//--------------------------------------------------------------------------------------------		
+		if(bean.getPldDoc()!=null){
+			ControllerUtil.setFileToDownload(bean.getPldDoc(),
+					bean.getPld(),
+											key,request);
+		}
+		else
+		{
+			bean.setPldDoc_msg("No File Found");
+		}
+		//--------------------------------------------------------------------------------------------		
+		if(bean.getAodDoc()!=null){
+			ControllerUtil.setFileToDownload(bean.getAodDoc(),
+					bean.getAod(),
+											key,request);
+		}
+		else
+		{
+			bean.setAodDoc_msg("No File Found");
+		}
 		
 		/* Actual Detail Fields are populated */
 		ArrayList<WharfageEndorsementActualDetailEBean> actlist=(ArrayList<WharfageEndorsementActualDetailEBean>) obList[1];
@@ -1662,4 +1803,12 @@ public class WharfageEndorsementAction extends CommonActionHandler
 			
 			
 		}
+
+	public String getCleanDocNo() {
+		return cleanDocNo;
+	}
+
+	public void setCleanDocNo(String cleanDocNo) {
+		this.cleanDocNo = cleanDocNo;
+	}
 }

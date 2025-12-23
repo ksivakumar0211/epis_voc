@@ -338,16 +338,13 @@ public class AssesmentAction extends CommonActionHandler{
 	public String editSave(HttpServletRequest request,
 			HttpServletResponse response, Object actn) throws Exception {
 		SessionInfo sesInfo = ControllerUtil.getSessionInfo(request);
-		String userName= sesInfo.getUserInfo().getUser_name();
+		String userName= sesInfo.getUserInfo().getUser_id();
 		String strPK = (String) request.getParameter("pk");
-		System.out.println("Testing-2-editSave-action1"+strPK);
 		
 		if (actn != null)
 		{
 			bean = ((AssesmentAction) actn).getBean();
 		}	
-		System.out.println("Testing-2-editSave-action2"+bean.getAsst_bill_no());
-		
 		AssesmentHdrEBean ret = (AssesmentHdrEBean) objLocalRemote.getByPK(strPK);
 
 		if (actn != null)
@@ -506,7 +503,10 @@ public class AssesmentAction extends CommonActionHandler{
 	 ********************************************************************/
 	public String lookUpAgent(HttpServletRequest request,
 			HttpServletResponse response, Object actn) throws Exception {
-		ArrayList ret = (ArrayList) objLocalRemote.lookUpAgent();
+		SessionInfo sesInfo = ControllerUtil.getSessionInfo(request);
+		String userId = sesInfo.getUserInfo().getLogin_id();
+		String userType = sesInfo.getUserInfo().getAgent_cd() != null ? "Y" : "N";
+		ArrayList ret = (ArrayList) objLocalRemote.lookUpAgent(userId,userType);
 		if (ret != null)
 			try {
 				ControllerUtil.setLookupResult(request, response, ret, AgentRegistrationEBean.class.getName());
@@ -518,7 +518,18 @@ public class AssesmentAction extends CommonActionHandler{
 	
 	public String lookUPAgent(HttpServletRequest request,HttpServletResponse response, Object actn) throws Exception
 	 {
-		ControllerUtil.setAjaxReturnData(request,response,  objLocalRemote.lookUPAgent(new String[]{"agent",request.getParameter("term")+"%"}));
+		SessionInfo sesInfo = ControllerUtil.getSessionInfo(request);
+		String userId = sesInfo.getUserInfo().getLogin_id();
+		String userType = sesInfo.getUserInfo().getAgent_cd() != null ? "Y" : "N";
+		String[] params = new String[4];
+	    params[0] = "agent";
+	    params[1] = request.getParameter("term") + "%";
+	    if(userType == "Y") {
+	    	params[2] = "userId";
+		    params[3] = userId;	
+	    }
+//		ControllerUtil.setAjaxReturnData(request,response,  objLocalRemote.lookUPAgent(new String[]{"agent",request.getParameter("term")+"%"}));
+		ControllerUtil.setAjaxReturnData(request, response, objLocalRemote.lookUPAgent(params, userType));
 		return "ajaxReturn";
 	
 	}
@@ -758,14 +769,18 @@ public class AssesmentAction extends CommonActionHandler{
 			Object actn) throws Exception {
 		
 		String strPK = (String) request.getParameter("pk");
-		System.out.println("skrtesting calling--->>>"+strPK);
 		AssesmentHdrEBean ret = (AssesmentHdrEBean) objLocalRemote.getByPK(strPK);
 
 		if (actn != null)
 		{
 			((AssesmentAction) actn).setBean(ret);			
 		}	
-		String key = ret.getAsst_bill_no().replace("-", "").replace("/", "");
+		String key = ret.getAsst_bill_no();
+		if(key != null) {
+			key = key.replace("-", "").replace("/", "");
+		} else {
+			key = "";
+		}
 		setCleanCfsNo(key);
 		if(ret.getUploadDoc()!=null){
 			ControllerUtil.setFileToDownload(ret.getUploadDoc(),

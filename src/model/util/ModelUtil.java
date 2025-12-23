@@ -59,8 +59,6 @@ public class ModelUtil {
 
 	private static DataSource ds=null;
 	static {
-		
-		System.out.println("111......");
 		try{
 		
 			Context ic = null;
@@ -76,7 +74,6 @@ public class ModelUtil {
 				e1.printStackTrace();
 			}
 		
-			System.out.println("222......");
 		}
 		catch(Exception e){
 			e.printStackTrace();
