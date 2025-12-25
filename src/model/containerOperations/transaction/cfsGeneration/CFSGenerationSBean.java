@@ -35,16 +35,17 @@ public class CFSGenerationSBean implements CFSGenerationSBeanRemote, CFSGenerati
 		// TODO Auto-generated method stub
 		try {
 			AssessedDemandNoteEBean asses=(AssessedDemandNoteEBean) obj;
-			
+			System.out.println("ZONE ID-------------->>"+asses.getZone_id());
 			String pkQuery="SELECT PO_PROCESS_PKG.GN_TRAN_PRIMARY_KEY_GEN_FN('PYT','CT_T_ASSESS_DEMAND_NOTE','CFS_NO',4,SYSDATE,'"+asses.getZone_id()+"') FROM DUAL";
 			Query q=em.createNativeQuery(pkQuery);
 			String pk=q.getResultList().get(0).toString();
-			
+			em.flush();
 			asses.setCfs_no(pk);
 			asses.setCfs_date(new java.util.Date());
 			
 			em.persist(asses);
-			
+			em.flush();
+			System.out.println("Persist and flush succeeded");
 			return new String[] {"success", pk,asses.getDemand_note_id()};
 			
 		} catch (Exception e) {
@@ -63,7 +64,7 @@ public class CFSGenerationSBean implements CFSGenerationSBeanRemote, CFSGenerati
 		try {
 			AssessedDemandNoteEBean asses=(AssessedDemandNoteEBean) obj;
 			em.merge(asses);
-			
+			em.flush();
 			return new String[] {"success", asses.getCfs_no()};
 			
 		} catch (Exception e) {

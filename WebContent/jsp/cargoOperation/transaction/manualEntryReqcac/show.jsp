@@ -52,7 +52,23 @@
 		<!-- conditionalFormatting="delFlagDesc:SEE,Yes,,Green@SEE,No,,Red"	 
 		searchPageResultName="show"-->
 				
-			<!-- searchPageResultName="show"			 -->
+			<!-- searchPageResultName="show"	
+					 -->
+			<table width="100%">
+				<tr>
+					<td align="right">	   
+						<a href="javascript:openReport();">IGM/Shipping Bill Report</a>       
+						
+					</td>
+				</tr>
+				<tr>
+					<td align="right">	          
+						<g:QuickLink text="Back to Request for Wharfage Charge Assessment Show" 
+								     linkAccessId="cargoOperation.transaction.manualEntryReqcac.show"
+								     task="show" />	          
+					</td>
+				</tr>
+			</table>
 	<g:PopupMessage height="100" width="40" top="70" left="140"/> 
 	<jsp:include page="/jsp/common/footer.jsp"  />	
 </body>

@@ -358,19 +358,19 @@
 			<td><g:Fieldlabel text="Wharfage&nbsp;Amount" isRequired="false" /></td>
 			<td>
 				<s:fielderror fieldName="bean.assessed_amount" />
-				<s:textfield name="bean.assessed_amount" size="15" maxlength="10" readonly="true" cssClass="rightToLeftReadOnlyTextBox"/> 
+				<s:textfield name="bean.assessed_amount" size="15" maxlength="14" readonly="true" cssClass="rightToLeftReadOnlyTextBox"/> 
 			</td>
 			
 			<td><g:Fieldlabel text="Service&nbsp;Tax" isRequired="false" /></td>
 			<td>
 				<s:fielderror fieldName="bean.service_tax" />
-				<s:textfield name="bean.service_tax" size="15" maxlength="10" readonly="true" cssClass="rightToLeftReadOnlyTextBox"/> 
+				<s:textfield name="bean.service_tax" size="15" maxlength="14" readonly="true" cssClass="rightToLeftReadOnlyTextBox"/> 
 			</td>
 			
 			<td><g:Fieldlabel text="Total Amount" isRequired="false" /></td>
 			<td>
 				<s:fielderror fieldName="bean.total_amount" />
-				<s:textfield name="bean.total_amount" size="15" maxlength="10" readonly="true" cssClass="rightToLeftReadOnlyTextBox"/> 
+				<s:textfield name="bean.total_amount" size="15" maxlength="14" readonly="true" cssClass="rightToLeftReadOnlyTextBox"/> 
 			</td>
 		</tr>
 		
@@ -401,6 +401,7 @@
 						<g:Fieldlabel text="IGM / Shipping Bill Document" isRequired="true" />
 					</td>
 					<td>
+						<s:fielderror fieldName="bean.igmsbdDoc" /> 
 						<s:file  size="50" name="bean.igmsbdDoc" label="File"/>
 					</td>
 				</tr>

@@ -594,7 +594,7 @@ public class ManEntryReqcacAction  extends CommonActionHandler {
 		
 		boolean found = false;
 		String chkFldErrMsg = null;
-		
+		String vTask = (String) request.getParameter("task");
 		if (actn != null)
 		{
 			bean = ((ManEntryReqcacAction) actn).getBean();
@@ -755,19 +755,19 @@ public class ManEntryReqcacAction  extends CommonActionHandler {
 			
 			/** new FOB/CIF Validation added on 29.03.2013.  **/
 			if(bean.getAppl_type_flag().equalsIgnoreCase("I")){
-				chkFldErrMsg = ValidateUtil.chkFld(bean.getCargo_value_cif(),"Cargo CIF Value","MPF#15,2");
+				chkFldErrMsg = ValidateUtil.chkFld(bean.getCargo_value_cif(),"Cargo CIF Value","MPF#15,3");
 				if (chkFldErrMsg != null) {
 					addFieldError("bean.cargo_value_cif",chkFldErrMsg);
 					found = true;
 				}
 			}else if(bean.getAppl_type_flag().equalsIgnoreCase("E")){
-				chkFldErrMsg = ValidateUtil.chkFld(bean.getCargo_value_fob(),"Cargo FOB Value","MPF#15,2");
+				chkFldErrMsg = ValidateUtil.chkFld(bean.getCargo_value_fob(),"Cargo FOB Value","MPF#15,3");
 				if (chkFldErrMsg != null) {
 					addFieldError("bean.cargo_value_fob",chkFldErrMsg);
 					found = true;
 				}
 			}else if(bean.getAppl_type_flag().equalsIgnoreCase("T")){
-				chkFldErrMsg = ValidateUtil.chkFld(bean.getTranshp_cargo_value_cif(),"Cargo FOB Value","MPF#15,2");
+				chkFldErrMsg = ValidateUtil.chkFld(bean.getTranshp_cargo_value_cif(),"Cargo FOB Value","MPF#15,3");
 				if (chkFldErrMsg != null) {
 					addFieldError("bean.transhp_cargo_value_cif",chkFldErrMsg);
 					found = true;
@@ -815,6 +815,15 @@ public class ManEntryReqcacAction  extends CommonActionHandler {
 					}	
 				}
 			}
+			
+			if (vTask != null && vTask.length() > 0 && !vTask.equals("calculateAmount")) 
+			{
+				if (bean.getIgmsbdDoc() == null) {
+				    addFieldError("bean.igmsbdDoc", "IGM / Shipping Bill Document is required");
+				    found = true;
+				}
+			}
+			
 			/********************* License/BG Date Validation : Soumita ******************************/
 						
 		}
@@ -850,14 +859,20 @@ public class ManEntryReqcacAction  extends CommonActionHandler {
 			}
 			int requestedPkgs=0;
 			try {
-				requestedPkgs = Integer.parseInt(bean.getNo_of_pkg());
+				String pkgStr = bean.getNo_of_pkg();
+				if(pkgStr != null && !pkgStr.trim().isEmpty()) {
+				    requestedPkgs = Integer.parseInt(pkgStr.trim());
+				}
 			} catch (NumberFormatException e1) {
 				// TODO Auto-generated catch block
 				e1.printStackTrace();
 			}
 			double rfob=0;
 			try {
-				rfob = Double.parseDouble(bean.getCargo_value_fob());
+				String cargoValueStr = bean.getCargo_value_fob();
+				if(cargoValueStr != null && !cargoValueStr.trim().isEmpty()) {
+				    rfob = Double.parseDouble(cargoValueStr.trim());
+				}
 			} catch (NumberFormatException e1) {
 				// TODO Auto-generated catch block
 				e1.printStackTrace();
@@ -1260,7 +1275,7 @@ public class ManEntryReqcacAction  extends CommonActionHandler {
 	@SuppressWarnings("unchecked")
 	public String calculateAmount(HttpServletRequest request,
 			HttpServletResponse response, Object actn) throws Exception {
-		
+		System.out.println("Calling calculateAmount");
 //		String strPK = (String) request.getParameter("pk");
 //		
 //		StringTokenizer stPkValues = new StringTokenizer(strPK, ",");
@@ -1360,6 +1375,7 @@ public class ManEntryReqcacAction  extends CommonActionHandler {
 	@SuppressWarnings("unchecked")
 	public String calculateWharfageAmount(HttpServletRequest request,
 			HttpServletResponse response, Object actn) throws Exception {
+		System.out.println("Calling calculateWharfageAmount");
 		
 		if (actn != null) {
 			bean = ((ManEntryReqcacAction) actn).getBean();

@@ -292,6 +292,7 @@
 						</td>
 					</tr>
 			</table>
+			<p align="right"><a href="javascript:openReport();">IGM/Shipping Bill Report</a></p>  
 			</div>
 			
 			<div id="containers" style="overflow: auto;border-width: 1px; border-style: solid; border-color: #33CCFF;">

@@ -276,6 +276,7 @@
 							</td>
 						</tr>
 				</table>
+				<p align="right"><a href="javascript:openReport();">IGM/Shipping Bill Report</a></p>  
 				</br>
 				<!-- 4 -->
 				

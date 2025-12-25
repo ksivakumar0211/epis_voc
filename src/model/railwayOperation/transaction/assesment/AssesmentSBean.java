@@ -245,7 +245,6 @@ public class AssesmentSBean implements AssesmentSBeanRemote, AssesmentSBeanLocal
 					" order by b.agent_category,a.agent_nm ";
 		}
 			
-		System.out.println("Query------------->>"+s);
 		return ModelUtil.getAutoCompleteLOV(em,s,params);
 	
 	}

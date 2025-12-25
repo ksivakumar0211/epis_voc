@@ -53,6 +53,14 @@
 					extraHyperLinksColumnConditions="ref_assessment_no,x"
 					
 				/>	
+				<table width="100%">
+				<tr>
+					<td align="right">	   
+						<a href="javascript:openReport();">IGM/Shipping Bill Report</a>       
+						
+					</td>
+				</tr>
+			</table>
 <!-- 					conditionalFormatting="status_flag_desc:SEE,Draft,,Orange@SEE,Submit,,Blue@SEE,Approved,,Green@SEE,Rejected,,Red@SEE,Return,,Brown" -->
 <%-- 					extraHyperLinks="WharfageChargesCargoAction.action,openReport,Print Report,Do you want to Print Report?,portOperation.application.importExportApplication.show.grid.hyperlink,Click to Print Report" --%>
 <%-- 					extraHyperLinksWidth="7" --%>

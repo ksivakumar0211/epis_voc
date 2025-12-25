@@ -361,19 +361,19 @@
 			<td><g:Fieldlabel text="Wharfage&nbsp;Amount" isRequired="false" /></td>
 			<td>
 				<s:fielderror fieldName="bean.assessed_amount" />
-				<s:textfield name="bean.assessed_amount" size="15" maxlength="10" readonly="true" cssClass="rightToLeftReadOnlyTextBox"/> 
+				<s:textfield name="bean.assessed_amount" size="15" maxlength="14" readonly="true" cssClass="rightToLeftReadOnlyTextBox"/> 
 			</td>
 			
 			<td><g:Fieldlabel text="Service&nbsp;Tax" isRequired="false" /></td>
 			<td>
 				<s:fielderror fieldName="bean.service_tax" />
-				<s:textfield name="bean.service_tax" size="15" maxlength="10" readonly="true" cssClass="rightToLeftReadOnlyTextBox"/> 
+				<s:textfield name="bean.service_tax" size="15" maxlength="14" readonly="true" cssClass="rightToLeftReadOnlyTextBox"/> 
 			</td>
 			
 			<td><g:Fieldlabel text="Total Amount" isRequired="false" /></td>
 			<td>
 				<s:fielderror fieldName="bean.total_amount" />
-				<s:textfield name="bean.total_amount" size="15" maxlength="10" readonly="true" cssClass="rightToLeftReadOnlyTextBox"/> 
+				<s:textfield name="bean.total_amount" size="15" maxlength="14" readonly="true" cssClass="rightToLeftReadOnlyTextBox"/> 
 			</td>
 		</tr>
 		<tr>
@@ -454,6 +454,12 @@
 		</table>	
 		<table width="100%">
 		<tr>
+			<td align="right">	   
+				<a href="javascript:openReport();">IGM/Shipping Bill Report</a>       
+				
+			</td>
+		</tr>
+		<tr>
 			<td align="right">	          
 				<g:QuickLink text="Back to Request for Wharfage Charge Assessment Show" 
 						     linkAccessId="cargoOperation.transaction.manualEntryReqcac.show"
@@ -483,6 +489,99 @@
 			
 			//document.forms[0].elements['task'].value = 'calculateRate';
 	    	//document.forms[0].submit();
+		}
+		
+		function openReport(params,task)
+		{ 
+			var purpose=document.getElementsByName('bean.appl_type_flag')[0].value;
+			
+			var igm=document.getElementsByName('bean.igm_no')[0].value;
+			var igmDate=document.getElementsByName('bean.igm_date_s')[0].value;
+			
+			var sb=document.getElementsByName('bean.sb_number')[0].value;
+			var sbDate=document.getElementsByName('bean.sb_date_s')[0].value;
+			
+			var flag=false;
+			if(purpose=='I' || purpose=='T')
+			{
+				if(igm=='')
+				{
+					alert("IGM No is Required.");
+				}
+				else if(igmDate=='')
+				{
+					alert("IGM Date is Required.");
+				}
+				else
+				{
+					flag=true;
+//					document.forms[0].elements['task'].value='customDocumentReport';
+//					document.forms[0].submit();
+				}
+			}
+			if(purpose=='E')
+			{
+				if(sb=='')
+				{
+					alert("Shipping Bill No is Required.");
+				}
+				else if(sbDate=='')
+				{
+					alert("Shipping Bill Date is Required.");
+				}
+				else
+				{
+					flag=true;
+//					document.forms[0].elements['task'].value='customDocumentReport';
+//					document.forms[0].submit();
+				}
+			}
+			
+		    if(flag)
+		    {
+		    	 var vwid=900;	
+		    	 var vhth=500;
+		    	
+		    	
+		    	 var v_width=1000;
+		    	 var v_height=1000;
+		    	 var v_left=20;
+		    	 var v_top=50;
+		    	 g_widht=vwid;
+		    	 g_height=vhth;
+		    	 g_lookupID='popupID';
+		    	 popupMessage('popUpDiv_popupID',v_width,v_height,v_left,v_top);
+		    	  
+		    	 if(document.getElementById('lookupfrm')!=null)
+		    	 {
+		    	   return;
+		    	 }
+		    	
+		    	var newdiv = document.getElementById('popUpDiv_popupID');
+			
+			    var ss="";
+			
+			    ss=ss+"<table>";
+			    ss=ss+"<tr><td class=\"tableTitle\" align='right'>";
+				ss=ss+"<div border='0' width='100%' height='5px' style='overflow:none' >";// new add
+				
+				ss=ss+"<span align='right'>";
+				ss=ss+"<img src=\""+contextPath+"/image/Cancel.JPG\" alt=\"Close\" title=\"Close\" onclick=\"popupMessageClose()\" />";
+				ss=ss+"</span>";
+				ss=ss+"</div>";// new add
+				ss=ss+"</td></tr>";
+				ss=ss+"<tr><td>";
+			    
+			    ss=ss+"<div style='overflow:auto'>";
+				ss=ss+"<iframe src=\""+contextPath+"/jsp/portOperation/agent/application/importExportApplication/customDocumentReport.jsp?purpose="+purpose+"&igm="+igm+"&igmDate="+igmDate+"&sb="+sb+"&sbDate="+sbDate+"\" style='border:1px solid gray;background:white' name=lookupfrm id=lookupfrm width="+(vwid+5)+" height="+(vhth)+"/>";
+				ss=ss+"</div>";
+				ss=ss+"</td></tr>";
+			    ss=ss+"</table>";
+			    
+				newdiv.innerHTML = ss;
+			    document.body.appendChild(newdiv);
+		    }
+			
 		}
 	</script>
 	<script>

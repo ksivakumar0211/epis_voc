@@ -87,10 +87,8 @@ public class ManEntryReqcacSBean implements ManEntryReqcacSBeanRemote, ManEntryR
 			} else {
 				key = "";
 			}
-			System.out.println("Testing-1"+key+manReqcacEBean.getIgmsbdDocFileName());
 			if(manReqcacEBean.getIgmsbdDocFileName()!= null)
 			{
-				System.out.println("Testing-1"+key+manReqcacEBean.getIgmsbdDoc());
 				try
 				{
 					ModelUtil.storeUploadedFile
@@ -859,7 +857,8 @@ public class ManEntryReqcacSBean implements ManEntryReqcacSBeanRemote, ManEntryR
    					" AND m.zone_id = ?12 "+			//zone filteration added on 06.05.2013.
    					" ORDER BY m.created_on DESC ";
    		query = em.createNativeQuery(sql);
-   		
+   			
+   			
 			query.setParameter(1, obj[0]);
 			query.setParameter(2, obj[1]);
 			query.setParameter(3, obj[2]);
@@ -874,7 +873,6 @@ public class ManEntryReqcacSBean implements ManEntryReqcacSBeanRemote, ManEntryR
 			query.setParameter(12, obj[11]);	
 			//query.setParameter(12, ob2[1]);			//zone filteration added on 06.05.2013.Now Commenting for pagination
 		
-			
 		Object[] ret = ModelUtil.getNativeRangeQuery(em, sql, obj);
 		ArrayList<Object> resultList = (ArrayList<Object>)ret[0];
 		
@@ -1175,9 +1173,26 @@ public class ManEntryReqcacSBean implements ManEntryReqcacSBeanRemote, ManEntryR
 			query.setParameter(13, manEntry.getShip_store_flg());
 			query.setParameter(14, manEntry.getHazardous_flag());
 			
+			System.out.println("1----------------->>"+ manEntry.getComm_code());
+			System.out.println("2----------------->>"+ manEntry.getUom_2());
+			System.out.println("3----------------->>"+ manEntry.getCargo_trade());
+			System.out.println("4----------------->>"+ manEntry.getComm_code());
+			System.out.println("5----------------->>"+ manEntry.getZone_id());
+			System.out.println("6----------------->>"+ Double.parseDouble(quan));
+			System.out.println("7----------------->>"+ Double.parseDouble(s));
+			System.out.println("8----------------->>"+ currentDate);
+			System.out.println("9----------------->>"+ "CON");
+			System.out.println("10----------------->>"+ Integer.parseInt("0"));
+			System.out.println("11----------------->>"+ Integer.parseInt("0"));
+			System.out.println("12----------------->>"+ Integer.parseInt("0"));
+			System.out.println("13----------------->>"+ manEntry.getShip_store_flg());
+			System.out.println("14----------------->>"+ manEntry.getHazardous_flag());
+			
 			@SuppressWarnings("rawtypes")
 			ArrayList result=(ArrayList) query.getResultList();
 			String output="";
+			System.out.println("Array Output----------->>>"+result);
+			
 			
 			if(!result.isEmpty())
 				output=result.get(0).toString();

@@ -111,14 +111,14 @@ public class VesselBillGenerationAction extends CommonActionHandler{
 		String user = ControllerUtil.getSessionInfo(request).getUserInfo().getUser_id();
 		System.out.println("USER :"+user);
 		
-		String wornglyOrNot = objLocalRemote.getBillCheckStatus(bean.getSelected_endorsement_no());
-		if(wornglyOrNot.equals("OK"))
-		{
-			System.out.println("OK :"+selectedEndorsementNumbers);
-		}else{
-			ControllerUtil.setPageErrorMessage(request, "Endorsement is wrongly made and endorsement number is "+selectedEndorsementNumbers);
-			return "edit";
-		}
+//		String wornglyOrNot = objLocalRemote.getBillCheckStatus(bean.getSelected_endorsement_no());
+//		if(wornglyOrNot.equals("OK"))
+//		{
+//			System.out.println("OK :"+selectedEndorsementNumbers);
+//		}else{
+//			ControllerUtil.setPageErrorMessage(request, "Endorsement is wrongly made and endorsement number is "+selectedEndorsementNumbers);
+//			return "edit";
+//		}
 		
 		String paidOrNot = objLocalRemote.getPaymentStatus(bean.getSelected_endorsement_no());
 		if(paidOrNot.equals("Payment Pending"))

@@ -397,8 +397,23 @@
 							<!-- Commented Ends : Soumita -->
 							
 							<!-- Added By Soumita as per Ticket No - 8000001317 -->
-							<s:select name="cargoBean.equipment_no" label="equipmentNo"
-										list="equipmentNoList" listKey="key" listValue="value" headerKey="CR-10-01" tabindex="8" onchange="enableDisableOperator();"/>
+							<!-- <s:select name="cargoBean.equipment_no" label="equipmentNo"
+										list="equipmentNoList" listKey="key" listValue="value" headerKey="CR-10-01" tabindex="8" onchange="enableDisableOperator();"/> -->
+								<select name="cargoBean.equipment_no" label="equipmentNo" id="eqpListId" tabindex="8" onchange="enableDisableOperator();">
+									<option value="">SELECT</option>
+									<option value="CR-10-01">CR-10-01</option>
+									<option value="CR-20-G1">CR-20-G1</option>
+									<option value="CR-20-G2">CR-20-G2</option>
+									<option value="CR-20-G3">CR-20-G3</option>
+									<option value="CR-6-01">CR-6-01</option>
+									<option value="HMC-1">HMC-1</option>
+									<option value="HMC-2">HMC-2</option>
+									<option value="HMC-3">HMC-3</option>
+									<option value="GPL-1">GPL-1</option>
+									<option value="GPL-2">GPL-2</option>
+									<option value="HIQ-1">HIQ-1</option>
+									<option value="HIQ-2">HIQ-2</option>
+								</select>
 							<!-- Adding Ends : Soumita -->
 							
 						</td>
@@ -469,8 +484,24 @@
 						
 						<td>
 							<s:fielderror fieldName="cargoBean.hazardous_flg" /> 
-							<s:select name="cargoBean.hazardous_flg" label="iet"
-								list="hazardousDesc" listKey="key" listValue="value" headerKey="1" />
+							<!-- <s:select name="cargoBean.hazardous_flg" label="iet"
+								list="hazardousDesc" listKey="key" listValue="value" headerKey="1" /> -->
+								<select name="cargoBean.hazardous_flg" label="iet" id="CargoLogSheetAction_cargoBean_hazardous_flg" tabindex="11">
+									<option value="N">No</option>
+									<option value="A">Hopper1</option>
+									<option value="B">Hopper2</option>
+									<option value="C">Hopper3</option>
+									<option value="D">Hopper4</option>
+									<option value="E">Hopper5</option>
+									<option value="F">Hopper6</option>
+									<option value="G">Hopper7</option>
+									<option value="H">Hopper8</option>
+									<option value="I">Trucks</option>
+									<option value="J">Converyer</option>
+									<option value="K">Wharf Dumping</option>
+									<option value="L">Others</option>
+									<option value="Y">Yes</option>
+								</select>
 						</td>
 <!-- 						<td nowrap="nowrap"> -->
 <%-- 							<s:fielderror fieldName="cargoBean.cargo_of_oth_port" />  --%>
@@ -2856,24 +2887,29 @@ else{
  		var opLookup=document.getElementById('b_lookupOperatorCargo');
  		
  		
- 		if(shipCrane=='E')
-		{
- 			equipNo.disabled=false;
- 			opLookup.style.display='inline-block';
- 			document.getElementsByName('cargoBean.operator_name')[0].className='';
+ 		if(shipCrane=='E'){
+			equipNo.disabled=false;
+			opLookup.style.display='inline-block';
+			document.getElementsByName('cargoBean.operator_name')[0].className='';
  			document.getElementsByName('cargoBean.operator_name')[0].readOnly=false;
- 			
-		}
- 		else
- 		{
- 			equipNo.disabled=true;
- 			opLookup.style.display='none';
- 			document.getElementsByName('cargoBean.operator_name')[0].value='';
- 			document.getElementsByName('cargoBean.operator_code')[0].value='';
- 			document.getElementsByName('cargoBean.operator_name')[0].className='readOnlyTextBox';
+		}else if(shipCrane=='R'){
+			$("#eqpListId").empty();
+			$("#eqpListId").append($("<option></option>").val("Others").html("Others"));
+			$("#eqpListId").append($("<option></option>").val("AASIAN-1").html("AASIAN-1"));
+			$("#eqpListId").append($("<option></option>").val("AASIAN-2").html("AASIAN-2"));
+			equipNo.disabled=false;
+			opLookup.style.display='inline-block';
+			document.getElementsByName('cargoBean.operator_name')[0].className='';
+ 			document.getElementsByName('cargoBean.operator_name')[0].readOnly=false;
+		}else{
+			equipNo.disabled=true;
+			opLookup.style.display='none';
+			document.getElementsByName('cargoBean.operator_name')[0].value='';
+			document.getElementsByName('cargoBean.operator_code')[0].value='';
+			document.getElementsByName('cargoBean.operator_name')[0].className='readOnlyTextBox';
  			document.getElementsByName('cargoBean.operator_name')[0].readOnly=true;
- 			
- 		}
+			
+		}
  		
  		
  	 }

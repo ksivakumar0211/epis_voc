@@ -312,7 +312,6 @@ public class AssesmentAction extends CommonActionHandler{
 		// TODO Auto-generated method stub
 		
 		String vTask = (String) request.getParameter("task");
-		System.out.println("Testing-2-vTask-"+vTask);
 		if (vTask != null && vTask.length() > 0 && vTask.equals("addSave")) {
 			ControllerUtil.setPageName(request, ADD_PAGE);
 			return validateAddEdit(request, response, actn,"add");
@@ -375,36 +374,7 @@ public class AssesmentAction extends CommonActionHandler{
 		return show(request, response, actn);
 	}
 	
-//	@SuppressWarnings("unchecked")
-//	public String editSave1(HttpServletRequest request, HttpServletResponse response, Object actn) throws Exception
-//	{
-//		SessionInfo sesInfo = ControllerUtil.getSessionInfo(request);
-//		String userName= sesInfo.getUserInfo().getUser_name();
-//		System.out.println("Testing-2-editSave-action");
-//		if (actn != null) {
-//			bean = ((AssesmentAction) actn).getBean();
-//		}
-//		
-//		String[] pk = {bean.getAsst_bill_no()};
-//		AssesmentHdrEBean oldBean = (AssesmentHdrEBean) objLocalRemote.getByPK(pk);
-//		
-//		ControllerUtil.refheshAuditInfo(request, bean, oldBean);
-//		
-//		bean.setModified_by(userName);
-//		bean.setModified_on(new Date());
-//		
-//		Object ret = objLocalRemote.edit(bean);
-//		
-//		if (((String[])ret)[0].equals("success")) {
-//			ControllerUtil.setPageSuccessMessage(request,"Aproved Successfully ");
-//		} else {
-//			ControllerUtil.setPageErrorMessage(request, "Error:"+ ((Object[]) ret)[1]);
-//		}
-//		
-//		ControllerUtil.setPageName(request, SHOW_PAGE);
-//		
-//		return show(request,response,actn);
-//	}
+
 
 	/*********************************************************************
 	 *
@@ -426,18 +396,16 @@ public class AssesmentAction extends CommonActionHandler{
 			bean = ((AssesmentAction) actn).getBean();
 
 		}
-	// Vessel Number validation is commented  on 11-June-2013	
-	/*	 if(bean.getVessel_no()==null || bean.getVessel_no().length()<=0)
-		 {
-			 addFieldError("bean.vessel_no", "Vessel is required");
+		if(bean.getService_date()==null)
+		{
+			addFieldError("bean.service_date", "Service Date is required");
+					found = true; 
+		}
+	    if(bean.getAgent_cd()==null || bean.getAgent_cd().length()<=0)
+		{
+	    	addFieldError("bean.agent_cd", "Agent is required");
 				found = true; 
-		 }*/
-   
-		 if(bean.getAgent_cd()==null || bean.getAgent_cd().length()<=0)
-		 {
-			 addFieldError("bean.agent_cd", "Agent is required");
-				found = true; 
-		 }
+		}
 
 		if(bean.getCfs_date_s()==null || bean.getCfs_date_s().length()<=0)
 		{
@@ -470,7 +438,6 @@ public class AssesmentAction extends CommonActionHandler{
 		
 		if (found)
 		{
-			System.out.println("Testing-1-pageName-"+pageName);
 			if(pageName.equals("add")) {
 				ControllerUtil.setPageName(request, ADD_PAGE);
 			} else if(pageName.equals("edit")) {
@@ -521,14 +488,18 @@ public class AssesmentAction extends CommonActionHandler{
 		SessionInfo sesInfo = ControllerUtil.getSessionInfo(request);
 		String userId = sesInfo.getUserInfo().getLogin_id();
 		String userType = sesInfo.getUserInfo().getAgent_cd() != null ? "Y" : "N";
-		String[] params = new String[4];
+		String[] params = null;
+		if(userType == "Y") {
+			params = new String[4];	
+		} else {
+			params = new String[2];
+		}
 	    params[0] = "agent";
 	    params[1] = request.getParameter("term") + "%";
 	    if(userType == "Y") {
 	    	params[2] = "userId";
 		    params[3] = userId;	
 	    }
-//		ControllerUtil.setAjaxReturnData(request,response,  objLocalRemote.lookUPAgent(new String[]{"agent",request.getParameter("term")+"%"}));
 		ControllerUtil.setAjaxReturnData(request, response, objLocalRemote.lookUPAgent(params, userType));
 		return "ajaxReturn";
 	

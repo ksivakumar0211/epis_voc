@@ -41,14 +41,6 @@
 			tableHeightInPx="300" 						
 			rootSearchActionName="WharfageEndorsementAction.action"
 			rootSearchActionTask="filteredShow"	 
-			
-			deleteLinkAccessID="portOperation.transaction.wharfageEndorsement.show.delete"
-			deleteLink="WharfageEndorsementAction.action"
-			deleteLinkTask="delete"
-			deleteLinkToolTip="Click to delete this Wharfage Endorsement"
-			deleteLinkConfirmationMsg="Are you sure to delete?"	
-			
-			
 			extraHyperLinks="WharfageEndorsementAction.action,billGenerate,Generate Report,Do you want to Generate Report?,portOperation.transaction.wharfageEndorsement.show.grid.hyperlink,Click to Generate Report"
 			extraHyperLinksWidth="7"
 			extraHyperLinksColumnConditions="status_flag_desc,Draft"	
