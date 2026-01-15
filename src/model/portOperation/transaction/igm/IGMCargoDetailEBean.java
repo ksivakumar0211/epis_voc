@@ -96,7 +96,7 @@ public class IGMCargoDetailEBean implements IAuditEBean,Serializable{
 	@Transient private String nature_of_cargo_desc;
 	@Transient private String pcs_nature_of_cargo_desc;
 	//For Nature Of Cargo (starts)
-	@OneToOne(fetch = FetchType.EAGER)
+	@OneToOne(fetch = FetchType.LAZY)
 	@JoinColumn(name = "nature_of_cargo", insertable = false, updatable = false)
 	private POScargoTypeEBean cargoTypeEBean;
 	//For Nature Of Cargo (ends)

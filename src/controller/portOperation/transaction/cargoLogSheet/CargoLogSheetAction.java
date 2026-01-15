@@ -6,7 +6,6 @@ import java.util.Date;
 import java.util.Hashtable;
 import java.util.Iterator;
 import java.util.LinkedHashMap;
-import java.util.Set;
 import java.util.StringTokenizer;
 
 import javax.servlet.http.HttpServletRequest;
@@ -16,9 +15,7 @@ import model.chlp.master.employee.CHLPEmployeeEBean;
 import model.chlp.master.shift.CHLPShiftEBean;
 import model.equipment.application.equipmentRequisition.ResourceIndentHeaderEBean;
 import model.equipment.master.equipdetails.EquipmentDetailsDetailEBean;
-import model.equipment.transaction.equipmentHireCharges.EquipmentHireAssessmentHeaderEBean;
 import model.equipment.transaction.pvtEquipLicenseGeneration.PvtEquipmentLicenseEBean;
-import model.portOperation.master.cargo.CargoEBean;
 import model.portOperation.master.containerLoad.ContainerLoadEBean;
 import model.portOperation.master.reasonMaster.ReasonMasterEBean;
 import model.portOperation.master.wharfageRateMaster.WharfageRateMasterEBean;
@@ -184,6 +181,7 @@ public class CargoLogSheetAction  extends CommonActionHandler
 		boardingDismarkDesc.add(new CntCombo("D", "Disembark"));
 		
 		/* Modified as per mail sent on 16-07-2018 */
+		hazardousDesc.add(new CntCombo("", "SELECT"));
 		hazardousDesc.add(new CntCombo("N", "No"));
 		hazardousDesc.add(new CntCombo("Y", "Yes"));
 		hazardousDesc.add(new CntCombo("A", "Hopper1"));
@@ -252,6 +250,19 @@ public class CargoLogSheetAction  extends CommonActionHandler
 		/* Adding Ends : Soumita */
 		/* Added by Sumoy : */
 		equipmentNoList.add(new CntCombo("HMC-3", "HMC-3"));
+		
+		equipmentNoList.add(new CntCombo("GPL-1", "GPL-1"));
+		equipmentNoList.add(new CntCombo("GPL-2", "GPL-2"));
+		
+		equipmentNoList.add(new CntCombo("HIQ-1", "HIQ-1"));
+		equipmentNoList.add(new CntCombo("HIQ-2", "HIQ-2"));
+		
+		equipmentNoList.add(new CntCombo("AASIAN-1", "AASIAN-1"));
+		equipmentNoList.add(new CntCombo("AASIAN-2", "AASIAN-2"));
+		equipmentNoList.add(new CntCombo("Others", "Others"));
+		
+		
+		
 		
 		shiftList.add(new CntCombo("1", "1-SHIFT"));
 		shiftList.add(new CntCombo("2", "2-SHIFT"));

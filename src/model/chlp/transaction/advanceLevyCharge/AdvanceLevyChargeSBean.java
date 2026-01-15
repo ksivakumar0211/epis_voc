@@ -1293,7 +1293,12 @@ public class AdvanceLevyChargeSBean implements AdvanceLevyChargeSBeanRemote, Adv
 		q.setParameter(3, vesselNo);
 		q.setParameter(4, stevedoreShoreFlag);
 		q.setParameter(5, prefix);
-		@SuppressWarnings("unchecked")
+		System.out.print("table"+ table);
+		System.out.print("column"+ column);
+		System.out.print("vesselNo"+ vesselNo);
+		System.out.print("stevedoreShoreFlag"+ stevedoreShoreFlag);
+		System.out.print("prefix"+ prefix);
+		
 		ArrayList<Object> resultList = (ArrayList<Object>) q.getResultList();
 		
 		return resultList.get(0).toString();

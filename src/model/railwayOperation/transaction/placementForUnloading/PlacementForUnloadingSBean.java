@@ -21,14 +21,12 @@
 package model.railwayOperation.transaction.placementForUnloading;
 
 import java.util.ArrayList;
-import java.util.Date;
 
 import javax.ejb.Stateless;
 import javax.persistence.EntityManager;
 import javax.persistence.PersistenceContext;
 import javax.persistence.Query;
 
-import model.railwayOperation.transaction.placementForLoading.PlacementForLoadingEBean;
 import model.util.ModelUtil;
 
 /**

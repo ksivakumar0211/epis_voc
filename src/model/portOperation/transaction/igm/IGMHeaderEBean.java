@@ -77,7 +77,7 @@ public class IGMHeaderEBean implements IAuditEBean,Serializable{
 //	private IgmVCNViewEBean igmVcnEBean;
 	
 	@NotFound(action=NotFoundAction.IGNORE)
-	@ManyToOne(fetch = FetchType.EAGER)
+	@ManyToOne(fetch = FetchType.LAZY)
 	@JoinColumns({
 	@JoinColumn(name = "imo_code_of_vessel", insertable = false, updatable = false),
 	@JoinColumn(name = "voyage_no", insertable = false, updatable = false)})
@@ -94,7 +94,8 @@ public class IGMHeaderEBean implements IAuditEBean,Serializable{
 	@Transient private String shipping_agent_desc;
 	@Transient private String pcs_shipping_agent_desc;
 	//For Shipping Agent (starts)
-	@OneToOne(fetch = FetchType.EAGER)
+	@NotFound(action = NotFoundAction.IGNORE)
+	@ManyToOne(fetch = FetchType.LAZY)
 	@JoinColumn(name = "shipping_agent_code", insertable = false, updatable = false)
 	private AgentRegistrationEBean shippingAgentEBean;
 	//For Shipping Agent (ends)
@@ -105,7 +106,8 @@ public class IGMHeaderEBean implements IAuditEBean,Serializable{
 	@Transient private String port_of_arrival_desc;
 	@Transient private String pcs_port_of_arrival_desc;
 	//For Port Of Arrival (starts)
-	@OneToOne(fetch = FetchType.EAGER)
+	@NotFound(action = NotFoundAction.IGNORE)
+	@ManyToOne(fetch = FetchType.LAZY)
 	@JoinColumn(name = "port_of_arrival", insertable = false, updatable = false)
 	private PortEBean portOfArrivalBean;
 	//For Port Of Arrival (ends)
@@ -118,7 +120,8 @@ public class IGMHeaderEBean implements IAuditEBean,Serializable{
 	@Transient private String last_port_called_desc;
 	@Transient private String pcs_last_port_called_desc;
 	//For Last Port Called (starts)
-	@OneToOne(fetch = FetchType.EAGER)
+	@NotFound(action = NotFoundAction.IGNORE)
+	@ManyToOne(fetch = FetchType.LAZY)
 	@JoinColumn(name = "last_port_called", insertable = false, updatable = false)
 	private PortEBean lastPortCalledBean;
 	//For Last Port Called (ends)
@@ -127,7 +130,8 @@ public class IGMHeaderEBean implements IAuditEBean,Serializable{
 	@Transient private String port_called_prior_lpc_desc;
 	@Transient private String pcs_port_called_prior_lpc_desc;
 	//For Port called prior to Last port (starts)
-	@OneToOne(fetch = FetchType.EAGER)
+	@NotFound(action = NotFoundAction.IGNORE)
+	@ManyToOne(fetch = FetchType.LAZY)
 	@JoinColumn(name = "last_port_called", insertable = false, updatable = false)
 	private PortEBean pcplastPortCalledBean;
 	//For Port called prior to Last port (ends)
@@ -136,7 +140,8 @@ public class IGMHeaderEBean implements IAuditEBean,Serializable{
 	@Transient private String port_called_prior_loflpc_desc;
 	@Transient private String pcs_port_called_prior_loflpc_desc;
 	//For Port called prior to Last port (starts)
-	@OneToOne(fetch = FetchType.EAGER)
+	@NotFound(action = NotFoundAction.IGNORE)
+	@ManyToOne(fetch = FetchType.LAZY)
 	@JoinColumn(name = "port_called_prior_loflpc", insertable = false, updatable = false)
 	private PortEBean pcpllpcBean;
 	//For Port called prior to Last port (ends)
@@ -145,7 +150,8 @@ public class IGMHeaderEBean implements IAuditEBean,Serializable{
 	@Transient private String vessel_type_desc;
 	@Transient private String pcs_vsl_type_cd;
 	//For Port called prior to Last port (starts)
-	@OneToOne(fetch = FetchType.EAGER)
+	@NotFound(action = NotFoundAction.IGNORE)
+	@ManyToOne(fetch = FetchType.LAZY)
 	@JoinColumn(name = "vessel_type", insertable = false, updatable = false)
 	private VesselTypeEBean vesselTypeEBean;
 	//For Port called prior to Last port (ends)
@@ -181,7 +187,8 @@ public class IGMHeaderEBean implements IAuditEBean,Serializable{
 	@Transient private String terminal_operator_desc;
 	@Transient private String pcs_terminal_operator_desc;
 	//For Terminal Operator (starts)
-	@OneToOne(fetch = FetchType.EAGER)
+	@NotFound(action = NotFoundAction.IGNORE)
+	@ManyToOne(fetch = FetchType.LAZY)
 	@JoinColumn(name = "terminal_operator_code", insertable = false, updatable = false)
 	private AgentRegistrationEBean terminalOperatorEBean;
 	//For Terminal Operator (ends)

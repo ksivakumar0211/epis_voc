@@ -7,17 +7,6 @@ import javax.persistence.EntityManager;
 import javax.persistence.PersistenceContext;
 import javax.persistence.Query;
 
-import model.portOperation.transaction.cargoOccupancy.CargoOccupancyDetailEBean;
-import model.portOperation.transaction.cargoOccupancy.CargoOccupancyEquipmentDetailEBean;
-import model.portOperation.transaction.cargoOccupancy.CargoOccupancyHeaderEBean;
-import model.portOperation.transaction.igm.IGMCargoDetailEBean;
-import model.portOperation.transaction.igm.IGMCargoDetailPK;
-import model.portOperation.transaction.igm.IGMContainerDetailEBean;
-import model.portOperation.transaction.igm.IGMContainerDetailPK;
-import model.portOperation.transaction.igm.IGMHeaderEBean;
-import model.portOperation.transaction.igm.IGMHeaderPK;
-import model.railwayOperation.transaction.counterPayment.CounterPaymentEBean;
-import model.railwayOperation.transaction.rakeGeneration.RakeGenerationHdrEBean;
 import model.railwayOperation.transaction.rakeGeneration.WagonDetailEBean;
 import model.util.ModelUtil;
 
@@ -76,6 +65,7 @@ public class PlacementForLoadingSBean implements PlacementForLoadingSBeanRemote,
 			header.setTotal_cargo_qty(String.valueOf(total));
 			
 			em.persist(header);
+			em.flush();
 		}
 		catch(Exception ex){
 			ex.printStackTrace();

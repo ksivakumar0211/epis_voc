@@ -14,6 +14,7 @@ import javax.ejb.Stateless;
 import javax.persistence.EntityManager;
 import javax.persistence.PersistenceContext;
 import javax.persistence.Query;
+import javax.persistence.TypedQuery;
 
 import model.portOperation.application.bermanApplication.BermanApplicationHdrPK;
 import model.portOperation.application.bermanApplication.BermanApplicationHdrSTEBean;
@@ -143,16 +144,91 @@ public class IGMSBean implements IGMSBeanRemote, IGMSBeanLocal {
 	********************************************************************/	
 	@Override
 	public Object getByPK(Object obj) {
-		String[] pkValArry=(String[])obj;
-		
-		IGMHeaderEBean headerEBean = new IGMHeaderEBean();
-		headerEBean = em.find(IGMHeaderEBean.class,new IGMHeaderPK(pkValArry[0],pkValArry[1]));
-
-		ModelUtil.loadData(headerEBean.getCargo());
-		
-		ModelUtil.loadData(headerEBean.getContainer());
-		return headerEBean ;
+	    String[] pkValArry = (String[]) obj;
+	    System.out.println("Testing-123123---------------->>>" + pkValArry[0] + pkValArry[1]);
+	    
+	    // Use a typed query with JOIN FETCH
+	    @SuppressWarnings("unchecked")
+		TypedQuery<IGMHeaderEBean> query = (TypedQuery<IGMHeaderEBean>) em.createQuery(
+	        "SELECT DISTINCT h FROM IGMHeaderEBean h " +
+	        "LEFT JOIN FETCH h.cargo c " +
+	        "LEFT JOIN FETCH h.container ct " +
+	        "WHERE h.chpoi03_document_number = :docNo " +
+	        "AND h.chpoi03_amendment_number = :amendNo");
+	    
+	    query.setParameter("docNo", pkValArry[0]);
+	    query.setParameter("amendNo", pkValArry[1]);
+	    
+	    IGMHeaderEBean headerEBean = query.getSingleResult();
+	    
+	    System.out.println("Testing-123123");
+	    return headerEBean;
 	}
+//	@Override
+//	public Object getByPK(Object obj) {
+//	    String[] pkValArry = (String[]) obj;
+//	    IGMHeaderEBean headerEBean = em.find(IGMHeaderEBean.class,
+//	        new IGMHeaderPK(pkValArry[0], pkValArry[1]));
+//	    
+//	    if (headerEBean != null) {
+//	        try {
+//	            ModelUtil.loadData(headerEBean.getCargo());
+//	        } catch (Exception e) {
+//	            System.err.println("Failed to load cargo: " + e.getMessage());
+//	        }
+//	        
+//	        try {
+//	            ModelUtil.loadData(headerEBean.getContainer());
+//	        } catch (Exception e) {
+//	            System.err.println("Failed to load container: " + e.getMessage());
+//	        }
+//	    }
+//	    
+//	    return headerEBean;
+//	}
+//	@Override
+//	public Object getByPK(Object obj) {
+//		String[] pkValArry=(String[])obj;
+//		System.out.println("Testing-123123---------------->>>"+pkValArry[0]+pkValArry[1]);
+//		IGMHeaderEBean headerEBean = new IGMHeaderEBean();
+//		headerEBean = em.find(IGMHeaderEBean.class,new IGMHeaderPK(pkValArry[0],pkValArry[1]));
+//		System.out.println("Testing-123123");
+//		ModelUtil.loadData(headerEBean.getCargo());
+//		
+//		ModelUtil.loadData(headerEBean.getContainer());
+//		return headerEBean ;
+//	}
+	
+//	@Override
+//	public Object getByPK(Object obj) {
+//	    String[] pkValArry = (String[]) obj;
+//	    System.out.println("Testing-123123---------------->>>" + pkValArry[0] + pkValArry[1]);
+//	    IGMHeaderEBean headerEBean = em.find(IGMHeaderEBean.class, 
+//	        new IGMHeaderPK(pkValArry[0], pkValArry[1]));
+//	    
+//	    if (headerEBean != null) {
+//	        // Use JOIN FETCH to avoid lazy loading issues
+//	        String queryStr = "SELECT DISTINCT h FROM IGMHeaderEBean h " +
+//	                         "LEFT JOIN FETCH h.cargo c " +
+//	                         "LEFT JOIN FETCH h.container ct " +
+//	                         "WHERE h.chpoi03_document_number = :docNo " +
+//	                         "AND h.chpoi03_amendment_number = :amendNo";
+//	        
+//	        try {
+//	            headerEBean = (IGMHeaderEBean) em.createQuery(queryStr)
+//	                .setParameter("docNo", pkValArry[0])
+//	                .setParameter("amendNo", pkValArry[1])
+//	                .getSingleResult();
+//	        } catch (Exception e) {
+//	            // Handle exception or fall back to lazy loading with try-catch
+//	            System.err.println("Error loading associations: " + e.getMessage());
+//	        }
+//	    }
+//	    
+//	    System.out.println("Testing-123123");
+//	    ModelUtil.loadData1(headerEBean.getContainer());
+//	    return headerEBean;
+//	}
 		
 		/*********************************************************************
 		*

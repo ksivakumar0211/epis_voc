@@ -543,7 +543,7 @@ public class CargoLodSheetSBean implements CargoLodSheetSBeanRemote, CargoLodShe
 			/*********************************
 			 * New Container Summary : Start
 			 *********************************/
-			
+			em.joinTransaction();
 			em.merge(header);
 			em.flush();
 			return new String[] {"success", pk};
@@ -565,6 +565,7 @@ public class CargoLodSheetSBean implements CargoLodSheetSBeanRemote, CargoLodShe
 			String pk=obj.toString();
 			CargoLogSheetHdrEBean header=(CargoLogSheetHdrEBean) em.find(CargoLogSheetHdrEBean.class, pk);
 			em.remove(header);
+			em.flush();
 			return new String[] {"success", pk};
 		} catch (Exception e) {
 			e.printStackTrace();
@@ -828,6 +829,7 @@ public class CargoLodSheetSBean implements CargoLodSheetSBeanRemote, CargoLodShe
 													em.find(CargoLogSheetCargoDetailEBean.class, 
 														new CargoLogSheetCargoDetailPK(pk[0],pk[1]));
 			em.remove(cargo);
+			em.flush();
 			return new String[] {"success", pk[0]};
 		} catch (Exception e) {
 			e.printStackTrace();
@@ -846,6 +848,7 @@ public class CargoLodSheetSBean implements CargoLodSheetSBeanRemote, CargoLodShe
 												em.find(CargoLogSheetGangDetailEBean.class, 
 													new CargoLogSheetGangDetailPK(pk[0],pk[1]));
 			em.remove(gang);
+			em.flush();
 			return new String[] {"success", pk[0]};
 		} catch (Exception e) {
 			e.printStackTrace();
@@ -864,6 +867,7 @@ public class CargoLodSheetSBean implements CargoLodSheetSBeanRemote, CargoLodShe
 															em.find(CargoLogSheetContainerDetailEBean.class, 
 																new CargoLogSheetContainerDetailPK(pk[0],pk[1]));
 			em.remove(container);
+			em.flush();
 			return new String[] {"success", pk[0]};
 		} catch (Exception e) {
 			e.printStackTrace();
@@ -882,6 +886,7 @@ public class CargoLodSheetSBean implements CargoLodSheetSBeanRemote, CargoLodShe
 														em.find(CargoLogSheetStoppageDetailEBean.class, 
 															new CargoLogSheetStoppageDetailPK(pk[0],pk[1]));
 			em.remove(stoppage);
+			em.flush();
 			return new String[] {"success", pk[0]};
 		} catch (Exception e) {
 			e.printStackTrace();
@@ -1239,6 +1244,7 @@ public class CargoLodSheetSBean implements CargoLodSheetSBeanRemote, CargoLodShe
 													em.find(CargoLogSheetEquipmentDetailEBean.class, 
 														new CargoLogSheetEquipmentDetailPK(pk[0],pk[1]));
 			em.remove(equipment);
+			em.flush();
 			return new String[] {"success", pk[0]};
 		} catch (Exception e) {
 			e.printStackTrace();
@@ -1257,6 +1263,7 @@ public class CargoLodSheetSBean implements CargoLodSheetSBeanRemote, CargoLodShe
 													em.find(CargoLogSheetPassengerDetailEBean.class, 
 														new CargoLogSheetPassengerDetailPK(pk[0],pk[1]));
 			em.remove(passenger);
+			em.flush();
 			return new String[] {"success", pk[0]};
 		} catch (Exception e) {
 			e.printStackTrace();
@@ -1275,6 +1282,7 @@ public class CargoLodSheetSBean implements CargoLodSheetSBeanRemote, CargoLodShe
 													em.find(CargoLogSheetTankerDetailEBean.class, 
 														new CargoLogSheetTankerDetailPK(pk[0],pk[1]));
 			em.remove(tanker);
+			em.flush();
 			return new String[] {"success", pk[0]};
 		} catch (Exception e) {
 			e.printStackTrace();
@@ -1537,6 +1545,7 @@ public class CargoLodSheetSBean implements CargoLodSheetSBeanRemote, CargoLodShe
 														em.find(CargoLogSheetEmployeeEBean.class, 
 															new CargoLogSheetEmployeePK(pk[0],pk[1]));
 			em.remove(employee);
+			em.flush();
 			return new String[] {"success", pk[0]};
 		} catch (Exception e) {
 			e.printStackTrace();

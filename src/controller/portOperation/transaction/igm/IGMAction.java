@@ -316,18 +316,20 @@ public class IGMAction extends CommonActionHandler  {
 	public String edit(HttpServletRequest request, HttpServletResponse response, Object actn) throws Exception
 	{
 		String strPKs = (String) request.getParameter("pk");
+		System.out.println("Testing-1-strPKs------>>"+strPKs);
 		StringTokenizer stPkValues = new StringTokenizer(strPKs, ",");
 		String[] pkValArry = new String[stPkValues.countTokens()];
 		if(pkValArry.length > 0)
 		{
+			System.out.println("Testing-1-strPKs------>>"+pkValArry);
 			int i = 0;
 			while (stPkValues.hasMoreTokens())
 				pkValArry[i++] = stPkValues.nextToken();
 		}
 		ControllerUtil.multiEntryClean(request);// M.E. ************************
-		
+		System.out.println("Testing-1");
 		IGMHeaderEBean igm = (IGMHeaderEBean) objLocalRemote.getByPK(new String[]{pkValArry[0],pkValArry[1]});
-		
+		System.out.println("Testing-2");
 		if (actn != null)
 		{
 			((IGMAction) actn).setBean(igm);
@@ -335,8 +337,9 @@ public class IGMAction extends CommonActionHandler  {
 		
 		/* Detail Part - Record Fetching Start. */
 		ArrayList cargoList = (ArrayList)ModelUtil.getArrayListFromPersistanceBag(igm.getCargo().toArray(), IGMCargoDetailEBean.class.getName());
+		System.out.println("Testing-3");
 		ArrayList containerList = (ArrayList)ModelUtil.getArrayListFromPersistanceBag(igm.getContainer().toArray(), IGMContainerDetailEBean.class.getName());
-		
+		System.out.println("Testing-4");
 		igm.setCargo(null);
 		igm.setContainer(null);
 		
