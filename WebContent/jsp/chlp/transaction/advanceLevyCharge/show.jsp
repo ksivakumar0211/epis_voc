@@ -26,16 +26,16 @@
 					<s:hidden name="lpk" value="" /> 
 				</s:form>
 		
-			    <g:QuickLink linkAccessId="chlp.transaction.advanceLevyCharge.add" text="Click here to add new Advance Levy Charge" 
+			    <g:QuickLink linkAccessId="chlp.transaction.advanceLevyCharge.add" text="Click here to add new Advance Royalty Charge" 
 				     task="add" />		 
 		    </td>
 	    </tr>
     </table>
     
-	<g:Grid tableLabel="Advance Levy Charge:"
+	<g:Grid tableLabel="Advance Royalty Charge:"
 			detailLinkAccessID="chlp.transaction.advanceLevyCharge.show.grid.hyperlink"
 	        fieldNames="tran_no,tran_dt_s,cargoDesc,qty_of_cargo,amt,cfs_no"
-			columnNames="Levy Code,Date of Transaction,Cargo,Quantity of Cargo to be handled (MT),Levy Amount (INR),CFS Number"
+			columnNames="Royalty Code,Date of Transaction,Cargo,Quantity of Cargo to be handled (MT),Royalty Amount (INR),CFS Number"
 			columnLengths="20,20,18,20,20,20"
 			hyperLinkdField="tran_no" primaryKeys="tran_no"
 			actionName="AdvanceLevyChargeAction.action" task="edit" 

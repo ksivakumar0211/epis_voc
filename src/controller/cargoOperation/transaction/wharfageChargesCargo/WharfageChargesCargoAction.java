@@ -793,32 +793,70 @@ public class WharfageChargesCargoAction extends CommonActionHandler {
 	*
 	********************************************************************/
 	
+//	@SuppressWarnings("rawtypes")
+//	public String filteredShow(HttpServletRequest request,
+//			HttpServletResponse response, Object actn) throws Exception {
+//		SessionInfo sesInfo = ControllerUtil.getSessionInfo(request);
+//		String zoneId=sesInfo.getUserInfo().getSelectedZoneID();
+//		Object value=ControllerUtil.getFieldValueFrmFilteredSearchMultiple("ref_cfs_no,ref_assessment_date_s,vessel_no,vessel_name,appl_no,cha_party_conv_name,consignee_exporter_name,cargo_description,quantity,total_amount,endorsement_no", request);		 
+//		
+//		
+//		// Inserting zone id in the parameter list
+//		String[] newValue=new String[((String[]) value).length+1];
+//		for(int i=0;i<newValue.length-1;i++)
+//		{
+//			newValue[i]=((String[]) value)[i];
+//		}
+//		newValue[newValue.length-1]=zoneId;
+//		System.out.println("Total Search Record---------->>>"+newValue.length);
+//		// For pagination purpose
+//		ArrayList ret = (ArrayList) objLocalRemote.filteredShow( ControllerUtil.getShowPageRangeParam(newValue,request) );
+//		ControllerUtil.setPagination(ret, request);
+////		ArrayList ret = (ArrayList) objLocalRemote.filteredShow(newValue);
+//		System.out.println("ret---------->>>"+ret.size());
+//		
+//		if (ret != null)
+//			ControllerUtil.setShowPageGridData(request,null,ret,WharfageChargesCargoEBean.class.getName());
+//		ControllerUtil.setPageName(request, SHOW_PAGE_NAME);
+//		return "show";
+//	}
+	
 	@SuppressWarnings("rawtypes")
 	public String filteredShow(HttpServletRequest request,
-			HttpServletResponse response, Object actn) throws Exception {
-		SessionInfo sesInfo = ControllerUtil.getSessionInfo(request);
-		String zoneId=sesInfo.getUserInfo().getSelectedZoneID();
-		Object value=ControllerUtil.getFieldValueFrmFilteredSearchMultiple("ref_cfs_no,ref_assessment_date_s,vessel_no,vessel_name,appl_no,cha_party_conv_name,consignee_exporter_name,cargo_description,quantity,total_amount,endorsement_no", request);		 
-		
-		
-		// Inserting zone id in the parameter list
-		String[] newValue=new String[((String[]) value).length+1];
-		for(int i=0;i<newValue.length-1;i++)
-		{
-			newValue[i]=((String[]) value)[i];
-		}
-		newValue[newValue.length-1]=zoneId;
-		System.out.println("Total Search Record---------->>>"+newValue.length);
-		// For pagination purpose
-		ArrayList ret = (ArrayList) objLocalRemote.filteredShow( ControllerUtil.getShowPageRangeParam(newValue,request) );
-		ControllerUtil.setPagination(ret, request);
-//		ArrayList ret = (ArrayList) objLocalRemote.filteredShow(newValue);
-		System.out.println("ret---------->>>"+ret.size());
-		
-		if (ret != null)
-			ControllerUtil.setShowPageGridData(request,null,ret,WharfageChargesCargoEBean.class.getName());
-		ControllerUtil.setPageName(request, SHOW_PAGE_NAME);
-		return "show";
+	        HttpServletResponse response, Object actn) throws Exception {
+	    SessionInfo sesInfo = ControllerUtil.getSessionInfo(request);
+	    String zoneId = sesInfo.getUserInfo().getSelectedZoneID();
+	    
+	    // Get search parameters
+	    String[] searchParams = (String[]) ControllerUtil.getFieldValueFrmFilteredSearchMultiple(
+	        "ref_cfs_no,ref_assessment_date_s,vessel_no,vessel_name,appl_no,cha_party_conv_name,consignee_exporter_name,cargo_description,quantity,total_amount,endorsement_no", 
+	        request);
+	    
+	    // Create new array with correct order
+	    String[] newValue = new String[searchParams.length + 3]; // +3 for zoneId, start, end
+	    
+	    // Copy search params (these should match the order in the query)
+	    for(int i = 0; i < searchParams.length; i++) {
+	        newValue[i] = searchParams[i];
+	    }
+	    
+	    // Add zone ID at position 11 (0-based index 10)
+	    newValue[10] = zoneId; // This should match ?11 in query
+	    
+	    // Add pagination parameters at the end
+	    String[] paginationParams = ControllerUtil.getShowPageRangeParam(new String[0], request);
+	    newValue[newValue.length - 2] = paginationParams[0]; // start
+	    newValue[newValue.length - 1] = paginationParams[1]; // end
+	    
+	    System.out.println("Total Search Record---------->>>" + newValue.length);
+	    
+	    ArrayList ret = (ArrayList) objLocalRemote.filteredShow(newValue);
+	    ControllerUtil.setPagination(ret, request);
+	    
+	    if (ret != null)
+	        ControllerUtil.setShowPageGridData(request, null, ret, WharfageChargesCargoEBean.class.getName());
+	    ControllerUtil.setPageName(request, SHOW_PAGE_NAME);
+	    return "show";
 	}
 
 	

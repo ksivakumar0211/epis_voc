@@ -24,6 +24,9 @@ import javax.persistence.Temporal;
 import javax.persistence.TemporalType;
 import javax.persistence.Transient;
 
+import org.hibernate.annotations.NotFound;
+import org.hibernate.annotations.NotFoundAction;
+
 @Entity
 @IdClass(IGMCargoDetailPK.class)
 @Table(name="PO_TD_CHPOI03_IGM_CARGO_PCS")
@@ -63,7 +66,8 @@ public class IGMCargoDetailEBean implements IAuditEBean,Serializable{
 	@Transient private String port_of_loading_desc;
 	@Transient private String pcs_port_of_loading_desc;
 	//For Port Of Loading (starts)
-	@OneToOne(fetch = FetchType.EAGER)
+	@NotFound(action = NotFoundAction.IGNORE)
+	@OneToOne(fetch = FetchType.LAZY)
 	@JoinColumn(name = "port_of_loading", insertable = false, updatable = false)
 	private PortEBean loadPortBean;
 	//For Port Of Loading (ends)
@@ -72,7 +76,8 @@ public class IGMCargoDetailEBean implements IAuditEBean,Serializable{
 	@Transient private String port_of_destination_desc;
 	@Transient private String pcs_port_of_destination_desc;
 	//For Port Of Destination (starts)
-	@OneToOne(fetch = FetchType.EAGER)
+	@NotFound(action = NotFoundAction.IGNORE)
+	@OneToOne(fetch = FetchType.LAZY)
 	@JoinColumn(name = "port_of_destination", insertable = false, updatable = false)
 	private PortEBean destPortBean;
 	//For Port Of Destination (ends)
@@ -148,7 +153,8 @@ public class IGMCargoDetailEBean implements IAuditEBean,Serializable{
 	@Transient private String carrier_agency_desc;
 	@Transient private String pcs_carrier_agency_desc;
 	//For MLO (starts)
-	@OneToOne(fetch = FetchType.EAGER)
+	@NotFound(action = NotFoundAction.IGNORE)
+	@OneToOne(fetch = FetchType.LAZY)
 	@JoinColumn(name = "carrier_agency_code", insertable = false, updatable = false)
 	private AgentRegistrationEBean carrierAgencyCdEBean;
 	//For MLO (ends)
@@ -159,7 +165,8 @@ public class IGMCargoDetailEBean implements IAuditEBean,Serializable{
 	@Transient private String mlo_desc;
 	@Transient private String pcs_mlo_desc;
 	//For MLO (starts)
-	@OneToOne(fetch = FetchType.EAGER)
+	@NotFound(action = NotFoundAction.IGNORE)
+	@OneToOne(fetch = FetchType.LAZY)
 	@JoinColumn(name = "mlo_code", insertable = false, updatable = false)
 	private AgentRegistrationEBean mloEBean;
 	//For MLO (ends)

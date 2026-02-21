@@ -3,11 +3,15 @@ package controller.vessel.transaction.berthMeeting;
 import java.util.ArrayList;
 import java.util.Date;
 import java.util.Hashtable;
+import java.util.Iterator;
 import java.util.StringTokenizer;
 
 import javax.servlet.http.HttpServletRequest;
 import javax.servlet.http.HttpServletResponse;
 
+import com.google.gson.JsonObject;
+
+import model.agent.master.registration.AgentRegistrationEBean;
 import model.util.ModelUtil;
 import model.util.SessionInfo;
 import model.vessel.common.VesselInfoViewEBean;
@@ -19,6 +23,7 @@ import model.vessel.transaction.berthMeeting.IBerthMeetingSBeanGeneric;
 import controller.common.pageControl.CntCombo;
 import controller.util.CommonActionHandler;
 import controller.util.ControllerUtil;
+import controller.util.NodeApiClient;
 import controller.util.ValidateUtil;
 
 public class BerthMeetingAction extends CommonActionHandler  {
@@ -26,9 +31,9 @@ public class BerthMeetingAction extends CommonActionHandler  {
 private static final long serialVersionUID = 1L;
 	
 	IBerthMeetingSBeanGeneric objLocalRemote = null;
-	private static final String ADD_PAGE_NAME="Vessel.Transaction.Berth Meeting.Add";
-	private static final String EDIT_PAGE_NAME="Vessel.Transaction.Berth Meeting.View";
-	private static final String SHOW_PAGE_NAME="Vessel.Transaction.Berth Meeting.Show";
+	private static final String ADD_PAGE_NAME="Vessel.Transaction.Pilot Requisition.Add";
+	private static final String EDIT_PAGE_NAME="Vessel.Transaction.Pilot Requisition.View";
+	private static final String SHOW_PAGE_NAME="Vessel.Transaction.Pilot Requisition.Show";
 	
 	
 	private ArrayList<CntCombo> movementPurposeFlagDesc;
@@ -126,9 +131,9 @@ private static final long serialVersionUID = 1L;
 		mtMvDesc.add(new CntCombo("T", "MT"));
 		
 		movementTypeDesc = new ArrayList<CntCombo>();
+		movementTypeDesc.add(new CntCombo("I", "Inward"));
 		movementTypeDesc.add(new CntCombo("S", "Shifting"));
 		movementTypeDesc.add(new CntCombo("O", "Outward"));
-		movementTypeDesc.add(new CntCombo("I", "Inward"));
 //		movementTypeDesc.add(new CntCombo(null, "Inward"));
 		
 		
@@ -216,6 +221,36 @@ private static final long serialVersionUID = 1L;
 	
 	public String show(HttpServletRequest request,
 			HttpServletResponse response, Object actn) throws Exception {
+		String vessel_no= "";
+		String berth_meeting_no= "";
+		String scheduleDtFrm_s= "";
+		String berth_meeting_amd_no= "";
+		String status= "";
+		SessionInfo sesInfo = ControllerUtil.getSessionInfo(request);
+		
+		String[] obArry = {
+		//		berthMeeting_s,
+				vessel_no,
+				berth_meeting_no,
+				scheduleDtFrm_s,
+				berth_meeting_amd_no,
+				status,
+		//		scheduleDtTo_s,
+				sesInfo.getUserInfo().getUser_id(),
+				sesInfo.getUserInfo().getSelectedZoneID()
+				  };
+	
+		System.out.println("obArry------------------->>> " + java.util.Arrays.toString(obArry));
+		System.out.println("obArry values:");
+		for (int i = 0; i < obArry.length; i++) {
+		    System.out.println("Index " + i + " : " + obArry[i]);
+		}
+		ArrayList ret = (ArrayList) objLocalRemote.defaultFilteredShow(obArry);
+
+		if (ret != null) {
+			ControllerUtil.setShowPageGridData(request,null,ret,BerthMeetingHdrEBean.class.getName());
+		}
+		
 		
 		ControllerUtil.setPageName(request, SHOW_PAGE_NAME);
 		return "show";
@@ -262,32 +297,93 @@ private static final long serialVersionUID = 1L;
 	*
 	********************************************************************/
 	
-	@SuppressWarnings("unchecked")
+	@SuppressWarnings({ "unchecked", "rawtypes" })
 	public String addSave(HttpServletRequest request, HttpServletResponse response, Object actn) throws Exception
 	{
+		SessionInfo sesInfo = ControllerUtil.getSessionInfo(request);
 		if (actn != null)
 			bean = ((BerthMeetingAction) actn).getBean();
 		
 		ControllerUtil.setAuditInfo(request, bean);
 		
 		//  Voyage Detail
-		@SuppressWarnings("rawtypes")
 		ArrayList berthMeetVoygDtlList = ControllerUtil.multiEntryCollectAll("berthMeetingVoygDtl_grid_id",request);// M.E. ************************
+		Iterator itr = berthMeetVoygDtlList.iterator();
+		while (itr.hasNext()) {
+		    BerthMeetingVoyageListDtlEBean dtl = (BerthMeetingVoyageListDtlEBean) itr.next();
+		    dtl.setStatus("P");
+		}
 		bean.setBerthMeetVoyageDtlEBean(berthMeetVoygDtlList);
 		
 				
 		// Emp Detail
-		@SuppressWarnings("rawtypes")
 		ArrayList berthMeetEmpDtlList = ControllerUtil.multiEntryCollectAll("berthMeetingEmpDtl_grid_id",request); 	//M.E
 		bean.setBerthMeetEmpDtlEBean(berthMeetEmpDtlList);
 		
 		Object ret = objLocalRemote.add(bean);
 		
+		String agentCd = sesInfo.getUserInfo().getAgent_cd();
+		System.out.println("agentCd--------------------->>>"+agentCd);
+		String json = "";
+		if(agentCd != null) {
+			JsonObject obj = new JsonObject();
+			obj.addProperty("subject", "Pilot Requisition Created - " + ((String[]) ret)[1]);
+			obj.addProperty("pilotRequisitionNo", ((String[]) ret)[1]);
+			obj.addProperty("pilotRequisitionTitle", "Pilot Requisition Created");
+			
+			Iterator itr1 = berthMeetVoygDtlList.iterator();
+			while (itr1.hasNext()) {
+			    BerthMeetingVoyageListDtlEBean dtl = (BerthMeetingVoyageListDtlEBean) itr1.next();
+			    obj.addProperty("to", dtl.getAgentEmail());
+			    
+			    obj.addProperty("pilotRequisitionDate", bean.getSchedule_date_from_s());
+			    
+			    obj.addProperty("vesselNo", dtl.getVessel_no());
+			    obj.addProperty("vesselName", dtl.getMtMv() +" "+dtl.getVesselName());
+			    obj.addProperty("vcn", dtl.getCalinvVcn());
+			    obj.addProperty("vesselType", dtl.getVesselTypeName());
+			    
+			    obj.addProperty("loa", dtl.getLoaMeter());
+			    obj.addProperty("grt", dtl.getGrt());
+			    obj.addProperty("draftFwd", dtl.getDwtFwd());
+			    obj.addProperty("draftAfter", dtl.getDwtAft());
+			    obj.addProperty("airDraft", dtl.getDwtAir());
+			    
+			    obj.addProperty("agent", dtl.getAgentNm());
+			    
+			    obj.addProperty("berthFrom", dtl.getFromLocationName());
+			    obj.addProperty("berthTo", dtl.getToLocationName());
+			    obj.addProperty("vrt", dtl.getPlan_time_out_s());
+			    obj.addProperty("crt", dtl.getPlan_time_in_s());
+			    
+			    obj.addProperty("pilotRequestTime", dtl.getPilot_req_time_s());
+			    obj.addProperty("pilotAllotmentTime", dtl.getPilot_allot_time_s());
+			    
+			    obj.addProperty("inwardOutwardShifting", dtl.getMovement_type());
+			    obj.addProperty("movementType", dtl.getMovement_type_flag());
+			    obj.addProperty("movementPurpose", dtl.getMovement_purpose_flag());
+			    
+			    obj.addProperty("emark", dtl.getRemarks());
+			    
+			}
+			json = obj.toString();
+		}
 		if (((String[])ret)[0].equals("success"))
 		{
+			if(agentCd != null) {
+				try {
+					String apiUrl = "http://localhost:3000/api/send-mail";
+				    System.out.println("json--------------------->>>"+json);
+				    System.out.println("apiUrl--------------------->>>"+apiUrl);
+			    	String apiResponse = NodeApiClient.sendEmail(apiUrl, json);
+			    	System.out.println("Node API Response: " + apiResponse);
+			    } catch(Exception ex) {
+			    	System.out.println("Exception Occured :"+ex);
+			    }
+			}
 			((BerthMeetingAction) actn).setBean(null);
-			ControllerUtil.setPageSuccessMessage(request,
-					"Berth Meeting Added Successfully");
+			ControllerUtil.setPageSuccessMessage(request, ((String[])ret)[1] +
+					" Pilot Requisition Added Successfully");
 		}
 		else
 		{
@@ -320,9 +416,11 @@ private static final long serialVersionUID = 1L;
 	*
 	********************************************************************/	
 	
+	@SuppressWarnings("rawtypes")
 	public String edit(HttpServletRequest request, HttpServletResponse response, Object actn) throws Exception
 	{
 		String strPKs = (String) request.getParameter("pk");
+		System.out.println("strPKs------------->>>"+strPKs);
 		StringTokenizer stPkValues = new StringTokenizer(strPKs, ",");
 		String[] pkValArry = new String[stPkValues.countTokens()];
 		if(pkValArry.length > 0)
@@ -332,7 +430,9 @@ private static final long serialVersionUID = 1L;
 			pkValArry[i++] = stPkValues.nextToken();
 		}
 		ControllerUtil.multiEntryClean(request);		// M.E. ***********
-		
+		System.out.println("pkValArry--------------------->>"+pkValArry.length);
+		System.out.println("pkValArry0--------------------->>"+pkValArry[0]);
+		System.out.println("pkValArry1--------------------->>"+pkValArry[1]);
 		BerthMeetingHdrEBean ret = (BerthMeetingHdrEBean) objLocalRemote.getByPK(pkValArry);
 		String amendmentNo=ret.getBerth_meeting_amd_no();
 		String amendmentNoForEdit = Integer.toString(Integer.parseInt(amendmentNo)+1);
@@ -346,10 +446,14 @@ private static final long serialVersionUID = 1L;
 		ControllerUtil.multiEntryClean(request);
 		/* Detail Part - Record Fetching Start. */
 		
-		@SuppressWarnings("rawtypes")
+		Iterator itr = ret.getBerthMeetVoyageDtlEBean().iterator();
+		while (itr.hasNext()) {
+		    BerthMeetingVoyageListDtlEBean dtl = (BerthMeetingVoyageListDtlEBean) itr.next();
+		    ret.setStatus(dtl.getStatus());
+		}
+		
 		ArrayList berthMeetVoygDtlList = (ArrayList)ModelUtil.getArrayListFromPersistanceBag(ret.getBerthMeetVoyageDtlEBean().toArray(), BerthMeetingVoyageListDtlEBean.class.getName());
 		
-		@SuppressWarnings("rawtypes")
 		ArrayList berthMeetEmpDtlList = (ArrayList)ModelUtil.getArrayListFromPersistanceBag(ret.getBerthMeetEmpDtlEBean().toArray(), BerthMeetingEmployeeListDtlEBean.class.getName());
 		
 		ret.setBerthMeetVoyageDtlEBean(null);
@@ -381,7 +485,7 @@ private static final long serialVersionUID = 1L;
 	* Purpose:				To edit a record in DataBase.
 	*
 	********************************************************************/
-	@SuppressWarnings("unchecked")
+	@SuppressWarnings({ "unchecked", "rawtypes" })
 	public String editSave(HttpServletRequest request,
 			HttpServletResponse response, Object actn) throws Exception {
 		
@@ -410,6 +514,13 @@ private static final long serialVersionUID = 1L;
 			//Voyage Details
 			@SuppressWarnings("rawtypes")
 			ArrayList berthMeetVoygDtlList = ControllerUtil.multiEntryCollectAll("berthMeetingVoygDtl_grid_id",request);// M.E. ************************
+			Iterator itr = berthMeetVoygDtlList.iterator();
+			while (itr.hasNext()) {
+			    BerthMeetingVoyageListDtlEBean dtl = (BerthMeetingVoyageListDtlEBean) itr.next();
+			    if (dtl.getStatus() == null || "I".equals(dtl.getStatus())) {
+			        dtl.setStatus("A");
+			    }
+			}
 			bean.setBerthMeetVoyageDtlEBean(berthMeetVoygDtlList);
 			
 			//Employee Details
@@ -419,10 +530,75 @@ private static final long serialVersionUID = 1L;
 
 		Object ret = objLocalRemote.edit(bean);
 		
+		
+		String agentCd = "";
+		
+		Iterator itr1 = berthMeetVoygDtlList.iterator();
+		while (itr1.hasNext()) {
+		    BerthMeetingVoyageListDtlEBean dtl = (BerthMeetingVoyageListDtlEBean) itr1.next();
+		    agentCd = dtl.getAgentEmail();
+		}
+		System.out.println("agentCd--------------------->>>"+agentCd);
+		String json = "";
+		if(agentCd != null) {
+			JsonObject obj = new JsonObject();
+			obj.addProperty("subject", "Pilot Requisition Approved - " + ((String[]) ret)[1]);
+			obj.addProperty("pilotRequisitionNo", ((String[]) ret)[1]);
+			obj.addProperty("pilotRequisitionTitle", "Pilot Requisition Approved");
+			
+			Iterator itr2 = berthMeetVoygDtlList.iterator();
+			while (itr2.hasNext()) {
+			    BerthMeetingVoyageListDtlEBean dtl = (BerthMeetingVoyageListDtlEBean) itr2.next();
+			    obj.addProperty("to", dtl.getAgentEmail() != null ? dtl.getAgentEmail() : "");
+			    obj.addProperty("pilotRequisitionDate", bean.getSchedule_date_from_s());
+			    
+			    obj.addProperty("vesselNo", dtl.getVessel_no());
+			    obj.addProperty("vesselName", dtl.getMtMv() +" "+dtl.getVesselName());
+			    obj.addProperty("vcn", dtl.getCalinvVcn());
+			    obj.addProperty("vesselType", dtl.getVesselTypeName());
+			    
+			    obj.addProperty("loa", dtl.getLoaMeter());
+			    obj.addProperty("grt", dtl.getGrt());
+			    obj.addProperty("draftFwd", dtl.getDwtFwd());
+			    obj.addProperty("draftAfter", dtl.getDwtAft());
+			    obj.addProperty("airDraft", dtl.getDwtAir());
+			    
+			    obj.addProperty("agent", dtl.getAgentNm());
+			    
+			    obj.addProperty("berthFrom", dtl.getFromLocationName());
+			    obj.addProperty("berthTo", dtl.getToLocationName());
+			    obj.addProperty("vrt", dtl.getPlan_time_out_s());
+			    obj.addProperty("crt", dtl.getPlan_time_in_s());
+			    
+			    obj.addProperty("pilotRequestTime", dtl.getPilot_req_time_s());
+			    obj.addProperty("pilotAllotmentTime", dtl.getPilot_allot_time_s());
+			    
+			    obj.addProperty("inwardOutwardShifting", dtl.getMovement_type());
+			    obj.addProperty("movementType", dtl.getMovement_type_flag());
+			    obj.addProperty("movementPurpose", dtl.getMovement_purpose_flag());
+			    
+			    obj.addProperty("emark", dtl.getRemarks());
+			    
+			}
+			json = obj.toString();
+		   
+		}
+		
 		if (((String[])ret)[0].equals("success"))
 		{
-			ControllerUtil.setPageSuccessMessage(request,
-					"Berth Meeting Modified Successfully");			
+			if(agentCd != null) {
+				try {
+					String apiUrl = "http://localhost:3000/api/send-mail";
+				    System.out.println("json--------------------->>>"+json);
+				    System.out.println("apiUrl--------------------->>>"+apiUrl);
+			    	String apiResponse = NodeApiClient.sendEmail(apiUrl, json);
+			    	System.out.println("Node API Response: " + apiResponse);
+			    } catch(Exception ex) {
+			    	System.out.println("Exception Occured :"+ex);
+			    }	
+			}
+			ControllerUtil.setPageSuccessMessage(request, ((String[])ret)[1] +
+					" Pilot Requisition Approved");			
 		}
 		else
 		{		
@@ -995,13 +1171,93 @@ private static final long serialVersionUID = 1L;
 					}
 			}
 			
-				chkFldErrMsg = ValidateUtil.chkFld(berthMeetVoyageDtlEBean.getVesselName(),"Vessel Name","M");
-				if (chkFldErrMsg != null) {				
-					addFieldError("berthMeetVoyageDtlEBean.vesselName",chkFldErrMsg);
-					found = true;
-				}
+			chkFldErrMsg = ValidateUtil.chkFld(berthMeetVoyageDtlEBean.getVesselName(),"Vessel Name","M");
+			if (chkFldErrMsg != null) {				
+				addFieldError("berthMeetVoyageDtlEBean.vesselName",chkFldErrMsg);
+				found = true;
+			}
 			
-		} 
+			if(pageName.equals("add")) {
+				if(berthMeetVoyageDtlEBean != null)
+				{
+					System.out.println("Testing - 2");
+					if (berthMeetVoyageDtlEBean.getFromLocationName() == null 
+					        || berthMeetVoyageDtlEBean.getFromLocationName().trim().isEmpty()) {
+					    addFieldError("berthMeetVoyageDtlEBean.loc_cd_from",
+					            "Berth From is required.");
+					    found = true;
+					}
+
+					if (berthMeetVoyageDtlEBean.getToLocationName() == null 
+					        || berthMeetVoyageDtlEBean.getToLocationName().trim().isEmpty()) {
+					    addFieldError("berthMeetVoyageDtlEBean.loc_cd_to",
+					            "Berth To is required.");
+					    found = true;
+					}
+
+					if (berthMeetVoyageDtlEBean.getPlan_time_out_s() == null 
+					        || berthMeetVoyageDtlEBean.getPlan_time_out_s().trim().isEmpty()) {
+					    addFieldError("berthMeetVoyageDtlEBean.plan_time_out_s",
+					            "VRT is required.");
+					    found = true;
+					}
+
+					if (berthMeetVoyageDtlEBean.getPlan_time_in_s() == null 
+					        || berthMeetVoyageDtlEBean.getPlan_time_in_s().trim().isEmpty()) {
+					    addFieldError("berthMeetVoyageDtlEBean.plan_time_in_s",
+					            "CRT is required.");
+					    found = true;
+					}
+
+					if (berthMeetVoyageDtlEBean.getPilot_req_time_s() == null 
+					        || berthMeetVoyageDtlEBean.getPilot_req_time_s().trim().isEmpty()) {
+					    addFieldError("berthMeetVoyageDtlEBean.pilot_req_time_s",
+					            "Pilot Requisition Time is required.");
+					    found = true;
+					}
+					
+					if(berthMeetVoyageDtlEBean.getPilot_req_time_s() != null && (berthMeetVoyageDtlEBean.getPlan_time_out_s() != null || berthMeetVoyageDtlEBean.getPlan_time_in_s() != null))
+					{
+						if (berthMeetVoyageDtlEBean.getPilot_req_time_s().compareTo(berthMeetVoyageDtlEBean.getPlan_time_out_s())<0) 
+						{
+							addFieldError("bean.pilot_req_time_s","Pilot Requisition Time should be greater than VRT.");
+							found = true;
+						}
+						if (berthMeetVoyageDtlEBean.getPilot_req_time_s().compareTo(berthMeetVoyageDtlEBean.getPlan_time_in_s())<0) 
+						{
+							addFieldError("bean.pilot_req_time_s","Pilot Requisition Time should be greater than CRT.");
+							found = true;
+						}
+					}
+					
+				}
+			} 
+//			else {
+//				if(berthMeetVoyageDtlEBean != null)
+//				{
+//					if (berthMeetVoyageDtlEBean.getPilot_allot_time_s() == null 
+//					        || berthMeetVoyageDtlEBean.getPilot_allot_time_s().trim().isEmpty()) {
+//					    addFieldError("berthMeetVoyageDtlEBean.pilot_allot_time_s",
+//					            "Pilot Allotment Time is required.");
+//					    found = true;
+//					}
+//					if(berthMeetVoyageDtlEBean.getPilot_allot_time_s() != null && (berthMeetVoyageDtlEBean.getPlan_time_out_s() != null || berthMeetVoyageDtlEBean.getPlan_time_in_s() != null))
+//					{
+//						if (berthMeetVoyageDtlEBean.getPilot_allot_time_s().compareTo(berthMeetVoyageDtlEBean.getPlan_time_out_s())<0) 
+//						{
+//							addFieldError("bean.pilot_allot_time_s","Pilot Allotment Time should be greater than VRT.");
+//							found = true;
+//						}
+//						if (berthMeetVoyageDtlEBean.getPilot_allot_time_s().compareTo(berthMeetVoyageDtlEBean.getPlan_time_in_s())<0) 
+//						{
+//							addFieldError("bean.pilot_allot_time_s","Pilot Allotment Time should be greater than CRT.");
+//							found = true;
+//						}
+//					}
+//					
+//				}
+//			}
+			
 		String vrtDt = berthMeetVoyageDtlEBean.getPlan_time_out_s();
 		if(vrtDt!=null && vrtDt.trim().length()>10){
 			//vrtDt = vrtDt.substring(0,10);
@@ -1038,7 +1294,8 @@ private static final long serialVersionUID = 1L;
 				return null;
 			}
 		}
-	
+		return null;
+	}
 	/*********************************************************************
 	*
 	* Method Name:			validateBerthMeetingEmpForAddEdit
@@ -1110,25 +1367,35 @@ private static final long serialVersionUID = 1L;
 	public String filteredShow(HttpServletRequest request,
 			HttpServletResponse response, Object actn) throws Exception {
 		
-	//	String berthMeeting_s= request.getParameter("berth_meeting_date_s_rs");
-		String vessel_no= request.getParameter("vessel_no_rs");
-		String scheduleDtFrm_s= request.getParameter("schedule_date_from_s_rs");
-		String berth_meeting_amd_no= request.getParameter("berth_meeting_amd_no_rs");
-	//	String scheduleDtTo_s= request.getParameter("schedule_date_to_s_rs");
-
+		String vessel_no= (String) request.getSession().getAttribute("vessel_no_rs");
+		String berth_meeting_no= (String) request.getSession().getAttribute("berth_meeting_no_rs");
+		String scheduleDtFrm_s= (String) request.getSession().getAttribute("schedule_date_from_s_rs");
+		String berth_meeting_amd_no= (String) request.getSession().getAttribute("berth_meeting_amd_no_rs");
+		String status= (String) request.getSession().getAttribute("status_rs");
+		System.out.println("vessel_no-------------------------->>>>"+vessel_no);
+		System.out.println("berth_meeting_no-------------------------->>>>"+berth_meeting_no);
+		System.out.println("scheduleDtFrm_s-------------------------->>>>"+scheduleDtFrm_s);
+		System.out.println("berth_meeting_amd_no-------------------------->>>>"+berth_meeting_amd_no);
+		System.out.println("status-------------------------->>>>"+status);
 		SessionInfo sesInfo = ControllerUtil.getSessionInfo(request);
 		
 		String[] obArry = {
 		//		berthMeeting_s,
 				vessel_no,
+				berth_meeting_no,
 				scheduleDtFrm_s,
 				berth_meeting_amd_no,
+				status,
 		//		scheduleDtTo_s,
 				sesInfo.getUserInfo().getUser_id(),
 				sesInfo.getUserInfo().getSelectedZoneID()
 				  };
 	
-		
+		System.out.println("obArry------------------->>> " + java.util.Arrays.toString(obArry));
+		System.out.println("obArry values:");
+		for (int i = 0; i < obArry.length; i++) {
+		    System.out.println("Index " + i + " : " + obArry[i]);
+		}
 		ArrayList ret = (ArrayList) objLocalRemote.filteredShow(obArry);
 
 		if (ret != null) {
@@ -1302,7 +1569,10 @@ private static final long serialVersionUID = 1L;
 		request.setAttribute("AjaxData_NoPrint", "Y");
 		SessionInfo sesInfo = ControllerUtil.getSessionInfo(request);
 		String zoneID = sesInfo.getUserInfo().getSelectedZoneID();
+		String agentCd = sesInfo.getUserInfo().getAgent_cd();
+		System.out.println("Testing-agentCd--->"+agentCd);
+		System.out.println("Testing1-request.getParameterMap()--->"+request.getParameterMap()+agentCd);
 		return ControllerUtil.setAjaxReturnData(request, response,
-				objLocalRemote.lookupVesselNo(new Object[]{request.getParameterMap(),zoneID}));
+				objLocalRemote.lookupVesselNo(new Object[]{request.getParameterMap(),zoneID,agentCd}));
 	}
 }

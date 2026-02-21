@@ -102,9 +102,16 @@ public class BerthMeetingVoyageListDtlEBean implements IAuditEBean,Serializable 
 	//Transient Fields For Detail Grid End
 	
 	@Transient private VesselInfoViewEBean vslInfoViewEBean;
-
 	@Transient private String vesselNm;
+
+	@Temporal(TemporalType.TIMESTAMP) private Date pilot_req_time;
+	@Transient private String pilot_req_time_s;
+
+	@Temporal(TemporalType.TIMESTAMP) private Date pilot_allot_time;
+	@Transient private String pilot_allot_time_s;
 	
+	private String status;
+	@Transient private String agentEmail;
 	// Mapping with Hdr
 	
 	@ManyToOne
@@ -642,6 +649,58 @@ public class BerthMeetingVoyageListDtlEBean implements IAuditEBean,Serializable 
 
 		public void setRemarks(String remarks) {
 			this.remarks = remarks;
+		}
+		
+		public Date getPilot_req_time() {
+		    return pilot_req_time;
+		}
+
+		public void setPilot_req_time(Date pilot_req_time) {
+		    this.pilot_req_time = pilot_req_time;
+		}
+
+		public String getPilot_req_time_s() {
+		    pilot_req_time_s = ModelUtil.dateTimeYYYYToString(this.pilot_req_time);
+		    return pilot_req_time_s;
+		}
+
+		public void setPilot_req_time_s(String pilot_req_time_s) {
+		    this.pilot_req_time_s = pilot_req_time_s;
+		    this.pilot_req_time = ModelUtil.stringToDateTimeYYYY(pilot_req_time_s);
+		}
+
+		public Date getPilot_allot_time() {
+		    return pilot_allot_time;
+		}
+
+		public void setPilot_allot_time(Date pilot_allot_time) {
+		    this.pilot_allot_time = pilot_allot_time;
+		}
+
+		public String getPilot_allot_time_s() {
+		    pilot_allot_time_s = ModelUtil.dateTimeYYYYToString(this.pilot_allot_time);
+		    return pilot_allot_time_s;
+		}
+
+		public void setPilot_allot_time_s(String pilot_allot_time_s) {
+		    this.pilot_allot_time_s = pilot_allot_time_s;
+		    this.pilot_allot_time = ModelUtil.stringToDateTimeYYYY(pilot_allot_time_s);
+		}
+		
+		public String getStatus() {
+		    return status;
+		}
+
+		public void setStatus(String status) {
+		    this.status = status;
+		}
+		
+		public String getAgentEmail() {
+		    return agentEmail;
+		}
+
+		public void setAgentEmail(String agentEmail) {
+		    this.agentEmail = agentEmail;
 		}
 	
 }

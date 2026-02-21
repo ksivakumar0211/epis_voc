@@ -40,18 +40,19 @@
 						<s:fielderror fieldName="bean.vcn" /> 
 						<s:textfield name="bean.vesselNo" size="25" readonly="true" cssClass="readOnlyTextBox" /> 
 						<s:hidden name="bean.vcn" />
-						
+						<s:hidden name="bean.ia_ea_no" />
 						
 						<g:Lookup 
 							lookupID="lookup_vcn"
-							fieldNames="vessel_no,vessel_name,cargo_cd_desc,agent_nm,calinv_vcn,party_cd,cargo_cd"
-							columnNames="Vessel No,Vessel Name,Cargo,Shipping Agent"
-							textFieldNames="bean.vesselNo,bean.vesselName,bean.cargoDesc,bean.shippingAgentName,bean.vcn,bean.shipping_agent,bean.cargo_cd,bean.netureOfCargo,bean.neture_of_cargo,bean.amt"
+							fieldNames="vessel_no,vessel_name,cargo_cd_desc,agent_nm,ia_ea_no,qty_of_cargo,calinv_vcn,party_cd,cargo_cd"
+							columnNames="Vessel No,Vessel Name,Cargo,Shipping Agent,IA EA NO, Quantity"
+							textFieldNames="bean.vesselNo,bean.vesselName,bean.cargoDesc,bean.shippingAgentName,bean.ia_ea_no,bean.qty_of_cargo,bean.vcn,bean.shipping_agent,bean.cargo_cd,bean.netureOfCargo,bean.neture_of_cargo,bean.amt"
 							actionName="AdvanceLevyChargeAction.action" task="lookupVCN" 
 							lookupTitle="VCN"
 							height="200"
-							width="700"											     
+							width="750"											     
 						/>	
+						
 					</td>
 				</tr>						
 				<!-- R1 End -->
@@ -146,7 +147,7 @@
 				<tr>
 					<td>
 						<div id='magicDiv_opertaionArea_div_N1' style='display:none'>
-							<g:Fieldlabel text="Type Of Levy Charge" />
+							<g:Fieldlabel text="Type Of Royalty Charge" />
 						</div>
 						<div id='magicDiv_opertaionArea_div_Y1' style='display:none'>
 							<g:Fieldlabel text="Operation Area" isRequired="true" />
@@ -182,15 +183,13 @@
 					<td><g:Fieldlabel text="Quantity of Cargo to be handled (MT)" isRequired="true" /></td>
 					<td>
 						<s:fielderror fieldName="bean.qty_of_cargo" /> 
-						<s:textfield name="bean.qty_of_cargo" size="14" cssClass="rightToLeft" maxlength="13" onkeyup="clearLevyAmount()" />
-						
-						
+						<s:textfield name="bean.qty_of_cargo" size="14" cssClass="rightToLeft" maxlength="13" onkeyup="clearLevyAmount()" cssClass="readOnlyTextBox"/>
 					</td>
 				</tr>
 				<!-- R5 End -->
 				
 				<tr>
-					<td><g:Fieldlabel text="Levy Amount (INR)" isRequired="true" /></td>
+					<td><g:Fieldlabel text="Royalty Amount (INR)" isRequired="true" /></td>
 					<td>
 						<s:fielderror fieldName="bean.amt" /> 
 						<s:textfield name="bean.amt" size="15" readonly="true" cssClass="rightToLeftReadOnlyTextBox" />		 				
@@ -226,7 +225,7 @@
 				
 				<!-- Detail Added By Nivedita -->
 				<div class="tabbertab" id="detailTab" style="height:360px;overflow: auto;"  >
-				<H2>Advance Levy Charge Detail</H2>
+				<H2>Advance Royalty Charge Detail</H2>
 				<%-- Following Code is blocked by Achintya on 19-OCT-2012; as instructed by Dipan Da.
 				<table>
 				
@@ -296,9 +295,9 @@
 					gridID="DETAIL_GRID"
 			/>
 		    --%>
-			<g:Grid tableLabel="Advance Levy Charge Detail"
+			<g:Grid tableLabel="Advance Royalty Charge Detail"
 					fieldNames="assesmentType,rate,qty_of_cargo,amt"
-					columnNames="Levy Type,Rate(PMT),Quantity Of Cargo(MT),Amount(INR)"
+					columnNames="Royalty Type,Rate(PMT),Quantity Of Cargo(MT),Amount(INR)"
 					columnLengths="20,20,20,20"
 					hyperLinkdField="" 
 					primaryKeys="tran_no,gl_code,type"
@@ -322,13 +321,13 @@
 		<table width="100%">
 			<tr>
 				<td align="right">	          
-					<g:QuickLink text="Back to Advance Levy Charge Show" 
+					<g:QuickLink text="Back to Advance Royalty Charge Show" 
 				                 task="show" />	          
 				</td>
 			</tr>
 		</table>		
 		
-<!--  		<g:Grid tableLabel="Advance Levy Charge added by this user after his/her last login"
+<!--  		<g:Grid tableLabel="Advance Royalty Charge added by this user after his/her last login"
 		    fieldNames="tran_dt_s,cargoDesc,qty_of_cargo,amt"
 			columnNames="Date of Transaction,Cargo,Quantity of Cargo to be handled (MT),Levy Amount (INR)"
 			columnLengths="20,20,20,20"

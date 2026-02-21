@@ -41,11 +41,11 @@
 		<!-- R2 Start -->
 		<tr>
 		
-			<td><g:Fieldlabel text="Meeting Date" isRequired="true" /></td>
+			<td><g:Fieldlabel text="Pilot Requestion Date" isRequired="true" /></td>
 				<td width = "190">
 				<s:fielderror fieldName="bean.schedule_date_from_s" />
 				<s:textfield name="bean.schedule_date_from_s" size="17" readonly="true" cssClass="readOnlyTextBox"  />
-				<input type=button class=calB onclick="g_Calendar.show(event,'bean.schedule_date_from_s',false,'dd-mm-yyyy')" >
+				<input type=button class=calB onclick="g_Calendar.show(event,'bean.schedule_date_from_s',false,'dd-mm-yyyy', new Date(), null)" >
 			</td>
 			
 		<!--  	<td><g:Fieldlabel text="To Date" isRequired="true" /></td>
@@ -69,7 +69,7 @@
 	<div align="left" style="width:99%" id="tabberidx" class="tabber">
 	<div class="tabbertab" style="height:500px;overflow:auto">
 
-	<H2>Berth Meeting Voyage List</H2>
+	<H2>Pilot Requisition Voyage List</H2>
 	<!-- Row Starts -->
 	<table>
 	<tr>
@@ -93,7 +93,7 @@
 				/>		 --%>
 				<!-- For lightweight lov starts -->
                 		<input id="emp_cd" type="button" id="abc"
-	                                    onclick="scrollLoadLookup('BerthMeetingAction.action?task=lookupVesselNo','berthMeetVoyageDtlEBean.vessel_no,berthMeetVoyageDtlEBean.calinvVcn,berthMeetVoyageDtlEBean.mtMv,berthMeetVoyageDtlEBean.vesselName,berthMeetVoyageDtlEBean.vesselTypeName,berthMeetVoyageDtlEBean.agentNm,berthMeetVoyageDtlEBean.grt,berthMeetVoyageDtlEBean.loaMeter,berthMeetVoyageDtlEBean.dwtAft,berthMeetVoyageDtlEBean.dwtFwd,berthMeetVoyageDtlEBean.dwtAir,berthMeetVoyageDtlEBean.eta_s',null,this)" value="...">
+	                                    onclick="scrollLoadLookup('BerthMeetingAction.action?task=lookupVesselNo','berthMeetVoyageDtlEBean.vessel_no,berthMeetVoyageDtlEBean.calinvVcn,berthMeetVoyageDtlEBean.mtMv,berthMeetVoyageDtlEBean.vesselName,berthMeetVoyageDtlEBean.vesselTypeName,berthMeetVoyageDtlEBean.agentNm,berthMeetVoyageDtlEBean.agentEmail,berthMeetVoyageDtlEBean.grt,berthMeetVoyageDtlEBean.loaMeter,berthMeetVoyageDtlEBean.dwtAft,berthMeetVoyageDtlEBean.dwtFwd,berthMeetVoyageDtlEBean.dwtAir,berthMeetVoyageDtlEBean.eta_s',null,this)" value="...">
                 		<!-- For lightweight lov ends -->    
 			</td>
 			<td><g:Fieldlabel text="VCN" /></td>
@@ -129,6 +129,7 @@
 				<s:fielderror fieldName="berthMeetVoyageDtlEBean.agentNm" /> 
 				<s:textfield name="berthMeetVoyageDtlEBean.agentNm" size="35" maxLength="5" readonly="true" cssClass="readOnlyTextBox"
 				onMouseover="showTextToolTip(this.value, 200)" onMouseout="hideTextToolTip()" />		
+				<s:hidden name="berthMeetVoyageDtlEBean.agentEmail" />
 			</td>
 			<td><g:Fieldlabel text="GRT" /></td>
 			<td>
@@ -174,7 +175,7 @@
 	<tr> <td> </td> </tr>
 		<!-- R1 Start -->
 		<tr>
-			<td><g:Fieldlabel text="Berth From"  /></td>
+			<td><g:Fieldlabel text="Berth From" isRequired="true" /></td>
 				<td width = "300">
 				<s:fielderror fieldName="berthMeetVoyageDtlEBean.loc_cd_from" /> 
 				<s:textfield name="berthMeetVoyageDtlEBean.fromLocationName" size="30" readonly="true" cssClass="readOnlyTextBox"
@@ -196,8 +197,9 @@
 				/>
 			</td>
 			
-			<td><g:Fieldlabel text="Berth To" /></td>
+			<td><g:Fieldlabel text="Berth To"  isRequired="true" /></td>
 			<td>
+				<s:fielderror fieldName="berthMeetVoyageDtlEBean.loc_cd_to" /> 
 				<s:textfield name="berthMeetVoyageDtlEBean.toLocationName" size="30" readonly="true" cssClass="readOnlyTextBox"
 				onMouseover="showTextToolTip(this.value, 100)" onMouseout="hideTextToolTip()" />   
 				<s:hidden name="berthMeetVoyageDtlEBean.loc_cd_to" />
@@ -220,20 +222,34 @@
 		
 		<!-- R2 Start -->
 		<tr>
-			<td><g:Fieldlabel text="VRT" /></td>
+			<td><g:Fieldlabel text="VRT"  isRequired="true" /></td>
 			<td>
 				<s:fielderror fieldName="berthMeetVoyageDtlEBean.plan_time_out_s" />		
 				<s:textfield name="berthMeetVoyageDtlEBean.plan_time_out_s" size="25" readonly="true" cssClass="readOnlyTextBox" />
-				<input type=button class=calB onclick="g_Calendar.show(event,'berthMeetVoyageDtlEBean.plan_time_out_s',true,'dd-mm-yyyy')">
+				<input type=button class=calB onclick="g_Calendar.show(event,'berthMeetVoyageDtlEBean.plan_time_out_s',true,'dd-mm-yyyy', new Date(), null)">
 			</td>						
-			<td><g:Fieldlabel text="CRT" /></td>
+			<td><g:Fieldlabel text="CRT"  isRequired="true" /></td>
 			<td width = "300">
 				<s:fielderror fieldName="berthMeetVoyageDtlEBean.plan_time_in_s"/>			
 				<s:textfield name="berthMeetVoyageDtlEBean.plan_time_in_s" size="25" readonly="true" cssClass="readOnlyTextBox"  />
-				<input type=button class=calB onclick="g_Calendar.show(event,'berthMeetVoyageDtlEBean.plan_time_in_s',true,'dd-mm-yyyy')" >
+				<input type=button class=calB onclick="g_Calendar.show(event,'berthMeetVoyageDtlEBean.plan_time_in_s',true,'dd-mm-yyyy', new Date(), null)" >
 			</td>	
 		</tr>
 		<!-- R2 End -->
+		<tr>
+			<td><g:Fieldlabel text="Pilot Requestion Time"  isRequired="true" /></td>
+			<td>
+				<s:fielderror fieldName="berthMeetVoyageDtlEBean.pilot_req_time_s" />		
+				<s:textfield name="berthMeetVoyageDtlEBean.pilot_req_time_s" size="25" readonly="true" cssClass="readOnlyTextBox" />
+				<input type=button class=calB onclick="g_Calendar.show(event,'berthMeetVoyageDtlEBean.pilot_req_time_s',true,'dd-mm-yyyy', new Date(), null)">
+			</td>						
+			<td><g:Fieldlabel text="Pilot Allotment Time"  isRequired="false" /></td>
+			<td width = "300">
+				<s:fielderror fieldName="berthMeetVoyageDtlEBean.pilot_allot_time_s"/>			
+				<s:textfield  name="berthMeetVoyageDtlEBean.pilot_allot_time_s" size="25" readonly="true" cssClass="readOnlyTextBox"  />
+				<input type=button class=calB disabled onclick="return false;" >
+			</td>	
+		</tr>
 		<!-- R3 Start -->		
 		<tr>
 			<td><g:Fieldlabel text="Bollard From (Mark From)" /></td>
@@ -348,7 +364,7 @@
 	 	</tr>	 
 	</table>
 	
-	<g:Grid tableLabel="Berth Meeting Voyage List"
+	<g:Grid tableLabel="Pilot Requestion Voyage List"
 	    fieldNames="vessel_no,vesselName,agentNm,fromLocationName,toLocationName,plan_time_in_s,plan_time_out_s,berthTypeFlagDesc,movementTypeFlagDesc"
 		columnNames="Vessel No,Vessel Name,Agent,Berth From,Berth To,Secured Date & Time,Vacated Date & Time,Berth Type,Movement Type"
 		columnLengths="10,10,10,10,10,10,10,10,10"

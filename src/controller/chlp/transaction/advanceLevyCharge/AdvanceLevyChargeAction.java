@@ -21,7 +21,9 @@
 
 package controller.chlp.transaction.advanceLevyCharge;
 
+import java.text.SimpleDateFormat;
 import java.util.ArrayList;
+import java.util.Date;
 import java.util.StringTokenizer;
 
 import javax.servlet.http.HttpServletRequest;
@@ -55,10 +57,10 @@ public class AdvanceLevyChargeAction extends CommonActionHandler  {
 	 */
 	private static final long serialVersionUID = 1L;
 	
-	private static final String ADD_PAGE_NAME 	= "CHD-Call Point Operation.Transaction.Advance Levy Charge.Add";
-	private static final String EDIT_PAGE_NAME 	= "CHD-Call Point Operation.Transaction.Advance Levy Charge.Edit";	
-	private static final String SHOW_PAGE_NAME 	= "CHD-Call Point Operation.Transaction.Advance Levy Charge.Show";
-	private static final String VIEW_PAGE_NAME 	= "CHD-Call Point Operation.Transaction.Advance Levy Charge.View";	
+	private static final String ADD_PAGE_NAME 	= "CHD-Call Point Operation.Transaction.Advance Royalty Charge.Add";
+	private static final String EDIT_PAGE_NAME 	= "CHD-Call Point Operation.Transaction.Advance Royalty Charge.Edit";	
+	private static final String SHOW_PAGE_NAME 	= "CHD-Call Point Operation.Transaction.Advance Royalty Charge.Show";
+	private static final String VIEW_PAGE_NAME 	= "CHD-Call Point Operation.Transaction.Advance Royalty Charge.View";	
 	
 	IAdvanceLevyChargeSBeanGeneric objLocalRemote = null;
 	private AdvanceLevyChargeEBean bean;
@@ -204,6 +206,14 @@ public class AdvanceLevyChargeAction extends CommonActionHandler  {
 	public String add(HttpServletRequest request, HttpServletResponse response,
 			Object actn) throws Exception {	
 
+	    if (bean == null) {
+	        bean = new AdvanceLevyChargeEBean();
+	    }
+
+	    if (bean.getTran_dt_s() == null || bean.getTran_dt_s().trim().isEmpty()) {
+	        SimpleDateFormat sdf = new SimpleDateFormat("dd-MM-yyyy");
+	        bean.setTran_dt_s(sdf.format(new Date()));
+	    }
 		showForAdd(request, response);
 		
 		ControllerUtil.setPageName(request, ADD_PAGE_NAME);
@@ -243,7 +253,7 @@ public class AdvanceLevyChargeAction extends CommonActionHandler  {
 						if(resultList.get(0).toString().equals("1") )
 						{
 						    ArrayList al = new ArrayList();
-						    al.add("Same Type of Levy Payment Already Exists!");
+						    al.add("Same Type of Royalty Payment Already Exists!");
 							al.add("Do You want to Proceed ?");
 							request.getSession().setAttribute("POPUP_CONFIRM_BOX", "_CONFIRM_BOX");
 							request.getSession().setAttribute("TASK", "addSave");
@@ -267,7 +277,7 @@ public class AdvanceLevyChargeAction extends CommonActionHandler  {
 		if (((String[])ret)[0].equals("success"))
 		{	
 			ControllerUtil.setPageSuccessMessage(request,
-					"Advance Levy Charge Added Successfully with CFS NUMBER : " + ((Object[]) ret)[1]);
+					"Advance Royalty Charge Added Successfully with CFS NUMBER : " + ((Object[]) ret)[1]);
 		} else {
 			ControllerUtil.setPageErrorMessage(request, "Error:"
 					+ ((Object[]) ret)[1]);			
@@ -348,7 +358,7 @@ public class AdvanceLevyChargeAction extends CommonActionHandler  {
 		if (((String[])ret)[0].equals("success"))
 		{
 			ControllerUtil.setPageSuccessMessage(request,
-					"Advance Levy Charge Modified Successfully");
+					"Advance Royalty Charge Modified Successfully");
 		}
 		else
 		{		

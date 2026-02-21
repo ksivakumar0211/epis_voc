@@ -10,6 +10,7 @@ public interface IBerthMeetingSBeanGeneric  extends IGenericSBean {
 	
 	//public Object lookupVslNo(Object obj);
 	public Object filteredShow(Object obj);
+	public Object defaultFilteredShow(Object obj);
 	public Object deleteBerthPlanningDtl(Object obj);
 	public Object fromLocation(Object obj);
 	public Object toLocation(Object obj);
@@ -21,6 +22,7 @@ public interface IBerthMeetingSBeanGeneric  extends IGenericSBean {
 	//Added by Soumita on 31-01-2018
 	String lookupVesselNo(Object ob);
 	public boolean validateVRTInput(String vrtDt);
+	public Object getAgentDetails(String agent_cd);
 	
 
 }

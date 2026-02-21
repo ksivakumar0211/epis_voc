@@ -38,10 +38,10 @@
 				<tr>
 					<td>
 						<div id='magicDiv_stevedoreOrShore_div_N1' style='display:none'>
-							<g:Fieldlabel text="Stevedore Levy (INR)"  />
+							<g:Fieldlabel text="Stevedore Royalty (INR)"  />
 						</div>
 						<div id='magicDiv_stevedoreOrShore_div_S1' style='display:none'>
-							<g:Fieldlabel text="Shore Levy (INR)" />
+							<g:Fieldlabel text="Shore Royalty (INR)" />
 						</div>
 					</td>
 						

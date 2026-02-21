@@ -50,6 +50,7 @@ public class BerthMeetingHdrEBean implements IAuditEBean,Serializable {
 	private String zone_id;
 	
 	@Transient private String vessel_no;
+	@Transient private String status;
 		
 	
 	// Berth Meeting Detail
@@ -176,7 +177,13 @@ public class BerthMeetingHdrEBean implements IAuditEBean,Serializable {
 		this.vessel_no = vessel_no;
 	}
 	
-	
+	public String getStatus() {
+	    return status;
+	}
+
+	public void setStatus(String status) {
+	    this.status = status;
+	}
 	/*Getter Setters End Here */
 	
 }

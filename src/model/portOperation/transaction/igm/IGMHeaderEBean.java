@@ -66,16 +66,6 @@ public class IGMHeaderEBean implements IAuditEBean,Serializable{
 	@Transient private String vesselNoDesc;
 	@Transient private String vcnDesc;
 	
-	/* Achintya Start - 27012014 
-	 * Type of Change: Re-write the mapping as required. 
-	 * Reason for Change: Due to composite PK introduced in the reference table.
-	 * Issue ID: CR27JAN14_0207 */
-	
-//	@NotFound(action=NotFoundAction.IGNORE)
-//	@OneToOne(fetch = FetchType.EAGER)
-//	@JoinColumn(name = "imo_code_of_vessel", insertable = false, updatable = false)
-//	private IgmVCNViewEBean igmVcnEBean;
-	
 	@NotFound(action=NotFoundAction.IGNORE)
 	@ManyToOne(fetch = FetchType.LAZY)
 	@JoinColumns({
@@ -83,7 +73,6 @@ public class IGMHeaderEBean implements IAuditEBean,Serializable{
 	@JoinColumn(name = "voyage_no", insertable = false, updatable = false)})
 	private IgmVCNViewEBean igmVcnEBean;
 	
-	/* Achintya End - 27012014 */
 	/** End of modification. **/
 	
 	
@@ -93,9 +82,8 @@ public class IGMHeaderEBean implements IAuditEBean,Serializable{
 	private String shipping_agent_code;
 	@Transient private String shipping_agent_desc;
 	@Transient private String pcs_shipping_agent_desc;
-	//For Shipping Agent (starts)
 	@NotFound(action = NotFoundAction.IGNORE)
-	@ManyToOne(fetch = FetchType.LAZY)
+	@OneToOne(fetch = FetchType.LAZY)
 	@JoinColumn(name = "shipping_agent_code", insertable = false, updatable = false)
 	private AgentRegistrationEBean shippingAgentEBean;
 	//For Shipping Agent (ends)
@@ -527,12 +515,12 @@ public class IGMHeaderEBean implements IAuditEBean,Serializable{
 		this.port_of_arrival = port_of_arrival;
 	}
 	public String getPort_of_arrival_desc() {
-		if (this.portOfArrivalBean != null)
-		{
-			return this.portOfArrivalBean.getPort_nm();
-		}
-		return port_of_arrival_desc;
+	    if (this.portOfArrivalBean != null) {
+	        return this.portOfArrivalBean.getPort_nm();
+	    }
+	    return port_of_arrival_desc != null ? port_of_arrival_desc : "";
 	}
+	
 	public void setPort_of_arrival_desc(String port_of_arrival_desc) {
 		this.port_of_arrival_desc = port_of_arrival_desc;
 	}

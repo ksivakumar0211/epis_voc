@@ -35,7 +35,7 @@
 				<s:textfield name="bean.berth_meeting_date_s" size="10" readonly="true" cssClass="readOnlyTextBox"  />
 <!-- 				<input type=button class=calB onclick="g_Calendar.show(event,'bean.berth_meeting_date_s',true,'dd-mm-yyyy')"> -->
 			<!--  </td>-->	
-			<td><g:Fieldlabel text="Meeting Amendment No" isRequired="true" /></td>
+			<td><g:Fieldlabel text="Pilot Requestion Amendment No" isRequired="true" /></td>
 				<td width = "190">
 				<s:fielderror fieldName="bean.berth_meeting_amd_no" />
 				<s:textfield name="bean.berth_meeting_amd_no" size="17" readonly="true" cssClass="readOnlyTextBox"  />
@@ -49,7 +49,7 @@
 		
 		<!-- R2 Start -->
 		<tr>
-			<td><g:Fieldlabel text="Meeting Date" isRequired="true" /></td>
+			<td><g:Fieldlabel text="Pilot Requestion Date" isRequired="true" /></td>
 				<td width = "190">
 				<s:fielderror fieldName="bean.schedule_date_from_s" />
 				<s:textfield name="bean.schedule_date_from_s" size="17" readonly="true" cssClass="readOnlyTextBox"  />
@@ -67,7 +67,7 @@
 	<div align="center" ><div align="left" style="width:99%" id="tabberidx" class="tabber">
 	<div class="tabbertab" style="height:450px;overflow:auto">
 	
-	<H2>Berth Meeting Voyage List</H2>
+	<H2>Pilot Requisition Voyage List</H2>
 	<!-- Row Starts -->
 	<table>
 	<tr>
@@ -107,7 +107,8 @@
 			<td width = "300">
 				<s:fielderror fieldName="berthMeetVoyageDtlEBean.agentNm" /> 
 				<s:textfield name="berthMeetVoyageDtlEBean.agentNm" size="35" maxLength="5" readonly="true" cssClass="readOnlyTextBox"
-				onMouseover="showTextToolTip(this.value, 200)" onMouseout="hideTextToolTip()" />		
+				onMouseover="showTextToolTip(this.value, 200)" onMouseout="hideTextToolTip()" />
+				<s:hidden name="berthMeetVoyageDtlEBean.agentEmail" />		
 			</td>
 			<td><g:Fieldlabel text="GRT" /></td>
 			<td>
@@ -160,7 +161,7 @@
 		<s:hidden name="berthMeetVoyageDtlEBean.plan_sl_amd_no" />
 		
 		
-			<td><g:Fieldlabel text="Berth From" /></td>
+			<td><g:Fieldlabel text="Berth From" isRequired="true" /></td>
 				<td width = "300">
 				<s:fielderror fieldName="berthMeetVoyageDtlEBean.loc_cd_from" /> 
 				<s:textfield name="berthMeetVoyageDtlEBean.fromLocationName" size="30" readonly="true" cssClass="readOnlyTextBox"
@@ -182,7 +183,7 @@
 				/>
 			</td>
 			
-			<td><g:Fieldlabel text="Berth To" /></td>
+			<td><g:Fieldlabel text="Berth To" isRequired="true" /></td>
 			<td>
 				<s:textfield name="berthMeetVoyageDtlEBean.toLocationName" size="30" readonly="true" cssClass="readOnlyTextBox"
 				onMouseover="showTextToolTip(this.value, 100)" onMouseout="hideTextToolTip()" />   
@@ -206,20 +207,34 @@
 		
 		<!-- R2 Start -->
 		<tr>
-			<td><g:Fieldlabel text="VRT" /></td>
+			<td><g:Fieldlabel text="VRT"  isRequired="true" /></td>
 			<td>
 				<s:fielderror fieldName="berthMeetVoyageDtlEBean.plan_time_out_s" />		
 				<s:textfield name="berthMeetVoyageDtlEBean.plan_time_out_s" size="25" readonly="true" cssClass="readOnlyTextBox" />
-				<input type=button class=calB onclick="g_Calendar.show(event,'berthMeetVoyageDtlEBean.plan_time_out_s',true,'dd-mm-yyyy')">
+				<input type=button class=calB onclick="g_Calendar.show(event,'berthMeetVoyageDtlEBean.plan_time_out_s',true,'dd-mm-yyyy', new Date(), null)">
 			</td>						
-			<td><g:Fieldlabel text="CRT" /></td>
+			<td><g:Fieldlabel text="CRT"  isRequired="true" /></td>
 			<td width = "300">
 				<s:fielderror fieldName="berthMeetVoyageDtlEBean.plan_time_in_s"/>			
 				<s:textfield name="berthMeetVoyageDtlEBean.plan_time_in_s" size="25" readonly="true" cssClass="readOnlyTextBox"  />
-				<input type=button class=calB onclick="g_Calendar.show(event,'berthMeetVoyageDtlEBean.plan_time_in_s',true,'dd-mm-yyyy')">
+				<input type=button class=calB onclick="g_Calendar.show(event,'berthMeetVoyageDtlEBean.plan_time_in_s',true,'dd-mm-yyyy', new Date(), null)">
 			</td>	
 		</tr>
 		<!-- R2 End -->
+		<tr>
+			<td><g:Fieldlabel text="Pilot Requestion Time"  isRequired="true" /></td>
+			<td>
+				<s:fielderror fieldName="berthMeetVoyageDtlEBean.pilot_req_time_s" />		
+				<s:textfield name="berthMeetVoyageDtlEBean.pilot_req_time_s" size="25" readonly="true" cssClass="readOnlyTextBox" />
+				<input type=button class=calB onclick="g_Calendar.show(event,'berthMeetVoyageDtlEBean.pilot_req_time_s',true,'dd-mm-yyyy', new Date(), null)">
+			</td>						
+			<td><g:Fieldlabel text="Pilot Allotment Time"  isRequired="true" /></td>
+			<td width = "300">
+				<s:fielderror fieldName="berthMeetVoyageDtlEBean.pilot_allot_time_s"/>			
+				<s:textfield  name="berthMeetVoyageDtlEBean.pilot_allot_time_s" size="25" readonly="true" cssClass="readOnlyTextBox"  />
+				<input type=button class=calB onclick="g_Calendar.show(event,'berthMeetVoyageDtlEBean.pilot_allot_time_s',true,'dd-mm-yyyy', new Date(), null)">
+			</td>	
+		</tr>
 		<!-- R3 Start -->		
 		<tr>
 			<td><g:Fieldlabel text="Bollard From (Mark From)" /></td>
@@ -332,7 +347,7 @@
 	 	</tr>	 
 	</table>
 	
-	<g:Grid tableLabel="Berth Meeting Voyage List"
+	<g:Grid tableLabel="Pilot Requisition Voyage List"
 	    fieldNames="vessel_no,vesselName,agentNm,fromLocationName,toLocationName,plan_time_in_s,plan_time_out_s,berthTypeFlagDesc,movementTypeFlagDesc"
 		columnNames="Vessel No,Vessel Name,Agent,Location From,Location To,Secured Date & Time,Vacated Date & Time,Berth Type,Movement Type"
 		columnLengths="10,10,10,10,10,10,10,10,10"
@@ -413,12 +428,12 @@
 	
 	<table width=100% >
 		<tr>
-		<td align=right><g:SubmitButton buttonId="vessel.transaction.berthMeeting.edit.save" buttonLabel="Save"/></td>
+		<td align=right><g:SubmitButton buttonId="vessel.transaction.berthMeeting.edit.save" buttonLabel="Approve Pilot Requestion"/></td>
 		</tr>		
 		<tr>
 		<tr>
 		<td align="right">			     
-			<g:QuickLink text="Back to Berth Meeting Show" 
+			<g:QuickLink text="Back to Pilot Requisition Show" 
 		                 task="show" />	          
 		</td>
 	</tr>
@@ -430,7 +445,29 @@
 <script>
 
 /* This function invokes after closing the LOV(s). */
- 
+   function disableButton() {
+        var status1 = "<s:property value='berthMeetVoyageDtlEBean.status'/>";
+        var status2 = "<s:property value='bean.status'/>";
+        console.log("status1"+status1+"status2"+status2);
+        if ((status1 && status1.trim() === "A") || (status2 && status2.trim() === "A") || (status1 && status1.trim() === "I") || (status2 && status2.trim() === "I"))
+     	{
+        	console.log("Calling inside if condition");
+            var btn1 = document.querySelector("input[type='button'][value='OK']");
+            var btn2 = document.querySelector("input[type='submit'][value='Approve Pilot Requestion']");
+            console.log("btn1"+btn1);
+            console.log("btn2"+btn2);
+            if (btn1) {
+                btn1.disabled = true;
+                btn1.style.background = "#ccc";
+                btn1.style.cursor = "not-allowed";
+            }
+            if (btn2) {
+            	btn2.disabled = true;
+            	btn2.style.background = "#ccc";
+            	btn2.style.cursor = "not-allowed";
+            }
+        }
+  }
   function afterDateTimePicker(s)
 	{
 	
@@ -470,7 +507,7 @@
 	}
   
 
-	
+disableButton();	
 veselNoLov();
 
 	

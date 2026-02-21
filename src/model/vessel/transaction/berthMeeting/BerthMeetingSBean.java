@@ -4,6 +4,7 @@ package model.vessel.transaction.berthMeeting;
 
 import java.util.ArrayList;
 import java.util.Date;
+import java.util.HashMap;
 import java.util.Map;
 
 import javax.ejb.Stateless;
@@ -54,7 +55,7 @@ public class BerthMeetingSBean implements BerthMeetingSBeanRemote, BerthMeetingS
     
     	String[] params=(String[]) ob;
     	
-    	Query query = em.createNativeQuery(" SELECT a.vessel_no,b.calinv_vcn,b.mt_mv,b.vessel_name,d.vsl_type_name,c.agent_nm,g.grt, " +
+    	Query query = em.createNativeQuery(" SELECT a.vessel_no,b.calinv_vcn,b.mt_mv,b.vessel_name,d.vsl_type_name,c.agent_nm,c.mail_id,g.grt, " +
 	    					" g.loa_meter,g.draft_fwd_meter,g.draft_aft_meter,g.air_draft,e.location_name,f.location_name toLocNm, " +
 	    					" to_char(a.plan_time_in,'dd-MM-yyyy HH24:mi'),to_char(a.plan_time_out,'dd-MM-yyyy HH24:mi'),a.bollard_from,a.bollard_to,a.movement_type,a.berth_type_flag," +
 	    					" a.plan_sl_no,a.plan_sl_amd_no,a.loc_cd_from,a.loc_cd_to,a.movement_purpose_flag,a.expected_date_of_arrival," +
@@ -118,70 +119,73 @@ public class BerthMeetingSBean implements BerthMeetingSBeanRemote, BerthMeetingS
     				berthMeetVoyageDtlEBean.setAgentNm(result[5].toString());
     				
     				if(result[6]!=null)
-    				berthMeetVoyageDtlEBean.setGrt(result[6].toString());
+        				berthMeetVoyageDtlEBean.setAgentEmail(result[6].toString());
     				
     				if(result[7]!=null)
-    				berthMeetVoyageDtlEBean.setLoaMeter(result[7].toString());
+    				berthMeetVoyageDtlEBean.setGrt(result[7].toString());
     				
     				if(result[8]!=null)
-    				berthMeetVoyageDtlEBean.setDwtFwd(result[8].toString());
+    				berthMeetVoyageDtlEBean.setLoaMeter(result[8].toString());
     				
     				if(result[9]!=null)
-    				berthMeetVoyageDtlEBean.setDwtAft(result[9].toString());
+    				berthMeetVoyageDtlEBean.setDwtFwd(result[9].toString());
     				
     				if(result[10]!=null)
-    				berthMeetVoyageDtlEBean.setDwtAir(result[10].toString());
+    				berthMeetVoyageDtlEBean.setDwtAft(result[10].toString());
     				
     				if(result[11]!=null)
-    				berthMeetVoyageDtlEBean.setFromLocationName(result[11].toString());
+    				berthMeetVoyageDtlEBean.setDwtAir(result[11].toString());
     				
     				if(result[12]!=null)
-    				berthMeetVoyageDtlEBean.setToLocationName(result[12].toString());
+    				berthMeetVoyageDtlEBean.setFromLocationName(result[12].toString());
     				
     				if(result[13]!=null)
-    				berthMeetVoyageDtlEBean.setPlan_time_in_s(result[13].toString());
+    				berthMeetVoyageDtlEBean.setToLocationName(result[13].toString());
     				
     				if(result[14]!=null)
-    				berthMeetVoyageDtlEBean.setPlan_time_out_s(result[14].toString());
+    				berthMeetVoyageDtlEBean.setPlan_time_in_s(result[14].toString());
     				
     				if(result[15]!=null)
-    				berthMeetVoyageDtlEBean.setBollard_from(result[15].toString());
+    				berthMeetVoyageDtlEBean.setPlan_time_out_s(result[15].toString());
     				
     				if(result[16]!=null)
-    				berthMeetVoyageDtlEBean.setBollard_to(result[16].toString());
+    				berthMeetVoyageDtlEBean.setBollard_from(result[16].toString());
     				
     				if(result[17]!=null)
-    				berthMeetVoyageDtlEBean.setMovement_type(result[17].toString());
+    				berthMeetVoyageDtlEBean.setBollard_to(result[17].toString());
     				
     				if(result[18]!=null)
-    				berthMeetVoyageDtlEBean.setBerth_type_flag(result[18].toString());
+    				berthMeetVoyageDtlEBean.setMovement_type(result[18].toString());
     				
     				if(result[19]!=null)
-    				berthMeetVoyageDtlEBean.setPlan_sl_no(result[19].toString());
+    				berthMeetVoyageDtlEBean.setBerth_type_flag(result[19].toString());
     				
     				if(result[20]!=null)
-    				berthMeetVoyageDtlEBean.setPlan_sl_amd_no(result[20].toString());
+    				berthMeetVoyageDtlEBean.setPlan_sl_no(result[20].toString());
     				
     				if(result[21]!=null)
-    				berthMeetVoyageDtlEBean.setLoc_cd_from(result[21].toString());
+    				berthMeetVoyageDtlEBean.setPlan_sl_amd_no(result[21].toString());
     				
     				if(result[22]!=null)
-    				berthMeetVoyageDtlEBean.setLoc_cd_to(result[22].toString());
+    				berthMeetVoyageDtlEBean.setLoc_cd_from(result[22].toString());
     				
     				if(result[23]!=null)
-    				berthMeetVoyageDtlEBean.setMovement_purpose_flag(result[23].toString());
+    				berthMeetVoyageDtlEBean.setLoc_cd_to(result[23].toString());
     				
     				if(result[24]!=null)
-    				berthMeetVoyageDtlEBean.setExpected_date_of_arrival_s(result[24].toString());
+    				berthMeetVoyageDtlEBean.setMovement_purpose_flag(result[24].toString());
     				
     				if(result[25]!=null)
-    				berthMeetVoyageDtlEBean.setExpected_date_of_departure_s(result[25].toString());
+    				berthMeetVoyageDtlEBean.setExpected_date_of_arrival_s(result[25].toString());
     				
     				if(result[26]!=null)
-        				berthMeetVoyageDtlEBean.setEta_s(result[26].toString());
+    				berthMeetVoyageDtlEBean.setExpected_date_of_departure_s(result[26].toString());
     				
     				if(result[27]!=null)
-        				berthMeetVoyageDtlEBean.setMovement_type_flag(result[27].toString());
+        				berthMeetVoyageDtlEBean.setEta_s(result[27].toString());
+    				
+    				if(result[28]!=null)
+        				berthMeetVoyageDtlEBean.setMovement_type_flag(result[28].toString());
     				
     				
     				newList.add(berthMeetVoyageDtlEBean);
@@ -573,6 +577,8 @@ public class BerthMeetingSBean implements BerthMeetingSBeanRemote, BerthMeetingS
 	{
 		
 		String[] pk=(String[]) obj;
+		System.out.println("Testing - 0 ---->>>"+pk[0]);
+		System.out.println("Testing - 1 ---->>>"+pk[1]);
 		BerthMeetingHdrEBean berthMeetingHdrEBean=(BerthMeetingHdrEBean) em.find(BerthMeetingHdrEBean.class,new BerthMeetingHdrPK(pk[0],pk[1]));
 		ModelUtil.loadData(berthMeetingHdrEBean.getBerthMeetVoyageDtlEBean());
 		ModelUtil.loadData(berthMeetingHdrEBean.getBerthMeetEmpDtlEBean());
@@ -587,7 +593,7 @@ public class BerthMeetingSBean implements BerthMeetingSBeanRemote, BerthMeetingS
 				String vesselNo=detail.getVessel_no();
 				
 				String viewQuery=" select a.calinv_vcn, a.mt_mv, a.vessel_name, a.vessel_typenm, "+
-								" c.agent_nm, a.grt_mt, a.loa_meter, a.draft_aft, a.draft_fwd, "+
+								" c.agent_nm,c.mail_id, a.grt_mt, a.loa_meter, a.draft_aft, a.draft_fwd, "+
 								" b.air_draft, to_char(a.anchorage_date,'dd-MM-yyyy HH:mm:ss') " +
 								" from vs_vsinfo_endr_vw a, vs_th_berman_voyage_pcs b,po_mh_agent c "+
 								" where a.calinv_vcn = b.berman_vcn(+) "+
@@ -604,16 +610,17 @@ public class BerthMeetingSBean implements BerthMeetingSBeanRemote, BerthMeetingS
 				detail.setVesselName(result[2].toString());
 				detail.setVesselTypeName(result[3].toString());
 				detail.setAgentNm(result[4].toString());
-				detail.setGrt(result[5].toString());
-				detail.setLoaMeter(result[6].toString());
-				detail.setDwtAft(result[7].toString());
-				detail.setDwtFwd(result[8].toString());
-				if(result[9]!=null)
-				detail.setDwtAir(result[9].toString());
+				detail.setAgentEmail(result[5].toString());
+				detail.setGrt(result[6].toString());
+				detail.setLoaMeter(result[7].toString());
+				detail.setDwtAft(result[8].toString());
+				detail.setDwtFwd(result[9].toString());
+				if(result[10]!=null)
+				detail.setDwtAir(result[10].toString());
 				//detail.setEta(ModelUtil.stringToDateTimeHHMMSSYYYY(result[10].toString()));
 				
-				if(result[10]!=null)
-					detail.setEta_s(result[10].toString());
+				if(result[11]!=null)
+					detail.setEta_s(result[11].toString());
 				
 				/*String bPlanningHdrQuery="SELECT b FROM BerthPlanningHdrEBean b WHERE b.vessel_no=?1 ";
 				Query r= em.createQuery(bPlanningHdrQuery);
@@ -746,11 +753,13 @@ public class BerthMeetingSBean implements BerthMeetingSBeanRemote, BerthMeetingS
 	{
 	
 	String[] ob = (String[])obj;
-	
+	System.out.println("obArry------------------->>> " + java.util.Arrays.toString(ob));
 	//String berthMeeting_s= (String)ob[0];
 	String vessel_no= "%" + (String)ob[0].toUpperCase() + "%";
-	String scheduleDtFrm_s= "%" + (String)ob[1].toUpperCase() + "%";
-	String berth_meeting_amd_no= "%" + (String)ob[2].toUpperCase() + "%";
+	String berth_meeting_no= "%" + (String)ob[1].toUpperCase() + "%";
+	String scheduleDtFrm_s= "%" + (String)ob[2].toUpperCase() + "%";
+	String berth_meeting_amd_no= "%" + (String)ob[3].toUpperCase() + "%";
+	String status= "%" + (String)ob[4].toUpperCase() + "%";
 	//String scheduleDtTo_s= (String)ob[2];
 	
 	//berthMeeting_s  = "%" + (String)ob[0].toUpperCase() + "%";
@@ -767,22 +776,30 @@ public class BerthMeetingSBean implements BerthMeetingSBeanRemote, BerthMeetingS
 //				 " AND (b.berth_meeting_amd_no) in (select max(a.berth_meeting_amd_no) from BerthMeetingHdrEBean a where a.berth_meeting_no='BMT/000002') " +
 //				 " ORDER BY b.created_on desc ");
 	
-	String 	q = (" SELECT b.vessel_no,a.schedule_date_from,a.berth_meeting_amd_no,a.berth_meeting_no from BerthMeetingHdrEBean a,BerthMeetingVoyageListDtlEBean b "+ 
+	String 	q = (" SELECT b.vessel_no,b.berth_meeting_no,a.schedule_date_from,a.berth_meeting_amd_no,  " +
+				" CASE " +
+				" WHEN b.status = 'A' THEN 'Approved' " +
+				" WHEN b.status = 'P' THEN 'Pending' " +
+				" ELSE 'N/A' " +
+				" END " +
+				" from BerthMeetingHdrEBean a,BerthMeetingVoyageListDtlEBean b "+ 
 				" WHERE (a.berth_meeting_no, a.berth_meeting_amd_no) in ( "+
 				" SELECT b.berth_meeting_no, max(b.berth_meeting_amd_no) from BerthMeetingHdrEBean b group by b.berth_meeting_no) "+
 				" and a.berth_meeting_no = b.berth_meeting_no "+
 				" and a.berth_meeting_amd_no = b.berth_meeting_amd_no "+
-			//	" AND UPPER(TO_CHAR(a.berth_meeting_date,'dd-MM-yyyy HH24:mi')) LIKE ?1 "+
 				" AND UPPER(b.vessel_no) LIKE ?1 "+
-				" AND UPPER(TO_CHAR(a.schedule_date_from,'dd-MM-yyyy')) LIKE ?2 "+
-				" AND UPPER(a.berth_meeting_amd_no) LIKE ?3 ");
-				//" AND UPPER(TO_CHAR(a.schedule_date_to,'dd-MM-yyyy HH24:mi')) LIKE ?3 ");
+				" and UPPER(b.berth_meeting_no) LIKE ?2 "+
+				" AND UPPER(TO_CHAR(a.schedule_date_from,'dd-MM-yyyy')) LIKE ?3 "+
+				" AND UPPER(a.berth_meeting_amd_no) LIKE ?4 "+
+				" AND UPPER(b.status) LIKE ?5 "
+				);
 		
 		query = em.createQuery(q);		
-	//	query.setParameter(1, berthMeeting_s);
 		query.setParameter(1, vessel_no);
-		query.setParameter(2, scheduleDtFrm_s);
-		query.setParameter(3, berth_meeting_amd_no);
+		query.setParameter(2, berth_meeting_no);
+		query.setParameter(3, scheduleDtFrm_s);
+		query.setParameter(4, berth_meeting_amd_no);
+		query.setParameter(5, status);
 		//query.setParameter(3, scheduleDtTo_s);
 
 
@@ -801,14 +818,117 @@ public class BerthMeetingSBean implements BerthMeetingSBeanRemote, BerthMeetingS
 			berthMeetingHdrEBean.setVessel_no(result[0].toString());
 		
 		if(result[1]!=null)
-			berthMeetingHdrEBean.setSchedule_date_from((Date)result[1]);
+			berthMeetingHdrEBean.setBerth_meeting_no(result[1].toString());
 		
 		if(result[2]!=null)
-			berthMeetingHdrEBean.setBerth_meeting_amd_no(result[2].toString());
+			berthMeetingHdrEBean.setSchedule_date_from((Date)result[2]);
 		
 		if(result[3]!=null)
-			berthMeetingHdrEBean.setBerth_meeting_no(result[3].toString());
+			berthMeetingHdrEBean.setBerth_meeting_amd_no(result[3].toString());
 		
+		if(result[4]!=null)
+			berthMeetingHdrEBean.setStatus(result[4].toString());
+				
+		newList.add(berthMeetingHdrEBean);
+	}
+
+	return newList;
+	//return resultList;
+	
+}
+	
+	
+	/*********************************************************************
+   	*
+   	* Method Name:			filteredShow
+   	* Date of Creation:		21-MAY-2012
+   	* Author Name:			Data Core India Pvt. Ltd.
+   	* Inputs Params:		Object
+   	* Outputs:				Object
+   	* Purpose:				To display records based on query
+   	*
+   	**********************************************************************/
+	
+	@Override
+	public Object defaultFilteredShow(Object obj)
+	{
+	
+	String[] ob = (String[])obj;
+	System.out.println("obArry------------------->>> " + java.util.Arrays.toString(ob));
+	//String berthMeeting_s= (String)ob[0];
+	String vessel_no= "%" + (String)ob[0].toUpperCase() + "%";
+	String berth_meeting_no= "%" + (String)ob[1].toUpperCase() + "%";
+	String scheduleDtFrm_s= "%" + (String)ob[2].toUpperCase() + "%";
+	String berth_meeting_amd_no= "%" + (String)ob[3].toUpperCase() + "%";
+	String status= "%" + (String)ob[4].toUpperCase() + "%";
+	//String scheduleDtTo_s= (String)ob[2];
+	
+	//berthMeeting_s  = "%" + (String)ob[0].toUpperCase() + "%";
+	//scheduleDtFrm_s  = "%" + (String)ob[0].toUpperCase() + "%";
+	//scheduleDtTo_s  = "%" + (String)ob[2].toUpperCase() + "%";
+	
+	
+	Query query = null;
+	
+//	String 	q = (" SELECT b FROM BerthMeetingHdrEBean b "+
+//				 " WHERE UPPER(TO_CHAR(b.berth_meeting_date,'dd-MM-yyyy HH24:mi')) LIKE ?1 "+
+//				 " AND UPPER(TO_CHAR(b.schedule_date_from,'dd-MM-yyyy HH24:mi')) LIKE ?2 "+
+//				 " AND UPPER(TO_CHAR(b.schedule_date_to,'dd-MM-yyyy HH24:mi')) LIKE ?3 " +
+//				 " AND (b.berth_meeting_amd_no) in (select max(a.berth_meeting_amd_no) from BerthMeetingHdrEBean a where a.berth_meeting_no='BMT/000002') " +
+//				 " ORDER BY b.created_on desc ");
+	
+	String 	q = (" SELECT b.vessel_no,b.berth_meeting_no,a.schedule_date_from,a.berth_meeting_amd_no,  " +
+				" CASE " +
+				" WHEN b.status = 'A' THEN 'Approved' " +
+				" WHEN b.status = 'P' THEN 'Pending' " +
+				" ELSE ' ' " +
+				" END " +
+				" from BerthMeetingHdrEBean a,BerthMeetingVoyageListDtlEBean b "+ 
+				" WHERE (a.berth_meeting_no, a.berth_meeting_amd_no) in ( "+
+				" SELECT b.berth_meeting_no, max(b.berth_meeting_amd_no) from BerthMeetingHdrEBean b group by b.berth_meeting_no) "+
+				" and a.berth_meeting_no = b.berth_meeting_no "+
+				" and a.berth_meeting_amd_no = b.berth_meeting_amd_no "+
+				" AND UPPER(b.vessel_no) LIKE ?1 "+
+				" and UPPER(b.berth_meeting_no) LIKE ?2 "+
+				" AND UPPER(TO_CHAR(a.schedule_date_from,'dd-MM-yyyy')) LIKE ?3 "+
+				" AND UPPER(a.berth_meeting_amd_no) LIKE ?4 "+
+				" AND UPPER(b.status) = 'P' "
+				);
+		
+		query = em.createQuery(q);		
+		query.setParameter(1, vessel_no);
+		query.setParameter(2, berth_meeting_no);
+		query.setParameter(3, scheduleDtFrm_s);
+		query.setParameter(4, berth_meeting_amd_no);
+//		query.setParameter(5, status);
+		//query.setParameter(3, scheduleDtTo_s);
+
+
+	@SuppressWarnings("unchecked")
+	ArrayList<Object> resultList = (ArrayList<Object>) query.getResultList();
+	
+	ArrayList<Object> newList=new ArrayList<Object>();
+	
+	for(int i=0;i<resultList.size();i++) {
+		
+		BerthMeetingHdrEBean berthMeetingHdrEBean = new BerthMeetingHdrEBean();
+		
+		Object[] result=(Object[]) resultList.get(i);
+		
+		if(result[0]!=null)
+			berthMeetingHdrEBean.setVessel_no(result[0].toString());
+		
+		if(result[1]!=null)
+			berthMeetingHdrEBean.setBerth_meeting_no(result[1].toString());
+		
+		if(result[2]!=null)
+			berthMeetingHdrEBean.setSchedule_date_from((Date)result[2]);
+		
+		if(result[3]!=null)
+			berthMeetingHdrEBean.setBerth_meeting_amd_no(result[3].toString());
+		
+		if(result[4]!=null)
+			berthMeetingHdrEBean.setStatus(result[4].toString());
 				
 		newList.add(berthMeetingHdrEBean);
 	}
@@ -1048,9 +1168,11 @@ public class BerthMeetingSBean implements BerthMeetingSBeanRemote, BerthMeetingS
    		@SuppressWarnings("unchecked")
 		Map<Object,Object> param=(Map<Object,Object>) obj[0];
    		String zoneId=obj[1].toString();
-		
-			String s="select a.vessel_no, a.calinv_vcn, a.mt_mv, a.vessel_name, a.vessel_typenm, "+
-					" c.agent_nm, a.grt_mt, a.loa_meter, a.draft_aft, a.draft_fwd, "+
+   		String agentCd=obj[2] != null ? obj[2].toString() : "";
+   		String s= "";
+		if(agentCd == null || agentCd.equals("")) {
+			s="select a.vessel_no, a.calinv_vcn, a.mt_mv, a.vessel_name, a.vessel_typenm, "+
+					" c.agent_nm,c.mail_id, a.grt_mt, a.loa_meter, a.draft_aft, a.draft_fwd, "+
 					" b.air_draft, to_char(a.anchorage_date,'dd-MM-yyyy HH:mm:ss')"+
 					" from vs_vsinfo_endr_vw a, vs_th_berman_voyage_pcs b,po_mh_agent c "+
 					" where a.calinv_vcn = b.berman_vcn(+) "+
@@ -1058,13 +1180,20 @@ public class BerthMeetingSBean implements BerthMeetingSBeanRemote, BerthMeetingS
 					" and (UPPER(a.vessel_no) LIKE UPPER(:sl_txt)) "+
 					" AND a.zone_id = '"+zoneId+"' " +
 					" order by a.vessel_no desc";
-					//" OR (UPPER(a.calinv_vcn) LIKE UPPER(:sl_txt)) "+
-					//" OR (UPPER(a.mt_mv) LIKE UPPER(:sl_txt)) "+
-					//" OR (UPPER(a.vessel_name) LIKE UPPER(:sl_txt))";
+		} else {
+			s="select a.vessel_no, a.calinv_vcn, a.mt_mv, a.vessel_name, a.vessel_typenm, "+
+					" c.agent_nm,c.mail_id,a.grt_mt, a.loa_meter, a.draft_aft, a.draft_fwd, "+
+					" b.air_draft, to_char(a.anchorage_date,'dd-MM-yyyy HH:mm:ss') "+
+					" from vs_vsinfo_endr_vw a, vs_th_berman_voyage_pcs b,po_mh_agent c "+
+					" where a.calinv_vcn = b.berman_vcn(+) "+
+					" and a.party_cd = c.party_cd "+
+					" and (UPPER(a.vessel_no) LIKE UPPER(:sl_txt)) "+
+					" AND a.zone_id = '"+zoneId+"' " +
+					" AND c.PARTY_CD = '"+agentCd+"' " +
+					" order by a.vessel_no desc";
+		}
 			
-			return ModelUtil.getLookupDataFromNativeSql(em,s,param,"Vessel No.:150,,VCN:150,,MT/MV:100,,Vessel Name:200,,VTN:0,,ANM:0,,GRT:0,,LOA:0,,DAFT:0,,DFWD:0,,DAIR:0,,AND:0");
-		
-		
+		return ModelUtil.getLookupDataFromNativeSql(em,s,param,"Vessel No.:150,,VCN:150,,MT/MV:100,,Vessel Name:200,,VTN:0,,ANM:0,,AEM:0,,GRT:0,,LOA:0,,DAFT:0,,DFWD:0,,DAIR:0,,AND:0");
 	}
 	
 	
@@ -1100,4 +1229,14 @@ public class BerthMeetingSBean implements BerthMeetingSBeanRemote, BerthMeetingS
 		}
 		return result;
     }
+    
+    @Override
+    public Object getAgentDetails(String partyCd) {
+        Query query = em.createQuery(
+            "SELECT t FROM AgentRegistrationEBean t WHERE t.party_cd = :partyCd"
+        );
+        query.setParameter("partyCd", partyCd);
+        return query.getResultList();
+    }
+    
 }

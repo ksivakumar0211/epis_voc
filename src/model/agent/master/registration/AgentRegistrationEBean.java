@@ -6,6 +6,7 @@ import java.util.List;
 
 import javax.persistence.CascadeType;
 import javax.persistence.Entity;
+import javax.persistence.FetchType;
 import javax.persistence.Id;
 import javax.persistence.JoinColumn;
 import javax.persistence.OneToMany;
@@ -15,6 +16,10 @@ import javax.persistence.Temporal;
 import javax.persistence.TemporalType;
 import javax.persistence.Transient;
 
+import org.hibernate.annotations.NotFound;
+import org.hibernate.annotations.NotFoundAction;
+
+import model.portOperation.transaction.igm.IGMHeaderEBean;
 import model.util.IAuditEBean;
 
 
@@ -76,6 +81,20 @@ public class AgentRegistrationEBean implements IAuditEBean,Serializable {
 		private String bal_deposit_amt;
 		
 	/* Achintya Start - Mapped with MiscellaneousAssessmentEBean */
+		
+	@NotFound(action = NotFoundAction.IGNORE)
+	@OneToOne(fetch = FetchType.LAZY)
+	@JoinColumn(name = "agent_cd")
+	@Transient private IGMHeaderEBean igmHeaderEBean;
+	
+	
+	public IGMHeaderEBean getIgmHeaderEBean() {
+	    return igmHeaderEBean;
+	}
+
+	public void setIgmHeaderEBean(IGMHeaderEBean igmHeaderEBean) {
+	    this.igmHeaderEBean = igmHeaderEBean;
+	}
 	
 	public String getBal_deposit_amt() {
 			return bal_deposit_amt;

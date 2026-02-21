@@ -26,6 +26,7 @@ import javax.persistence.Entity;
 import javax.persistence.Id;
 import javax.persistence.IdClass;
 import javax.persistence.Table;
+import javax.persistence.Transient;
 
 @Entity
 @IdClass(AdvanceLevyChargeVCNAgentRelCarViewPK.class)
@@ -43,6 +44,11 @@ public class AdvanceLevyChargeVCNAgentRelCarViewEBean implements Serializable {
 	private String vessel_name;
 	private String agent_nm;
 	private String cargo_cd_desc;
+	private String ia_ea_no;
+	private String quantity_weight;
+	@Transient private String qty_of_cargo;
+	@Transient private String qtyOfCargo;
+	
 		
 	public String getCalinv_vcn() {
 		return calinv_vcn;
@@ -86,4 +92,39 @@ public class AdvanceLevyChargeVCNAgentRelCarViewEBean implements Serializable {
 	public void setCargo_cd_desc(String cargo_cd_desc) {
 		this.cargo_cd_desc = cargo_cd_desc;
 	}	
+	
+	public String getIa_ea_no() {
+	    return ia_ea_no;
+	}
+
+	public void setIa_ea_no(String ia_ea_no) {
+	    this.ia_ea_no = ia_ea_no;
+	}
+
+	public String getQuantity_weight() {
+	    return quantity_weight;
+	}
+
+	public void setQuantity_weight(String quantity_weight) {
+	    this.quantity_weight = quantity_weight;
+	    this.qty_of_cargo = quantity_weight; // set same value
+	}
+
+	public String getQty_of_cargo() {
+		if (this.qty_of_cargo == null) {
+	        this.qty_of_cargo = this.quantity_weight; // copy from DB field
+	    }
+	    return this.qty_of_cargo;
+	}
+
+	public void setQty_of_cargo(String qty_of_cargo) {
+	    this.qty_of_cargo = qty_of_cargo;
+	}
+	public String getQtyOfCargo() {
+	    return qtyOfCargo;
+	}
+
+	public void setQtyOfCargo(String qtyOfCargo) {
+	    this.qtyOfCargo = qtyOfCargo;
+	}
 }

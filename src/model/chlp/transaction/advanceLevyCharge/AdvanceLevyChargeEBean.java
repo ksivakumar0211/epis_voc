@@ -88,6 +88,9 @@ public class AdvanceLevyChargeEBean implements IAuditEBean, Serializable {
 	@Transient
 	private String paymentModeDesc;
 	
+	@Transient
+	private String ia_ea_no;
+	
 	private String cfs_no;// Added By Ayan
 	
 	private String agent_category; // Added By DRC
@@ -95,7 +98,7 @@ public class AdvanceLevyChargeEBean implements IAuditEBean, Serializable {
 	
 	// Non - DB Field.
 	@Transient
-	private String vesselNo,vesselName,stevedoreAgentName,shippingAgentName,cargoDesc,modeOfOperationDesc,typeOfOperationDesc,opAreaCodeDesc,netureOfCargo;
+	private String vesselNo,vesselName,stevedoreAgentName,shippingAgentName,cargoDesc,modeOfOperationDesc,typeOfOperationDesc,opAreaCodeDesc,netureOfCargo,qtyOfCargo;
 	
 	@NotFound(action = NotFoundAction.IGNORE)
 	@OneToOne(fetch=FetchType.EAGER)
@@ -354,6 +357,20 @@ public class AdvanceLevyChargeEBean implements IAuditEBean, Serializable {
 	public void setAgent_category(String agent_category) {
 		this.agent_category = agent_category;
 	}
+	public String getQtyOfCargo() {
+	    return qtyOfCargo;
+	}
+
+	public void setQtyOfCargo(String qtyOfCargo) {
+	    this.qtyOfCargo = qtyOfCargo;
+	}
 	
-	
+	public String getIa_ea_no() {
+	    return ia_ea_no;
+	}
+
+	public void setIa_ea_no(String ia_ea_no) {
+	    this.ia_ea_no = ia_ea_no;
+	}
+
 } // End of EBean.

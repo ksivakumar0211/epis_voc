@@ -26,6 +26,7 @@ import java.util.Date;
 
 import javax.persistence.CascadeType;
 import javax.persistence.Entity;
+import javax.persistence.FetchType;
 import javax.persistence.Id;
 import javax.persistence.JoinColumn;
 import javax.persistence.ManyToOne;
@@ -34,6 +35,9 @@ import javax.persistence.Table;
 import javax.persistence.Temporal;
 import javax.persistence.TemporalType;
 import javax.persistence.Transient;
+
+import org.hibernate.annotations.NotFound;
+import org.hibernate.annotations.NotFoundAction;
 
 import model.agent.master.vesselProfile.VesselProfileEBean;
 import model.cargoOperation.transaction.manualEntryReqcac.ManEntryReqcacEBean;
@@ -223,19 +227,23 @@ public class PortEBean implements Serializable,IAuditEBean{
 	 *  ************************************************************************/
 
 		//Added By Nivedita (starts)
-		@OneToOne(cascade = CascadeType.ALL)
+		@NotFound(action = NotFoundAction.IGNORE)
+		@OneToOne(fetch = FetchType.LAZY)
 		@JoinColumn(name = "port_cd")
 		@Transient private IGMHeaderEBean igmForPortArrivalEBean;
 				
-		@OneToOne(cascade = CascadeType.ALL)
+		@NotFound(action = NotFoundAction.IGNORE)
+		@OneToOne(fetch = FetchType.LAZY)
 		@JoinColumn(name = "port_cd")
 		@Transient private IGMHeaderEBean igmForlastPortCalledEBean;
 				
-		@OneToOne(cascade = CascadeType.ALL)
+		@NotFound(action = NotFoundAction.IGNORE)
+		@OneToOne(fetch = FetchType.LAZY)
 		@JoinColumn(name = "port_cd")
 		@Transient private IGMHeaderEBean igmForPCPLEBean;
 				
-		@OneToOne(cascade = CascadeType.ALL)
+		@NotFound(action = NotFoundAction.IGNORE)
+		@OneToOne(fetch = FetchType.LAZY)
 		@JoinColumn(name = "port_cd")
 		@Transient private IGMHeaderEBean igmForPCPLLPCEBean;
 		////Added By Nivedita (ends)

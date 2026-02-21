@@ -6,22 +6,35 @@ import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.sql.Statement;
+import java.sql.Timestamp;
 import java.sql.Types;
+import java.text.ParseException;
+import java.text.SimpleDateFormat;
 import java.util.ArrayList;
 import java.util.Date;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
 
 import javax.ejb.Stateless;
 import javax.persistence.EntityManager;
+import javax.persistence.EntityNotFoundException;
+import javax.persistence.NoResultException;
 import javax.persistence.PersistenceContext;
 import javax.persistence.Query;
 import javax.persistence.TypedQuery;
 
+import org.hibernate.Hibernate;
+
+
+import model.agent.master.registration.AgentRegistrationEBean;
 import model.portOperation.application.bermanApplication.BermanApplicationHdrPK;
 import model.portOperation.application.bermanApplication.BermanApplicationHdrSTEBean;
 import model.portOperation.application.shutOutCargo.DocHdr;
 import model.util.EjbProperties;
 import model.util.ModelUtil;
 import model.util.parse.XMLParsingUtility;
+import model.vessel.master.port.PortEBean;
 
 
 /**
@@ -145,92 +158,375 @@ public class IGMSBean implements IGMSBeanRemote, IGMSBeanLocal {
 	@Override
 	public Object getByPK(Object obj) {
 	    String[] pkValArry = (String[]) obj;
-	    System.out.println("Testing-123123---------------->>>" + pkValArry[0] + pkValArry[1]);
-	    
-	    // Use a typed query with JOIN FETCH
-	    @SuppressWarnings("unchecked")
-		TypedQuery<IGMHeaderEBean> query = (TypedQuery<IGMHeaderEBean>) em.createQuery(
-	        "SELECT DISTINCT h FROM IGMHeaderEBean h " +
-	        "LEFT JOIN FETCH h.cargo c " +
-	        "LEFT JOIN FETCH h.container ct " +
-	        "WHERE h.chpoi03_document_number = :docNo " +
-	        "AND h.chpoi03_amendment_number = :amendNo");
-	    
-	    query.setParameter("docNo", pkValArry[0]);
-	    query.setParameter("amendNo", pkValArry[1]);
-	    
-	    IGMHeaderEBean headerEBean = query.getSingleResult();
-	    
-	    System.out.println("Testing-123123");
-	    return headerEBean;
+	    System.out.println("Fetching IGM: " + pkValArry[0] + ", " + pkValArry[1]);
+	    IGMHeaderEBean headerEBean = null;
+	    try {
+	        String jpql = "SELECT h.chpoi03_document_number, h.chpoi03_amendment_number, " +
+	                "h.sender_qualifier, h.sender_id, h.receiver_id_qualifier, " +
+	                "h.receiver_id, h.version_number, h.test_production_flag, " +
+	                "h.message_id, h.control_number, h.sent_date, h.sent_time, " +
+	                "h.chpoi03_common_ref_number, h.message_type, h.custom_house_code, " +
+	                "h.igm_no, h.igm_date, h.imo_code_of_vessel, h.vessel_code, " +
+	                "h.voyage_no, h.master_name, h.total_no_of_lines, " +
+	                "h.brief_cargo_description, h.eta, h.light_house_dues, " +
+	                "h.same_bottom_cargo, h.ship_stores_declaration, " +
+	                "h.crew_list_declaration, h.passenger_list " +
+	                "FROM IGMHeaderEBean h " +
+	                "WHERE h.chpoi03_document_number = :docNo " +
+	                "AND h.chpoi03_amendment_number = :amendNo";
+	        
+	        Object[] result = (Object[]) em.createQuery(jpql)
+	                .setParameter("docNo", pkValArry[0])
+	                .setParameter("amendNo", pkValArry[1])
+	                .getSingleResult();
+
+	        // Create IGMHeaderEBean manually from the array
+	        headerEBean = new IGMHeaderEBean();
+	        
+	        // Set all fields from the query result
+	        int index = 0;
+	        headerEBean.setChpoi03_document_number((String) result[index++]);
+	        headerEBean.setChpoi03_amendment_number((String) result[index++]);
+	        headerEBean.setSender_qualifier((String) result[index++]);
+	        headerEBean.setSender_id((String) result[index++]);
+	        headerEBean.setReceiver_id_qualifier((String) result[index++]);
+	        headerEBean.setReceiver_id((String) result[index++]);
+	        headerEBean.setVersion_number((String) result[index++]);
+	        headerEBean.setTest_production_flag((String) result[index++]);
+	        headerEBean.setMessage_id((String) result[index++]);
+	        headerEBean.setControl_number((String) result[index++]);
+	        headerEBean.setSent_date((String) result[index++]);
+	        headerEBean.setSent_time((String) result[index++]);
+	        headerEBean.setChpoi03_common_ref_number((String) result[index++]);
+	        headerEBean.setMessage_type((String) result[index++]);
+	        headerEBean.setCustom_house_code((String) result[index++]);
+	        headerEBean.setIgm_no((String) result[index++]);
+	        headerEBean.setIgm_date((Date) result[index++]);
+	        headerEBean.setImo_code_of_vessel((String) result[index++]);
+	        headerEBean.setVessel_code((String) result[index++]);
+	        headerEBean.setVoyage_no((String) result[index++]);
+	        headerEBean.setMaster_name((String) result[index++]);
+	        headerEBean.setTotal_no_of_lines((String) result[index++]);
+	        headerEBean.setBrief_cargo_description((String) result[index++]);
+	        headerEBean.setEta((Date) result[index++]);
+	        headerEBean.setLight_house_dues((String) result[index++]);
+	        headerEBean.setSame_bottom_cargo((String) result[index++]);
+	        headerEBean.setShip_stores_declaration((String) result[index++]);
+	        headerEBean.setCrew_list_declaration((String) result[index++]);
+	        headerEBean.setPassenger_list((String) result[index++]);
+	        
+	        // IMPORTANT: You're missing many fields in your query!
+	        // Add null/default values for missing fields
+	        headerEBean.setShipping_line_code(null);
+	        headerEBean.setShipping_agent_code(null);
+	        headerEBean.setPort_of_arrival(null);
+	        headerEBean.setLast_port_called(null);
+	        headerEBean.setPort_called_prior_lpc(null);
+	        headerEBean.setPort_called_prior_loflpc(null);
+	        headerEBean.setVessel_type(null);
+	        headerEBean.setCrew_effect_declaration(null);
+	        headerEBean.setMaritime_declaration(null);
+	        headerEBean.setTerminal_operator_code(null);
+	        headerEBean.setEntry_inward(null);
+	        headerEBean.setCreated_by(null);
+	        headerEBean.setCreated_on(null);
+	        headerEBean.setModified_by(null);
+	        headerEBean.setModified_on(null);
+	        headerEBean.setPcs_client_time(null);
+	        headerEBean.setMsg_trailer_date(null);
+	        headerEBean.setStatus_flag(null);
+	        headerEBean.setIgm_closure(null);
+	        headerEBean.setIgm_activity(null);
+	        
+	        fetchCargoDetails(headerEBean);
+	        fetchContainerDetails(headerEBean);
+	        loadAllRelatedEntitiesSafely(headerEBean);
+	        return headerEBean;
+	        
+	    } catch (NoResultException e) {
+	        System.err.println("No IGM found for: " + pkValArry[0] + "/" + pkValArry[1]);
+	        return null;
+	    } catch (Exception e) {
+	        System.err.println("Error fetching IGM: " + e.getMessage());
+	        e.printStackTrace();
+	        if (headerEBean != null) {
+	            System.err.println("Returning partial IGM data due to error");
+	            return headerEBean;
+	        }
+	        return null;
+	    }
 	}
-//	@Override
-//	public Object getByPK(Object obj) {
-//	    String[] pkValArry = (String[]) obj;
-//	    IGMHeaderEBean headerEBean = em.find(IGMHeaderEBean.class,
-//	        new IGMHeaderPK(pkValArry[0], pkValArry[1]));
-//	    
-//	    if (headerEBean != null) {
-//	        try {
-//	            ModelUtil.loadData(headerEBean.getCargo());
-//	        } catch (Exception e) {
-//	            System.err.println("Failed to load cargo: " + e.getMessage());
-//	        }
-//	        
-//	        try {
-//	            ModelUtil.loadData(headerEBean.getContainer());
-//	        } catch (Exception e) {
-//	            System.err.println("Failed to load container: " + e.getMessage());
-//	        }
-//	    }
-//	    
-//	    return headerEBean;
-//	}
-//	@Override
-//	public Object getByPK(Object obj) {
-//		String[] pkValArry=(String[])obj;
-//		System.out.println("Testing-123123---------------->>>"+pkValArry[0]+pkValArry[1]);
-//		IGMHeaderEBean headerEBean = new IGMHeaderEBean();
-//		headerEBean = em.find(IGMHeaderEBean.class,new IGMHeaderPK(pkValArry[0],pkValArry[1]));
-//		System.out.println("Testing-123123");
-//		ModelUtil.loadData(headerEBean.getCargo());
-//		
-//		ModelUtil.loadData(headerEBean.getContainer());
-//		return headerEBean ;
-//	}
+
+	@SuppressWarnings({ "unchecked", "rawtypes" })
+	private void fetchCargoDetails(IGMHeaderEBean header) {
+	    try {
+	        System.out.println("=== DEBUG: Fetching Cargo Details (Column Specific) ===");
+	        System.out.println("Header Doc No: " + header.getChpoi03_document_number());
+	        System.out.println("Header Amend No: " + header.getChpoi03_amendment_number());
+	        
+	        // Selecting specific columns
+	        String cargoJpql = "SELECT c.chpoi03_document_number, c.chpoi03_amendment_number, " +
+	                           "c.chpoi03_srl_no, c.message_type, c.custom_house_code, " +
+	                           "c.imo_code_of_vessel, c.vessel_code, c.voyage_no, c.igm_no, " +
+	                           "c.igm_date, c.line_no, c.sub_line_no, c.bl_no, c.bl_date, " +
+	                           "c.house_bl_no, " +
+	                           "c.house_bl_date, c.importer_name, c.address_1, c.address_2, " +
+	                           "c.address_3, c.name_of_any_other_np, c.np_address_1, " +
+	                           "c.np_address_2, c.np_address_3, c.nature_of_cargo, " +
+	                           "c.item_type, c.cargo_movement, c.port_of_discharge, " +
+	                           "c.number_of_packages, c.type_of_packages, c.gross_weight, " +
+	                           "c.unit_of_weight, c.gross_volume, c.unit_of_volume, " +
+	                           "c.marks_of_numbers, c.goods_description, c.uno_code, " +
+	                           "c.imo_code, c.transit_bond_no, c.carrier_agency_code, " +
+	                           "c.mode_of_transport, c.mlo_code, c.created_by, c.created_on, " +
+	                           "c.modified_by, c.modified_on " +
+	                           "FROM IGMCargoDetailEBean c " +
+	                           "WHERE c.chpoi03_document_number = :docNo " +
+	                           "AND c.chpoi03_amendment_number = :amendNo " +
+	                           "ORDER BY c.chpoi03_srl_no";
+	        
+	        System.out.println("Executing JPQL: " + cargoJpql);
+	        System.out.println("Parameters - docNo: " + header.getChpoi03_document_number() + 
+	                          ", amendNo: " + header.getChpoi03_amendment_number());
+	        
+	        List<Object[]> results = em.createQuery(cargoJpql)
+	            .setParameter("docNo", header.getChpoi03_document_number())
+	            .setParameter("amendNo", header.getChpoi03_amendment_number())
+	            .getResultList();
+	        
+	        System.out.println("Query returned " + results.size() + " records");
+	        
+	        List<IGMCargoDetailEBean> cargoList = new ArrayList();
+	        
+	        // Convert Object[] to IGMCargoDetailEBean
+	        for (Object[] row : results) {
+	            int index = 0;
+	            IGMCargoDetailEBean cargo = new IGMCargoDetailEBean();
+	            
+	            // Set all fields in the same order as SELECT clause
+	            cargo.setChpoi03_document_number((String) row[index++]);
+	            cargo.setChpoi03_amendment_number((String) row[index++]);
+	            cargo.setChpoi03_srl_no((String) row[index++]);
+	            cargo.setMessage_type((String) row[index++]);
+	            cargo.setCustom_house_code((String) row[index++]);
+	            cargo.setImo_code_of_vessel((String) row[index++]);
+	            cargo.setVessel_code((String) row[index++]);
+	            cargo.setVoyage_no((String) row[index++]);
+	            cargo.setIgm_no((String) row[index++]);
+	            cargo.setIgm_date(toDate(row[index++]));
+	            cargo.setLine_no((String) row[index++]);
+	            cargo.setSub_line_no((String) row[index++]);
+	            cargo.setBl_no((String) row[index++]);
+	            cargo.setBl_date(toDate(row[index++]));
+//	            cargo.setPort_of_loading((String) row[index++]);
+//	            cargo.setPort_of_destination((String) row[index++]);
+	            cargo.setHouse_bl_no((String) row[index++]);
+	            cargo.setHouse_bl_date(toDate(row[index++]));
+	            cargo.setImporter_name((String) row[index++]);
+	            cargo.setAddress_1((String) row[index++]);
+	            cargo.setAddress_2((String) row[index++]);
+	            cargo.setAddress_3((String) row[index++]);
+	            cargo.setName_of_any_other_np((String) row[index++]);
+	            cargo.setNp_address_1((String) row[index++]);
+	            cargo.setNp_address_2((String) row[index++]);
+	            cargo.setNp_address_3((String) row[index++]);
+	            cargo.setNature_of_cargo((String) row[index++]);
+	            cargo.setItem_type((String) row[index++]);
+	            cargo.setCargo_movement((String) row[index++]);
+	            cargo.setPort_of_discharge((String) row[index++]);
+	            cargo.setNumber_of_packages((String) row[index++]);
+	            cargo.setType_of_packages((String) row[index++]);
+	            cargo.setGross_weight((String) row[index++]);
+	            cargo.setUnit_of_weight((String) row[index++]);
+	            cargo.setGross_volume((String) row[index++]);
+	            cargo.setUnit_of_volume((String) row[index++]);
+	            cargo.setMarks_of_numbers((String) row[index++]);
+	            cargo.setGoods_description((String) row[index++]);
+	            cargo.setUno_code((String) row[index++]);
+	            cargo.setImo_code((String) row[index++]);
+	            cargo.setTransit_bond_no((String) row[index++]);
+	            cargo.setCarrier_agency_code((String) row[index++]);
+	            cargo.setMode_of_transport((String) row[index++]);
+	            cargo.setMlo_code(asString(row[index++]));
+	            cargo.setCreated_by(asString(row[index++]));
+	            cargo.setCreated_on(toDate(row[index++]));
+	            cargo.setModified_by(asString(row[index++]));
+	            cargo.setModified_on(toDate(row[index++]));
+	            // Set the header reference
+	            cargo.setIgmManifestHeader(header);
+	            
+	            cargoList.add(cargo);
+	            
+	            System.out.println("Cargo created: SRL_NO=" + cargo.getChpoi03_srl_no() + 
+	                             ", BL_NO=" + cargo.getBl_no());
+	        }
+	        
+	        header.setCargo(cargoList);
+	        
+	    } catch (Exception e) {
+	        System.err.println("Error loading cargo: " + e.getMessage());
+	        e.printStackTrace();
+	        header.setCargo(new ArrayList());
+	    }
+	}
 	
-//	@Override
-//	public Object getByPK(Object obj) {
-//	    String[] pkValArry = (String[]) obj;
-//	    System.out.println("Testing-123123---------------->>>" + pkValArry[0] + pkValArry[1]);
-//	    IGMHeaderEBean headerEBean = em.find(IGMHeaderEBean.class, 
-//	        new IGMHeaderPK(pkValArry[0], pkValArry[1]));
-//	    
-//	    if (headerEBean != null) {
-//	        // Use JOIN FETCH to avoid lazy loading issues
-//	        String queryStr = "SELECT DISTINCT h FROM IGMHeaderEBean h " +
-//	                         "LEFT JOIN FETCH h.cargo c " +
-//	                         "LEFT JOIN FETCH h.container ct " +
-//	                         "WHERE h.chpoi03_document_number = :docNo " +
-//	                         "AND h.chpoi03_amendment_number = :amendNo";
-//	        
-//	        try {
-//	            headerEBean = (IGMHeaderEBean) em.createQuery(queryStr)
-//	                .setParameter("docNo", pkValArry[0])
-//	                .setParameter("amendNo", pkValArry[1])
-//	                .getSingleResult();
-//	        } catch (Exception e) {
-//	            // Handle exception or fall back to lazy loading with try-catch
-//	            System.err.println("Error loading associations: " + e.getMessage());
-//	        }
-//	    }
-//	    
-//	    System.out.println("Testing-123123");
-//	    ModelUtil.loadData1(headerEBean.getContainer());
-//	    return headerEBean;
-//	}
-		
-		/*********************************************************************
+	private String asString(Object o) {
+	    return o == null ? null : o.toString();
+	}
+	
+	private Date toDate(Object value) {
+	    if (value == null) return null;
+	    if (value instanceof Date) return (Date) value;
+	    if (value instanceof java.sql.Timestamp)
+	        return new Date(((Timestamp) value).getTime());
+	    if (value instanceof String) {
+	        try {
+	            return new SimpleDateFormat("yyyy-MM-dd").parse((String) value);
+	        } catch (Exception e) {
+	            return null;
+	        }
+	    }
+	    return null;
+	}
+
+	@SuppressWarnings({ "unchecked", "rawtypes" })
+	private void fetchContainerDetails(IGMHeaderEBean header) {
+	    try {
+	        System.out.println("=== DEBUG: Fetching Container Details (Field Selection) ===");
+	        System.out.println("Header Doc No: " + header.getChpoi03_document_number());
+	        System.out.println("Header Amend No: " + header.getChpoi03_amendment_number());
+	        
+	        // Selecting specific fields
+	        String containerJpql = "SELECT ct.chpoi03_document_number, ct.chpoi03_amendment_number, " +
+	                               "ct.chpoi03_cont_srl_no, ct.message_type, ct.custom_house_code, " +
+	                               "ct.imo_code_of_vessel, ct.vessel_code, ct.voyage_no, ct.igm_no, " +
+	                               "ct.igm_date, ct.line_no, ct.sub_line_no, ct.container_no, " +
+	                               "ct.container_seal_no, ct.container_agent_code, ct.container_status, " +
+	                               "ct.total_no_of_packages_in_cont, ct.container_weight, ct.iso_code, " +
+	                               "ct.soc_flag, ct.created_by, ct.created_on, ct.modified_by, ct.modified_on " +
+	                               "FROM IGMContainerDetailEBean ct " +
+	                               "WHERE ct.chpoi03_document_number = :docNo " +
+	                               "AND ct.chpoi03_amendment_number = :amendNo " +
+	                               "ORDER BY ct.chpoi03_cont_srl_no";
+	        
+	        System.out.println("Executing JPQL: " + containerJpql);
+	        
+	        List<Object[]> results = em.createQuery(containerJpql)
+	            .setParameter("docNo", header.getChpoi03_document_number())
+	            .setParameter("amendNo", header.getChpoi03_amendment_number())
+	            .getResultList();
+	        
+	        System.out.println("Query returned " + results.size() + " container records");
+	        
+	        List<IGMContainerDetailEBean> containerList = new ArrayList();
+	        
+	        // Convert Object[] to IGMContainerDetailEBean
+	        for (Object[] row : results) {
+	            int index = 0;
+	            IGMContainerDetailEBean container = new IGMContainerDetailEBean();
+	            
+	            container.setChpoi03_document_number((String) row[index++]);
+	            container.setChpoi03_amendment_number((String) row[index++]);
+	            container.setChpoi03_cont_srl_no((String) row[index++]);
+	            container.setMessage_type((String) row[index++]);
+	            container.setCustom_house_code((String) row[index++]);
+	            container.setImo_code_of_vessel((String) row[index++]);
+	            container.setVessel_code((String) row[index++]);
+	            container.setVoyage_no((String) row[index++]);
+	            container.setIgm_no((String) row[index++]);
+	            container.setIgm_date((Date) row[index++]);
+	            container.setLine_no((String) row[index++]);
+	            container.setSub_line_no((String) row[index++]);
+	            container.setContainer_no((String) row[index++]);
+	            container.setContainer_seal_no((String) row[index++]);
+	            container.setContainer_agent_code((String) row[index++]);
+	            container.setContainer_status((String) row[index++]);
+	            container.setTotal_no_of_packages_in_cont((String) row[index++]);
+	            container.setContainer_weight((String) row[index++]);
+	            container.setIso_code((String) row[index++]);
+	            container.setSoc_flag((String) row[index++]);
+	            container.setCreated_by((String) row[index++]);
+	            container.setCreated_on((Date) row[index++]);
+	            container.setModified_by((String) row[index++]);
+	            container.setModified_on((Date) row[index++]);
+	            
+	            // Set the header reference
+	            container.setIgmManifestHeader(header);
+	            
+	            containerList.add(container);
+	            
+	            System.out.println("Container created: CONT_SRL_NO=" + container.getChpoi03_cont_srl_no() + 
+	                             ", Container No=" + container.getContainer_no());
+	        }
+	        
+	        header.setContainer(containerList);
+	        
+	    } catch (Exception e) {
+	        System.err.println("Error loading container: " + e.getMessage());
+	        e.printStackTrace();
+	        header.setContainer(new ArrayList());
+	    }
+	}
+
+	private void loadAllRelatedEntitiesSafely(IGMHeaderEBean header) {
+	    System.out.println("Loading related entities safely...");
+	    
+	    try {
+	        // Load portOfArrivalBean if port_of_arrival exists
+	        if (header.getPort_of_arrival() != null && !header.getPort_of_arrival().trim().isEmpty()) {
+	            try {
+	                PortEBean port = em.find(PortEBean.class, header.getPort_of_arrival().trim());
+	                header.setPortOfArrivalBean(port);
+	                System.out.println("Loaded port_of_arrival: " + header.getPort_of_arrival());
+	            } catch (Exception e) {
+	                System.err.println("ERROR loading port_of_arrival " + header.getPort_of_arrival() + ": " + e.getMessage());
+	                header.setPortOfArrivalBean(null);
+	            }
+	        }
+	        
+	        // Load lastPortCalledBean if last_port_called exists
+	        if (header.getLast_port_called() != null && !header.getLast_port_called().trim().isEmpty()) {
+	            try {
+	                PortEBean port = em.find(PortEBean.class, header.getLast_port_called().trim());
+	                header.setLastPortCalledBean(port);
+	                System.out.println("Loaded last_port_called: " + header.getLast_port_called());
+	            } catch (Exception e) {
+	                System.err.println("ERROR loading last_port_called " + header.getLast_port_called() + ": " + e.getMessage());
+	                header.setLastPortCalledBean(null);
+	            }
+	        }
+	        
+	        // Load shippingAgentEBean
+	        if (header.getShipping_agent_code() != null && !header.getShipping_agent_code().trim().isEmpty()) {
+	            try {
+	                AgentRegistrationEBean agent = em.find(AgentRegistrationEBean.class, header.getShipping_agent_code().trim());
+	                header.setShippingAgentEBean(agent);
+	                System.out.println("Loaded shipping_agent: " + header.getShipping_agent_code());
+	            } catch (Exception e) {
+	                System.err.println("ERROR loading shipping agent " + header.getShipping_agent_code() + ": " + e.getMessage());
+	                header.setShippingAgentEBean(null);
+	            }
+	        }
+	        
+	        // Load terminalOperatorEBean
+	        if (header.getTerminal_operator_code() != null && !header.getTerminal_operator_code().trim().isEmpty()) {
+	            try {
+	                AgentRegistrationEBean agent = em.find(AgentRegistrationEBean.class, header.getTerminal_operator_code().trim());
+	                header.setTerminalOperatorEBean(agent);
+	                System.out.println("Loaded terminal_operator: " + header.getTerminal_operator_code());
+	            } catch (Exception e) {
+	                System.err.println("ERROR loading terminal operator " + header.getTerminal_operator_code() + ": " + e.getMessage());
+	                header.setTerminalOperatorEBean(null);
+	            }
+	        }
+	        
+	    } catch (Exception e) {
+	        System.err.println("Error in loadAllRelatedEntitiesSafely: " + e.getMessage());
+	        e.printStackTrace();
+	    }
+	}
+
+	/*********************************************************************
 		*
 		* Method Name:			edit
 		* Date of Creation:		09-MAY-2011
@@ -919,62 +1215,75 @@ public class IGMSBean implements IGMSBeanRemote, IGMSBeanLocal {
 	* Outputs:				Object
 	* Purpose:				To display records based on query
 	*
-	********************************************************************/	
+	********************************************************************/
 	@Override
 	public Object filteredShow(Object obj) {
-		// TODO Auto-generated method stub
-		
-		String[] ob = (String[])obj;
-		
-		String chpoi03_document_number = "%" + (String)ob[0].toUpperCase().trim() + "%";
-		String chpoi03_amendment_number ="%" + (String)ob[1].toUpperCase().trim() + "%";		
-		String igm_no = "%" + (String)ob[2].toUpperCase().trim() + "%";
-		String igm_date_s = "%" + (String)ob[3].toUpperCase().trim() + "%";
-		//Date igm_date = ModelUtil.stringToDate(igm_date_s);
-		String imo_code_of_vessel = "%" + (String)ob[4].toUpperCase().trim() + "%";
-		String statusFlagDesc = "%" + (String)ob[5].toUpperCase().trim() + "%";
-		String user = "%" + (String)ob[6].toUpperCase().trim() + "%";
-		
-		Query query = em
-				.createQuery("SELECT b FROM IGMHeaderEBean b"
-						+" WHERE UPPER(NVL(b.chpoi03_document_number,' ')) LIKE ?1"
-						+" AND UPPER(NVL(b.chpoi03_amendment_number,'-99999')) LIKE ?2"
-						+" AND UPPER(NVL(b.igm_no,'-99999')) LIKE ?3"
-						+" AND UPPER(NVL(TO_CHAR(b.igm_date, 'DD-MM-YYYY'),' ')) LIKE ?4"
-						+" AND UPPER(NVL(b.imo_code_of_vessel,' ')) LIKE ?5"
-						+" AND UPPER(DECODE(b.status_flag,'D','Draft','S','Submit')) LIKE ?6"
-						
-						/* Achintya Start - 27012014
-						 * Type of Change: Block the Created by Validation.
-						 * Reason for Change: To resolve the bug...
-						 * Issue ID: CR27JAN14_0207 
-						 * */
-						//+" AND b.created_by LIKE ?7"
-						/* Achintya End - 27012014 */
-						
-						+" ORDER BY b.created_on DESC");
-		
-		query.setParameter(1, chpoi03_document_number);
-		query.setParameter(2, chpoi03_amendment_number);
-		query.setParameter(3, igm_no);
-		query.setParameter(4, igm_date_s);
-		query.setParameter(5, imo_code_of_vessel);
-		query.setParameter(6, statusFlagDesc);
-		
-		/* Achintya Start - 27012014
-		 * Type of Change: Block the Created by Field set.
-		 * Reason for Change: To resolve the bug...
-		 * Issue ID: CR27JAN14_0207 
-		 * */
-//		query.setParameter(7, user);
-		/* Achintya End - 27012014 */
-		
-		@SuppressWarnings("unchecked")
-		ArrayList<Object> resultList = (ArrayList<Object>) query.getResultList();
-
-		return resultList;
-	}	
-
+	    String[] ob = (String[]) obj;
+	    String chpoi03_document_number = ob[0] != null ? "%" + ob[0].toUpperCase().trim() + "%" : "%%";
+	    String chpoi03_amendment_number = ob[1] != null ? "%" + ob[1].toUpperCase().trim() + "%" : "%%";        
+	    String igm_no = ob[2] != null ? "%" + ob[2].toUpperCase().trim() + "%" : "%%";
+	    String igm_date_s = ob[3] != null ? "%" + ob[3].toUpperCase().trim() + "%" : "%%";
+	    String imo_code_of_vessel = ob[4] != null ? "%" + ob[4].toUpperCase().trim() + "%" : "%%";
+	    String statusFlagDesc = ob[5] != null ? "%" + ob[5].toUpperCase().trim() + "%" : "%%";
+	    System.out.println("chpoi03_document_number"+chpoi03_document_number);
+	    System.out.println("chpoi03_amendment_number"+chpoi03_amendment_number);
+	    System.out.println("igm_no"+igm_no);
+	    System.out.println("igm_date_s"+igm_date_s);
+	    System.out.println("imo_code_of_vessel"+imo_code_of_vessel);
+	    System.out.println("statusFlagDesc"+statusFlagDesc);
+	    try {
+	        String sql = 
+	            "SELECT " +
+	            "h.CHPOI03_DOCUMENT_NUMBER, " +
+	            "h.CHPOI03_AMENDMENT_NUMBER, " +
+	            "h.IGM_NO, " +
+	            "h.IGM_DATE, " +
+	            "h.IMO_CODE_OF_VESSEL, " +
+	            "h.STATUS_FLAG, " +
+	            "h.CREATED_ON, " +
+	            "h.CREATED_BY " +
+	            "FROM PO_TH_CHPOI03_IGM_SUB_PCS h " +
+	            "WHERE UPPER(NVL(h.CHPOI03_DOCUMENT_NUMBER, ' ')) LIKE ?1 " +
+		        "AND UPPER(NVL(TO_CHAR(h.CHPOI03_AMENDMENT_NUMBER), '-99999')) LIKE ?2 " +
+		        "AND UPPER(NVL(TO_CHAR(h.IGM_NO), '-99999')) LIKE ?3 " +
+		        "AND UPPER(NVL(TO_CHAR(h.IGM_DATE, 'DD-MM-YYYY'), ' ')) LIKE ?4 " +
+		        "AND UPPER(NVL(h.IMO_CODE_OF_VESSEL, ' ')) LIKE ?5 " +
+		        "AND UPPER(DECODE(h.STATUS_FLAG, 'D', 'Draft', 'S', 'Submit')) LIKE ?6 " +
+	            "ORDER BY h.CREATED_ON DESC";
+	        
+	        Query query = em.createNativeQuery(sql);
+	        query.setParameter(1, chpoi03_document_number);
+	        query.setParameter(2, chpoi03_amendment_number);
+	        query.setParameter(3, igm_no);
+	        query.setParameter(4, igm_date_s);
+	        query.setParameter(5, imo_code_of_vessel);
+	        query.setParameter(6, statusFlagDesc);
+	        
+	        @SuppressWarnings("unchecked")
+	        List<Object[]> results = query.getResultList();
+	        
+	        // Convert to IGMHeaderEBean objects
+	        List<IGMHeaderEBean> resultList = new ArrayList();
+	        for (Object[] row : results) {
+	            IGMHeaderEBean bean = new IGMHeaderEBean();
+	            bean.setChpoi03_document_number((String) row[0]);
+	            bean.setChpoi03_amendment_number(row[1] != null ? row[1].toString() : "0");
+	            bean.setIgm_no(row[2] != null ? row[2].toString() : "");
+	            bean.setIgm_date((Date) row[3]);
+	            bean.setImo_code_of_vessel((String) row[4]);
+	            bean.setStatus_flag((String) row[5]);
+	            bean.setCreated_on((Date) row[6]);
+	            bean.setCreated_by((String) row[7]);
+	            resultList.add(bean);
+	        }
+	        
+	        return resultList;
+	        
+	    } catch (Exception e) {
+	        System.err.println("Error: " + e.getMessage());
+	        return new ArrayList<IGMHeaderEBean>();
+	    }
+	}
 	/*********************************************************************
 	*
 	* Method Name:			getQuery

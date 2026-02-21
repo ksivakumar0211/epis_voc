@@ -8,6 +8,7 @@ import java.sql.SQLException;
 import java.sql.Statement;
 import java.util.ArrayList;
 import java.util.Date;
+import java.util.Enumeration;
 import java.util.Hashtable;
 import java.util.StringTokenizer;
 import java.util.regex.Matcher;
@@ -15,6 +16,9 @@ import java.util.regex.Pattern;
 
 import javax.servlet.http.HttpServletRequest;
 import javax.servlet.http.HttpServletResponse;
+import javax.servlet.http.HttpSession;
+
+import com.opensymphony.xwork2.ActionContext;
 
 import model.agent.master.registration.AgentRegistrationEBean;
 import model.portOperation.master.posCargoType.POScargoTypeEBean;
@@ -2002,10 +2006,9 @@ public class IGMAction extends CommonActionHandler  {
 		String chpoi03_document_number = request.getParameter("chpoi03_document_number_rs");
 		String chpoi03_amendment_number = request.getParameter("chpoi03_amendment_number_rs");
 		String igm_no = request.getParameter("igm_no_rs");
-		String igm_date_s = request.getParameter("igm_date_s_rs");
+		String igm_date_s = request.getParameter("igm_date_rs");
 		String imo_code_of_vessel = request.getParameter("imo_code_of_vessel_rs");
 		String statusFlagDesc = request.getParameter("statusFlagDesc_rs");
-		
 		if(chpoi03_document_number == null)
 		{
 			chpoi03_document_number = "";
@@ -2201,7 +2204,6 @@ public class IGMAction extends CommonActionHandler  {
 	* Purpose:				To display the report from Show Page.
 	*
 	********************************************************************/
-	
 	public String generateReport(HttpServletRequest request, HttpServletResponse response,
 			Object actn) throws Exception {
 
@@ -2210,5 +2212,5 @@ public class IGMAction extends CommonActionHandler  {
 		bean.setChpoi03_document_number(pkArry[0]);
 		bean.setChpoi03_amendment_number(pkArry[1]);
 		return "reportFrmShowPage";
+		}
 	}
-}

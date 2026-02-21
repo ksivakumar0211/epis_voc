@@ -25,7 +25,7 @@
 					<s:hidden name="lpk" value="" />
 				
 		
-			    <g:QuickLink linkAccessId="vessel.transaction.berthMeeting.add" text="Click here to add new Berth Meeting" 
+			    <g:QuickLink linkAccessId="vessel.transaction.berthMeeting.add" text="Click here to add new Pilot Requisition" 
 				     task="add" />
 				     </s:form>		 
 		    </td>
@@ -48,11 +48,11 @@
 			rootSearchActionTask="filteredShow"	/> --%>
 		
 		<!-- Added by Soumita as per mail sent on 13-02-2018 -->	
-		<g:Grid tableLabel="Berth Meeting:"
+		<g:Grid tableLabel="Pilot Requisition:"
 			detailLinkAccessID="vessel.transaction.berthMeeting.show.grid.hyperlink"
-	        fieldNames="vessel_no,schedule_date_from_s,berth_meeting_amd_no"
-	       	columnNames="Vessel&nbsp;No,Meeting&nbsp;Date,Amendment No"
-			columnLengths="10,10,5"
+	        fieldNames="vessel_no,berth_meeting_no,schedule_date_from_s,berth_meeting_amd_no,status"
+	       	columnNames="Vessel&nbsp;No,Pilot&nbsp;Requisition&nbsp;No,Meeting&nbsp;Date,Amendment No,Status"
+			columnLengths="10,10,10,5,5"
 			hyperLinkdField="vessel_no" 
 			primaryKeys="berth_meeting_no,berth_meeting_amd_no"
 			actionName="BerthMeetingAction.action" 

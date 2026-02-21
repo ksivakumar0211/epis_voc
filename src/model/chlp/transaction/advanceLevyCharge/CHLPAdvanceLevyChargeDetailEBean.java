@@ -308,15 +308,15 @@ public class CHLPAdvanceLevyChargeDetailEBean implements IAuditEBean, Serializab
 		{
 			if(this.type.equals("LA"))
 			{
-				return "Levy Amount";
+				return "Royalty Amount";
 			}
 			else if(this.type.equals("PFLA"))
 			{
-				return "Pension Fund Levy Amount";
+				return "Pension Fund Royalty Amount";
 			}
 			else if(this.type.equals("TRLA"))
 			{
-				return "Time Rate Levy Amount";
+				return "Time Rate Royalty Amount";
 			}
 		}
 		return assesmentType;

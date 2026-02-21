@@ -113,7 +113,7 @@
 				<tr>
 					<td>
 						<div id='magicDiv_opertaionArea_div_N1' style='display:none'>
-							<g:Fieldlabel text="Type Of Levy Charge" />
+							<g:Fieldlabel text="Type Of Royalty Charge" />
 						</div>
 						<div id='magicDiv_opertaionArea_div_Y1' style='display:none'>
 							<g:Fieldlabel text="Operation Area" isRequired="true" />
@@ -147,7 +147,7 @@
 				<!-- R5 End -->
 				
 				<tr>
-					<td><g:Fieldlabel text="Levy Amount (INR)" isRequired="true" /></td>
+					<td><g:Fieldlabel text="Royalty Amount (INR)" isRequired="true" /></td>
 					<td>
 						<s:fielderror fieldName="bean.amt" /> 
 						<s:textfield name="bean.amt" size="15" readonly="true" cssClass="rightToLeftReadOnlyTextBox" />
@@ -156,8 +156,8 @@
 		 				
 		 				<!-- Commented By Nivedita on 16th Oct -->
 				<!-- 		<s:hidden name="a"/>
-						<div class=blanket id="blanket_lookup_checkLevySOR"  style="display:none;overflow:none"></div>
-						<div class=popUpDiv id="popUpDiv_lookup_checkLevySOR" style="display:none;overflow:none"></div>
+						<div class=blanket id="blanket_lookup_checkRoyaltySOR"  style="display:none;overflow:none"></div>
+						<div class=popUpDiv id="popUpDiv_lookup_checkRoyaltySOR" style="display:none;overflow:none"></div>
 						<input type="button"
 							id="b_lookup_checkLevySOR"
 							name="b_lookup_checkLevySOR" 
@@ -174,12 +174,12 @@
 				
 				<!-- Detail Added By Nivedita -->
 				<div class="tabbertab" id="detailTab" style="height:360px;overflow: auto;"  >
-				<H2>Advance Levy Charge Detail</H2>
+				<H2>Advance Royalty Charge Detail</H2>
 				
 				<%-- Following Code is blocked by Achintya on 19-OCT-2012; as instructed by Dipan Da.
 				<table>
 				<tr>
-					<td><g:Fieldlabel text="Levy Amount(INR)" isRequired="true" /></td>
+					<td><g:Fieldlabel text="Royalty Amount(INR)" isRequired="true" /></td>
 					<td>
 						<s:fielderror fieldName="detailBean.levyAmt" /> 
 						<s:textfield name="detailBean.levyAmt" size="20" maxlength="10" readonly="true" cssClass="readOnlyTextBox"/>
@@ -244,9 +244,9 @@
 			/>
 			--%>
 			
-			<g:Grid tableLabel="Advance Levy Charge Detail"
+			<g:Grid tableLabel="Advance Royalty Charge Detail"
 					fieldNames="assesmentType,rate,qty_of_cargo,amt"
-					columnNames="Levy Type,Rate(PMT),Quantity Of Cargo(MT),Amount(INR)"
+					columnNames="Royalty Type,Rate(PMT),Quantity Of Cargo(MT),Amount(INR)"
 					columnLengths="20,20,20,20"
 					hyperLinkdField="" 
 					primaryKeys="tran_no,gl_code,type"
@@ -270,15 +270,15 @@
 		<table width="100%">
 			<tr>
 				<td align="right">	          
-					<g:QuickLink text="Back to Advance Levy Charge Show" 
+					<g:QuickLink text="Back to Advance Royalty Charge Show" 
 				                 task="show" />	          
 				</td>
 			</tr>
 		</table>		
 		
-<!--  		<g:Grid tableLabel="Advance Levy Charge added by this user after his/her last login"
+<!--  		<g:Grid tableLabel="Advance Royalty Charge added by this user after his/her last login"
 		    fieldNames="tran_dt_s,cargoDesc,qty_of_cargo,amt"
-			columnNames="Date of Transaction,Cargo,Quantity of Cargo to be handled (MT),Levy Amount (INR)"
+			columnNames="Date of Transaction,Cargo,Quantity of Cargo to be handled (MT),Royalty Amount (INR)"
 			columnLengths="20,20,20,20"
 			hyperLinkdField="tran_dt_s" primaryKeys="tran_no"
 			actionName="AdvanceLevyChargeAction.action" task="edit" 
