@@ -49,8 +49,8 @@
 							textFieldNames="bean.vesselNo,bean.vesselName,bean.cargoDesc,bean.shippingAgentName,bean.ia_ea_no,bean.qty_of_cargo,bean.vcn,bean.shipping_agent,bean.cargo_cd,bean.netureOfCargo,bean.neture_of_cargo,bean.amt"
 							actionName="AdvanceLevyChargeAction.action" task="lookupVCN" 
 							lookupTitle="VCN"
-							height="200"
-							width="750"											     
+							height="250"
+							width="850"											     
 						/>	
 						
 					</td>
@@ -118,6 +118,7 @@
 						<s:hidden name="bean.stevedore_agent" />
 						<s:textfield name="bean.stevedoreAgentName" size="35" readonly="true" cssClass="readOnlyTextBox" />
 						<s:textfield name="bean.agent_category" size="5"  readonly="true" cssClass="readOnlyTextBox"/>
+						<!-- 
 						<g:Lookup 
 							lookupID="lookup_stevedoreAgent"
 							fieldNames="agent_nm,party_cd,agent_category,message_field"
@@ -127,7 +128,7 @@
 							lookupTitle="Agent"
 							height="300"
 							width="650"											     
-						/>							
+						/> -->							
 					</td>
 					
 					<td><g:Fieldlabel text="Operation Type" /></td>
@@ -183,7 +184,7 @@
 					<td><g:Fieldlabel text="Quantity of Cargo to be handled (MT)" isRequired="true" /></td>
 					<td>
 						<s:fielderror fieldName="bean.qty_of_cargo" /> 
-						<s:textfield name="bean.qty_of_cargo" size="14" cssClass="rightToLeft" maxlength="13" onkeyup="clearLevyAmount()" cssClass="readOnlyTextBox"/>
+						<s:textfield name="bean.qty_of_cargo" size="14" maxlength="13" onkeyup="clearLevyAmount()" readonly="true" cssClass="readOnlyTextBox"/>
 					</td>
 				</tr>
 				<!-- R5 End -->

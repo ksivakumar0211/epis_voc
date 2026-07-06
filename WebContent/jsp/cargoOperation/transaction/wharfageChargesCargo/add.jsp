@@ -88,7 +88,7 @@
 <!-- 						      width="900" -->
 <!-- 							/> -->
 							<input type="button" 
-							 onclick="scrollLoadLookup('WharfageChargesCargoAction.action?task=lookUpRequestNo','bean.reqcoc_document_number,bean.vessel_no_conv,bean.vessel_name_conv,bean.request_date_s,bean.common_ref_number,bean.cha_party_conv_name,bean.igm_no_conv,bean.igm_date_conv_s,bean.line_no_conv,bean.sub_line_no_conv,bean.sb_no_conv,bean.sb_date_conv_s,bean.cargo_description,bean.cargo_code,bean.cha_party_conv_cd,bean.application_type_conv,bean.trade_type_conv_desc,bean.quantity,bean.uom,bean.quantity_in_tons_conv,bean.fob_cif,bean.vcn_conv,bean.trade_type_conv,bean.cargo_category,bean.uom_name,bean.no_of_packages,bean.wharfage_rate,bean.org_des_port,bean.org_des_port_name,bean.org_des_country,bean.org_des_country_name,bean.consignee_exporter_code,bean.consignee_exporter_name,bean.shut_out,bean.shut_out_temp,bean.old_ia_ea_no,bean.ship_store_flg,bean.application_type_desc,bean.consignor,bean.hazardous,bean.igmsbd,bean.boeleod,bean.invod,bean.pld,bean.aod',null,this)" value="...">
+							 onclick="scrollLoadLookup('WharfageChargesCargoAction.action?task=lookUpRequestNo','bean.reqcoc_document_number,bean.vessel_no_conv,bean.vessel_name_conv,bean.request_date_s,bean.bl_no,bean.bl_date_s,bean.common_ref_number,bean.cha_party_conv_name,bean.igm_no_conv,bean.igm_date_conv_s,bean.line_no_conv,bean.sub_line_no_conv,bean.sb_no_conv,bean.sb_date_conv_s,bean.cargo_description,bean.cargo_code,bean.cha_party_conv_cd,bean.application_type_conv,bean.trade_type_conv_desc,bean.quantity,bean.uom,bean.quantity_in_tons_conv,bean.fob_cif,bean.vcn_conv,bean.trade_type_conv,bean.cargo_category,bean.uom_name,bean.no_of_packages,bean.wharfage_rate,bean.org_des_port,bean.org_des_port_name,bean.org_des_country,bean.org_des_country_name,bean.consignee_exporter_code,bean.consignee_exporter_name,bean.shut_out,bean.shut_out_temp,bean.old_ia_ea_no,bean.ship_store_flg,bean.application_type_desc,bean.consignor,bean.hazardous,bean.igmsbd,bean.boeleod,bean.invod,bean.pld,bean.aod',null,this)" value="...">
 						</td>
 						
 						<td width="250"><g:Fieldlabel text="Vessel No." isRequired="false" /></td>
@@ -163,6 +163,23 @@
 						</td>
 					</tr>
 					<!-- 6 -->
+					<tr>
+						<td>
+							<g:Fieldlabel text="BL&nbsp;Number" isRequired="true" />			
+						<td>
+							<s:fielderror fieldName="bean.bl_no" /> 
+							<s:textfield name="bean.bl_no" tabindex="5" size="12"  maxlength="16" cssClass="rightToLeft"/>
+						</td>
+						<td>
+							<g:Fieldlabel text="BL&nbsp;Date" isRequired="true" />			
+						</td>
+						<td>
+							<s:fielderror fieldName="bean.bl_date_s" /> 
+							<s:textfield name="bean.bl_date_s" size="12" readonly="true" cssClass="readOnlyTextBox"/>  
+							<input type=button class=calB 
+								onclick="g_Calendar.show(event,'bean.bl_date_s',false,'dd-mm-yyyy')" id="blDate">
+						</td>
+					</tr>
 					<!-- 7 -->
 					<tr>
 						<td width="250"><g:Fieldlabel text="Quantity (MT)" isRequired="false" /></td>
@@ -1030,7 +1047,7 @@ function depositAccount()
 $(document).ready(function(){
 
 	setAutoComplete('WharfageChargesCargoAction.action','lookupAutoFromPort','bean.org_des_port_name,bean.org_des_country_name,bean.org_des_port,bean.org_des_country',1, 'Port Name,200,Country Name,200', null);
-	setAutoComplete('WharfageChargesCargoAction.action','lookupAutoREQCAC','bean.reqcoc_document_number,bean.vessel_no_conv,bean.vessel_name_conv,bean.request_date_s,bean.common_ref_number,bean.cha_party_conv_name,bean.igm_no_conv,bean.igm_date_conv_s,bean.line_no_conv,bean.sub_line_no_conv,bean.sb_no_conv,bean.sb_date_conv_s,bean.cargo_description,bean.cargo_code,bean.cha_party_conv_cd,bean.application_type_conv,bean.trade_type_conv_desc,bean.quantity,bean.uom,bean.quantity_in_tons_conv,bean.fob_cif,bean.vcn_conv,bean.trade_type_conv,bean.cargo_category,bean.uom_name,bean.no_of_packages,bean.wharfage_rate,bean.org_des_port,bean.org_des_port_name,bean.org_des_country,bean.org_des_country_name,bean.consignee_exporter_code,bean.consignee_exporter_name,bean.shut_out,bean.shut_out_temp,bean.old_ia_ea_no,bean.ship_store_flg,bean.application_type_desc,bean.consignor,bean.hazardous,bean.igmsbd,bean.boeleod,bean.invod,bean.pld,bean.aod',1, 'Request No,100,Vessel No,100,Vessel Name,200,Request Date,100,Common Reference No,100,Cargo Handling Agent,200', null);
+	setAutoComplete('WharfageChargesCargoAction.action','lookupAutoREQCAC','bean.reqcoc_document_number,bean.vessel_no_conv,bean.vessel_name_conv,bean.request_date_s,bean.bl_no,bean.bl_date_s,bean.common_ref_number,bean.cha_party_conv_name,bean.igm_no_conv,bean.igm_date_conv_s,bean.line_no_conv,bean.sub_line_no_conv,bean.sb_no_conv,bean.sb_date_conv_s,bean.cargo_description,bean.cargo_code,bean.cha_party_conv_cd,bean.application_type_conv,bean.trade_type_conv_desc,bean.quantity,bean.uom,bean.quantity_in_tons_conv,bean.fob_cif,bean.vcn_conv,bean.trade_type_conv,bean.cargo_category,bean.uom_name,bean.no_of_packages,bean.wharfage_rate,bean.org_des_port,bean.org_des_port_name,bean.org_des_country,bean.org_des_country_name,bean.consignee_exporter_code,bean.consignee_exporter_name,bean.shut_out,bean.shut_out_temp,bean.old_ia_ea_no,bean.ship_store_flg,bean.application_type_desc,bean.consignor,bean.hazardous,bean.igmsbd,bean.boeleod,bean.invod,bean.pld,bean.aod',1, 'Request No,100,Vessel No,100,Vessel Name,200,Request Date,100,Common Reference No,100,Cargo Handling Agent,200', null);
 	var file = document.getElementById('WharfageChargesCargoAction_bean_igmsbd').value;
 	document.getElementById("igmsbdLink").textContent = file ? file : "";
 	

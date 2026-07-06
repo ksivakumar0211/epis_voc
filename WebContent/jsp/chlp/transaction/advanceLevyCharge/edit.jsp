@@ -139,7 +139,7 @@
 					<td><g:Fieldlabel text="Quantity of Cargo to be handled (MT)" isRequired="true" /></td>
 					<td>
 						<s:fielderror fieldName="bean.qty_of_cargo" /> 
-						<s:textfield name="bean.qty_of_cargo" size="14" cssClass="rightToLeft" maxlength="13" onkeyup="clearLevyAmount()" />
+						<s:textfield name="bean.qty_of_cargo" size="14" readonly="true"  cssClass="readOnlyTextBox" maxlength="13" onkeyup="clearLevyAmount()" />
 						
 						
 					</td>

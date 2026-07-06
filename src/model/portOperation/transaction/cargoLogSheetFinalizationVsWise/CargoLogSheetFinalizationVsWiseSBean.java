@@ -70,6 +70,7 @@ public class CargoLogSheetFinalizationVsWiseSBean implements CargoLogSheetFinali
 				beanToBeUpdated.setLog_sheet_activity("Y");
 				beanToBeUpdated.setLogsheet_final("Y");
 				em.merge(beanToBeUpdated);
+				em.flush();
 			}
 			return "success";
 		}catch (Exception e) {

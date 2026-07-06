@@ -42,7 +42,7 @@
 			tableHeightInPx="450"
 			
 			
-			extraHyperLinks="AdvanceLevyChargeAction.action,billGenerate,Generate Levy Demand,Are You sure to Generate?,chlp.transaction.advanceLevyCharge.show.grid.hyperlink,Click to Generate"
+			extraHyperLinks="AdvanceLevyChargeAction.action,billGenerate,Generate Royalty Demand,Are You sure to Generate?,chlp.transaction.advanceLevyCharge.show.grid.hyperlink,Click to Generate"
 			extraHyperLinksWidth="25"
 			extraHyperLinksColumnConditions="reportGenration,No"
 			

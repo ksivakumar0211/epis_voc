@@ -259,7 +259,37 @@
 					onclick="g_Calendar.show(event,'bean.sb_date_s',true,'dd-mm-yyyy')" id="SBDt">
 			</td>
 		</tr>
-					
+			
+			
+		<tr>
+			<td>
+				<s:if test='bean == null || bean.appl_type_flag == null || bean.appl_type_flag == "I"'>
+				    <g:Fieldlabel text="BL&nbsp;Number" isRequired="true" />			
+				</s:if>
+				<s:if test='bean.appl_type_flag != "I"'>
+				    <g:Fieldlabel text="BL&nbsp;Number" isRequired="false" />			
+				</s:if>
+			<td>
+				<s:fielderror fieldName="bean.bl_no" /> 
+				<s:textfield name="bean.bl_no" tabindex="5" size="12"  maxlength="16" cssClass="rightToLeft"/>
+			</td>
+			<td>
+				<s:if test='bean == null || bean.appl_type_flag == null || bean.appl_type_flag == "I"'>
+				    <g:Fieldlabel text="BL&nbsp;Date" isRequired="true" />			
+				</s:if>
+				<s:if test='bean.appl_type_flag != "I"'>
+				    <g:Fieldlabel text="BL&nbsp;Date" isRequired="false" />			
+				</s:if>
+			</td>
+			<td>
+				<s:fielderror fieldName="bean.bl_date_s" /> 
+				<s:textfield name="bean.bl_date_s" size="12" readonly="true" cssClass="readOnlyTextBox"/>  
+				<input type=button class=calB 
+					onclick="g_Calendar.show(event,'bean.bl_date_s',false,'dd-mm-yyyy')" id="blDate">
+			</td>
+		</tr>
+		
+							
 		<tr>	
 			<td><g:Fieldlabel text="IGM&nbsp;Line&nbsp;No" /></td>
 			<td>
@@ -274,9 +304,7 @@
 			</td>
 		</tr>
 		
-		
 		<tr>
-			<%-- <td width="150"><g:Fieldlabel text="Quantity" /></td> --%>
 			<td><g:Fieldlabel text="Quantity&nbsp;(UOM)" isRequired="true" /></td>
 			<td>
 				<s:fielderror fieldName="bean.quantity_2" /> 
@@ -358,19 +386,19 @@
 			<td><g:Fieldlabel text="Wharfage&nbsp;Amount" isRequired="false" /></td>
 			<td>
 				<s:fielderror fieldName="bean.assessed_amount" />
-				<s:textfield name="bean.assessed_amount" size="15" maxlength="14" readonly="true" cssClass="rightToLeftReadOnlyTextBox"/> 
+				<s:textfield name="bean.assessed_amount" size="20" maxlength="20" readonly="true" cssClass="rightToLeftReadOnlyTextBox"/> 
 			</td>
 			
 			<td><g:Fieldlabel text="Service&nbsp;Tax" isRequired="false" /></td>
 			<td>
 				<s:fielderror fieldName="bean.service_tax" />
-				<s:textfield name="bean.service_tax" size="15" maxlength="14" readonly="true" cssClass="rightToLeftReadOnlyTextBox"/> 
+				<s:textfield name="bean.service_tax" size="20" maxlength="20" readonly="true" cssClass="rightToLeftReadOnlyTextBox"/> 
 			</td>
 			
 			<td><g:Fieldlabel text="Total Amount" isRequired="false" /></td>
 			<td>
 				<s:fielderror fieldName="bean.total_amount" />
-				<s:textfield name="bean.total_amount" size="15" maxlength="14" readonly="true" cssClass="rightToLeftReadOnlyTextBox"/> 
+				<s:textfield name="bean.total_amount" size="20" maxlength="20" readonly="true" cssClass="rightToLeftReadOnlyTextBox"/> 
 			</td>
 		</tr>
 		

@@ -7,6 +7,8 @@ import model.util.IGenericSBean;
 public interface IAdvanceLevyChargeSBeanGeneric extends IGenericSBean {
 
 	public Object populateStevedoreAgentLookup(Object obj);
+	
+	public Object populateStevedoreAgent(String agentCd);
 
 	public Object populateVCNLookup(Object obj);
 

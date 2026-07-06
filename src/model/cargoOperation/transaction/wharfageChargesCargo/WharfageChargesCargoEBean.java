@@ -333,6 +333,11 @@ public class WharfageChargesCargoEBean implements IAuditEBean, Serializable
 	@Transient private String aodDocFileName; //The uploaded file name:auto populated	
 	String aod;// to be stored in the table
 	
+	private String bl_no;
+	@Temporal(TemporalType.DATE)
+	private Date bl_date;
+	@Transient String bl_date_s; 
+	
 	public String getRef_assessment_no() {
 		return ref_assessment_no;
 	}
@@ -1792,5 +1797,26 @@ public class WharfageChargesCargoEBean implements IAuditEBean, Serializable
 
 	public void setPld(String pld) {
 	    this.pld = pld;
+	}
+	
+	public String getBl_no() {
+		return bl_no;
+	}
+	public void setBl_no(String bl_no) {
+		this.bl_no = bl_no;
+	}
+	public Date getBl_date() {
+	    return bl_date;
+	}
+
+	public void setBl_date(Date bl_date) {
+	    this.bl_date = bl_date;
+	}
+
+	public String getBl_date_s() {
+	    return bl_date_s;
+	}
+	public void setBl_date_s(String bl_date_s) {
+	    this.bl_date_s = bl_date_s;
 	}
 }

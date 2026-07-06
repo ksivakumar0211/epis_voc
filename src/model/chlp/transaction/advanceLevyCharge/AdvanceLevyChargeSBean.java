@@ -474,7 +474,7 @@ public class AdvanceLevyChargeSBean implements AdvanceLevyChargeSBeanRemote, Adv
 	
 	/*********************************************************************
 	*
-	* Method Name:			populateVCNLookup
+	* Method Name:			populateStevedoreAgentLookup
 	* Date of Creation:		06-SEP-2012
 	* Author Name:			Data Core India Pvt. Ltd.
 	* Inputs Params:		Object
@@ -483,18 +483,61 @@ public class AdvanceLevyChargeSBean implements AdvanceLevyChargeSBeanRemote, Adv
 	*
 	********************************************************************/
 	@Override
-	public Object populateVCNLookup(Object obj) {
+	public Object populateStevedoreAgent(String partyCd) {
 		// TODO Auto-generated method stub
 		
-		Query query = em
-			.createQuery(" SELECT v "
-					+ " FROM AdvanceLevyChargeVCNAgentRelCarViewEBean v ");
-							
+	 	String queryStr = " Select vw.agent_nm,vw.party_cd,vw.agent_category,vw.MESSAGE_FIELD,vw.ACTIVE_FLAG from PO_T_PARTY_2VW vw where vw.party_cd = :partyCd and vw.agent_category IN ('SV') Order by UPPER(vw.agent_nm) ";
+		Query query = em.createNativeQuery(queryStr);
+		query.setParameter("partyCd", partyCd);
+		
 		@SuppressWarnings("unchecked")
-		ArrayList<Object> resultList = (ArrayList<Object>) query
-				.getResultList();
+		ArrayList<Object> resultList = (ArrayList<Object>) query.getResultList();			
+		ArrayList<Party2VwEBean> list = new ArrayList<Party2VwEBean>();
+		
+		for(int i=0;i<resultList.size();i++){				
+			Party2VwEBean bean = new Party2VwEBean();
+			bean=(Party2VwEBean)ModelUtil.getObjectFromObjecArrayOfString((Object[])resultList.get(i),new String[]{"agent_nm","party_cd","agent_category","message_field","active_flag"},Party2VwEBean.class.getName());		
+		    list.add(bean);
+		}
+		
+		return list; 				
+	}
+	
+	/*********************************************************************
+	*
+	* Method Name:			populateVCNLookup
+	* Date of Creation:		06-SEP-2012
+	* Author Name:			Data Core India Pvt. Ltd.
+	* Inputs Params:		Object
+	* Outputs:				Object
+	* Purpose:				To populate the lookup
+	*
+	********************************************************************/
+//	@Override
+//	public Object populateVCNLookup(Object obj) {
+//		// TODO Auto-generated method stub
+//		
+//		Query query = em
+//			.createQuery(" SELECT v "
+//					+ " FROM AdvanceLevyChargeVCNAgentRelCarViewEBean v ");
+//							
+//		@SuppressWarnings("unchecked")
+//		ArrayList<Object> resultList = (ArrayList<Object>) query
+//				.getResultList();
+//
+//		return resultList;
+//	}
+	
+	@Override
+	public Object populateVCNLookup(Object obj) {
 
-		return resultList;
+	    Query query = em.createQuery(
+	        "SELECT v " +
+	        "FROM AdvanceLevyChargeVCNAgentRelCarViewEBean v " +
+	        "ORDER BY v.application_date,v.ia_ea_no DESC"
+	    );
+
+	    return query.getResultList();
 	}
 
 	/*********************************************************************
@@ -1364,7 +1407,8 @@ public class AdvanceLevyChargeSBean implements AdvanceLevyChargeSBeanRemote, Adv
    		   
    		   AdvanceLevyChargeEBean advanceLevyChargeEBean = (AdvanceLevyChargeEBean) obj;
 	       
-   		   String flag=" SELECT chlp_adv_levy_chk_fn ('"+advanceLevyChargeEBean.getVcn()+"','"+advanceLevyChargeEBean.getStevedore_agent()+"','"+advanceLevyChargeEBean.getCargo_cd()+"','"+advanceLevyChargeEBean.getType_of_operation()+"','"+advanceLevyChargeEBean.getOp_area_code()+"','"+advanceLevyChargeEBean.getSp_operation()+"') FROM DUAL";        
+   		   String flag=" SELECT chlp_adv_levy_chk_fn ('"+advanceLevyChargeEBean.getVcn()+"','"+advanceLevyChargeEBean.getStevedore_agent()+"','"+advanceLevyChargeEBean.getCargo_cd()+"','"+advanceLevyChargeEBean.getType_of_operation()+"','"+advanceLevyChargeEBean.getOp_area_code()+"','"+advanceLevyChargeEBean.getSp_operation()+"') FROM DUAL";
+   		   System.out.println("flag----------->>>"+flag);
 	       Query query1 = em.createNativeQuery(flag);
 		   @SuppressWarnings("unchecked")
 		   ArrayList<Object> flagList = (ArrayList<Object>) query1.getResultList();

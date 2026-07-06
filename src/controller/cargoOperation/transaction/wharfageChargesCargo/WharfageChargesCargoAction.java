@@ -205,6 +205,18 @@ public class WharfageChargesCargoAction extends CommonActionHandler {
 				found = true;
 			}
 			
+			chkFldErrMsg = ValidateUtil.chkFld(bean.getBl_no(),"BL No", "M");
+			if (chkFldErrMsg != null) {
+				addFieldError("bean.bl_no", chkFldErrMsg);
+				found = true;
+			}
+			
+			chkFldErrMsg = ValidateUtil.chkFld(bean.getBl_no(),"BL Date", "M");
+			if (chkFldErrMsg != null) {
+				addFieldError("bean.bl_date", chkFldErrMsg);
+				found = true;
+			}
+			
 			if (bean.getApplication_type_cont().equals("I") || bean.getApplication_type_cont().equals("T")) {
 				chkFldErrMsg = ValidateUtil.chkFld(bean.getLine_no_cont(),
 						"Line No", "PI#4");
@@ -468,21 +480,21 @@ public class WharfageChargesCargoAction extends CommonActionHandler {
 			double penaltyAmount = 0;
 			if (serviceDate != null) 
 			{
-// MANUAL PENALTY CALCULATION COMMENTED AS PER INSTRUCTION OF SUMAN DA: START	
-//				Date sysDate = new Date();
-//				
-//				long diff = (sysDate.getTime() - serviceDate.getTime())
-//						/ (1000 * 24 * 3600);
-//				if (diff > 0) {
-//					try {
-//						penaltyAmount = (Double.parseDouble(rates[8].toString()
-//								.trim()) * (16.25) * diff) / (365 * 100);
-//					} catch (Exception e) {
-//						// TODO Auto-generated catch block
-//						e.printStackTrace();
-//					}
-//				}
-// MANUAL PENALTY CALCULATION COMMENTED AS PER INSTRUCTION OF SUMAN DA: END
+				// MANUAL PENALTY CALCULATION COMMENTED AS PER INSTRUCTION OF SUMAN DA: START	
+				//				Date sysDate = new Date();
+				//				
+				//				long diff = (sysDate.getTime() - serviceDate.getTime())
+				//						/ (1000 * 24 * 3600);
+				//				if (diff > 0) {
+				//					try {
+				//						penaltyAmount = (Double.parseDouble(rates[8].toString()
+				//								.trim()) * (16.25) * diff) / (365 * 100);
+				//					} catch (Exception e) {
+				//						// TODO Auto-generated catch block
+				//						e.printStackTrace();
+				//					}
+				//				}
+				// MANUAL PENALTY CALCULATION COMMENTED AS PER INSTRUCTION OF SUMAN DA: END
 				Object penaltyObj = (Object) objLocalRemote.calculatePenaltyAmount(bean);	
 				penaltyAmount=Double.parseDouble(penaltyObj.toString());
 			}
@@ -708,9 +720,10 @@ public class WharfageChargesCargoAction extends CommonActionHandler {
 //					ControllerUtil.POPUP_MESSAGE_INFO_LEFT_ALIGN);
 //			ControllerUtil.setPageName(request, ADD_PAGE_NAME);
 			
-			
+			System.out.println("Testing-1");
 			
 			if(bean.getApplication_type_desc().equals("T")){
+				System.out.println("Testing-2");
 				bean.setAssessed_amount(df.format(0));
 				bean.setService_tax(df.format(0));	
 				bean.setPayable_amount(df.format(0));
@@ -718,6 +731,7 @@ public class WharfageChargesCargoAction extends CommonActionHandler {
 				bean.setTotal_payable_amount(df.format(0));	
 			}
 			else{
+				System.out.println("Testing-3");
 				bean.setAssessed_amount(df.format(Double.parseDouble(rates[5].toString().trim())));
 				bean.setService_tax(df.format(Double.parseDouble(rates[6].toString().trim())));
 				bean.setPayable_amount(df.format(Double.parseDouble(rates[8].toString().trim())));
@@ -728,26 +742,16 @@ public class WharfageChargesCargoAction extends CommonActionHandler {
 				double penaltyAmount = 0;
 				if (serviceDate != null) 
 				{	
-				// MANUAL PENALTY CALCULATION COMMENTED AS PER INSTRUCTION OF SUMAN DA: START				
-				//				Date sysDate = new Date();
-				//				
-				//				long diff = (sysDate.getTime() - serviceDate.getTime())
-				//						/ (1000 * 24 * 3600);
-				//				if (diff > 0) {
-				//					penaltyAmount = (Double.parseDouble(rates[8].toString()
-				//							.trim()) * (16.25) * diff) / (365 * 100);
-				//				}
-				// MANUAL PENALTY CALCULATION COMMENTED AS PER INSTRUCTION OF SUMAN DA: START
-					
-					
+					System.out.println("Testing-4");
 					Object penaltyObj = (Object) objLocalRemote.calculatePenaltyAmount(bean);	
 					penaltyAmount=Double.parseDouble(penaltyObj.toString());
 				}
-					
-					bean.setPenality_amt(df.format(penaltyAmount));
-					double totalAmount = Double.parseDouble(rates[8].toString()
-							.trim()) + penaltyAmount;
-					bean.setTotal_payable_amount(df.format(totalAmount));
+				System.out.println("Testing-5"+penaltyAmount+"--------------"+rates[8].toString());
+				bean.setPenality_amt(df.format(penaltyAmount));
+				double totalAmount = Double.parseDouble(rates[8].toString()
+						.trim()) + penaltyAmount;
+				System.out.println("Testing-6"+totalAmount);
+				bean.setTotal_payable_amount(df.format(totalAmount));	
 			}
 			
 			return "add";
@@ -1269,6 +1273,7 @@ public class WharfageChargesCargoAction extends CommonActionHandler {
 	@SuppressWarnings("unchecked")
 	public String lookUpRequestNo(HttpServletRequest request, HttpServletResponse response, Object actn) throws Exception
 	{
+		System.out.println("Testing Calling - lookUpRequestNo");
 		SessionInfo sesInfo = ControllerUtil.getSessionInfo(request);
 		String zoneId=sesInfo.getUserInfo().getSelectedZoneID();
 		request.setAttribute("AjaxData_NoPrint","Y");

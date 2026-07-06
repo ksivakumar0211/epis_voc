@@ -180,6 +180,8 @@ public class WharfageChargesCargoSBean implements WharfageChargesCargoSBeanRemot
 				wharfage.setTrade_type(wharfage.getTrade_type_cont());
 				wharfage.setLine_no(wharfage.getLine_no_cont());
 				wharfage.setSub_line_no(wharfage.getSub_line_no_cont());
+				wharfage.setBl_no(wharfage.getBl_no());
+				wharfage.setBl_date(new Date(wharfage.getBl_date_s()));
 				//wharfage.setExempted_flag(wharfage.getExempted_flag_cont());
 				//wharfage.setHazardous(wharfage.getHazardous_cont());
 				
@@ -1426,7 +1428,7 @@ public class WharfageChargesCargoSBean implements WharfageChargesCargoSBeanRemot
 
 	@Override
 	public String lookupAutoREQCAC(String[] params) {
-		String s= " SELECT w.reqcoc_document_number,w.vessel_no,w.vessel_name,TO_CHAR(w.request_date,'dd-MM-yyyy'), "+
+		String s= " SELECT w.reqcoc_document_number,w.vessel_no,w.vessel_name,TO_CHAR(w.request_date,'dd-MM-yyyy'),v.bl_no,TO_CHAR(v.bl_date,'dd-MM-yyyy'), "+
 				 " w.common_ref_number,w.agent_nm,w.igm_no, TO_CHAR(w.igm_date,'dd-MM-yyyy'),w.line_no, "+
 				 " w.sub_line_no,w.sb_number,TO_CHAR(w.sb_date,'dd-MM-yyyy'),w.cargo_description,w.cargo_code, "+
 				 " w.agency_code,w.appl_type_flag,w.cargo_trade,w.quantity_weight2,w.uom2,w.quantity_weight1, "+
@@ -1566,7 +1568,7 @@ public class WharfageChargesCargoSBean implements WharfageChargesCargoSBeanRemot
 
 	@Override
 	public String lookUpRequestNo(Map<?,?> param){
-		String s= " SELECT w.reqcoc_document_number,w.vessel_no,w.vessel_name,TO_CHAR(w.request_date,'dd-MM-yyyy'), "+
+		String s= " SELECT w.reqcoc_document_number,w.vessel_no,w.vessel_name,TO_CHAR(w.request_date,'dd-MM-yyyy'),v.bl_no,TO_CHAR(v.bl_date,'dd-MM-yyyy'),  "+
 				 " w.common_ref_number,w.agent_nm,w.igm_no, TO_CHAR(w.igm_date,'dd-MM-yyyy'),w.line_no, "+
 				 " w.sub_line_no,w.sb_number,TO_CHAR(w.sb_date,'dd-MM-yyyy'),w.cargo_description,w.cargo_code, "+
 				 " w.agency_code,w.appl_type_flag,w.cargo_trade,w.quantity_weight2,w.uom2,w.quantity_weight1, "+
@@ -1580,6 +1582,6 @@ public class WharfageChargesCargoSBean implements WharfageChargesCargoSBeanRemot
 				 " AND w.reqcoc_document_number NOT IN (SELECT NVL(p.reqcoc_document_number,'0') FROM PO_T_WHARFAGE_CHARGE_CR p)" +
 				 " and w.reqcoc_document_number=v.reqcoc_document_number ORDER BY w.request_date DESC"; 
 		System.out.println("lookUpRequestNo Query->"+s);
-		return ModelUtil.getLookupDataFromNativeSql(em,s,param,"Request No:100,,Vessel No:100,,Vessel Name:200,,Request Date:100,,Common Reference No:80,,Cargo Handling Agent:150,,a:0,,b:0,,PCD:0,,PCD:0,,PCD:0,,PCD:0,,PCD:0,,PCD:0,,PCD:0,,PCD:0,,PCD:0,,PCD:0,,PCD:0,,PCD:0,,PCD:0,,PCD:0,,PCD:0,,PCD:0,,PCD:0,,PCD:0,,PCD:0,,PCD:0,,PCD:0,,PCD:0,,PCD:0,,PCD:0,,PCD:0,,PCD:0,,PCD:0,,PCD:0,,PCD:0,,PCD:0,,PCD:0,,PCD:0");
+		return ModelUtil.getLookupDataFromNativeSql(em,s,param,"Request No:100,,Vessel No:100,,Vessel Name:200,,Request Date:100,,Common Reference No:80,,Cargo Handling Agent:150,,a:0,,b:0,,PCD:0,,PCD:0,,PCD:0,,PCD:0,,PCD:0,,PCD:0,,PCD:0,,PCD:0,,PCD:0,,PCD:0,,PCD:0,,PCD:0,,PCD:0,,PCD:0,,PCD:0,,PCD:0,,PCD:0,,PCD:0,,PCD:0,,PCD:0,,PCD:0,,PCD:0,,PCD:0,,PCD:0,,PCD:0,,PCD:0,,PCD:0,,PCD:0,,PCD:0,,PCD:0,,PCD:0,,PCD:0,,PCD:0,,PCD:0");
 	}
 }

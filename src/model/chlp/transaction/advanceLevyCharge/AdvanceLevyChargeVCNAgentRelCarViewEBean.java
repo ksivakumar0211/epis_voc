@@ -21,6 +21,7 @@
 package model.chlp.transaction.advanceLevyCharge;
 
 import java.io.Serializable;
+import java.util.Date;
 
 import javax.persistence.Entity;
 import javax.persistence.Id;
@@ -38,16 +39,28 @@ public class AdvanceLevyChargeVCNAgentRelCarViewEBean implements Serializable {
 	 */
 	private static final long serialVersionUID = 1L;
 
-	@Id private String calinv_vcn,party_cd,cargo_cd; /* Composite PK. */
-	
+//	@Id private String calinv_vcn,party_cd,cargo_cd; /* Composite PK. */
+	@Id
+	private String calinv_vcn;
+
+	@Id
+	private String party_cd;
+
+	@Id
+	private String cargo_cd;
+
+	@Id
+	private String ia_ea_no;
+    
 	private String vessel_no;
 	private String vessel_name;
 	private String agent_nm;
 	private String cargo_cd_desc;
-	private String ia_ea_no;
 	private String quantity_weight;
 	@Transient private String qty_of_cargo;
 	@Transient private String qtyOfCargo;
+	private String ref_cfs_no;
+	private java.util.Date application_date;
 	
 		
 	public String getCalinv_vcn() {
@@ -126,5 +139,20 @@ public class AdvanceLevyChargeVCNAgentRelCarViewEBean implements Serializable {
 
 	public void setQtyOfCargo(String qtyOfCargo) {
 	    this.qtyOfCargo = qtyOfCargo;
+	}
+	public String getRef_cfs_no() {
+	    return ref_cfs_no;
+	}
+
+	public void setRef_cfs_no(String ref_cfs_no) {
+	    this.ref_cfs_no = ref_cfs_no;
+	}
+
+	public Date getApplication_date() {
+	    return application_date;
+	}
+
+	public void setApplication_date(Date application_date) {
+	    this.application_date = application_date;
 	}
 }

@@ -50,6 +50,9 @@ public class ManEntryReqcacEBean  implements IAuditEBean,Serializable {
 	private String line_no;
 	private String sub_line_no;
 	private String bl_no;
+	@Temporal(TemporalType.DATE)
+	private Date bl_date;
+	@Transient String bl_date_s; 
 	private String sb_number;
 	
 	@Temporal(TemporalType.DATE)
@@ -211,6 +214,8 @@ public class ManEntryReqcacEBean  implements IAuditEBean,Serializable {
 	@Transient private String boeleodDocContentType; //The content type of the file:auto populated
 	@Transient private String boeleodDocFileName; //The uploaded file name:auto populated	
 	String boeleod;// to be stored in the table
+	
+	
 	
 	@Transient private String invodDoc_msg;
 	@Transient private File invodDoc;//The actual file:auto populated
@@ -564,6 +569,20 @@ public class ManEntryReqcacEBean  implements IAuditEBean,Serializable {
 	}
 	public void setBl_no(String bl_no) {
 		this.bl_no = bl_no;
+	}
+	public Date getBl_date() {
+	    return bl_date;
+	}
+
+	public void setBl_date(Date bl_date) {
+	    this.bl_date = bl_date;
+	}
+
+	public String getBl_date_s() {
+	    return bl_date_s;
+	}
+	public void setBl_date_s(String bl_date_s) {
+	    this.bl_date_s = bl_date_s;
 	}
 	public String getSb_number() {
 		return sb_number;
@@ -1184,4 +1203,5 @@ public class ManEntryReqcacEBean  implements IAuditEBean,Serializable {
 	}
 	/*	Added according to Solman ID 8000002349 */ 
 	
+
 }

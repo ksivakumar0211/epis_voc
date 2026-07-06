@@ -6,7 +6,10 @@ import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.sql.Statement;
 import java.text.DecimalFormat;
+import java.text.ParseException;
+import java.text.SimpleDateFormat;
 import java.util.ArrayList;
+import java.util.Date;
 import java.util.Hashtable;
 
 import javax.servlet.http.HttpServletRequest;
@@ -274,6 +277,7 @@ public class ManEntryReqcacAction  extends CommonActionHandler {
 	* Purpose:				To add a record in DataBase.
 	*
 	********************************************************************/
+	@SuppressWarnings("deprecation")
 	public String addSave(HttpServletRequest request,
 			HttpServletResponse response, Object actn) throws Exception {
 		System.out.println("addSave Method Start");
@@ -289,7 +293,18 @@ public class ManEntryReqcacAction  extends CommonActionHandler {
 		 String zoneID = sesInfo.getUserInfo().getSelectedZoneID();
 		 bean.setZone_id(zoneID);
 		 ///End
-		 System.out.println("addSave Method Start-1");
+		 try {
+			    if (bean.getBl_date_s() != null && !bean.getBl_date_s().trim().isEmpty()) {
+
+			        SimpleDateFormat sdf = new SimpleDateFormat("dd-MM-yyyy");
+			        sdf.setLenient(false);
+
+			        Date blDate = sdf.parse(bean.getBl_date_s());
+			        bean.setBl_date(blDate);
+			    }
+			} catch (ParseException e) {
+			    e.printStackTrace();
+			}
 		 //newly added
 		String val = bean.getTranshp_cargo_value_cif();
 		if(!val.isEmpty()){
@@ -338,7 +353,10 @@ public class ManEntryReqcacAction  extends CommonActionHandler {
 		String strPK = (String) request.getParameter("pk");
 				
 		ManEntryReqcacEBean ret = (ManEntryReqcacEBean) objLocalRemote.getByPK(strPK);
-		
+		System.out.println("BL DATE -------------------->>"+ret.getBl_no() + ret.getBl_date());
+		if(ret.getBl_date() != null) {
+			ret.setBl_date_s(ret.getBl_date().toString());
+		}
 		//newly added.
 		if(ret.getAppl_type_flag().equals("T")){
 			if(!ret.getCargo_value_fob().equals(null)){
@@ -623,13 +641,15 @@ public class ManEntryReqcacAction  extends CommonActionHandler {
 				addFieldError("bean.consigneeExporterName",chkFldErrMsg);
 				found = true;
 			}
-			//New validation added on 02.04.2013.
+			
+			//end of addition.
+			
+			//New validation added on 09.06.2026.
 			chkFldErrMsg = ValidateUtil.chkFld(bean.getOrgDesPortName(),"Origin/Destination","M");
 			if (chkFldErrMsg != null) {				
 				addFieldError("bean.orgDesPortName",chkFldErrMsg);
 				found = true;
 			}
-			//end of addition.
 			
 			if(bean.getShut_out().equalsIgnoreCase("Y")){
 				chkFldErrMsg = ValidateUtil.chkFld(bean.getOld_ia_ea_no(),"Old Export Appl. No.","M");
@@ -648,6 +668,18 @@ public class ManEntryReqcacAction  extends CommonActionHandler {
 			/** NUMERIC FIELD VALIDATION START. **/
 			if(bean.getAppl_type_flag().equalsIgnoreCase("I") || bean.getAppl_type_flag().equalsIgnoreCase("T") )
 			{
+				//New validation added on 02.04.2013.
+				chkFldErrMsg = ValidateUtil.chkFld(bean.getBl_no(),"BL No","M");
+				if (chkFldErrMsg != null) {				
+					addFieldError("bean.bl_no",chkFldErrMsg);
+					found = true;
+				}
+				chkFldErrMsg = ValidateUtil.chkFld(bean.getBl_date_s(),"BL Date","M");
+				if (chkFldErrMsg != null) {				
+					addFieldError("bean.bl_date_s",chkFldErrMsg);
+					found = true;
+				}
+				
 				chkFldErrMsg = ValidateUtil.chkFld(bean.getIgm_no(),"IGM No","MPI#7");
 				if (chkFldErrMsg != null) {
 					addFieldError("bean.igm_no",chkFldErrMsg);

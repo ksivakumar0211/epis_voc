@@ -209,15 +209,31 @@ public class AdvanceLevyChargeAction extends CommonActionHandler  {
 	    if (bean == null) {
 	        bean = new AdvanceLevyChargeEBean();
 	    }
+	    
+	    SessionInfo sesInfo = ControllerUtil.getSessionInfo(request);
+	    String agentCd = sesInfo.getUserInfo().getAgent_cd();
 
 	    if (bean.getTran_dt_s() == null || bean.getTran_dt_s().trim().isEmpty()) {
 	        SimpleDateFormat sdf = new SimpleDateFormat("dd-MM-yyyy");
 	        bean.setTran_dt_s(sdf.format(new Date()));
 	    }
+	    System.out.println("agentCd---------------------->>>>"+agentCd);
+	    @SuppressWarnings("unchecked")
+		ArrayList<Party2VwEBean> ret = (ArrayList<Party2VwEBean>) objLocalRemote.populateStevedoreAgent(agentCd);
+	    System.out.println("Length-------------->>>"+ret.size());
+	    for(int i=0;i<ret.size();i++) {
+	    	Party2VwEBean party2VwEBean = ret.get(0);
+	    	bean.setStevedoreAgentName(party2VwEBean.getAgent_nm());
+	    	bean.setStevedore_agent(party2VwEBean.getParty_cd());
+	    	bean.setAgent_category(party2VwEBean.getAgent_category());
+//	    	bean.setParty_cd(bean.getParty_cd());
+//	    	bean.setAgent_category(bean.getAgent_category());
+	    	System.out.println("Agent_nm-------------->>>"+party2VwEBean.getAgent_nm());
+	    	System.out.println("Party_cd-------------->>>"+party2VwEBean.getParty_cd());
+	    	System.out.println("Agent_category-------------->>>"+party2VwEBean.getAgent_category());
+	    }
 		showForAdd(request, response);
-		
 		ControllerUtil.setPageName(request, ADD_PAGE_NAME);
-
 		return "add";
 	}
 	
@@ -1211,7 +1227,7 @@ public class AdvanceLevyChargeAction extends CommonActionHandler  {
 			HttpServletResponse response, Object actn) throws Exception {
 		
 		String paramLists = (String) request.getParameter("paramLists");
-		
+		System.out.println("lookupNatureOfCargo-paramLists----->>>"+paramLists);
 		@SuppressWarnings("rawtypes")
 		ArrayList ret = (ArrayList) objLocalRemote.populateNatureOfCargoLookup(paramLists);
 

@@ -149,6 +149,23 @@
 						</td>
 					</tr>
 					<!-- 6 -->
+					<tr>
+						<td>
+							<g:Fieldlabel text="BL&nbsp;Number" isRequired="true" />			
+						<td>
+							<s:fielderror fieldName="bean.bl_no" /> 
+							<s:textfield name="bean.bl_no" tabindex="5" size="12"  maxlength="16" cssClass="rightToLeft"/>
+						</td>
+						<td>
+							<g:Fieldlabel text="BL&nbsp;Date" isRequired="true" />			
+						</td>
+						<td>
+							<s:fielderror fieldName="bean.bl_date_s" /> 
+							<s:textfield name="bean.bl_date_s" size="12" readonly="true" cssClass="readOnlyTextBox"/>  
+							<input type=button class=calB 
+								onclick="g_Calendar.show(event,'bean.bl_date_s',false,'dd-mm-yyyy')" id="blDate">
+						</td>
+					</tr>
 					<!-- 7 -->
 					<tr>
 						<td width="250"><g:Fieldlabel text="Quantity (MT)" isRequired="false" /></td>

@@ -80,6 +80,7 @@
 				<s:fielderror fieldName="berthMeetVoyageDtlEBean.vessel_no" /> 
 				<s:textfield name="berthMeetVoyageDtlEBean.vessel_no" size="15" maxLength="5" readonly="true" cssClass="readOnlyTextBox" 
 				onMouseover="showTextToolTip(this.value, 100)" onMouseout="hideTextToolTip()"/>
+				<s:hidden name="berthMeetVoyageDtlEBean.status_foreign_coastal" />
 				<%-- <g:Lookup
 						  lookupID="vesselNo"
 				          fieldNames="vessel_no,calinv_vcn"
@@ -93,7 +94,7 @@
 				/>		 --%>
 				<!-- For lightweight lov starts -->
                 		<input id="emp_cd" type="button" id="abc"
-	                                    onclick="scrollLoadLookup('BerthMeetingAction.action?task=lookupVesselNo','berthMeetVoyageDtlEBean.vessel_no,berthMeetVoyageDtlEBean.calinvVcn,berthMeetVoyageDtlEBean.mtMv,berthMeetVoyageDtlEBean.vesselName,berthMeetVoyageDtlEBean.vesselTypeName,berthMeetVoyageDtlEBean.agentNm,berthMeetVoyageDtlEBean.agentEmail,berthMeetVoyageDtlEBean.grt,berthMeetVoyageDtlEBean.loaMeter,berthMeetVoyageDtlEBean.dwtAft,berthMeetVoyageDtlEBean.dwtFwd,berthMeetVoyageDtlEBean.dwtAir,berthMeetVoyageDtlEBean.eta_s',null,this)" value="...">
+	                                    onclick="scrollLoadLookup('BerthMeetingAction.action?task=lookupVesselNo','berthMeetVoyageDtlEBean.vessel_no,berthMeetVoyageDtlEBean.calinvVcn,berthMeetVoyageDtlEBean.mtMv,berthMeetVoyageDtlEBean.vesselName,berthMeetVoyageDtlEBean.vesselTypeName,berthMeetVoyageDtlEBean.agentNm,berthMeetVoyageDtlEBean.agentEmail,berthMeetVoyageDtlEBean.grt,berthMeetVoyageDtlEBean.loaMeter,berthMeetVoyageDtlEBean.dwtAft,berthMeetVoyageDtlEBean.dwtFwd,berthMeetVoyageDtlEBean.dwtAir,berthMeetVoyageDtlEBean.eta_s, berthMeetVoyageDtlEBean.status_foreign_coastal',null,this)" value="...">
                 		<!-- For lightweight lov ends -->    
 			</td>
 			<td><g:Fieldlabel text="VCN" /></td>

@@ -74,6 +74,7 @@
 		<td><g:Fieldlabel text="Vessel No" isRequired="true" /></td>
 			<td width = "300">
 				<s:fielderror fieldName="berthMeetVoyageDtlEBean.vessel_no" /> 
+				<s:hidden name="berthMeetVoyageDtlEBean.status_foreign_coastal" />
 				<s:textfield name="berthMeetVoyageDtlEBean.vessel_no" size="15" maxLength="5" readonly="true" cssClass="readOnlyTextBox"/>		
 			</td>
 			<td><g:Fieldlabel text="VCN" /></td>

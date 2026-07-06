@@ -1173,7 +1173,7 @@ public class BerthMeetingSBean implements BerthMeetingSBeanRemote, BerthMeetingS
 		if(agentCd == null || agentCd.equals("")) {
 			s="select a.vessel_no, a.calinv_vcn, a.mt_mv, a.vessel_name, a.vessel_typenm, "+
 					" c.agent_nm,c.mail_id, a.grt_mt, a.loa_meter, a.draft_aft, a.draft_fwd, "+
-					" b.air_draft, to_char(a.anchorage_date,'dd-MM-yyyy HH:mm:ss')"+
+					" b.air_draft, to_char(a.anchorage_date,'dd-MM-yyyy HH:mm:ss'), a.status_foreign_coastal status_foreign_coastal "+
 					" from vs_vsinfo_endr_vw a, vs_th_berman_voyage_pcs b,po_mh_agent c "+
 					" where a.calinv_vcn = b.berman_vcn(+) "+
 					" and a.party_cd = c.party_cd "+
@@ -1183,7 +1183,7 @@ public class BerthMeetingSBean implements BerthMeetingSBeanRemote, BerthMeetingS
 		} else {
 			s="select a.vessel_no, a.calinv_vcn, a.mt_mv, a.vessel_name, a.vessel_typenm, "+
 					" c.agent_nm,c.mail_id,a.grt_mt, a.loa_meter, a.draft_aft, a.draft_fwd, "+
-					" b.air_draft, to_char(a.anchorage_date,'dd-MM-yyyy HH:mm:ss') "+
+					" b.air_draft, to_char(a.anchorage_date,'dd-MM-yyyy HH:mm:ss') , a.status_foreign_coastal status_foreign_coastal "+
 					" from vs_vsinfo_endr_vw a, vs_th_berman_voyage_pcs b,po_mh_agent c "+
 					" where a.calinv_vcn = b.berman_vcn(+) "+
 					" and a.party_cd = c.party_cd "+
@@ -1192,8 +1192,14 @@ public class BerthMeetingSBean implements BerthMeetingSBeanRemote, BerthMeetingS
 					" AND c.PARTY_CD = '"+agentCd+"' " +
 					" order by a.vessel_no desc";
 		}
-			
-		return ModelUtil.getLookupDataFromNativeSql(em,s,param,"Vessel No.:150,,VCN:150,,MT/MV:100,,Vessel Name:200,,VTN:0,,ANM:0,,AEM:0,,GRT:0,,LOA:0,,DAFT:0,,DFWD:0,,DAIR:0,,AND:0");
+		System.out.println("Query------->>>"+s);
+		return ModelUtil.getLookupDataFromNativeSql(
+			    em,
+			    s,
+			    param,
+			    "Vessel No.:150,,VCN:150,,MT/MV:100,,Vessel Name:200,,VTN:0,,ANM:0,,AEM:0,,GRT:0,,LOA:0,,DAFT:0,,DFWD:0,,DAIR:0,,ANCH_DATE:0,,STATUS:100"
+			);
+//		return ModelUtil.getLookupDataFromNativeSql(em,s,param,"Vessel No.:150,,VCN:150,,MT/MV:100,,Vessel Name:200,,VTN:0,,ANM:0,,AEM:0,,GRT:0,,LOA:0,,DAFT:0,,DFWD:0,,DAIR:0,,AND:0");
 	}
 	
 	

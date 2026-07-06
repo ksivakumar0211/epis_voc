@@ -1927,7 +1927,7 @@ public class ModelUtil {
 		sb.delete(0, 2);
 		sb.insert(0, cols+"####");
 		sb.insert(0,rec_cnt);
-		System.out.println("getLookupDataFromNativeSql.............End");
+		System.out.println("getLookupDataFromNativeSql.............End"+sb.toString());
 		return sb.toString();
 	}
 	

@@ -47,6 +47,9 @@ private static final long serialVersionUID = 1L;
 	private BerthMeetingVoyageListDtlEBean berthMeetVoyageDtlEBean;
 	private BerthMeetingEmployeeListDtlEBean berthMeetEmpDtlEBean;
 	
+	private static final String GLOBAL_CC_EMAILS =
+		    "chinnathambi.subbiah@datacoresystems.co.in,ramesh@vocport.gov.in,sathishkumar.r@vocport.gov.in,dc@vocport.gov.in,tm@vocport.gov.in,hm@vocport.gov.in,selvarathna.s@vocport.gov.in,ksivakumar0211@gmail.com,vts.marine@mail.vocport.gov.in";
+	
 	//Constructor For Action Class
 	public BerthMeetingAction() {
 		super();
@@ -279,6 +282,8 @@ private static final long serialVersionUID = 1L;
 		String newDate_s=modelUtil.dateToString(newDateTime);
 		Date newDate=modelUtil.stringToDate(newDate_s);
 		bean.setBerth_meeting_date(newDate);
+		String todayDate = modelUtil.dateToString(newDateTime);
+		bean.setSchedule_date_from_s(todayDate);
 		ControllerUtil.setPageName(request, ADD_PAGE_NAME);		
 
 		return ControllerUtil.multiEntrySetForward(request, "add"); // M.E.
@@ -334,11 +339,14 @@ private static final long serialVersionUID = 1L;
 			Iterator itr1 = berthMeetVoygDtlList.iterator();
 			while (itr1.hasNext()) {
 			    BerthMeetingVoyageListDtlEBean dtl = (BerthMeetingVoyageListDtlEBean) itr1.next();
-			    obj.addProperty("to", dtl.getAgentEmail());
+			    obj.addProperty("add", true);
+			    obj.addProperty("cc", dtl.getAgentEmail());
+			    obj.addProperty("to", GLOBAL_CC_EMAILS);
 			    
 			    obj.addProperty("pilotRequisitionDate", bean.getSchedule_date_from_s());
 			    
 			    obj.addProperty("vesselNo", dtl.getVessel_no());
+			    obj.addProperty("status_foreign_coastal", dtl.getStatus_foreign_coastal());
 			    obj.addProperty("vesselName", dtl.getMtMv() +" "+dtl.getVesselName());
 			    obj.addProperty("vcn", dtl.getCalinvVcn());
 			    obj.addProperty("vesselType", dtl.getVesselTypeName());
@@ -550,9 +558,11 @@ private static final long serialVersionUID = 1L;
 			while (itr2.hasNext()) {
 			    BerthMeetingVoyageListDtlEBean dtl = (BerthMeetingVoyageListDtlEBean) itr2.next();
 			    obj.addProperty("to", dtl.getAgentEmail() != null ? dtl.getAgentEmail() : "");
+			    obj.addProperty("cc", GLOBAL_CC_EMAILS);
 			    obj.addProperty("pilotRequisitionDate", bean.getSchedule_date_from_s());
 			    
 			    obj.addProperty("vesselNo", dtl.getVessel_no());
+			    obj.addProperty("status_foreign_coastal", dtl.getStatus_foreign_coastal());
 			    obj.addProperty("vesselName", dtl.getMtMv() +" "+dtl.getVesselName());
 			    obj.addProperty("vcn", dtl.getCalinvVcn());
 			    obj.addProperty("vesselType", dtl.getVesselTypeName());
@@ -1570,8 +1580,6 @@ private static final long serialVersionUID = 1L;
 		SessionInfo sesInfo = ControllerUtil.getSessionInfo(request);
 		String zoneID = sesInfo.getUserInfo().getSelectedZoneID();
 		String agentCd = sesInfo.getUserInfo().getAgent_cd();
-		System.out.println("Testing-agentCd--->"+agentCd);
-		System.out.println("Testing1-request.getParameterMap()--->"+request.getParameterMap()+agentCd);
 		return ControllerUtil.setAjaxReturnData(request, response,
 				objLocalRemote.lookupVesselNo(new Object[]{request.getParameterMap(),zoneID,agentCd}));
 	}

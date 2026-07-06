@@ -112,6 +112,7 @@ public class BerthMeetingVoyageListDtlEBean implements IAuditEBean,Serializable 
 	
 	private String status;
 	@Transient private String agentEmail;
+	private String status_foreign_coastal;
 	// Mapping with Hdr
 	
 	@ManyToOne
@@ -702,5 +703,14 @@ public class BerthMeetingVoyageListDtlEBean implements IAuditEBean,Serializable 
 		public void setAgentEmail(String agentEmail) {
 		    this.agentEmail = agentEmail;
 		}
+		
+		public String getStatus_foreign_coastal() {
+			return status_foreign_coastal;
+		}
+
+		public void setStatus_foreign_coastal(String status_foreign_coastal) {
+			this.status_foreign_coastal = status_foreign_coastal;
+		}
+
 	
 }
